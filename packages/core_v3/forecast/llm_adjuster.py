@@ -92,7 +92,9 @@ class LlmAdjuster:
 
     def _validate(self, context: StageContext, inputs: ForecastInputs) -> ForecastInputs:
         try:
-            loaded = ForecastInputs.model_validate_json(inputs.model_dump_json(warnings="error"))
+            loaded = ForecastInputs.model_validate(
+                inputs.model_dump(mode="python", warnings="error")
+            )
             run = context.run
             if run.state is not ResearchState.RUNNING or run.stage is not ResearchStage.FORECAST:
                 raise _invalid("forecast_stage_mismatch")

@@ -10,6 +10,7 @@ from pydantic import Field, field_validator, model_validator
 
 from packages.core_v3.feature_store.funding_adapter import funding_data, funding_source_id
 from packages.core_v3.forecast.base_rate_models import BaseRateModel, canonical_bytes, utc
+from packages.core_v3.horizons import Horizon, horizon_hours
 from packages.core_v3.research.state_machine import JsonValue
 
 PAPER_COST_LABEL = "PAPER成本政策，非账户实测费率"
@@ -99,7 +100,7 @@ class FundingQuote(BaseRateModel):
 class PlanCostInputs(BaseRateModel):
     run_id: str = Field(min_length=1)
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"]
+    horizon: Horizon
     as_of: datetime
     target_end: datetime
     policy: PaperCostPolicy
@@ -115,11 +116,11 @@ class PlanCostInputs(BaseRateModel):
         if (
             not self.run_id.strip()
             or self.quote.symbol != self.symbol
-            or self.target_end != self.as_of + timedelta(hours=4)
+            or self.target_end != self.as_of + timedelta(hours=horizon_hours(self.horizon))
             or self.policy.configured_at >= self.as_of
             or self.quote.known_at >= self.as_of
         ):
-            raise ValueError("成本政策及报价须在同一研究截止时点前已知，持有时钟为4h。")
+            raise ValueError("成本政策及报价须在研究截止时点前已知，持有时钟须匹配期限。")
         return self
 
     @property

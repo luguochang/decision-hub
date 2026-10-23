@@ -5,6 +5,7 @@ from packages.core_v3.reporting.html_sections import (
     costs,
     evidence,
     hero,
+    long_window,
     plans,
     review,
     text,
@@ -36,7 +37,8 @@ def _document(value: OfflineReport) -> str:
         f"<title>{title}</title><style>{STYLE}</style></head><body>"
         '<header><span class="brand">DECISION HUB</span>'
         '<span class="muted">离线研究报告</span></header>'
-        f"<main>{hero(value)}{plans(value)}{costs(value)}{evidence(value)}{review(value)}{audit(value)}</main>"
+        f"<main>{hero(value)}{long_window(value)}{plans(value)}{costs(value)}"
+        f"{evidence(value)}{review(value)}{audit(value)}</main>"
         "<footer>显示采用十进制 HALF_EVEN：价格2位、情景6位、概率百分数2位；"
         "非零小值不舍入为0，原始精度可在审计区查阅。仅理论研究，非可下单报价。</footer>"
         '<script id="report-snapshot" type="application/json">'

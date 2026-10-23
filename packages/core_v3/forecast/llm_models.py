@@ -13,6 +13,7 @@ from packages.core_v3.forecast.probabilities import (
     round_probabilities,
     validate_probabilities,
 )
+from packages.core_v3.horizons import Horizon, horizon_hours
 
 
 class ForecastResponse(BaseModel):
@@ -51,7 +52,7 @@ class ForecastView(ForecastResponse):
     schema_version: Literal[1] = 1
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"] = "4h"
+    horizon: Horizon = "4h"
     as_of: datetime
     target_end: datetime
     view_key: str
@@ -117,10 +118,10 @@ class ForecastView(ForecastResponse):
 
     @model_validator(mode="after")
     def valid_view(self) -> Self:
-        if self.target_end != self.as_of + timedelta(hours=4) or not (
+        if self.target_end != self.as_of + timedelta(hours=horizon_hours(self.horizon)) or not (
             self.reference_at <= self.reference_known_at < self.as_of
         ):
-            raise ValueError("研究目标必须为4h，参考行情必须严格已知。")
+            raise ValueError("研究目标必须匹配期限，参考行情必须严格已知。")
         try:
             price = Decimal(self.reference_price)
         except InvalidOperation as error:

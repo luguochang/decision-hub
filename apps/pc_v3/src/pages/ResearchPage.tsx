@@ -1,6 +1,6 @@
 // 用途：研究发起页占位；第二阶段实现。
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import type { SymbolName } from '../api/research'
+import type { ResearchHorizon, SymbolName } from '../api/research'
 import { ResearchController, pendingFromSearch, rememberInUrl, requestIdFromSearch } from '../api/researchController'
 import ResearchStatus from '../components/ResearchStatus'
 
@@ -11,22 +11,23 @@ export default function ResearchPage() {
   })
   const view = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getSnapshot)
   const [symbol, setSymbol] = useState<SymbolName>(view.pending?.symbol ?? 'BTC-USDT-PERP')
+  const [horizon, setHorizon] = useState<ResearchHorizon>(view.pending?.horizon ?? '4h')
   useEffect(() => { void controller.start(); return () => controller.dispose() }, [controller])
-  useEffect(() => { if (view.progress) setSymbol(view.progress.symbol) }, [view.progress])
+  useEffect(() => { if (view.progress) { setSymbol(view.progress.symbol); setHorizon(view.progress.horizon) } }, [view.progress])
 
   return <section className="research-page">
     <div className="page-heading"><div><p className="eyebrow">RESEARCH WORKSPACE</p><h1>研究发起</h1>
-      <p className="subtitle">固定研究参数，追踪实际进度与数据时点。</p></div><span className="phase-badge">4h 研究</span></div>
+      <p className="subtitle">固定研究参数，追踪实际进度与数据时点。</p></div><span className="phase-badge">{horizon} 研究</span></div>
     <div className="research-grid">
       <section className="panel request-panel" aria-labelledby="parameters-title">
         <div className="panel-heading"><span className="step-number">01</span><h2 id="parameters-title">研究参数</h2></div>
-        <form onSubmit={(event) => { event.preventDefault(); void controller.submit(symbol) }}>
+        <form onSubmit={(event) => { event.preventDefault(); void controller.submit(symbol, horizon) }}>
           <label htmlFor="symbol">交易标的</label>
           <select id="symbol" value={symbol} disabled={view.requestId !== null} onChange={(event) => setSymbol(event.target.value as SymbolName)}>
             <option value="BTC-USDT-PERP">BTC / USDT 永续</option><option value="ETH-USDT-PERP">ETH / USDT 永续</option>
           </select>
-          <label htmlFor="horizon">研究期限</label><select id="horizon" value="4h" disabled><option value="4h">4 小时</option></select>
-          <p className="field-note">当前开放 BTC、ETH 的 4h 研究。</p>
+          <label htmlFor="horizon">研究期限</label><select id="horizon" value={horizon} disabled={view.requestId !== null} onChange={(event) => setHorizon(event.target.value as ResearchHorizon)}><option value="4h">4 小时</option><option value="24h">24 小时</option></select>
+          <p className="field-note">当前开放 BTC、ETH 的 4h、24h 研究。</p>
           <div className="time-note"><span className="note-icon" aria-hidden="true">◷</span><p>数据截止时间将在输入收取完成后冻结；恢复研究将继续使用原时点。</p></div>
           <button className="primary-button" type="submit" disabled={view.requestId !== null || view.submitting}>
             {view.submitting ? '正在提交…' : '发起研究'}<span aria-hidden="true">↗</span>

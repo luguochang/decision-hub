@@ -17,6 +17,7 @@ from packages.core_v3.forecast.base_rate_models import (
     canonical_bytes,
     utc,
 )
+from packages.core_v3.horizons import horizon_hours, parse_horizon
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.runner_types import StageContext
 from packages.core_v3.research.state_machine import JsonValue, ResearchRun
@@ -139,9 +140,9 @@ class BaseRateFreezer:
         )
 
     def _collect(self, run: ResearchRun) -> BaseRateInputs:
-        if run.horizon != "4h":
-            raise insufficient("unsupported_horizon")
         try:
+            if horizon_hours(parse_horizon(run.horizon)) != self.config.horizon_hours:
+                raise insufficient("unsupported_horizon")
             candles: list[HourlyCandle] = []
             start = run.as_of - timedelta(
                 days=self.config.window_days, hours=self.config.warmup_hours
@@ -161,6 +162,7 @@ class BaseRateFreezer:
                 raise insufficient("no_hourly_candles")
             return BaseRateInputs.model_validate(
                 {
+                    "schema_version": self.config.version,
                     "run_id": run.run_id,
                     "symbol": run.symbol,
                     "horizon": run.horizon,

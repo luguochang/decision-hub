@@ -1,4 +1,4 @@
-import { getResearch, isRequestId, requestResearch, ResearchApiError, type ResearchProgress, type ResearchSubmission, type SymbolName } from './research'
+import { getResearch, isRequestId, isResearchHorizon, requestResearch, ResearchApiError, type ResearchHorizon, type ResearchProgress, type ResearchSubmission, type SymbolName } from './research'
 
 export type ResearchView = {
   requestId: string | null; pending: ResearchSubmission | null; progress: ResearchProgress | null
@@ -18,9 +18,9 @@ export function requestIdFromSearch(search: string): string | null {
 
 export function pendingFromSearch(search: string): ResearchSubmission | null {
   const query = new URLSearchParams(search), id = requestIdFromSearch(search)
-  const symbol = query.get('symbol')
-  return id && (symbol === 'BTC-USDT-PERP' || symbol === 'ETH-USDT-PERP') && query.get('horizon') === '4h'
-    ? { request_id: id, symbol, horizon: '4h' } : null
+  const symbol = query.get('symbol'), horizon = query.get('horizon')
+  return id && (symbol === 'BTC-USDT-PERP' || symbol === 'ETH-USDT-PERP') && isResearchHorizon(horizon)
+    ? { request_id: id, symbol, horizon } : null
 }
 
 export function rememberInUrl(pending: ResearchSubmission | null): void {
@@ -75,9 +75,9 @@ export class ResearchController {
     this.deps.remember?.(null)
     this.update({ requestId: null, pending: null, progress: null, error: null, submitting: false, checking: false })
   }
-  async submit(symbol: SymbolName): Promise<void> {
+  async submit(symbol: SymbolName, horizon: ResearchHorizon = '4h'): Promise<void> {
     if (this.state.requestId !== null || this.state.submitting) return
-    const pending: ResearchSubmission = { request_id: (this.deps.createId ?? (() => crypto.randomUUID()))(), symbol, horizon: '4h' }
+    const pending: ResearchSubmission = { request_id: (this.deps.createId ?? (() => crypto.randomUUID()))(), symbol, horizon }
     this.deps.remember?.(pending)
     this.update({ requestId: pending.request_id, pending })
     await this.resubmit()

@@ -8,6 +8,8 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
+from ..horizons import Horizon, horizon_hours, parse_horizon
+
 DECIMAL_CONTEXT = Context(prec=50, rounding=ROUND_HALF_EVEN)
 type Direction = Literal["up", "down", "neutral"]
 type Regime = Literal["low", "medium", "high"]
@@ -54,11 +56,11 @@ class BaseRateModel(BaseModel):
 
 
 class BaseRateConfig(BaseRateModel):
-    version: Literal[1] = 1
-    window_days: Literal[365] = 365
+    version: Literal[1, 2] = 1
+    window_days: Literal[365, 730] = 365
     warmup_hours: Literal[25] = 25
     volatility_hours: Literal[24] = 24
-    horizon_hours: Literal[4] = 4
+    horizon_hours: Literal[4, 24, 72] = 4
     minimum_matches: Literal[60] = 60
     probability_digits: Literal[6] = 6
     decimal_precision: Literal[50] = 50
@@ -71,6 +73,12 @@ class BaseRateConfig(BaseRateModel):
 
     @model_validator(mode="after")
     def fixed_rules(self) -> Self:
+        if (self.version, self.horizon_hours, self.window_days) not in (
+            (1, 4, 365),
+            (2, 24, 365),
+            (2, 72, 730),
+        ):
+            raise ValueError("基率版本、期限与训练窗口必须使用预声明组合。")
         if self.neutral_threshold != Decimal("0.005") or self.regime_quantiles != (
             Decimal("0.33"),
             Decimal("0.67"),
@@ -81,6 +89,30 @@ class BaseRateConfig(BaseRateModel):
     @property
     def sha256(self) -> str:
         return hashlib.sha256(canonical_bytes(self.model_dump(mode="json"))).hexdigest()
+
+
+def base_rate_config(horizon: Horizon) -> BaseRateConfig:
+    selected = parse_horizon(horizon)
+    if selected == "4h":
+        return BaseRateConfig()
+    return BaseRateConfig(
+        version=2,
+        horizon_hours=24 if selected == "24h" else 72,
+        window_days=365 if selected == "24h" else 730,
+    )
+
+
+def base_rate_target_definition(horizon: Horizon) -> str:
+    selected = parse_horizon(horizon)
+    hours = horizon_hours(selected)
+    anchor = (
+        f"UTC每{hours}小时锚"
+        if selected == "4h"
+        else ("UTC每日锚" if selected == "24h" else "UTC epoch起每72小时非重叠锚")
+    )
+    return (
+        f"历史按{anchor}收盘至{hours}小时后收盘，±0.5%含边界为neutral；当前目标截止as_of+{selected}"
+    )
 
 
 class HourlyCandle(BaseRateModel):
@@ -149,10 +181,10 @@ class HourlyCandle(BaseRateModel):
 
 
 class BaseRateInputs(BaseRateModel):
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = 1
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"]
+    horizon: Horizon
     as_of: datetime
     config: BaseRateConfig
     candles: tuple[HourlyCandle, ...]
@@ -172,6 +204,11 @@ class BaseRateInputs(BaseRateModel):
 
     @model_validator(mode="after")
     def frozen_boundary(self) -> Self:
+        if (
+            self.config != base_rate_config(self.horizon)
+            or self.schema_version != self.config.version
+        ):
+            raise ValueError("训练清单版本、期限与配置不一致。")
         if not self.run_id.strip():
             raise ValueError("训练清单必须绑定研究。")
         start = self.as_of - timedelta(days=self.config.window_days, hours=self.config.warmup_hours)
@@ -199,10 +236,10 @@ class BaseRateSample(BaseRateModel):
 
 
 class BaseRateResult(BaseRateModel):
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = 1
     run_id: str
     symbol: str
-    horizon: Literal["4h"] = "4h"
+    horizon: Horizon = "4h"
     as_of: datetime
     target_end: datetime
     window_start: datetime
@@ -229,9 +266,20 @@ class BaseRateResult(BaseRateModel):
     calibrated: Literal[False] = False
     historical_point_in_time: Literal[False] = False
     calibration_label: Literal["经验频率，未校准"] = "经验频率，未校准"
-    target_definition: Literal[
+    target_definition: str = (
         "历史按UTC每4小时锚收盘至4小时后收盘，±0.5%含边界为neutral；当前目标截止as_of+4h"
-    ] = "历史按UTC每4小时锚收盘至4小时后收盘，±0.5%含边界为neutral；当前目标截止as_of+4h"
+    )
+
+    @model_validator(mode="after")
+    def horizon_binding(self) -> Self:
+        if (
+            self.config != base_rate_config(self.horizon)
+            or self.schema_version != self.config.version
+            or self.target_end != self.as_of + timedelta(hours=horizon_hours(self.horizon))
+            or self.target_definition != base_rate_target_definition(self.horizon)
+        ):
+            raise ValueError("基率结果的版本、期限、配置与目标定义不一致。")
+        return self
 
     @field_validator("calibrated", "historical_point_in_time", mode="before")
     @classmethod

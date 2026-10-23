@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 
 from packages.core_v3.errors import CoreError, ErrorCode
 from packages.core_v3.forecast.input_models import ForecastInputs, digest
+from packages.core_v3.horizons import Horizon, parse_horizon
 from packages.core_v3.research.evidence_sources import canonical
 from packages.core_v3.research.model_turn_store import lineage
 from packages.core_v3.research.prepared import utc_datetime
@@ -28,7 +29,7 @@ class ForecastRound(BaseModel):
     schema_version: Literal[1] = 1
     run_id: str
     symbol: str
-    horizon: Literal["4h"] = "4h"
+    horizon: Horizon = "4h"
     as_of: datetime
     stage: Literal["forecast"] = "forecast"
     attempt_id: str
@@ -61,6 +62,7 @@ def _start(context: StageContext) -> ForecastRound:
     current = ForecastRound(
         run_id=context.run.run_id,
         symbol=context.run.symbol,
+        horizon=parse_horizon(context.run.horizon),
         as_of=context.run.as_of,
         attempt_id=context.attempt_id,
         upstream_sha256=upstream(context),

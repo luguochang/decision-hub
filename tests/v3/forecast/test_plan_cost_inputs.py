@@ -83,9 +83,7 @@ def test_three_originals_reopen_without_new_features(
     assert load_plan_cost_inputs(ctx.run, reopened) == frozen and ctx.run == before
 
 
-@pytest.mark.parametrize(
-    "damage", ["no_quote", "equal_quote", "future_quote", "equal_policy", "horizon"]
-)
+@pytest.mark.parametrize("damage", ["no_quote", "equal_quote", "future_quote", "equal_policy"])
 def test_missing_or_not_yet_known_cost_never_becomes_zero(
     feature_store: FeatureStore,
     db_path: Path,
@@ -94,12 +92,29 @@ def test_missing_or_not_yet_known_cost_never_becomes_zero(
 ) -> None:
     if damage != "no_quote":
         seed(feature_store, 2 if damage == "equal_quote" else 3 if damage == "future_quote" else 0)
-    ctx = context(db_path, "24h" if damage == "horizon" else "4h")
+    ctx = context(db_path)
     policy = initial_paper_cost_policy(AS_OF if damage == "equal_policy" else KNOWN)
     before = ctx.run
     with pytest.raises(CoreError) as caught:
         PlanCostFreezer(feature_store, ArtifactStore(db_path, tmp_path / "a"), policy)(ctx)
     assert caught.value.code == ErrorCode.FEATURE_NOT_FOUND and ctx.run == before
+
+
+def test_frozen_cost_reference_cannot_claim_a_different_target_clock(
+    feature_store: FeatureStore, db_path: Path, tmp_path: Path
+) -> None:
+    seed(feature_store)
+    ctx = context(db_path)
+    artifacts = ArtifactStore(db_path, tmp_path / "a")
+    PlanCostFreezer(feature_store, artifacts, initial_paper_cost_policy(KNOWN))(ctx)
+    ref = ctx.run.checkpoint["plan_cost_inputs"]
+    assert isinstance(ref, dict)
+    wrong = {**ref, "target_end": (AS_OF + timedelta(hours=24)).isoformat()}
+    damaged = replace(ctx.run, checkpoint={**ctx.run.checkpoint, "plan_cost_inputs": wrong})
+    before = ctx.run
+    with pytest.raises(CoreError) as caught:
+        load_plan_cost_inputs(damaged, artifacts)
+    assert caught.value.code is ErrorCode.FEATURE_NOT_FOUND and ctx.run == before
 
 
 def test_latest_observation_selected_but_same_time_conflict_rejected(

@@ -2,6 +2,7 @@ import { reportExportUrl } from '../api/report'
 import type { Probabilities, ReportData } from '../api/reportTypes'
 import { beijingTime } from './ResearchStatus'
 import { reportDecimal } from './reportDecimal'
+import ReportLongWindow from './reportLongWindow'
 
 const directions = [['up', '上涨'], ['down', '下跌'], ['neutral', '横盘']] as const
 export function ProbabilityRow({ values }: { values: Probabilities }) {
@@ -19,7 +20,7 @@ export default function ReportOverview({ report }: { report: ReportData }) {
       <a className="export-link" href={reportExportUrl(report.report_id, 'html')} download>下载 HTML</a>
     </div></div>
     <div className="page-heading"><div><p className="eyebrow">RESEARCH REPORT</p>
-      <h1>{report.symbol.startsWith('BTC') ? 'BTC' : 'ETH'} · 4 小时研究报告</h1>
+      <h1>{report.symbol.startsWith('BTC') ? 'BTC' : 'ETH'} · {report.horizon.slice(0, -1)} 小时研究报告</h1>
       <p className="subtitle">{beijingTime(report.as_of)} 北京时间 · 数据冻结后独立审核</p>
     </div><span className="phase-badge">PAPER · 未校准</span></div>
     <section className="panel report-hero" aria-labelledby="decision-title">
@@ -33,6 +34,7 @@ export default function ReportOverview({ report }: { report: ReportData }) {
       <p className="report-caption">{plan.forecast.calibration_label} · 历史匹配样本 {plan.forecast.base_rate.matched_count} 条；方向概率不代表止盈止损触达概率。</p>
       <details className="report-details"><summary>原始参考价</summary><code>{plan.reference_price}</code></details>
     </section>
+    {plan.forecast.long_window && <ReportLongWindow context={plan.forecast.long_window} />}
     {watch && <section className="report-watch" aria-labelledby="watch-title"><h2 id="watch-title">观望解除条件</h2>
       <ul>{plan.release_conditions.map((condition, index) => <li key={index}>{condition}</li>)}</ul></section>}
     <section className="report-reasons" aria-labelledby="reasons-title"><h2 id="reasons-title">三视角判断依据</h2>

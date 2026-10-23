@@ -72,8 +72,8 @@ def test_claim_recovers_active_and_never_retries_settled_or_waiting(db_path: Pat
     assert store.claim_next(include_waiting=True) is None
 
 
-@pytest.mark.parametrize("symbol,horizon", [("SOL-USDT-PERP", "4h"), (BTC, "24h")])
-def test_phase_two_inputs_are_restricted(db_path: Path, symbol: str, horizon: str) -> None:
+@pytest.mark.parametrize("symbol,horizon", [("SOL-USDT-PERP", "4h"), (BTC, "72h")])
+def test_unopened_inputs_are_restricted(db_path: Path, symbol: str, horizon: str) -> None:
     with pytest.raises(ValueError):
         RequestStore(db_path).enqueue(str(uuid4()), symbol, horizon)
 

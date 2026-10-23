@@ -2,7 +2,9 @@
 
 from typing import Literal
 
-type PlanVersion = Literal[1, 2]
+from packages.core_v3.horizons import Horizon
+
+type PlanVersion = Literal[1, 2, 3]
 
 REVIEWED_RELEASE = (
     "进行新冻结研究并核验全部来源与关键证据，晚到数据不得回填旧研究",
@@ -11,6 +13,14 @@ REVIEWED_RELEASE = (
     "复核PAPER成本政策及实际入场成本、价差、滑点、深度和执行参数；缺项继续观望",
     "仅所选方向可作为候选且多空互斥，实际入场价格变化须重新计算风险与成本",
 )
+
+
+def plan_requires_audit(version: PlanVersion) -> bool:
+    return version >= 2
+
+
+def plan_geometry_label(horizon: Horizon) -> str:
+    return f"{horizon}绝对终点收益价距工程规则，非首次触达分位"
 
 
 def plan_labels(version: PlanVersion) -> tuple[str, str]:

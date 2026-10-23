@@ -8,6 +8,7 @@ import pytest
 from packages.core_v3.feature_store.funding_adapter import funding_data, funding_source_id
 from packages.core_v3.feature_store.storage import Feature, FeatureStore
 from packages.core_v3.forecast.base_rate_inputs import BaseRateFreezer
+from packages.core_v3.forecast.base_rate_models import HourlyCandle
 from packages.core_v3.forecast.plan_cost_inputs import PlanCostFreezer
 from packages.core_v3.forecast.plan_cost_models import initial_paper_cost_policy
 from packages.core_v3.research.artifacts import ArtifactStore
@@ -49,8 +50,10 @@ def seed_costs(features: FeatureStore, rate: str = "0.001", late_seconds: int = 
     )
 
 
-def seed_market(features: FeatureStore) -> None:
-    seed(features)
+def seed_market(
+    features: FeatureStore, hourly_candles: tuple[HourlyCandle, ...] | None = None
+) -> None:
+    seed(features, hourly_candles)
     opened = AS_OF.replace(second=0, microsecond=0) - timedelta(minutes=2)
     data = {
         "text": "alpha beta gamma delta",

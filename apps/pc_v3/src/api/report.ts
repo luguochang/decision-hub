@@ -47,9 +47,9 @@ function review(value: unknown, trusted: Set<string>): ReportData['review'] {
   return { verdict: 'approve', summary: text(raw.summary), findings }
 }
 export function parseReport(value: unknown, expectedId: string): ReportData {
-  const raw = object(value), symbol = raw.symbol, asOf = timestamp(raw.as_of), end = timestamp(raw.target_end)
-  if (!isReportId(expectedId) || raw.report_id !== expectedId || (symbol !== 'BTC-USDT-PERP' && symbol !== 'ETH-USDT-PERP') || raw.horizon !== '4h' || timeKey(end) - timeKey(asOf) !== 14_400_000_000n) return bad()
-  const id: Identity = { run_id: text(raw.run_id), symbol, horizon: '4h', as_of: asOf, target_end: end }
+  const raw = object(value), symbol = raw.symbol, horizon = raw.horizon, asOf = timestamp(raw.as_of), end = timestamp(raw.target_end)
+  if (!isReportId(expectedId) || raw.report_id !== expectedId || (symbol !== 'BTC-USDT-PERP' && symbol !== 'ETH-USDT-PERP') || (horizon !== '4h' && horizon !== '24h') || timeKey(end) - timeKey(asOf) !== (horizon === '4h' ? 4n : 24n) * 3_600_000_000n) return bad()
+  const id: Identity = { run_id: text(raw.run_id), symbol, horizon, as_of: asOf, target_end: end }
   const items = evidence(raw.evidence, id), trusted = new Set(items.map(item => item.source_id))
   return { report_id: expectedId, ...id, created_at: timestamp(raw.created_at), plan: parsePlan(raw.plan, id, trusted), evidence: { items }, review: review(raw.review, trusted), sources: sources(raw.sources, items, id) }
 }

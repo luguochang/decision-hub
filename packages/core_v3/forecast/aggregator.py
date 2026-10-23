@@ -27,7 +27,8 @@ def _views(
     if len(views) != 3:
         raise invalid("forecast_view_count_invalid")
     verified = [
-        ForecastView.model_validate_json(view.model_dump_json(warnings="error")) for view in views
+        ForecastView.model_validate(view.model_dump(mode="python", warnings="error"))
+        for view in views
     ]
     by_key = {view.view_key: view for view in verified}
     if set(by_key) != {key for key, _ in FORECAST_ROLES}:
@@ -61,7 +62,7 @@ def _base_rate(inputs: ForecastInputs) -> ForecastBaseRateSummary:
 
 def aggregate_views(inputs: ForecastInputs, views: Sequence[ForecastView]) -> ForecastAggregate:
     try:
-        frozen = ForecastInputs.model_validate_json(inputs.model_dump_json(warnings="error"))
+        frozen = ForecastInputs.model_validate(inputs.model_dump(mode="python", warnings="error"))
         if frozen.input_manifest.get("base_rate_result_sha256") != digest(
             frozen.base_rate.model_dump(mode="json")
         ):

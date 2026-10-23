@@ -5,6 +5,7 @@ from typing import cast
 
 from packages.core_v3.errors import CoreError, ErrorCode
 from packages.core_v3.forecast.base_rate_models import canonical_bytes
+from packages.core_v3.forecast.plan_policy import plan_requires_audit
 from packages.core_v3.research.review_inputs import VerifiedReviewInputs
 from packages.core_v3.research.review_provenance import validate_review_provenance
 from packages.core_v3.research.state_machine import JsonValue
@@ -20,7 +21,7 @@ def review_materials(inputs: VerifiedReviewInputs) -> dict[str, JsonValue]:
             dict[str, JsonValue], inputs.parents.inputs.evidence.model_dump(mode="json")
         ),
     }
-    if inputs.plan.schema_version == 2:
+    if plan_requires_audit(inputs.plan.schema_version):
         if inputs.audit_provenance is None:
             raise CoreError(ErrorCode.STAGE_TRANSITION_INVALID, "新版审核缺少参考原件与训练规则。")
         validate_review_provenance(inputs.plan, inputs.audit_provenance)
@@ -37,6 +38,13 @@ def make_review_binding(inputs: VerifiedReviewInputs) -> dict[str, JsonValue]:
 
 
 def review_prompt(materials: dict[str, JsonValue]) -> str:
+    plan = materials.get("plan")
+    window_note = (
+        "长周期long_window列出目标、行情窗口和UTC周末交集；日历未接入、事件重叠未知、"
+        "流动性未测量、周末影响未知，不能解释成无事件或零影响。\n"
+        if isinstance(plan, dict) and plan.get("horizon") in ("24h", "72h")
+        else ""
+    )
     provenance_note = (
         "参考分钟K线原始九字段及训练边界在audit_provenance；程序已从全部冻结原件重算基率，"
         "所列示例不冒充全部样本。仅审核PAPER候选，未建模执行成本不能当零成本或真实净收益。\n"
@@ -52,5 +60,6 @@ def review_prompt(materials: dict[str, JsonValue]) -> str:
         "evidence_source_ids数组（可空；非空仅能引用当前证据source_id）。"
         "revise至少一个具体finding；approve不得存在critical或major问题。\n"
         + provenance_note
+        + window_note
         + canonical_bytes(materials).decode("utf-8")
     )

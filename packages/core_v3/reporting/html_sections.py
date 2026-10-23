@@ -6,6 +6,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 from packages.core_v3.forecast.base_rate_models import Direction
+from packages.core_v3.forecast.long_window_models import validate_long_window_binding
 from packages.core_v3.forecast.plan_models import SidePlan
 from packages.core_v3.reporting.offline_report import OfflineReport
 from packages.core_v3.reporting.snapshot_models import canonical_bytes
@@ -92,6 +93,30 @@ def hero(value: OfflineReport) -> str:
             else '<p class="note">仅所选侧为候选，另一侧不激活；实际入场须重新核价与成本。</p>'
         )
         + "</section>"
+    )
+
+
+def long_window(value: OfflineReport) -> str:
+    plan = value.plan
+    context = validate_long_window_binding(
+        plan.forecast.input_manifest,
+        run_id=plan.run_id,
+        symbol=plan.symbol,
+        horizon=plan.horizon,
+        as_of=plan.as_of,
+        target_end=plan.target_end,
+    )
+    if context is None:
+        return ""
+    weekend = "是" if context.crosses_utc_weekend else "否"
+    return (
+        '<section class="note"><h2>长周期窗口与资料边界</h2>'
+        f"<p>目标闭区间触及UTC周末：{weekend}；周末价格影响未知。</p>"
+        f"<p>分钟材料 {time_text(context.minute_window_start)} → "
+        f"{time_text(context.minute_window_end)}；小时材料 "
+        f"{time_text(context.hourly_window_start)} → {time_text(context.hourly_window_end)}。</p>"
+        "<p>日历尚未接入，事件重叠未知；流动性未测量，不能据此认定没有事件或零影响。</p>"
+        "</section>"
     )
 
 

@@ -16,6 +16,7 @@ from packages.core_v3.feature_store.funding_adapter import (
 from packages.core_v3.feature_store.storage import Feature, FeatureStore
 from packages.core_v3.forecast.base_rate_models import BaseRateModel, canonical_bytes
 from packages.core_v3.forecast.plan_cost_models import FundingQuote, PaperCostPolicy, PlanCostInputs
+from packages.core_v3.horizons import horizon_hours, parse_horizon
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.runner_types import StageContext
 from packages.core_v3.research.state_machine import (
@@ -218,9 +219,8 @@ class PlanCostFreezer:
         )
 
     def _collect(self, run: ResearchRun) -> PlanCostInputs:
-        if run.horizon != "4h":
-            raise _missing("unsupported_cost_horizon")
         try:
+            hours = horizon_hours(parse_horizon(run.horizon))
             rows = [
                 row
                 for row in self.features.get_features_as_of(
@@ -240,7 +240,7 @@ class PlanCostFreezer:
                     "symbol": run.symbol,
                     "horizon": run.horizon,
                     "as_of": run.as_of,
-                    "target_end": run.as_of + timedelta(hours=4),
+                    "target_end": run.as_of + timedelta(hours=hours),
                     "policy": self.policy.model_dump(mode="python"),
                     "quote": quotes[0].model_dump(mode="python"),
                 }

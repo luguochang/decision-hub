@@ -1,8 +1,8 @@
-"""对冻结小时清单计算未校准经验频率，UTC 四小时标签互不重叠。"""
+"""对冻结小时清单计算未校准经验频率，各期限按 UTC epoch 非重叠采样。"""
 
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import ROUND_FLOOR, Decimal, DecimalException, localcontext
 
 from packages.core_v3.errors import CoreError, ErrorCode
@@ -14,6 +14,7 @@ from packages.core_v3.forecast.base_rate_models import (
     Direction,
     HourlyCandle,
     Regime,
+    base_rate_target_definition,
     decimal_text,
 )
 
@@ -80,12 +81,14 @@ def _volatility(
 
 def _anchors(inputs: BaseRateInputs) -> Iterator[datetime]:
     start = inputs.as_of - timedelta(days=inputs.config.window_days)
-    anchor = start.replace(hour=(start.hour // 4) * 4, minute=0, second=0, microsecond=0)
+    epoch = datetime(1970, 1, 1, tzinfo=UTC)
+    step = timedelta(hours=inputs.config.horizon_hours)
+    anchor = epoch + ((start - epoch) // step) * step
     if anchor < start:
-        anchor += timedelta(hours=4)
+        anchor += step
     while anchor <= inputs.as_of:
         yield anchor
-        anchor += timedelta(hours=4)
+        anchor += step
 
 
 @dataclass(frozen=True)
@@ -113,11 +116,13 @@ def _scan(
             continue
         volatility, previous = historical
         pool.append(volatility)
-        end = anchor + timedelta(hours=4)
+        end = anchor + timedelta(hours=inputs.config.horizon_hours)
         if end > inputs.as_of:
             excluded["immature"] += 1
             continue
-        target_times = tuple(anchor + _HOUR * offset for offset in range(1, 5))
+        target_times = tuple(
+            anchor + _HOUR * offset for offset in range(1, inputs.config.horizon_hours + 1)
+        )
         if any(instant not in index for instant in target_times):
             excluded["missing_target"] += 1
             continue
@@ -229,11 +234,13 @@ def _calculate(inputs: BaseRateInputs) -> BaseRateResult:
     }
     absolute = [abs(item.return_rate) for item in population.matched]
     return BaseRateResult(
+        schema_version=inputs.schema_version,
         run_id=inputs.run_id,
         symbol=inputs.symbol,
+        horizon=inputs.horizon,
         as_of=inputs.as_of,
-        target_end=inputs.as_of + timedelta(hours=4),
-        window_start=inputs.as_of - timedelta(days=365),
+        target_end=inputs.as_of + timedelta(hours=inputs.config.horizon_hours),
+        window_start=inputs.as_of - timedelta(days=inputs.config.window_days),
         observed_start=min(bar.open_at for bar in inputs.candles),
         observed_end=max(bar.close_at for bar in inputs.candles),
         reference_at=population.reference.close_at,
@@ -264,12 +271,17 @@ def _calculate(inputs: BaseRateInputs) -> BaseRateResult:
         config_sha256=inputs.config.sha256,
         manifest_sha256=inputs.manifest_sha256,
         latest_known_at=max(bar.known_at for bar in inputs.candles),
+        target_definition=base_rate_target_definition(inputs.horizon),
     )
 
 
 def calculate_base_rate(inputs: BaseRateInputs) -> BaseRateResult:
+    try:
+        checked = BaseRateInputs.model_validate(inputs.model_dump(mode="python", warnings="error"))
+    except (ValueError, TypeError, OverflowError) as error:
+        raise insufficient("invalid_hourly_original") from error
     with localcontext(DECIMAL_CONTEXT):
         try:
-            return _calculate(inputs)
+            return _calculate(checked)
         except DecimalException as error:
             raise insufficient("invalid_decimal_arithmetic") from error

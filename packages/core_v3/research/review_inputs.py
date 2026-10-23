@@ -12,6 +12,7 @@ from packages.core_v3.forecast.base_rate_models import canonical_bytes
 from packages.core_v3.forecast.input_models import digest
 from packages.core_v3.forecast.plan_inputs import VerifiedPlanInputs, load_plan_inputs
 from packages.core_v3.forecast.plan_models import PlanBundle
+from packages.core_v3.forecast.plan_policy import plan_requires_audit
 from packages.core_v3.forecast.planner import build_plan
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.cassette import CassetteStore
@@ -158,7 +159,11 @@ async def load_review_inputs(
         _authority(run, executions, expected_stage)
         if _owner(run, executions) != owner:
             raise _invalid("review_plan_owner_changed")
-        provenance = build_review_provenance(run, parents) if plan.schema_version == 2 else None
+        provenance = (
+            build_review_provenance(run, parents)
+            if plan_requires_audit(plan.schema_version)
+            else None
+        )
         return VerifiedReviewInputs(parents, plan, _manifest(run, parents, plan, owner), provenance)
     except (
         ValidationError,

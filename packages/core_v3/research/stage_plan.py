@@ -82,7 +82,12 @@ class PlanStage:
             preset=self.preset,
             session_logs=self.logs,
         )
-        plan = build_plan(verified.inputs, verified.forecast, verified.costs, schema_version=2)
+        plan = build_plan(
+            verified.inputs,
+            verified.forecast,
+            verified.costs,
+            schema_version=2 if context.run.horizon == "4h" else 3,
+        )
         context.save_checkpoint(
             {
                 **context.run.checkpoint,

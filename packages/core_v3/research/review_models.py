@@ -9,6 +9,8 @@ from pydantic import Field, field_validator, model_validator
 from packages.core_v3.forecast.base_rate_models import BaseRateModel, canonical_bytes, utc
 from packages.core_v3.forecast.input_models import digest
 from packages.core_v3.forecast.plan_models import PlanBundle
+from packages.core_v3.forecast.plan_policy import plan_requires_audit
+from packages.core_v3.horizons import Horizon
 from packages.core_v3.research.evidence_models import EvidenceBundle
 from packages.core_v3.research.review_provenance import validate_review_provenance
 from packages.core_v3.research.state_machine import JsonValue
@@ -73,12 +75,12 @@ def _bound_materials(
     plan = PlanBundle.model_validate_json(canonical_bytes(materials["plan"]))
     expected = (
         {"plan", "evidence", "audit_provenance"}
-        if plan.schema_version == 2
+        if plan_requires_audit(plan.schema_version)
         else {"plan", "evidence"}
     )
     if set(materials) != expected:
         raise ValueError("审核材料须是已核方案、当前证据及对应版本来源材料。")
-    if plan.schema_version == 2:
+    if plan_requires_audit(plan.schema_version):
         validate_review_provenance(plan, _object(materials["audit_provenance"]))
     evidence = EvidenceBundle.model_validate_json(canonical_bytes(materials["evidence"]))
     return manifest, plan, evidence
@@ -119,7 +121,7 @@ class ReviewDecision(ReviewResponse):
     schema_version: Literal[1] = 1
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"]
+    horizon: Horizon
     as_of: datetime
     target_end: datetime
     attempt_id: str = Field(min_length=1)

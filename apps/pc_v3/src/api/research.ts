@@ -1,7 +1,9 @@
 import { isReportId } from './report'
 
 export type SymbolName = 'BTC-USDT-PERP' | 'ETH-USDT-PERP'
-export type ResearchSubmission = { request_id: string; symbol: SymbolName; horizon: '4h' }
+export type ResearchHorizon = '4h' | '24h'
+export type ResearchSubmission = { request_id: string; symbol: SymbolName; horizon: ResearchHorizon }
+export function isResearchHorizon(value: unknown): value is ResearchHorizon { return value === '4h' || value === '24h' }
 export type RunProgress = {
   run_id: string; state: 'idle' | 'running' | 'published' | 'failed' | 'cancelled'
   stage: string | null; last_active_stage: string | null
@@ -49,7 +51,7 @@ function validRun(value: unknown, id: string): value is RunProgress | null {
 
 export function parseProgress(value: unknown, expectedId: string): ResearchProgress {
   if (!object(value) || !isRequestId(expectedId) || value.request_id !== expectedId
-    || !['BTC-USDT-PERP', 'ETH-USDT-PERP'].includes(String(value.symbol)) || value.horizon !== '4h'
+    || !['BTC-USDT-PERP', 'ETH-USDT-PERP'].includes(String(value.symbol)) || !isResearchHorizon(value.horizon)
     || !['queued', 'active', 'waiting', 'settled'].includes(String(value.status))
     || !timestamp(value.created_at) || !timestamp(value.updated_at)
     || !nullableString(value.error_code) || !nullableString(value.error_reason)
@@ -74,7 +76,7 @@ async function send(url: string, init: RequestInit, id: string, options: Options
   if (!response.ok) {
     const message = response.status === 409 ? '此请求 ID 已用于另一组研究参数，请核对原研究。'
       : response.status === 404 ? '尚未查到此请求；若提交回执丢失，可使用原 ID 再次提交。'
-      : response.status === 422 ? '研究参数无效，当前仅支持 BTC/ETH 的 4h 研究。'
+      : response.status === 422 ? '研究参数无效，当前支持 BTC/ETH 的 4h、24h 研究。'
       : '研究服务暂时不可用，请保留请求 ID 后重新查询。'
     throw new ResearchApiError(message, response.status)
   }

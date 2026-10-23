@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from packages.core_v3.errors import CoreError, ErrorCode
 from packages.core_v3.forecast.base_rate_models import BaseRateResult, canonical_bytes, utc
+from packages.core_v3.forecast.long_window_models import validate_long_window_binding
+from packages.core_v3.horizons import Horizon, horizon_hours
 from packages.core_v3.research.evidence_models import EvidenceBundle
 from packages.core_v3.research.prepared import PreparedFeature
 from packages.core_v3.research.state_machine import JsonValue
@@ -39,7 +41,7 @@ class ForecastInputs(BaseModel):
     model_config = ConfigDict(frozen=True, strict=True, extra="forbid", allow_inf_nan=False)
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"]
+    horizon: Horizon
     as_of: datetime
     target_end: datetime
     base_rate: BaseRateResult
@@ -64,10 +66,18 @@ class ForecastInputs(BaseModel):
         ):
             raise ValueError("上游研究身份或冻结时点不一致。")
         if (
-            self.target_end != self.as_of + timedelta(hours=4)
+            self.target_end != self.as_of + timedelta(hours=horizon_hours(self.horizon))
             or self.base_rate.target_end != self.target_end
         ):
-            raise ValueError("预测目标必须为原研究时点之后四小时。")
+            raise ValueError("预测目标必须与原研究期限一致。")
+        validate_long_window_binding(
+            self.input_manifest,
+            run_id=self.run_id,
+            symbol=self.symbol,
+            horizon=self.horizon,
+            as_of=self.as_of,
+            target_end=self.target_end,
+        )
         if (
             not self.reference_source_id.strip()
             or not self.reference_at <= self.reference_known_at < self.as_of

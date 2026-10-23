@@ -20,6 +20,8 @@ from packages.core_v3.forecast.input_models import (
     invalid,
     minute_reference,
 )
+from packages.core_v3.forecast.long_window_models import long_window_binding
+from packages.core_v3.horizons import horizon_hours, parse_horizon
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.cassette import CassetteStore
 from packages.core_v3.research.dsh_events import DshTurnResult
@@ -288,9 +290,9 @@ def _assemble(
     return ForecastInputs(
         run_id=run.run_id,
         symbol=evidence.symbol,
-        horizon="4h",
+        horizon=parse_horizon(run.horizon),
         as_of=run.as_of,
-        target_end=run.as_of + timedelta(hours=4),
+        target_end=run.as_of + timedelta(hours=horizon_hours(parse_horizon(run.horizon))),
         base_rate=base_rate,
         evidence=evidence,
         input_manifest=manifest,
@@ -326,12 +328,20 @@ async def load_forecast_inputs(
         _logs(result, session_logs)
         base_rate = calculate_base_rate(load_base_rate_inputs(run, artifacts))
         manifest = {
+            **long_window_binding(
+                run_id=run.run_id,
+                symbol=run.symbol,
+                horizon=parse_horizon(run.horizon),
+                as_of=run.as_of,
+            ),
             "schema_version": 1,
             "run_id": run.run_id,
             "symbol": run.symbol,
             "horizon": run.horizon,
             "as_of": run.as_of.isoformat(),
-            "target_end": (run.as_of + timedelta(hours=4)).isoformat(),
+            "target_end": (
+                run.as_of + timedelta(hours=horizon_hours(parse_horizon(run.horizon)))
+            ).isoformat(),
             "prepared_sha256": digest(run.checkpoint["prepared"]),
             "evidence_sha256": digest(run.checkpoint["evidence"]),
             "evidence_execution_sha256": digest(run.checkpoint["evidence_execution"]),

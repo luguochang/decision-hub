@@ -13,7 +13,9 @@ from packages.core_v3.errors import CoreError, ErrorCode
 from packages.core_v3.feature_store.funding_adapter import FundingQuoteAdapter
 from packages.core_v3.feature_store.okx_adapter import CANDLES, FUNDING, OKXAdapter
 from packages.core_v3.feature_store.storage import FeatureStore
+from packages.core_v3.forecast.base_rate_models import base_rate_config
 from packages.core_v3.forecast.input_models import minute_reference
+from packages.core_v3.horizons import horizon_hours, parse_horizon
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.cassette import CassetteStore, RecordingTransport
 from packages.core_v3.research.prepared import PreparedFeature
@@ -107,9 +109,12 @@ class FreshReceipts:
             raise _missing("fresh_public_input_missing")
 
 
-def hourly_start(features: FeatureStore, symbol: str, now: datetime) -> datetime:
+def hourly_start(
+    features: FeatureStore, symbol: str, now: datetime, *, horizon: str = "4h"
+) -> datetime:
     end = now.astimezone(UTC).replace(minute=0, second=0, microsecond=0)
-    start = end - timedelta(days=365, hours=25)
+    config = base_rate_config(parse_horizon(horizon))
+    start = end - timedelta(days=config.window_days, hours=config.warmup_hours)
     existing: set[datetime] = set()
     for row in features.get_features_as_of(symbol, now, ["kline_1h"]):
         value = row.data.get("event_time")
@@ -162,7 +167,7 @@ class PublicInputCollector:
         self.transport_factory, self.clock = transport_factory, clock
 
     async def __call__(self, request: ResearchRequest) -> None:
-        if request.horizon != "4h":
+        if request.horizon not in ("4h", "24h"):
             raise _missing("unsupported_runtime_horizon")
         cassette_id = f"public-inputs:{request.request_id}:{uuid4()}"
         recorded = RecordingTransport(self.cassettes, cassette_id, self.transport_factory())
@@ -175,15 +180,20 @@ class PublicInputCollector:
         ) as client:
             adapter = OKXAdapter(self.features, client, self.clock)
             now = self.clock()
-            start = hourly_start(self.features, request.symbol, now)
+            start = hourly_start(self.features, request.symbol, now, horizon=request.horizon)
             end = now.replace(minute=0, second=0, microsecond=0)
             if start < end:
                 adapter.collect_hourly_klines(request.symbol, start, now)
-            if hourly_start(self.features, request.symbol, self.clock()) < end:
+            if (
+                hourly_start(self.features, request.symbol, self.clock(), horizon=request.horizon)
+                < end
+            ):
                 raise _missing("hourly_training_coverage_missing")
             now = self.clock()
-            adapter.collect_funding_rates(request.symbol, now - timedelta(hours=24), now)
-            fresh.require_funding(now - timedelta(hours=24), now)
+            funding_hours = max(24, horizon_hours(parse_horizon(request.horizon)))
+            funding_start = now - timedelta(hours=funding_hours)
+            adapter.collect_funding_rates(request.symbol, funding_start, now)
+            fresh.require_funding(funding_start, now)
             adapter.collect_open_interest(request.symbol)
             FundingQuoteAdapter(self.features, client, self.clock).collect(request.symbol)
             await WebEvidenceCollector(

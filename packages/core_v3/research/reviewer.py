@@ -13,6 +13,7 @@ from packages.core_v3.forecast.input_models import ForecastInputs, digest
 from packages.core_v3.forecast.plan_cost_models import PlanCostInputs
 from packages.core_v3.forecast.plan_inputs import VerifiedPlanInputs
 from packages.core_v3.forecast.plan_models import PlanBundle
+from packages.core_v3.forecast.plan_policy import plan_requires_audit
 from packages.core_v3.forecast.planner import build_plan
 from packages.core_v3.research.model_turn_models import RecordedModelTurn
 from packages.core_v3.research.review_bindings import (
@@ -138,9 +139,9 @@ def _validate(context: StageContext, raw: VerifiedReviewInputs) -> VerifiedRevie
             else _JSON.validate_python(raw.audit_provenance, strict=True),
         )
         _parents(context, inputs)
-        if plan.schema_version == 2 and inputs.audit_provenance != build_review_provenance(
-            run, parents
-        ):
+        if plan_requires_audit(
+            plan.schema_version
+        ) and inputs.audit_provenance != build_review_provenance(run, parents):
             raise invalid("review_provenance_mismatch")
         return inputs
     except (

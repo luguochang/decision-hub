@@ -1,4 +1,4 @@
-import type { Probabilities } from './reportTypes'
+import type { Probabilities, ReportHorizon } from './reportTypes'
 
 export class ReportApiError extends Error {
   constructor(message: string, public readonly status?: number) { super(message) }
@@ -48,7 +48,7 @@ export function probabilities(value: unknown): Probabilities {
   if (Math.abs(result.up + result.down + result.neutral - 1) > 0.000001) return bad()
   return result
 }
-export type Identity = { run_id: string; symbol: 'BTC-USDT-PERP' | 'ETH-USDT-PERP'; horizon: '4h'; as_of: string; target_end: string }
+export type Identity = { run_id: string; symbol: 'BTC-USDT-PERP' | 'ETH-USDT-PERP'; horizon: ReportHorizon; as_of: string; target_end: string }
 export function sameIdentity(value: unknown, expected: Identity, target = true): Record<string, unknown> {
   const raw = object(value)
   if (raw.run_id !== expected.run_id || raw.symbol !== expected.symbol || raw.horizon !== expected.horizon || timeKey(timestamp(raw.as_of)) !== timeKey(expected.as_of) || (target && timeKey(timestamp(raw.target_end)) !== timeKey(expected.target_end))) return bad()

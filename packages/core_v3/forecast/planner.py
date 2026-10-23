@@ -16,7 +16,7 @@ from packages.core_v3.forecast.plan_models import (
     select_side,
     side_plan,
 )
-from packages.core_v3.forecast.plan_policy import PlanVersion, plan_labels
+from packages.core_v3.forecast.plan_policy import PlanVersion, plan_geometry_label, plan_labels
 
 
 def _known_costs(value: object) -> PlanCostInputs:
@@ -78,6 +78,7 @@ def build_plan(
             release_conditions=release,
             price_status=price_status,
             scenario_clock=scenario_clock,
+            geometry_label=plan_geometry_label(frozen.horizon),
         )
     except (
         ValidationError,

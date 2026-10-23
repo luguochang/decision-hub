@@ -37,7 +37,7 @@ def test_post_duplicate_conflict_and_unknown(tmp_path: Path) -> None:
     "field,value",
     [
         ("symbol", "SOL-USDT-PERP"),
-        ("horizon", "24h"),
+        ("horizon", "72h"),
         ("request_id", "bad-id"),
         ("unknown", "extra"),
     ],

@@ -15,7 +15,14 @@ from packages.core_v3.forecast.plan_math import (
     scenario_values,
     settlement_schedule,
 )
-from packages.core_v3.forecast.plan_policy import REVIEWED_RELEASE, PlanVersion, plan_labels
+from packages.core_v3.forecast.plan_policy import (
+    REVIEWED_RELEASE,
+    PlanVersion,
+    plan_geometry_label,
+    plan_labels,
+    plan_requires_audit,
+)
+from packages.core_v3.horizons import Horizon
 
 type Side = Literal["long", "short"]
 type Selection = Literal["long", "short", "watch"]
@@ -218,7 +225,7 @@ def select_side(
             reasons.append("nonpositive_net_target")
     selected: Selection = preferred if preferred and not reasons else "watch"
     release = tuple(RELEASE_REQUIREMENTS[reason] for reason in reasons)
-    if selected == "watch" and schema_version == 2:
+    if selected == "watch" and plan_requires_audit(schema_version):
         release += REVIEWED_RELEASE
     return selected, tuple(reasons), release
 
@@ -227,7 +234,7 @@ class PlanBundle(TimedModel):
     schema_version: PlanVersion = 1
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"]
+    horizon: Horizon
     as_of: datetime
     target_end: datetime
     reference_price: str
@@ -249,15 +256,17 @@ class PlanBundle(TimedModel):
     stop_hit_probability: None = None
     take_profit_hit_probability: None = None
     geometry_rule: Literal["endpoint_abs_q50_q90_v1"] = "endpoint_abs_q50_q90_v1"
-    geometry_label: Literal["4h绝对终点收益价距工程规则，非首次触达分位"] = (
-        "4h绝对终点收益价距工程规则，非首次触达分位"
-    )
+    geometry_label: str = "4h绝对终点收益价距工程规则，非首次触达分位"
     sizing_basis: Literal["每1 USDT入场名义，非实际仓位"] = "每1 USDT入场名义，非实际仓位"
     price_status: str = "理论未按tick/lot取整，非可下单报价"
     scenario_clock: str = "假设as_of按参考价入场并持有至target_end，非预计触达时刻"
 
     @model_validator(mode="after")
     def identity_and_sources(self) -> Self:
+        if (self.horizon == "4h") != (self.schema_version in (1, 2)):
+            raise ValueError("旧方案v1/v2仅支持4h，长周期须显式采用v3。")
+        if self.geometry_label != plan_geometry_label(self.horizon):
+            raise ValueError("方案价距说明必须对应各自期限收益分位数。")
         expected = self.run_id, self.symbol, self.horizon, self.as_of, self.target_end
         if any(
             (item.run_id, item.symbol, item.horizon, item.as_of, item.target_end) != expected

@@ -19,7 +19,9 @@ from packages.core_v3.forecast.base_rate_models import (
 from packages.core_v3.forecast.bindings import FORECAST_ROLES
 from packages.core_v3.forecast.input_models import digest
 from packages.core_v3.forecast.llm_models import ForecastView
+from packages.core_v3.forecast.long_window_models import validate_long_window_binding
 from packages.core_v3.forecast.probabilities import DIRECTIONS, normalize_probabilities
+from packages.core_v3.horizons import Horizon, horizon_hours
 from packages.core_v3.research.evidence_models import EvidenceItem
 from packages.core_v3.research.state_machine import JsonValue
 
@@ -114,7 +116,7 @@ class ForecastAggregate(AggregateModel):
     schema_version: Literal[1] = 1
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h"] = "4h"
+    horizon: Horizon = "4h"
     as_of: datetime
     target_end: datetime
     reference_price: str
@@ -155,7 +157,7 @@ class ForecastAggregate(AggregateModel):
         if self.inputs_sha256 != digest(self.input_manifest):
             raise ValueError("共同输入清单与指纹不匹配。")
         if (
-            self.target_end != self.as_of + timedelta(hours=4)
+            self.target_end != self.as_of + timedelta(hours=horizon_hours(self.horizon))
             or not (self.reference_at <= self.reference_known_at < self.as_of)
             or not (
                 self.base_rate.observed_start
@@ -205,6 +207,15 @@ class ForecastAggregate(AggregateModel):
 
     @model_validator(mode="after")
     def valid_view_bindings(self) -> Self:
+        for binding in (self.input_manifest, self.materials):
+            validate_long_window_binding(
+                binding,
+                run_id=self.run_id,
+                symbol=self.symbol,
+                horizon=self.horizon,
+                as_of=self.as_of,
+                target_end=self.target_end,
+            )
         expected: dict[str, JsonValue] = {
             "run_id": self.run_id,
             "symbol": self.symbol,
