@@ -1,6 +1,7 @@
 import { reportExportUrl } from '../api/report'
 import type { Probabilities, ReportData } from '../api/reportTypes'
 import { beijingTime } from './ResearchStatus'
+import { reportDecimal } from './reportDecimal'
 
 const directions = [['up', '上涨'], ['down', '下跌'], ['neutral', '横盘']] as const
 export function ProbabilityRow({ values }: { values: Probabilities }) {
@@ -25,11 +26,12 @@ export default function ReportOverview({ report }: { report: ReportData }) {
       <div className="report-decision"><div><p className="report-kicker">本次结论</p><h2 id="decision-title">{watch ? '观望' : plan.selected_side === 'long' ? '做多理论候选' : '做空理论候选'}</h2></div>
         <p>{watch ? '两侧候选均不激活，满足解除条件后仍需重新研究与审核。' : '仅所选方向为理论候选，PAPER执行条件另行核验。'}</p></div>
       <ProbabilityRow values={plan.forecast.probabilities} />
-      <dl className="report-facts"><div><dt>冻结参考价 · USDT</dt><dd className="decimal-value">{plan.reference_price}</dd></div>
+      <dl className="report-facts"><div><dt>冻结参考价 · USDT</dt><dd className="decimal-value">{reportDecimal(plan.reference_price)}</dd></div>
         <div><dt>目标截止 · 北京时间</dt><dd>{beijingTime(report.target_end)}</dd></div>
         <div><dt>参考行情时点 · 北京时间</dt><dd>{beijingTime(plan.reference_at)}</dd></div>
         <div><dt>三视角分歧度 · 最大总变差</dt><dd>{String(plan.forecast.disagreement)}</dd></div></dl>
       <p className="report-caption">{plan.forecast.calibration_label} · 历史匹配样本 {plan.forecast.base_rate.matched_count} 条；方向概率不代表止盈止损触达概率。</p>
+      <details className="report-details"><summary>原始参考价</summary><code>{plan.reference_price}</code></details>
     </section>
     {watch && <section className="report-watch" aria-labelledby="watch-title"><h2 id="watch-title">观望解除条件</h2>
       <ul>{plan.release_conditions.map((condition, index) => <li key={index}>{condition}</li>)}</ul></section>}

@@ -1,0 +1,150 @@
+{
+  "original_sha256": "85d0dbfced68a269e3c03988aa2ebcde9696e9626f7eafc093904884f2c812b3",
+  "exchange": {
+    "schema_version": 1,
+    "cassette_id": "public-inputs:adc46043-43c5-455f-be1f-6a1a86d015db:e11295f2-3481-4b36-874b-5b16c006f17d",
+    "sequence": 4,
+    "recorded_at": "2026-10-23T20:06:58.208482+00:00",
+    "request": {
+      "method": "GET",
+      "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&after=1792786015961&limit=100&bar=1m",
+      "headers": [
+        [
+          "accept",
+          "*/*"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate"
+        ]
+      ],
+      "body_b64": ""
+    },
+    "response": {
+      "status": 200,
+      "headers": [
+        [
+          "Date",
+          "Fri, 23 Oct 2026 20:07:01 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "CF-Ray",
+          "a4f35d99d9ea2ab3-LAX"
+        ],
+        [
+          "CF-Cache-Status",
+          "DYNAMIC"
+        ],
+        [
+          "Cache-Control",
+          "no-cache, no-store, max-age=0, must-revalidate"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ],
+        [
+          "Expires",
+          "0"
+        ],
+        [
+          "Server",
+          "cloudflare"
+        ],
+        [
+          "Strict-Transport-Security",
+          "max-age=31536000 ; includeSubDomains, max-age=31536000; includeSubDomains"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding, Origin"
+        ],
+        [
+          "Pragma",
+          "no-cache"
+        ],
+        [
+          "b-locale",
+          "en_US"
+        ],
+        [
+          "content-security-policy",
+          "frame-ancestors 'self'"
+        ],
+        [
+          "x-brokerid",
+          "0"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "SAMEORIGIN"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-routed-to",
+          "TKY"
+        ],
+        [
+          "x-xss-protection",
+          "0"
+        ],
+        [
+          "x-xss-protection",
+          "1; mode=block"
+        ]
+      ],
+      "body_b64": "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"
+    },
+    "error": null
+  },
+  "actual_early_feature": {
+    "feature_type": "kline_1m",
+    "symbol": "BTC-USDT-PERP",
+    "known_at": "2026-10-23T20:06:58.213470+00:00",
+    "data": {
+      "close": "81246.7",
+      "event_time": "2026-10-23T20:06:00+00:00",
+      "high": "81270.8",
+      "low": "81246.7",
+      "open": "81269.5",
+      "raw": [
+        "1792785960000",
+        "81269.5",
+        "81270.8",
+        "81246.7",
+        "81246.7",
+        "1267.55",
+        "12.6755",
+        "1030086.61021",
+        "1"
+      ],
+      "volume": "1267.55",
+      "volume_ccy": "12.6755",
+      "volume_quote": "1030086.61021"
+    },
+    "source_id": "okx:history-candles:BTC-USDT-SWAP:591486f526b8c4adeeb4dd72e6fb08ffdde98a58d852fc1d2e4c13f666c9ce8b"
+  }
+}

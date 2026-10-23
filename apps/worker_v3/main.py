@@ -4,7 +4,7 @@ import asyncio
 import signal
 
 from apps.worker_v3.research_scheduler import ResearchScheduler
-from apps.worker_v3.runtime import create_scheduler
+from apps.worker_v3.runtime import open_runtime
 
 
 async def serve(scheduler: ResearchScheduler, stop: asyncio.Event) -> None:
@@ -24,7 +24,8 @@ async def _main() -> None:
         signal.signal(kind, lambda _signum, _frame: stop.set())
     try:
         print("研究工作进程已启动；未配置的阶段将明确等待，不调用真实模型。")
-        await serve(create_scheduler(), stop)
+        async with open_runtime() as scheduler:
+            await serve(scheduler, stop)
     finally:
         for kind, handler in previous.items():
             signal.signal(kind, handler)

@@ -23,4 +23,23 @@ describe('报告业务阅读', () => {
     expect(html).toContain('&lt;script&gt;')
     expect(html).not.toContain('<script>')
   })
+  it('高精度原文按HALF_EVEN显示且小值不归零，完整精度仍可审计', () => {
+    const report = parseReport(reportFixture(), id)
+    const entry = '9007199254740993.125', tiny = '0.000000000000000000000001'
+    const gross = '-1.23456650000000000000000000000000000000000000000000000000'
+    report.plan.reference_price = entry
+    report.plan.long.entry_price = entry
+    report.plan.long.stop_price = '1.015'
+    report.plan.long.target_price = tiny
+    const stop = report.plan.long.stop_scenario!
+    Object.assign(stop, { gross_return: gross, taker_cost: tiny, signed_funding_estimate: '-1.2345675', net_return: '9.9999995' })
+    const html = renderToStaticMarkup(<ReportContent report={report} />)
+    for (const display of ['9,007,199,254,740,993.12', '<dd>1.02</dd>', `<dd>${tiny}</dd>`,
+      '<td>-1.234566</td>', `<td>${tiny}</td>`, '<td>-1.234568</td>', '<td>10.000000</td>']) expect(html).toContain(display)
+    expect(html).toContain('<summary>查看原始价格与情景精度</summary>')
+    expect(html).toContain('<summary>原始参考价</summary>')
+    for (const raw of [entry, gross, '-1.2345675', '9.9999995']) expect(html).toContain(raw)
+    expect(report.plan.reference_price).toBe(entry)
+    expect(stop.gross_return).toBe(gross)
+  })
 })

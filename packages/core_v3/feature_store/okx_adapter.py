@@ -128,6 +128,22 @@ def _feature(
     return Feature(feature_type, symbol, known_at, data, source_id)
 
 
+def _completed_observation(feature: Feature) -> bool:
+    duration = {"kline_1m": timedelta(minutes=1), "kline_1h": timedelta(hours=1)}
+    if feature.feature_type not in duration:
+        return True
+    opened = feature.data.get("event_time")
+    if not isinstance(opened, str):
+        return False
+    try:
+        return (
+            _utc(datetime.fromisoformat(opened)) + duration[feature.feature_type]
+            <= feature.known_at
+        )
+    except (ValueError, OverflowError):
+        return False
+
+
 class OKXAdapter:
     def __init__(
         self,
@@ -171,7 +187,7 @@ class OKXAdapter:
         existing = self.store.get_features_as_of(
             symbol, datetime.max.replace(tzinfo=UTC), [feature_type]
         )
-        seen = {feature.source_id for feature in existing}
+        seen = {feature.source_id for feature in existing if _completed_observation(feature)}
         new: list[Feature] = []
         for feature in features:
             if feature.source_id not in seen:
@@ -218,7 +234,11 @@ class OKXAdapter:
                 for event_time, data in items
                 if start <= event_time < end and data is not None
             ]
-            total += self._write_new(symbol, feature_type, features)
+            total += self._write_new(
+                symbol,
+                feature_type,
+                [feature for feature in features if _completed_observation(feature)],
+            )
             if oldest <= start:
                 return total
             cursor = next_cursor

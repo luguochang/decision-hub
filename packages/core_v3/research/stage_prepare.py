@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from datetime import datetime
 from typing import cast
 
 from pydantic import ValidationError
@@ -12,6 +13,22 @@ from packages.core_v3.research.prepared import PreparedFeature, PreparedInformat
 from packages.core_v3.research.runner_types import StageContext, StageResult
 from packages.core_v3.research.state_machine import JsonValue, ResearchRun, ResearchStage
 
+type FeatureSelector = Callable[
+    [tuple[PreparedFeature, ...], datetime], tuple[PreparedFeature, ...]
+]
+
+
+def _selected(
+    rows: tuple[PreparedFeature, ...], at: datetime, selector: FeatureSelector | None
+) -> tuple[PreparedFeature, ...]:
+    if selector is None:
+        return rows
+    originals = {item.model_dump_json() for item in rows}
+    result = selector(rows, at)
+    if any(item.model_dump_json() not in originals for item in result):
+        raise ValueError("信息集选择器不能伪造或改写查询原件。")
+    return result
+
 
 class PrepareStage:
     def __init__(
@@ -20,6 +37,7 @@ class PrepareStage:
         *,
         feature_types: tuple[str, ...] = ("kline_1m", "funding_rate", "oi"),
         extra_freezer: Callable[[StageContext], None] | None = None,
+        feature_selector: FeatureSelector | None = None,
     ) -> None:
         if (
             not feature_types
@@ -30,6 +48,7 @@ class PrepareStage:
         self.feature_store = feature_store
         self.feature_types = feature_types
         self.extra_freezer = extra_freezer
+        self.feature_selector = feature_selector
 
     async def execute(self, context: StageContext) -> StageResult:
         return self._prepare(context)
@@ -75,7 +94,11 @@ class PrepareStage:
                 )
                 for item in raw
             )
-            selected = tuple(item for item in converted if item.known_at < run.as_of)
+            selected = _selected(
+                tuple(item for item in converted if item.known_at < run.as_of),
+                run.as_of,
+                self.feature_selector,
+            )
             present = {item.feature_type for item in selected}
             if present - set(self.feature_types):
                 raise ValueError("特征查询返回未请求类型。")
