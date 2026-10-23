@@ -57,6 +57,21 @@ def report_router(store: Callable[[], ReportStore]) -> APIRouter:
             headers={"Content-Disposition": f'attachment; filename="{report_id}.json"'},
         )
 
+    def export_html(report_id: ReportId) -> Response:
+        stored = published(report_id)
+        from packages.core_v3.reporting.renderer import render_report
+
+        try:
+            content = render_report(stored)
+        except CoreError as error:
+            raise report_error(error) from error
+        return Response(
+            content=content,
+            media_type="text/html",
+            headers={"Content-Disposition": f'attachment; filename="{report_id}.html"'},
+        )
+
     router.add_api_route("/{report_id}", get, methods=["GET"], response_model=ReportView)
     router.add_api_route("/{report_id}/json", export_json, methods=["GET"])
+    router.add_api_route("/{report_id}/html", export_html, methods=["GET"])
     return router
