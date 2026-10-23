@@ -55,6 +55,15 @@ def _optional_decimals(raw: dict[str, object], fields: dict[str, str]) -> dict[s
     }
 
 
+def _validate_candle_values(data: dict[str, object]) -> None:
+    prices = [Decimal(cast(str, data[name])) for name in ("open", "high", "low", "close")]
+    opened, high, low, close = prices
+    if min(prices) <= 0 or high < max(opened, close) or low > min(opened, close):
+        raise ValueError("已完成 K 线的价格必须为正且符合 OHLC 关系。")
+    if any(Decimal(cast(str, data[name])) < 0 for name in ("volume", "volume_ccy", "volume_quote")):
+        raise ValueError("已完成 K 线的成交量不得为负。")
+
+
 def _parse_candle(value: object, _inst_id: str) -> tuple[datetime, dict[str, object] | None]:
     if not isinstance(value, list):
         raise ValueError("OKX K 线必须包含九个字段。")
@@ -70,6 +79,7 @@ def _parse_candle(value: object, _inst_id: str) -> tuple[datetime, dict[str, obj
     data: dict[str, object] = {
         name: _decimal_text(item) for name, item in zip(names, raw[1:8], strict=True)
     }
+    _validate_candle_values(data)
     data.update(event_time=event_time.isoformat(), raw=raw)
     return event_time, data
 
@@ -113,7 +123,8 @@ def _feature(
 ) -> Feature:
     raw_json = json.dumps(data["raw"], sort_keys=True, separators=(",", ":"), allow_nan=False)
     digest = hashlib.sha256(raw_json.encode("utf-8")).hexdigest()
-    source_id = f"okx:{endpoint.rsplit('/', 1)[-1]}:{to_okx_inst_id(symbol)}:{digest}"
+    granularity = ":1H" if feature_type == "kline_1h" else ""
+    source_id = f"okx:{endpoint.rsplit('/', 1)[-1]}{granularity}:{to_okx_inst_id(symbol)}:{digest}"
     return Feature(feature_type, symbol, known_at, data, source_id)
 
 
@@ -136,7 +147,10 @@ class OKXAdapter:
             known_at = _utc(self.clock())
             response.raise_for_status()
         except httpx.HTTPError as error:
-            raise _failure(endpoint, "http_error", detail=str(error)) from error
+            context: dict[str, object] = {"exception_type": type(error).__name__}
+            if isinstance(error, httpx.HTTPStatusError):
+                context["status"] = error.response.status_code
+            raise _failure(endpoint, "http_error", detail=str(error), **context) from error
         try:
             payload: object = response.json()
             if not isinstance(payload, dict):
@@ -166,7 +180,15 @@ class OKXAdapter:
         return self.store.write_features(new)
 
     def _history(
-        self, symbol: str, start: datetime, end: datetime, endpoint: str, feature_type: str
+        self,
+        symbol: str,
+        start: datetime,
+        end: datetime,
+        endpoint: str,
+        feature_type: str,
+        *,
+        bar: str = "1m",
+        limit: str = "100",
     ) -> int:
         start, end = _utc(start), _utc(end)
         if start >= end:
@@ -177,9 +199,9 @@ class OKXAdapter:
         parser = _parse_candle if endpoint == CANDLES else _parse_funding
         total = 0
         while True:
-            params = {"instId": inst_id, "after": str(cursor), "limit": "100"}
+            params = {"instId": inst_id, "after": str(cursor), "limit": limit}
             if endpoint == CANDLES:
-                params["bar"] = "1m"
+                params["bar"] = bar
             raw_items, known_at = self._request(endpoint, params)
             if not raw_items:
                 return total
@@ -203,6 +225,9 @@ class OKXAdapter:
 
     def collect_klines(self, symbol: str, start: datetime, end: datetime) -> int:
         return self._history(symbol, start, end, CANDLES, "kline_1m")
+
+    def collect_hourly_klines(self, symbol: str, start: datetime, end: datetime) -> int:
+        return self._history(symbol, start, end, CANDLES, "kline_1h", bar="1H", limit="300")
 
     def collect_funding_rates(self, symbol: str, start: datetime, end: datetime) -> int:
         return self._history(symbol, start, end, FUNDING, "funding_rate")

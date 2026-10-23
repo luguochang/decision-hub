@@ -1,0 +1,29 @@
+{
+  "original_sha256": "a1cd88b73c4f1f071771659bcdc413ec4a70dcb00e1e5e6b249896c4d8f0e7e0",
+  "exchange": {
+    "schema_version": 1,
+    "cassette_id": "okx-hourly-20261023T171459170046Z:BTC-USDT-PERP",
+    "sequence": 6,
+    "recorded_at": "2026-10-23T17:15:20.744595+00:00",
+    "request": {
+      "method": "GET",
+      "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&after=1786294800000&limit=300&bar=1H",
+      "headers": [
+        [
+          "accept",
+          "*/*"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate"
+        ]
+      ],
+      "body_b64": ""
+    },
+    "response": null,
+    "error": {
+      "type": "ReadTimeout",
+      "message": "The read operation timed out"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """使用已冻结的 run.as_of 准备信息集，不在研究阶段补采市场数据。"""
 
 import json
+from collections.abc import Callable
 from typing import cast
 
 from pydantic import ValidationError
@@ -18,6 +19,7 @@ class PrepareStage:
         feature_store: FeatureStore,
         *,
         feature_types: tuple[str, ...] = ("kline_1m", "funding_rate", "oi"),
+        extra_freezer: Callable[[StageContext], None] | None = None,
     ) -> None:
         if (
             not feature_types
@@ -27,6 +29,7 @@ class PrepareStage:
             raise ValueError("所需特征类型必须非空且不重复。")
         self.feature_store = feature_store
         self.feature_types = feature_types
+        self.extra_freezer = extra_freezer
 
     async def execute(self, context: StageContext) -> StageResult:
         return self._prepare(context)
@@ -53,6 +56,8 @@ class PrepareStage:
                 as_of=context.run.as_of.isoformat(),
                 missing_feature_types=prepared.missing_feature_types,
             )
+        if self.extra_freezer is not None:
+            self.extra_freezer(context)
         return StageResult(context.run.checkpoint, ResearchStage.EVIDENCE)
 
     def _freeze(self, run: ResearchRun) -> PreparedInformationSet:
