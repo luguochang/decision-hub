@@ -1,0 +1,3 @@
+# 用途：独立安装 PC 骨架并允许既有 esbuild 安装脚本。
+allowBuilds:
+  esbuild: true

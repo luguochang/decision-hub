@@ -37,6 +37,8 @@ dsh = [
 ]
 
 [project.scripts]
+api-v3 = "apps.api_v3.main:run"
+worker-v3 = "apps.worker_v3.main:main"
 hub-api = "apps.hub_api.main:run"
 hub-worker = "apps.hub_worker.main:run"
 hub-mcp = "apps.hub_mcp.main:run"
