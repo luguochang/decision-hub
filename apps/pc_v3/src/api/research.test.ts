@@ -10,6 +10,14 @@ export const progressFixture = {
 }
 
 describe('研究 HTTP 契约', () => {
+  it('仅严格report-ID且真实published/done允许阅读报告', () => {
+    const published = { ...progressFixture, status: 'settled', report_id: 'report-' + 'a'.repeat(64),
+      run: { run_id: id, state: 'published', stage: 'done', last_active_stage: 'publish', as_of: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T01:00:00Z', error_code: null } }
+    expect(parseProgress(published, id).report_id).toBe(published.report_id)
+    for (const changes of [{ report_id: 'report-' + 'A'.repeat(64) }, { run: { ...published.run, state: 'running' } }, { run: { ...published.run, stage: 'publish' } }, { run: null }]) {
+      expect(() => parseProgress({ ...published, ...changes }, id)).toThrow('响应格式')
+    }
+  })
   it('只提交一次固定身份，保留币种和期限', async () => {
     const calls: { url: string; init?: RequestInit }[] = []
     const fetcher: typeof fetch = async (input, init) => {

@@ -12,6 +12,14 @@ const progress: ResearchProgress = {
 }
 
 describe('真实研究进度', () => {
+  it('仅可读取的真实终态报告显示阅读链接', () => {
+    const id = 'report-' + 'a'.repeat(64)
+    const published: ResearchProgress = { ...progress, status: 'settled', error_reason: null, report_id: id,
+      run: { ...progress.run!, state: 'published', stage: 'done' } }
+    expect(renderToStaticMarkup(<ResearchStatus progress={published} />)).toContain(`href="/reports/${id}"`)
+    expect(renderToStaticMarkup(<ResearchStatus progress={published} />)).toContain('阅读研究报告')
+    expect(renderToStaticMarkup(<ResearchStatus progress={{ ...published, run: { ...published.run!, stage: 'evidence' } }} />)).not.toContain('href=')
+  })
   it('展示实际阶段、北京时间与等待，不编造报告或百分比', () => {
     const html = renderToStaticMarkup(<ResearchStatus progress={progress} />)
     expect(html).toContain('等待阶段能力')

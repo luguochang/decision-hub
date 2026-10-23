@@ -1,3 +1,5 @@
+import { isReportId } from './report'
+
 export type SymbolName = 'BTC-USDT-PERP' | 'ETH-USDT-PERP'
 export type ResearchSubmission = { request_id: string; symbol: SymbolName; horizon: '4h' }
 export type RunProgress = {
@@ -8,7 +10,7 @@ export type RunProgress = {
 export type ResearchProgress = ResearchSubmission & {
   status: 'queued' | 'active' | 'waiting' | 'settled'
   created_at: string; updated_at: string; error_code: string | null
-  error_reason: string | null; run: RunProgress | null; report_id: null
+  error_reason: string | null; run: RunProgress | null; report_id: string | null
 }
 type Options = { fetcher?: typeof fetch; signal?: AbortSignal }
 
@@ -51,7 +53,9 @@ export function parseProgress(value: unknown, expectedId: string): ResearchProgr
     || !['queued', 'active', 'waiting', 'settled'].includes(String(value.status))
     || !timestamp(value.created_at) || !timestamp(value.updated_at)
     || !nullableString(value.error_code) || !nullableString(value.error_reason)
-    || !validRun(value.run, expectedId) || value.report_id !== null) {
+    || !validRun(value.run, expectedId)
+    || (value.report_id !== null && (typeof value.report_id !== 'string' || !isReportId(value.report_id)
+      || value.run === null || value.run.state !== 'published' || value.run.stage !== 'done'))) {
     throw new ResearchApiError('服务器响应格式或研究身份不一致，请保留请求 ID 后重新查询。')
   }
   return value as ResearchProgress

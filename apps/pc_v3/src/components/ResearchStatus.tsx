@@ -1,4 +1,5 @@
 import type { ResearchProgress } from '../api/research'
+import { isReportId } from '../api/report'
 
 const stages: Record<string, string> = {
   prepare: '准备输入', evidence: '证据研究', forecast: '概率预测', plan: '交易计划',
@@ -48,6 +49,8 @@ export default function ResearchStatus({ progress }: { progress: ResearchProgres
       <div><dt>数据截止时间 · 北京时间</dt><dd>{run ? beijingTime(run.as_of) : '输入收取后冻结'}</dd></div>
       {code && <div><dt>失败码</dt><dd className="error-code">{code}</dd></div>}
     </dl>
-    <div className="report-notice"><span aria-hidden="true">◇</span> 尚无可读取的报告</div>
+    {progress.report_id && isReportId(progress.report_id) && run?.state === 'published' && run.stage === 'done'
+      ? <a className="report-read-link" href={`/reports/${progress.report_id}`}>阅读研究报告 <span aria-hidden="true">↗</span></a>
+      : <div className="report-notice"><span aria-hidden="true">◇</span> 尚无可读取的报告</div>}
   </div>
 }
