@@ -1,26 +1,32 @@
 {
-  "updated_at": "2026-10-23T22:04:02.732521+00:00",
+  "updated_at": "2026-10-23T22:17:51.558891+00:00",
   "batch_id": "six-combinations-20261023T214250854535Z",
   "planned": 60,
-  "completed_outcomes": 6,
-  "confirmed_accepted_requests": 7,
-  "currently_active_request": "a3c970e9-4980-45c3-9991-929a6f8f6ac6",
+  "completed_outcomes": 10,
+  "confirmed_accepted_requests": 10,
+  "currently_active_request": null,
   "business_outcomes": {
-    "published": 5,
-    "revise": 1,
+    "published": 7,
+    "revise": 3,
     "failed": 0,
     "cancelled": 0
   },
-  "published_and_pc_and_source_verified_pending_restart": 5,
+  "published_and_pc_and_source_verified_pending_restart": 7,
   "final_qualified_requests": 0,
   "global_restart_pending": true,
-  "known_completed_logical_model_turns": 30,
+  "known_completed_logical_model_turns": 45,
   "charge_amount": null,
   "normal_business_rejections": [
     {
       "request_id": "581d5cab-a294-4498-b654-d3f287d2641b",
       "kind": "revise",
       "diagnosis_path": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-20261023T214250854535Z\\581d5cab-a294-4498-b654-d3f287d2641b\\local-diagnosis.json",
+      "replayed_logical_turns": 5
+    },
+    {
+      "request_id": "a3c970e9-4980-45c3-9991-929a6f8f6ac6",
+      "kind": "revise",
+      "diagnosis_path": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-20261023T214250854535Z\\a3c970e9-4980-45c3-9991-929a6f8f6ac6\\local-diagnosis.json",
       "replayed_logical_turns": 5
     }
   ],
