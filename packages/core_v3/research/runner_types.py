@@ -3,8 +3,13 @@
 from dataclasses import dataclass
 from typing import Protocol
 
-from packages.core_v3.research.execution_store import ExecutionStore
-from packages.core_v3.research.state_machine import JsonValue, ResearchRun, ResearchStage
+from packages.core_v3.research.execution_store import ExecutionStore, StageAttempt
+from packages.core_v3.research.state_machine import (
+    JsonValue,
+    ResearchRun,
+    ResearchStage,
+    invalid_transition,
+)
 
 
 class StageContext:
@@ -20,6 +25,12 @@ class StageContext:
     @property
     def attempt_id(self) -> str:
         return self._attempt_id
+
+    def get_attempt(self, attempt_id: str) -> StageAttempt:
+        attempt = self._executions.get_attempt(attempt_id)
+        if attempt.run_id != self.run.run_id or attempt.stage is not self.run.stage:
+            raise invalid_transition(self.run.run_id)
+        return attempt
 
     def save_checkpoint(self, checkpoint: dict[str, JsonValue]) -> ResearchRun:
         self._run = self._executions.save_checkpoint(self.attempt_id, checkpoint, self.run.version)
