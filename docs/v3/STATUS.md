@@ -14,7 +14,7 @@
 | 阶段 | 状态 | 开始日期 | 完成日期 | 备注 |
 |---|---|---|---|---|
 | Phase 0: 基线与基础设施 | PLANNING → TECHNICALLY_VERIFIED_WITH_EXCEPTION (2026-10-23) | 2026-10-23 | - | T-001—007技术验证通过；T-000旧完整存档待补，按用户授权不阻塞；acceptance/phase-0.md |
-| Phase 1: 架构主干 | NOT_STARTED | - | - | 依赖 Phase 0 |
+| Phase 1: 架构主干 | NOT_STARTED → IN_PROGRESS (2026-10-23；按阶段技术验收与用户自主授权) | 2026-10-23 | - | acceptance/phase-0.md，Q-006 |
 | Phase 2: 普通市场 4h | NOT_STARTED | - | - | 依赖 Phase 1 |
 | Phase 3: 期限扩展 | NOT_STARTED | - | - | 依赖 Phase 2 |
 | Phase 4: 事件研究 | NOT_STARTED | - | - | 依赖 Phase 2 |
@@ -53,7 +53,14 @@
 
 **目标：** 阶段状态机、检查点续跑、审计日志分级校验、自包含报告、契约集中。
 
-**任务列表：** 待 Phase 0 完成后编写。
+| 任务ID | 任务名 | 状态 | 负责人 | 开始 | 结束 | 报告 | 验收 |
+|---|---|---|---|---|---|---|---|
+| T-101 | 研究主循环与 DSH 会话管理 | IN_PROGRESS (2026-10-23；Q-006) | Codex | 2026-10-23 23:40（进度登记） | - | reports/T-101.md | 待技术复核 |
+| T-102 | PREPARE 阶段实现 | READY | Codex | - | - | - | 依赖T-101 |
+| T-103 | EVIDENCE 阶段实现 | READY | Codex | - | - | - | 依赖T-101/T-002 |
+| T-104 | 不可变存储与原件归档 | READY | Codex | - | - | - | 依赖T-101 |
+| T-105 | 会话日志追加校验 | READY | Codex | - | - | - | 依赖T-101 |
+| T-106 | 研究快照生成 | READY | Codex | - | - | - | 依赖T-104 |
 
 ---
 
