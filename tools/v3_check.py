@@ -51,6 +51,57 @@ def _dynamic_names(tree: ast.AST) -> set[str]:
     return names
 
 
+def _argument(node: ast.Call, position: int, name: str) -> ast.expr | None:
+    if len(node.args) > position:
+        return node.args[position]
+    return next((keyword.value for keyword in node.keywords if keyword.arg == name), None)
+
+
+def _string(node: ast.AST | None) -> str | None:
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _dynamic_imports(node: ast.Call, dynamic_names: set[str]) -> list[str]:
+    function = ast.unparse(node.func)
+    module = _string(_argument(node, 0, "name"))
+    if function not in dynamic_names or module is None:
+        return []
+    if function == "__import__":
+        level = _argument(node, 4, "level")
+        if isinstance(level, ast.Constant) and isinstance(level.value, int) and level.value > 0:
+            globals_arg = _argument(node, 1, "globals")
+            package = None
+            if isinstance(globals_arg, ast.Dict):
+                package = next(
+                    (
+                        _string(value)
+                        for key, value in zip(globals_arg.keys, globals_arg.values, strict=True)
+                        if _string(key) == "__package__"
+                    ),
+                    None,
+                )
+            if package is None:
+                return []
+            module = "." * level.value + module
+        else:
+            package = None
+        fromlist = _argument(node, 3, "fromlist")
+    else:
+        package = _string(_argument(node, 1, "package"))
+        fromlist = None
+    if module.startswith("."):
+        if package is None:
+            return []
+        try:
+            module = resolve_name(module, package)
+        except (ImportError, ValueError):
+            return []
+    names = [module]
+    if isinstance(fromlist, (ast.List, ast.Tuple)):
+        names.extend(f"{module}.{name}" for item in fromlist.elts if (name := _string(item)))
+    return names
+
+
 def _imported_names(node: ast.AST, package: str, dynamic_names: set[str]) -> list[str]:
     if isinstance(node, ast.Import):
         return [alias.name for alias in node.names]
@@ -62,10 +113,8 @@ def _imported_names(node: ast.AST, package: str, dynamic_names: set[str]) -> lis
             except (ImportError, ValueError):
                 return []  # Pyright separately rejects relative imports outside the package.
         return [module, *(f"{module}.{alias.name}" for alias in node.names)]
-    if isinstance(node, ast.Call) and ast.unparse(node.func) in dynamic_names and node.args:
-        argument = node.args[0]
-        if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
-            return [argument.value]
+    if isinstance(node, ast.Call):
+        return _dynamic_imports(node, dynamic_names)
     return []
 
 

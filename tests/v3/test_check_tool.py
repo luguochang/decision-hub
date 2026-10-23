@@ -30,6 +30,13 @@ from tools.v3_check import check_import_boundaries
         'import importlib\nimportlib.import_module("packages.kernel.engine")',
         'from importlib import import_module as load\nload("apps.hub_worker.main")',
         '__import__("packages.provider_adapters.market")',
+        'import importlib\nimportlib.import_module(name="packages.kernel.engine")',
+        'import importlib\nimportlib.import_module(".kernel", "packages")',
+        'from importlib import import_module\nimport_module(".hub_api", package="apps")',
+        '__import__(name="packages.kernel.engine")',
+        '__import__("packages", fromlist=["kernel"])',
+        '__import__("apps", fromlist=("hub_api",))',
+        '__import__("kernel", {"__package__": "packages.core_v3.feature_store"}, level=3)',
     ],
 )
 def test_rejects_old_imports(tmp_path: Path, source: str) -> None:
