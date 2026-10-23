@@ -71,7 +71,7 @@
 | 任务ID | 任务名 | 状态 | 负责人 | 开始 | 结束 | 报告 | 验收 |
 |---|---|---|---|---|---|---|---|
 | T-201 | FORECAST阶段—历史基率 | READY → IN_PROGRESS (2026-10-24；Q-008) → REVIEW (2026-10-24 01:42；两资产真实冻结/复算及根668项集成通过) | Codex / t101_runner / t101_dsh_session | 2026-10-24（进度登记） | 2026-10-24 01:42 | reports/T-201.md | 待正式验收 |
-| T-202 | FORECAST阶段—LLM主观估计 | READY | Codex | - | - | - | 依赖T-201 |
+| T-202 | FORECAST阶段—LLM主观估计 | READY → IN_PROGRESS (2026-10-24；T-201技术复核通过，Q-009) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24（进度登记） | - | reports/T-202.md | 执行壳/输入核验/主观调整并行 |
 | T-203 | FORECAST阶段—多视角聚合 | READY | Codex | - | - | - | 依赖T-202 |
 | T-204 | PLAN阶段实现 | READY | Codex | - | - | - | 依赖T-203 |
 | T-205 | REVIEW阶段—独立审核 | READY | Codex | - | - | - | 依赖T-204 |
