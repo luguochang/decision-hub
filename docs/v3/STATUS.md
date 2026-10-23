@@ -14,8 +14,8 @@
 | 阶段 | 状态 | 开始日期 | 完成日期 | 备注 |
 |---|---|---|---|---|
 | Phase 0: 基线与基础设施 | PLANNING → TECHNICALLY_VERIFIED_WITH_EXCEPTION (2026-10-23) | 2026-10-23 | - | T-001—007技术验证通过；T-000旧完整存档待补，按用户授权不阻塞；acceptance/phase-0.md |
-| Phase 1: 架构主干 | NOT_STARTED → IN_PROGRESS (2026-10-23；按阶段技术验收与用户自主授权) | 2026-10-23 | - | acceptance/phase-0.md，Q-006 |
-| Phase 2: 普通市场 4h | NOT_STARTED | - | - | 依赖 Phase 1 |
+| Phase 1: 架构主干 | NOT_STARTED → IN_PROGRESS (2026-10-23；按阶段技术验收与用户自主授权) → TECHNICALLY_VERIFIED_WITH_LIMITATIONS (2026-10-24；真实阶段与离线验收通过) | 2026-10-23 | 2026-10-24（技术验收） | acceptance/phase-1.md；旧真实故障样本与最终交付指标另跟踪 |
+| Phase 2: 普通市场 4h | NOT_STARTED → IN_PROGRESS (2026-10-24；按Phase1技术验收与用户自主授权) | 2026-10-24 | - | acceptance/phase-1.md，Q-008 |
 | Phase 3: 期限扩展 | NOT_STARTED | - | - | 依赖 Phase 2 |
 | Phase 4: 事件研究 | NOT_STARTED | - | - | 依赖 Phase 2 |
 | Phase 5: 监控与提醒 | NOT_STARTED | - | - | 依赖 Phase 4 |
@@ -66,7 +66,24 @@
 
 ## Phase 2—8: 待展开
 
-**占位符。** 后续阶段的任务卡将在前置阶段完成、验收经验充分后逐步编写。
+## Phase 2: 普通市场4h
+
+| 任务ID | 任务名 | 状态 | 负责人 | 开始 | 结束 | 报告 | 验收 |
+|---|---|---|---|---|---|---|---|
+| T-201 | FORECAST阶段—历史基率 | READY → IN_PROGRESS (2026-10-24；Q-008) | Codex / t101_runner / t101_dsh_session | 2026-10-24（进度登记） | - | reports/T-201.md | 历史小时采集与冻结基率并行 |
+| T-202 | FORECAST阶段—LLM主观估计 | READY | Codex | - | - | - | 依赖T-201 |
+| T-203 | FORECAST阶段—多视角聚合 | READY | Codex | - | - | - | 依赖T-202 |
+| T-204 | PLAN阶段实现 | READY | Codex | - | - | - | 依赖T-203 |
+| T-205 | REVIEW阶段—独立审核 | READY | Codex | - | - | - | 依赖T-204 |
+| T-206 | PUBLISH阶段实现 | READY | Codex | - | - | - | 依赖T-205/T-106 |
+| T-207 | 报告HTML渲染 | READY | Codex | - | - | - | 依赖T-206 |
+| T-208 | PC研究发起页 | READY → IN_PROGRESS (2026-10-24；同Phase独立依赖已满足) | Codex / t101_dsh_transport | 2026-10-24（进度登记） | - | reports/T-208.md | API持久队列与PC提交，不假发布 |
+| T-209 | PC报告展示页 | READY | Codex | - | - | - | 依赖T-207 |
+| T-210 | 4h普通市场端到端测试 | READY | Codex | - | - | - | 依赖T-209 |
+
+## Phase 3—8: 待展开
+
+后续阶段按总表及实际依赖展开；详细卡缺失按用户自主授权记录决策执行，不删减范围。
 
 ---
 
