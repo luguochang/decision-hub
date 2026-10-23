@@ -13,7 +13,7 @@
 
 | 阶段 | 状态 | 开始日期 | 完成日期 | 备注 |
 |---|---|---|---|---|
-| Phase 0: 基线与基础设施 | PLANNING | 2026-10-23 | - | 正在编写任务卡 |
+| Phase 0: 基线与基础设施 | PLANNING → TECHNICALLY_VERIFIED_WITH_EXCEPTION (2026-10-23) | 2026-10-23 | - | T-001—007技术验证通过；T-000旧完整存档待补，按用户授权不阻塞；acceptance/phase-0.md |
 | Phase 1: 架构主干 | NOT_STARTED | - | - | 依赖 Phase 0 |
 | Phase 2: 普通市场 4h | NOT_STARTED | - | - | 依赖 Phase 1 |
 | Phase 3: 期限扩展 | NOT_STARTED | - | - | 依赖 Phase 2 |
@@ -41,11 +41,11 @@
 | T-007 | 测试基础设施与 fixture | PLANNING → IN_PROGRESS (2026-10-23 23:21；按已复核存储接口实现临时库 fixtures) → REVIEW (2026-10-23 23:35；独立复核通过) | Codex / t007_fixtures | 2026-10-23 23:21 | 2026-10-23 23:35 | reports/T-007.md | 待正式验收 |
 
 **阶段验收标准：**
-- [ ] v3 代码通过 ruff 与 pyright strict
-- [ ] 特征仓库能写入与按时点读取 OKX 一份历史 K 线
-- [ ] 回放框架能录制并回放一次 mock 的 DSH 会话
-- [ ] `v3_check.py` 能检查 lint、type、import 边界
-- [ ] 有一个完整的单元测试示例
+- [x] v3 代码通过 ruff 与 pyright strict（78文件，零错误）
+- [x] 特征仓库能写入与按时点读取 OKX 一份历史 K 线（真实BTC/ETH，见T-002）
+- [x] 回放框架能录制并回放 mock DSH HTTP（合成原生形状，非真实模型会话）
+- [x] `v3_check.py` 能检查 lint、type、import 边界
+- [x] 有一个完整的单元测试示例（全v3 207 passed）
 
 ---
 
