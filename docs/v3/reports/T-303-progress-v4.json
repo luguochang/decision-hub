@@ -1,18 +1,18 @@
 {
   "batch_id": "six-combinations-v4-20261023T231314937807Z",
   "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
-  "updated_at": "2026-10-23T23:26:25.606823+00:00",
-  "status": "awaiting_actual_browser_and_independent_audit",
+  "updated_at": "2026-10-23T23:37:28.003796+00:00",
+  "status": "actual_outcome_requires_local_diagnosis",
   "registered_count": 60,
-  "accepted_including_active": 3,
-  "terminal_outcomes_observed": 3,
+  "accepted_including_active": 4,
+  "terminal_outcomes_observed": 4,
   "active_accepted": 0,
-  "unaccepted_count": 57,
+  "unaccepted_count": 56,
   "published_count": 3,
   "normal_revise_count": 0,
-  "failed_count": 0,
+  "failed_count": 1,
   "cancelled_count": 0,
-  "all_non_restart_checks_passed": 2,
+  "all_non_restart_checks_passed": 3,
   "qualified_with_restart": 0,
   "phase_gate": false,
   "final_product_accepted": false,
@@ -24,15 +24,15 @@
     "cancellation_policy": "retain_all",
     "worker_mode": "single_no_paid_retry",
     "planned_count": 60,
-    "accepted_count": 3,
-    "pending_count": 57,
+    "accepted_count": 4,
+    "pending_count": 56,
     "complete_60": false,
     "qualified_count": 0,
     "qualified_rate": 0.0,
     "kind_counts": {
       "published": 3,
       "revise": 0,
-      "failed": 0,
+      "failed": 1,
       "cancelled": 0
     },
     "groups": [
@@ -180,23 +180,23 @@
         "symbol": "ETH-USDT-PERP",
         "horizon": "24h",
         "planned_count": 10,
-        "accepted_count": 0,
-        "pending_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
         "qualified_count": 0,
-        "qualified_rate": null,
+        "qualified_rate": 0.0,
         "kind_counts": {
           "published": 0,
           "revise": 0,
-          "failed": 0,
+          "failed": 1,
           "cancelled": 0
         },
         "max_consecutive_qualified": 0,
         "quality_gate": false,
         "latency": {
           "all_completed": {
-            "sample_count": 0,
-            "p50_seconds": null,
-            "p95_seconds": null,
+            "sample_count": 1,
+            "p50_seconds": 7.380391,
+            "p95_seconds": 7.380391,
             "p50_method": "median_even_mean",
             "p95_method": "nearest_rank",
             "duration_basis": "finished_at_minus_accepted_at_including_queue"
@@ -279,12 +279,6 @@
         "order": 3,
         "status": "unqualified",
         "unqualified_reasons": [
-          "information_frozen",
-          "probabilities_valid",
-          "evidence_valid",
-          "costs_valid",
-          "independent_review_passed",
-          "pc_readable",
           "restart_readable"
         ],
         "latency_seconds": 111.467174,
@@ -295,9 +289,26 @@
         "symbol": "ETH-USDT-PERP",
         "horizon": "24h",
         "order": 4,
-        "status": "pending",
-        "unqualified_reasons": [],
-        "latency_seconds": null
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "kind",
+          "run_state",
+          "run_stage",
+          "review_verdict",
+          "report_id",
+          "information_frozen",
+          "probabilities_valid",
+          "evidence_valid",
+          "costs_valid",
+          "independent_review_passed",
+          "pc_readable",
+          "restart_readable",
+          "native_replay_verified",
+          "json_export_valid",
+          "html_export_valid"
+        ],
+        "latency_seconds": 7.380391,
+        "kind": "failed"
       },
       {
         "request_id": "d1bcf77f-6365-46d9-8d48-61418b5ab1b4",
@@ -806,8 +817,8 @@
     ],
     "latency": {
       "all_completed": {
-        "sample_count": 3,
-        "p50_seconds": 103.94935,
+        "sample_count": 4,
+        "p50_seconds": 101.170829,
         "p95_seconds": 111.467174,
         "p50_method": "median_even_mean",
         "p95_method": "nearest_rank",
@@ -827,9 +838,9 @@
     "final_latency_gate": false,
     "final_product_accepted": false,
     "final_observation_requirement": "14 natural days; a single batch cannot satisfy this",
-    "logical_model_turns": 15,
+    "logical_model_turns": null,
     "known_logical_model_turns": 15,
-    "unknown_model_usage_count": 0,
+    "unknown_model_usage_count": 1,
     "unknown_terminal_clock_count": 0,
     "normal_complete_qualified_batch_expected_minimum_logical_turns": 300,
     "money_spent": null,
@@ -837,10 +848,10 @@
       "actual_http_exports_ok": {
         "passed": 3,
         "failed": 0,
-        "unmeasured": 0
+        "unmeasured": 1
       },
       "raw_sources_verified": {
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "unmeasured": 1
       }
@@ -1046,18 +1057,18 @@
       "review_verdict": "approve",
       "report_id": "report-7408e922178c07985a5342d8cf51f1dfc82f40c10af3d4d33cb4f07ee5ed40e0",
       "checks": {
-        "information_frozen": null,
-        "probabilities_valid": null,
-        "evidence_valid": null,
-        "costs_valid": null,
-        "independent_review_passed": null,
-        "pc_readable": null,
+        "information_frozen": true,
+        "probabilities_valid": true,
+        "evidence_valid": true,
+        "costs_valid": true,
+        "independent_review_passed": true,
+        "pc_readable": true,
         "restart_readable": null,
         "native_replay_verified": true,
         "json_export_valid": true,
         "html_export_valid": true,
         "actual_http_exports_ok": true,
-        "raw_sources_verified": null
+        "raw_sources_verified": true
       },
       "request_status": "settled",
       "error_code": null,
@@ -1107,7 +1118,55 @@
           "cassette_id": "model-turn:c7d9a42ce8d413add72cff0331fd8b9ef2f120ce317ba32c3ef483e5a4ad3cb0:review:b8db73d433324952331b2112d7ec31334b636c585e7fc28b47b40056b43d6a62:de5f6b31-3ced-4e9e-8e7a-6a99798c956d"
         }
       ],
-      "offline_equal": true
+      "offline_equal": true,
+      "validation_finished_at": "2026-10-23T23:27:24.015511+00:00"
+    },
+    {
+      "order": 4,
+      "request_id": "09c14447-27f0-42ab-9ad3-2523995aba03",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h",
+      "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+      "accepted_at": "2026-10-23T23:27:24.174455Z",
+      "created_at": "2026-10-23T23:27:24.174455Z",
+      "started_at": "2026-10-23T23:27:24.294240+00:00",
+      "finished_at": "2026-10-23T23:27:31.554846+00:00",
+      "settled_at": "2026-10-23T23:27:31.554846+00:00",
+      "automatic_paid_retry": false,
+      "logical_model_turns": null,
+      "model_charge_amount": null,
+      "kind": "failed",
+      "run_state": null,
+      "run_stage": null,
+      "review_verdict": null,
+      "report_id": null,
+      "checks": {
+        "information_frozen": null,
+        "probabilities_valid": null,
+        "evidence_valid": null,
+        "costs_valid": null,
+        "independent_review_passed": null,
+        "pc_readable": null,
+        "restart_readable": null,
+        "native_replay_verified": null,
+        "json_export_valid": null,
+        "html_export_valid": null,
+        "actual_http_exports_ok": null,
+        "raw_sources_verified": null
+      },
+      "request_status": "settled",
+      "error_code": "evidence_insufficient",
+      "error_reason": "input_collection_failed"
     }
-  ]
+  ],
+  "operator_recovery_policy": {
+    "decision": "docs/v3/questions/Q-023-external-input-failure-recovery.md",
+    "mid_cohort_procedure_deviation": true,
+    "production_configuration_unchanged": true,
+    "failed_request_id_preserved": "09c14447-27f0-42ab-9ad3-2523995aba03",
+    "operator_source": "D:\\DecisionHub-v3-development\\temp\\t303-q023\\recover_case4.py",
+    "operator_sha256": "96bc76facffeb3399e168098574f524e4d579283b15a2833332118a31781714d",
+    "original_main_resume_path_used": false,
+    "external_acceptance_asserted": false
+  }
 }
