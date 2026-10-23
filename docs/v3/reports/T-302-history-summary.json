@@ -1,0 +1,52 @@
+{
+  "kind": "actual public 730d+25h bootstrap and offline preaudit; no research requests or models",
+  "results": [
+    {
+      "symbol": "BTC-USDT-PERP",
+      "cassette_id": "horizon-72h-bootstrap:BTC-USDT-PERP:19348696-b0e4-4dc4-8ccb-642e7d032e75",
+      "requested_start": "2024-10-22T20:00:00+00:00",
+      "requested_end": "2026-10-23T21:15:15.500563+00:00",
+      "new_hourly_observations": 8756,
+      "coverage_complete": true,
+      "as_of": "2026-10-23T21:15:53.266353+00:00",
+      "http_exchanges": 59,
+      "hourly_originals": 17544,
+      "matched_count": 79,
+      "eligible_count": 242,
+      "minimum_matches": 60,
+      "probabilities": {
+        "up": 0.405063,
+        "down": 0.417722,
+        "neutral": 0.177215
+      },
+      "config_sha256": "901c108c1481688ad78d3e0ed785b6e4f6ae14c87bd5a24f4d63823a7229cfeb",
+      "training_manifest_sha256": "e40ca7ce493fed183c1830857774b646b8224cb805201fd99c92203fd8c2f6f0",
+      "historical_point_in_time": false
+    },
+    {
+      "symbol": "ETH-USDT-PERP",
+      "cassette_id": "horizon-72h-bootstrap:ETH-USDT-PERP:62063b32-3423-497e-929d-6617d2087832",
+      "requested_start": "2024-10-22T20:00:00+00:00",
+      "requested_end": "2026-10-23T21:15:54.379735+00:00",
+      "new_hourly_observations": 8756,
+      "coverage_complete": true,
+      "as_of": "2026-10-23T21:16:48.045414+00:00",
+      "http_exchanges": 59,
+      "hourly_originals": 17544,
+      "matched_count": 79,
+      "eligible_count": 242,
+      "minimum_matches": 60,
+      "probabilities": {
+        "up": 0.455696,
+        "down": 0.43038,
+        "neutral": 0.113924
+      },
+      "config_sha256": "901c108c1481688ad78d3e0ed785b6e4f6ae14c87bd5a24f4d63823a7229cfeb",
+      "training_manifest_sha256": "b42bb12377bb1008c0d5d368cae0475620c42bdfd1e312526a67d6832cd214d9",
+      "historical_point_in_time": false
+    }
+  ],
+  "status": "both_symbols_verified",
+  "started_at": "2026-10-23T21:15:15.496555+00:00",
+  "finished_at": "2026-10-23T21:16:49.261513+00:00"
+}

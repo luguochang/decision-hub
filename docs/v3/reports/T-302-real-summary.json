@@ -1,0 +1,83 @@
+{
+  "kind": "two actual PC-enqueued BTC/ETH 72h studies; no synthetic requests",
+  "verification_id": "horizon-72h-e2e-20261023T212150876208Z",
+  "accepted_requests": 2,
+  "qualified_requests": 2,
+  "failed_requests": 0,
+  "qualification_rate_fraction": "2/2",
+  "logical_model_turns": 10,
+  "model_charge_amount": null,
+  "charge_note": "10 verified logical turns; actual provider billing not obtained, not zero",
+  "latency_successful_only_seconds": {
+    "n": 2,
+    "p50": 105.2822995,
+    "p95_nearest_rank": 106.558755
+  },
+  "prior_phase2_failures_preserved": true,
+  "combined_product_requests_to_date": {
+    "accepted": 10,
+    "qualified": 9,
+    "failed": 1,
+    "qualification_rate_fraction": "9/10",
+    "qualification_rate_percent": "90.00",
+    "logical_model_turns": 45,
+    "model_charge_amount": null,
+    "scope_note": "These ten product requests only; excludes earlier development probes, not project-wide billing"
+  },
+  "six_combination_ten_each_complete": false,
+  "natural_five_day_observation_complete": false,
+  "natural_fourteen_day_six_combinations_complete": false,
+  "four_week_scoring_complete": false,
+  "cases": [
+    {
+      "request_id": "8ddf3ca5-59fe-4694-9733-084fea8928d9",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h",
+      "created_at": "2026-10-23T21:22:08.334588+00:00",
+      "settled_at": "2026-10-23T21:23:52.340432+00:00",
+      "as_of": "2026-10-23T21:22:17.403765+00:00",
+      "target_end": "2026-10-26T21:22:17.403765+00:00",
+      "report_id": "report-41691f15e6edb03a17fa1e2076147ca77b7d5e5ce7d2e0c3488fdc203df1e130",
+      "selected_side": "short",
+      "probabilities": {
+        "down": 0.43,
+        "neutral": 0.18,
+        "up": 0.39
+      },
+      "snapshot_sha256": "8cfd070d0dd7d65500c3b1ae585005a0689f5979523d5e2c72cf8ad34c2f1c81",
+      "file_sha256": "6bdcb4c2492f792cf03eafcf250df854d38d7bae762c4bedd221a22e984c06b5",
+      "artifacts": 335,
+      "sessions": 5,
+      "published": true,
+      "independent_qualification_issues": [],
+      "logical_model_turns": 5,
+      "elapsed_seconds": 104.005844,
+      "independent_audit_log": "actual-72h-btc-independent.log"
+    },
+    {
+      "request_id": "7e584cd0-ac9d-4223-865e-ff9314954a69",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h",
+      "created_at": "2026-10-23T21:28:19.123023+00:00",
+      "settled_at": "2026-10-23T21:30:05.681778+00:00",
+      "as_of": "2026-10-23T21:28:28.288027+00:00",
+      "target_end": "2026-10-26T21:28:28.288027+00:00",
+      "report_id": "report-e5ab24f412d8514f3d37205ac27b6f319e021ed61e0684c793bf93cd8d39e389",
+      "selected_side": "short",
+      "probabilities": {
+        "down": 0.45,
+        "neutral": 0.12,
+        "up": 0.43
+      },
+      "snapshot_sha256": "61f65c429137f5021d9c9cbe3e9560a5cf43ef4bed9b34aa0d8bf5c5279dcfc4",
+      "file_sha256": "3ebd0c0ecd846a599d8eb9287e2f7f80f761cdb1496c9de449896f6af084abc0",
+      "artifacts": 335,
+      "sessions": 5,
+      "published": true,
+      "independent_qualification_issues": [],
+      "logical_model_turns": 5,
+      "elapsed_seconds": 106.558755,
+      "independent_audit_log": "actual-72h-eth-independent.log"
+    }
+  ]
+}

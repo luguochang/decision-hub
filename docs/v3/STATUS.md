@@ -86,7 +86,7 @@
 | 任务ID | 任务名 | 状态 | 负责人 | 开始 | 结束 | 报告 | 验收 |
 |---|---|---|---|---|---|---|---|
 | T-301 | 24h期限支持 | READY → IN_PROGRESS (2026-10-24 04:38；Q-017事前契约与同任务独立文件并行) → REVIEW (2026-10-24 05:10；1322项/278文件strict零错、PC69项及BTC/ETH真实24h/独立审计/双导出/重启通过) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 04:38 | 2026-10-24 05:10 | reports/T-301.md、reports/T-301-real-summary.json | 本次2/2，累计产品8/7/1=87.50%，旧4h字节不变；72h仍关闭，继续T-302 |
-| T-302 | 72h期限支持 | READY → IN_PROGRESS (2026-10-24 05:12；T-301真实技术验收通过，Q-017，隔离8052/8053验证后切换公开入口) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 05:12 | - | reports/T-302.md | 730d/非重叠锚/min60与完整72h窗口；旧4h/24h兼容，实际验证未完成 |
+| T-302 | 72h期限支持 | READY → IN_PROGRESS (2026-10-24 05:12；Q-017，隔离验证后切正式入口) → REVIEW (2026-10-24 05:33；283文件strict零错/97项影响回归/PC76项，双资产真实72h及独立审计/导出/重启通过) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 05:12 | 2026-10-24 05:33 | reports/T-302.md、reports/T-302-real-summary.json、reports/T-302-history-summary.json | 本次2/2，累计产品10/9/1=90%；两年各17544原件/79匹配，旧7份兼容；继续T-303 |
 | T-303 | 六组合稳定性测试 | READY | - | - | - | - | 依赖T-302；每组10真实/至少8合格且连续3，分母保留 |
 
 ## Phase 4—8: 待展开
