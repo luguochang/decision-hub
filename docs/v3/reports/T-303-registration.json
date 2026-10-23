@@ -1,0 +1,1242 @@
+{
+  "schema_version": 1,
+  "batch_id": "six-combinations-20261023T214250854535Z",
+  "registered_at": "2026-10-23T21:42:50.854535+00:00",
+  "configuration_sha256": "9184785d155e7f4eeeaa37e5ad2e10988156f3979fed36dcb6df3d1f9c004e69",
+  "cancellation_policy": "retain_all",
+  "evidence_directory": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-20261023T214250854535Z",
+  "actual_db_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\data\\v3\\decision_hub_v3.sqlite3",
+  "configuration": {
+    "production_release_commit": "e150e95",
+    "runtime": "official pinned DSH v0.1.2-alpha.2 / 0a53fb55bea101816fa226bb964ae2bed71c343b",
+    "model": "gpt-6.1-sol",
+    "preset": "decision-hub-v3",
+    "automatic_paid_retries": 0,
+    "public_http_retries": 0,
+    "autotitle": false,
+    "disabled_builtin_tools": 19,
+    "cases_per_group": 10,
+    "minimum_qualified_per_group": 8,
+    "minimum_consecutive_qualified": 3,
+    "source_files_and_execution_helpers_frozen": true,
+    "files": [
+      {
+        "name": "apps/api_v3/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\__init__.py",
+        "sha256": "ebf55b534e34033fc3c07f22984c1236e16966176fbf184c8b11d2c504957125"
+      },
+      {
+        "name": "apps/api_v3/config.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\config.py",
+        "sha256": "1847bf73cf2ce2660251dc58d454ad4d1eb94a58ba8cfc3c0f39e1ff832116d5"
+      },
+      {
+        "name": "apps/api_v3/main.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\main.py",
+        "sha256": "cc2e0738e541f67792a1583132461d2d4b3d6fd98ac94edf9518d0936c8aa8a6"
+      },
+      {
+        "name": "apps/api_v3/monitor_routes.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\monitor_routes.py",
+        "sha256": "28445050a82e773311adf4a84da20c355bd80c46da7f78565049b858d30af6d4"
+      },
+      {
+        "name": "apps/api_v3/paper_routes.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\paper_routes.py",
+        "sha256": "f4ea9a375ec91c1dcb2d31a8fe015a90003f9ca2ee651dd1a4bf358f1b210c56"
+      },
+      {
+        "name": "apps/api_v3/report_routes.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\report_routes.py",
+        "sha256": "a715ad68118f6d7a43bbd57d447ecee129b21513b089b74ba9d4e2fe19c713b3"
+      },
+      {
+        "name": "apps/api_v3/research_routes.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\api_v3\\research_routes.py",
+        "sha256": "e232a47991579b50248a26f2630602c8e0e70c17544ddbc46b34a5cacadf4282"
+      },
+      {
+        "name": "apps/pc_v3/package.json",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\package.json",
+        "sha256": "f9960cb5f397e68fc8ddc67a755cf87db0b4d0be172d6a4fcb8e0e1160eca575"
+      },
+      {
+        "name": "apps/pc_v3/pnpm-lock.yaml",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\pnpm-lock.yaml",
+        "sha256": "6bfaa55951a0cd4667fa4c1e4b8da2c391f859565e7ba612ebdfc02fa9b0ac24"
+      },
+      {
+        "name": "apps/pc_v3/src/App.test.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\App.test.tsx",
+        "sha256": "646834ca34d3ff5b0bfdb6e356e901b4e47d0968cef9e79943378ba831045adf"
+      },
+      {
+        "name": "apps/pc_v3/src/App.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\App.tsx",
+        "sha256": "89be245d20bcb8fb548da5ba202c577f03b14674a701de22f43701e721f30edf"
+      },
+      {
+        "name": "apps/pc_v3/src/api/horizon72.test.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\horizon72.test.tsx",
+        "sha256": "5722d2ca54d83e73de90085f21057e159fc79e53c506d60d28e75d3db07dd64e"
+      },
+      {
+        "name": "apps/pc_v3/src/api/horizons.test.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\horizons.test.tsx",
+        "sha256": "527190b5de829edea047c901be529d3cc1c1d48eec1744cdd68fbd99bd5e560b"
+      },
+      {
+        "name": "apps/pc_v3/src/api/report.test.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\report.test.ts",
+        "sha256": "7bf314aa6d34e62ad075ba4a8219152917738277068f5529dc3bc93b40dd3eec"
+      },
+      {
+        "name": "apps/pc_v3/src/api/report.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\report.ts",
+        "sha256": "d7d80bfe672ecceabb055565009c041efce699a3501943dd33119c89baa7d3ab"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportController.test.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportController.test.ts",
+        "sha256": "f860490cd48e7dd9f755bb7cff093a88b2865cbdc990e82e71524e66fb66d2ac"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportController.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportController.ts",
+        "sha256": "c1a8a0299f0ca295ba8065a70bdc1721b471faedc1869db224f4100bf5e91a9a"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportFixture.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportFixture.ts",
+        "sha256": "21fe7a41466aa4010515d93088f415404874007da41acdfb22406014f46a3e5d"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportLongFixture.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportLongFixture.ts",
+        "sha256": "c16e6834b01ad83131597408704c8a13d7feafa62222661bf3becd6390e1d346"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportLongWindow.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportLongWindow.ts",
+        "sha256": "1975f04fa5032ed30be7d5c5faba90c26a3e209a7abb1a41adece2e562ca205a"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportPlan.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportPlan.ts",
+        "sha256": "57fb70dc61a0bd9b95d9945a5884d119d3293603b5e2783e3f2ac36d51757de6"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportTypes.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportTypes.ts",
+        "sha256": "0d2235ea92ea1ec31e4f34cfa3890e166e3f3dc4401768d8c35908a03a591f03"
+      },
+      {
+        "name": "apps/pc_v3/src/api/reportValidation.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\reportValidation.ts",
+        "sha256": "3d983327c3e85459cc77e122b4b96155a0d5cc889835cd81f9279da0de63501b"
+      },
+      {
+        "name": "apps/pc_v3/src/api/research.test.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\research.test.ts",
+        "sha256": "c21969169570234e0ba70aae983ccc060b63588dcfecc88c7a68a17db455373e"
+      },
+      {
+        "name": "apps/pc_v3/src/api/research.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\research.ts",
+        "sha256": "f2b658650c3609c2165fbf4ea24e70898ba32b94c5adcde6540b892e309a13d8"
+      },
+      {
+        "name": "apps/pc_v3/src/api/researchController.test.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\researchController.test.ts",
+        "sha256": "9641235ca1f83f2c4bc58bb02a7d5d6ee30ffdef2fb0f7cf7e756181cbeb3de6"
+      },
+      {
+        "name": "apps/pc_v3/src/api/researchController.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\api\\researchController.ts",
+        "sha256": "8c0a33b1bfc75ea119783ec5ab0260d776dd4111cb3bb37706358cff2a5b3c45"
+      },
+      {
+        "name": "apps/pc_v3/src/components/ResearchStatus.test.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\ResearchStatus.test.tsx",
+        "sha256": "93ae958c727dc7a68f9e3c773685b1910e8d3923eb076018703c4d4922573e5e"
+      },
+      {
+        "name": "apps/pc_v3/src/components/ResearchStatus.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\ResearchStatus.tsx",
+        "sha256": "79bd67a584809e63247e82de3e68087a4f133e41a03ebefe224fa746841543fb"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportContent.test.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportContent.test.tsx",
+        "sha256": "cd7db325d3d494a53daf287001ffb58017d352fb996d534c92b13f8d58ea48ca"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportContent.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportContent.tsx",
+        "sha256": "9fef45faa4edbd3a9760ec31a711f9b3563a389e296761285eca0096f5fba52a"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportDecimal.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportDecimal.ts",
+        "sha256": "b483dc74405c15b088301cd646e437b88319dcfadd484d9f1db3a7f323e14764"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportEvidence.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportEvidence.tsx",
+        "sha256": "af962e772dc62a40b5cc684fb8ece3964dd46eccaa6fb681cd661dda17283188"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportLongWindow.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportLongWindow.tsx",
+        "sha256": "e259563b594a59f1a1de6186757be01bddebcd123a561bf242cc3ba4cb0a4903"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportOverview.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportOverview.tsx",
+        "sha256": "559d9a274625376b51138f0a5ec17b2d01f7dd5f8d9de19e1ddaf6877a09c8f9"
+      },
+      {
+        "name": "apps/pc_v3/src/components/reportPlans.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\components\\reportPlans.tsx",
+        "sha256": "29dbe0095169f9075af35d9bd2d5b9b063c03fc17dae71ca366c545330975ce5"
+      },
+      {
+        "name": "apps/pc_v3/src/main.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\main.tsx",
+        "sha256": "b2fce66bad7a75ea73f476addd4f3aa327a2c7f78897d3281ac526e9701935c1"
+      },
+      {
+        "name": "apps/pc_v3/src/pages/PaperPage.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\pages\\PaperPage.tsx",
+        "sha256": "73449543e4d3233b172772cbb7f5756bdd6ca30ba5156254350787e04b205e1e"
+      },
+      {
+        "name": "apps/pc_v3/src/pages/ReportPage.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\pages\\ReportPage.tsx",
+        "sha256": "28379df0a6a8f0d91e47095112b3dfeb3aad54416d4d57993ee24b47e3e1c3c5"
+      },
+      {
+        "name": "apps/pc_v3/src/pages/ResearchPage.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\pages\\ResearchPage.tsx",
+        "sha256": "6da29b5eab1809c4baf2197aa1811d5e49c950c21aee60687e9cda88d46af915"
+      },
+      {
+        "name": "apps/pc_v3/src/pages/ReviewPage.tsx",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\pages\\ReviewPage.tsx",
+        "sha256": "d6363c45fe2694f10f4d7f43c9b623fddce79322b743fb42d621db275f511b87"
+      },
+      {
+        "name": "apps/pc_v3/src/styles.css",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\src\\styles.css",
+        "sha256": "3e2e02fc056d2c01cebd0776fd4886a03a55c6bc80f5f9dd6222cd9c6ec10bae"
+      },
+      {
+        "name": "apps/pc_v3/tsconfig.json",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\tsconfig.json",
+        "sha256": "3062d4b5bad0eeb7cd83411c255fe17a5bc544378289ee43c922f3a95046d2bb"
+      },
+      {
+        "name": "apps/pc_v3/vite.config.ts",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\pc_v3\\vite.config.ts",
+        "sha256": "f998eea7024d53f5a0f283008cb21601257fa1f2818e533fe38ac6dd5d8ae9ce"
+      },
+      {
+        "name": "apps/worker_v3/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\__init__.py",
+        "sha256": "ebf55b534e34033fc3c07f22984c1236e16966176fbf184c8b11d2c504957125"
+      },
+      {
+        "name": "apps/worker_v3/condition_monitor.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\condition_monitor.py",
+        "sha256": "b983fe05b322794912fde06336a276f53ced0f358ea69a764701eae6cf10f76d"
+      },
+      {
+        "name": "apps/worker_v3/main.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\main.py",
+        "sha256": "fe80748f01238ab544d37e1ac7dbd5aac95e7889e3347d9bda1900c5182428f5"
+      },
+      {
+        "name": "apps/worker_v3/market_prepare.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\market_prepare.py",
+        "sha256": "7815c35f73e041f6e2ecc99835123217a28ea385221443c03006f1b01651551b"
+      },
+      {
+        "name": "apps/worker_v3/paper_monitor.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\paper_monitor.py",
+        "sha256": "b86bdf6607b494db2336afae5837f5d54afe73a6b430091e8609c4ad1a0136a4"
+      },
+      {
+        "name": "apps/worker_v3/public_inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\public_inputs.py",
+        "sha256": "003187584005196da0bcb99c9aed1d44fa45b5ffd85dca1f600f7a2c038ddb7b"
+      },
+      {
+        "name": "apps/worker_v3/research_runtime.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\research_runtime.py",
+        "sha256": "e30290221697fc8c568b69d05b3c426ab83c4ec1ac9642e05b7b25767e6a7db3"
+      },
+      {
+        "name": "apps/worker_v3/research_scheduler.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\research_scheduler.py",
+        "sha256": "6b9aaff68011160555b689c1c45f75196309e0f7dcbb904dd3507de147542239"
+      },
+      {
+        "name": "apps/worker_v3/runtime.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\runtime.py",
+        "sha256": "d4740b36faa32d96732f3dfe6d0ad6f2930b9b1721269f6740aef17a13b7da68"
+      },
+      {
+        "name": "apps/worker_v3/runtime_config.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\apps\\worker_v3\\runtime_config.py",
+        "sha256": "86af5af0c647598039d6e7ace7633d32cd7f21fe002f8af2c987246fe7897d99"
+      },
+      {
+        "name": "data/v3/config/paper_cost_policy.json",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\data\\v3\\config\\paper_cost_policy.json",
+        "sha256": "ced2a1da0cf0edbb46496d96020da11ad357894864eaed834746c39034117a75"
+      },
+      {
+        "name": "data/v3/dsh-home/profiles/decision-hub-v3/cordis.patch.yml",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\data\\v3\\dsh-home\\profiles\\decision-hub-v3\\cordis.patch.yml",
+        "sha256": "218b4132ecab0c46ed24be9ce15c2cb5b0c2b6e9eb81010eb4328d7ca5814ff0"
+      },
+      {
+        "name": "data/v3/dsh-home/profiles/decision-hub-v3/cordis.yml",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\data\\v3\\dsh-home\\profiles\\decision-hub-v3\\cordis.yml",
+        "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+      },
+      {
+        "name": "data/v3/dsh-home/settings.yaml",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\data\\v3\\dsh-home\\settings.yaml",
+        "sha256": "0697d4892ecf4af83273f6975d6dbd035faaa9d193ec4787c9c1ee2d0395cca5"
+      },
+      {
+        "name": "execution-helper/actual_batch_proof.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\actual_batch_proof.py",
+        "sha256": "0716df95d450f97945058de90c967916c896dac8063f3f359ec5eee39b8c5281"
+      },
+      {
+        "name": "execution-helper/actual_case_proof.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\audit\\actual_case_proof.py",
+        "sha256": "42f80ed254e476388a529eda8eb0f22514b5931093c8a11d319cabf2c63ded55"
+      },
+      {
+        "name": "execution-helper/actual_horizon_checks.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\audit\\actual_horizon_checks.py",
+        "sha256": "b7d6868b433bc860360f343bf02723319419393f67d135987e2846eb06b8119d"
+      },
+      {
+        "name": "execution-helper/audit_paths.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\audit\\audit_paths.py",
+        "sha256": "dce79283125f9f1c62b3612e5a7449970c5e9141366940377336a8a2ad3e92d3"
+      },
+      {
+        "name": "execution-helper/batch_statistics.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\statistics\\batch_statistics.py",
+        "sha256": "e0427bd2a4886cb76a14fbca9121755990e9033fa36e1745673b733d8910722d"
+      },
+      {
+        "name": "execution-helper/batch_statistics_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\statistics\\batch_statistics_models.py",
+        "sha256": "f6c33a35d29a41a81259993c01101b029e5263c89863ba38608d6bc0c3163ed1"
+      },
+      {
+        "name": "execution-helper/bin.js",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\decision-hub\\.cache\\dsh-upstream\\source\\apps\\cli\\lib\\bin.js",
+        "sha256": "dc23f6c5dd7df8834e3e38bdb9609d77b459834681ae9b7133b417b0c35f3166"
+      },
+      {
+        "name": "execution-helper/live_phase1_smoke.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t103\\live_phase1_smoke.py",
+        "sha256": "d52ea12424db1ae8859a8531495b7735f518896a358b75954d0923a73986e369"
+      },
+      {
+        "name": "execution-helper/run_real_batch.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\run_real_batch.py",
+        "sha256": "e281f212236fb8f7739754e83144b6b9ea2c4b83271680987bd05f1dc111d7b1"
+      },
+      {
+        "name": "execution-helper/statistics_support.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\statistics\\statistics_support.py",
+        "sha256": "93fed3fb5d9a37235490dae58c386001c5507eff84669f397765c0f5e2fee992"
+      },
+      {
+        "name": "execution-helper/verify_batch_case.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\audit\\verify_batch_case.py",
+        "sha256": "ba03a0148b41bcb2f6445c0e3e939eadae015f91a6a5e71b76e5f56d6ffac6fb"
+      },
+      {
+        "name": "execution-helper/verify_pc_exports.py",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\verify_pc_exports.py",
+        "sha256": "d116fa4d47ec724d9aeb37e683268d8772b011410b99d9ad40d36210f1356d9d"
+      },
+      {
+        "name": "execution-helper/verify_pc_ssr.mjs",
+        "absolute_path": "E:\\project\\study\\codex\\_shared\\temp\\decision-hub-t303\\verify_pc_ssr.mjs",
+        "sha256": "431b466a2b0edc35882d2727fd1562a83f5fc237c9f71131a96890054961dada"
+      },
+      {
+        "name": "packages/core_v3/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\__init__.py",
+        "sha256": "6a8dec3002a3989364b99ef9b3ea4c7acbccc654536264c9a7763f8fc4d0da90"
+      },
+      {
+        "name": "packages/core_v3/errors.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\errors.py",
+        "sha256": "c729c7aa58b55a54419365432107d4807222c530c5142e3d537ff963929a6f37"
+      },
+      {
+        "name": "packages/core_v3/evaluation/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\evaluation\\__init__.py",
+        "sha256": "5209bf333786de7a3e675aade7fa65f08f5dcc247ba49e2a765b0bec62ca2fb5"
+      },
+      {
+        "name": "packages/core_v3/evaluation/calibration_curve.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\evaluation\\calibration_curve.py",
+        "sha256": "990139261b15afaeec2c82b4445d8c64bee4d8b8c50302dd78ec551955b17115"
+      },
+      {
+        "name": "packages/core_v3/evaluation/metrics.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\evaluation\\metrics.py",
+        "sha256": "53efe72111745638fd939d80df3cd0436e0e3575ef6de67e5a0e23550c95478c"
+      },
+      {
+        "name": "packages/core_v3/evaluation/stratified.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\evaluation\\stratified.py",
+        "sha256": "1444fda4c2ff9535c1086e8ae1d2766431a8976a2c51dd86afc307f545f02932"
+      },
+      {
+        "name": "packages/core_v3/feature_store/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\__init__.py",
+        "sha256": "92a5eb6920ca4cec70188f397e34dfae3b7605795d8c4736a30bf8305ba9c449"
+      },
+      {
+        "name": "packages/core_v3/feature_store/funding_adapter.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\funding_adapter.py",
+        "sha256": "d9791ae5c42cd975019d43a677d17e80ad934f6cbcbd4b0e914b9828afbf9551"
+      },
+      {
+        "name": "packages/core_v3/feature_store/macro_adapter.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\macro_adapter.py",
+        "sha256": "f03572b7b0ad29e0a9e90258faf5cccd95e5dd883d5eceea41da1ebbf7c926ca"
+      },
+      {
+        "name": "packages/core_v3/feature_store/okx_adapter.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\okx_adapter.py",
+        "sha256": "7b654a89ddbee2e51e3542dd0140e11920b992f71fc03292070c7ec1afedfa9a"
+      },
+      {
+        "name": "packages/core_v3/feature_store/options_adapter.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\options_adapter.py",
+        "sha256": "e0060b9ac8465011f4d3ceeaf990855b197f5f9db00ae43d493d15a7bcf88040"
+      },
+      {
+        "name": "packages/core_v3/feature_store/query.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\query.py",
+        "sha256": "d92e64d99085a9f8ad118a0b73ef5dfa6e174a7afe4538278bb80597b17160f1"
+      },
+      {
+        "name": "packages/core_v3/feature_store/storage.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\feature_store\\storage.py",
+        "sha256": "0efe69c1801016e05692c34d79f7dc8d0d274d2a74b53186c87e80880c71c293"
+      },
+      {
+        "name": "packages/core_v3/forecast/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\__init__.py",
+        "sha256": "cf2a1da5f23872c8ca6369c1adb3ef5499d0a512d31ce7e1edde183f26f831ec"
+      },
+      {
+        "name": "packages/core_v3/forecast/aggregation_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\aggregation_models.py",
+        "sha256": "101312b344e69ada2880f62874813a327212798e9cb6c1e7e5dacc29b868d0e7"
+      },
+      {
+        "name": "packages/core_v3/forecast/aggregator.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\aggregator.py",
+        "sha256": "2cf1547b2a2858f988206a7d9e31fe2c77db30e166a89d8720096e50f6b6a9aa"
+      },
+      {
+        "name": "packages/core_v3/forecast/base_rate.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\base_rate.py",
+        "sha256": "1e0f989a2666e42b10dc2198e255cf35640202f58980e31a1d105c413d2fe1d1"
+      },
+      {
+        "name": "packages/core_v3/forecast/base_rate_inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\base_rate_inputs.py",
+        "sha256": "d3b3345bed5e04bb1c4d2369bc27030622ce8ed491ec966115030d29834b654e"
+      },
+      {
+        "name": "packages/core_v3/forecast/base_rate_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\base_rate_models.py",
+        "sha256": "fa2ab1d64983e3fae3a4a08629f62c9f1084e85da723b9cb885f5d6c7bcae9f9"
+      },
+      {
+        "name": "packages/core_v3/forecast/bindings.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\bindings.py",
+        "sha256": "88ce0ba19ce64ce4c86d6778b52528bf43e537fb7b18e8be098104666fb45061"
+      },
+      {
+        "name": "packages/core_v3/forecast/calibrator.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\calibrator.py",
+        "sha256": "02695f977a2d6ccba5c219cf86e775c5384a5fc77a2ede801fd48ec46ef27369"
+      },
+      {
+        "name": "packages/core_v3/forecast/causal_graph.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\causal_graph.py",
+        "sha256": "d5881428b1d697eb245b201b3171bc59f11d303f01b2ad5e45113ed966b673f5"
+      },
+      {
+        "name": "packages/core_v3/forecast/input_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\input_models.py",
+        "sha256": "ece890b919198902c8c3961ec2f42fa7a8c957e36b48fccd864e86f0f4ace78d"
+      },
+      {
+        "name": "packages/core_v3/forecast/inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\inputs.py",
+        "sha256": "967b96e0c7e5784374e7e110f64d0bf0e842d7e7860b0e839fc7c7fe1a11d07c"
+      },
+      {
+        "name": "packages/core_v3/forecast/llm_adjuster.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\llm_adjuster.py",
+        "sha256": "1833380bb10538ce5247855f8b3c9cec0e31f18a4c99136f282ced81475d2cfb"
+      },
+      {
+        "name": "packages/core_v3/forecast/llm_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\llm_models.py",
+        "sha256": "4e91f1f1b3d2181edf266c0318e9d04d7babfafe32f3ac6760c22bcdc37d979b"
+      },
+      {
+        "name": "packages/core_v3/forecast/long_window_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\long_window_models.py",
+        "sha256": "4f80e6852c50041e5c540fa6ad50b1421e961eb3f508ecf84740a394e2739c6e"
+      },
+      {
+        "name": "packages/core_v3/forecast/market_anchor.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\market_anchor.py",
+        "sha256": "a964d13448cd5b102f666ed32c2cc10896617cc3b21910d3b71542aea7e97095"
+      },
+      {
+        "name": "packages/core_v3/forecast/plan_cost_inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\plan_cost_inputs.py",
+        "sha256": "52c16a7a32029acbbe275c4aa1938fe0c449559e93f709728ee7807e0aa368f5"
+      },
+      {
+        "name": "packages/core_v3/forecast/plan_cost_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\plan_cost_models.py",
+        "sha256": "24062ad4169e8689841c48358ec884df76fe8cb5df244c8e499f739e70a96f0b"
+      },
+      {
+        "name": "packages/core_v3/forecast/plan_inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\plan_inputs.py",
+        "sha256": "e6cbb155d9040bea95e5fe5299be1217a05365139a812b64d05dc59e72211a63"
+      },
+      {
+        "name": "packages/core_v3/forecast/plan_math.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\plan_math.py",
+        "sha256": "e32e77be42772ba5db5a894466657b46351f5ea52a35dbc8823afa8844c502b1"
+      },
+      {
+        "name": "packages/core_v3/forecast/plan_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\plan_models.py",
+        "sha256": "9f614ec40c776f444c9f832ee51214e6fb21cdf5ecb7d90f31b09747f7e2495f"
+      },
+      {
+        "name": "packages/core_v3/forecast/plan_policy.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\plan_policy.py",
+        "sha256": "a477ead52f4a3a11aec1b51cd70a64a3ffdbab0f3095be49284eb3f5057ef427"
+      },
+      {
+        "name": "packages/core_v3/forecast/planner.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\planner.py",
+        "sha256": "8927aafa245bce7e57a627597564cfe20dfab7a139091fa67c3ba2ae0b9c28d1"
+      },
+      {
+        "name": "packages/core_v3/forecast/probabilities.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\forecast\\probabilities.py",
+        "sha256": "5ffecd24e38eec3dfe6327a117620914b6b876b9616168068006e0b784823891"
+      },
+      {
+        "name": "packages/core_v3/horizons.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\horizons.py",
+        "sha256": "d699d92684b5d1b802c22acdcc75d402d92abec4a339371bbe616d0efd7e270b"
+      },
+      {
+        "name": "packages/core_v3/paper/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\paper\\__init__.py",
+        "sha256": "a35974c7cc81740b827a39c6d44e102e1032eed01c72817f1e1df0c32186c620"
+      },
+      {
+        "name": "packages/core_v3/paper/account.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\paper\\account.py",
+        "sha256": "0a3037c1ed7a34c7a90e5efa9b3b9f56231926d86d8132f53de4217686dde06b"
+      },
+      {
+        "name": "packages/core_v3/paper/order.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\paper\\order.py",
+        "sha256": "cc53e71c863d9dad4d49b0526b6e61461f767ee4904b2066331d5eaecf7fc610"
+      },
+      {
+        "name": "packages/core_v3/paper/position.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\paper\\position.py",
+        "sha256": "e5bdfd912516b611e1266a75b805966665ee40e760c23b8020e5cff3b6bf7e85"
+      },
+      {
+        "name": "packages/core_v3/paper/protection.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\paper\\protection.py",
+        "sha256": "8e4396fccfb2bd09edfbe0778a0bc208e5fe82fcc3cfdd511aa2b04773520fda"
+      },
+      {
+        "name": "packages/core_v3/paper/settlement.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\paper\\settlement.py",
+        "sha256": "74a05216eb6df6bf6bd0b66226e9e07a00f646b3266851d4b5ad636f5d55d0a5"
+      },
+      {
+        "name": "packages/core_v3/reporting/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\__init__.py",
+        "sha256": "c0cfb993a91f1b80243312da4dcfc5fca826298a95861f0a52145a47bd154692"
+      },
+      {
+        "name": "packages/core_v3/reporting/html_sections.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\html_sections.py",
+        "sha256": "7cdf805953466af840b3d38080e6ae2c1216f7a0fd5e7e877c94add06a3e420c"
+      },
+      {
+        "name": "packages/core_v3/reporting/html_styles.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\html_styles.py",
+        "sha256": "96640dc2f0a34f7f3913e060594349886a56f1db83317b441d003b20fe682e35"
+      },
+      {
+        "name": "packages/core_v3/reporting/offline_report.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\offline_report.py",
+        "sha256": "15e42a63850ad496dea70c61acf2fa1874fb002db03358e5bc44abfd99b094b8"
+      },
+      {
+        "name": "packages/core_v3/reporting/renderer.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\renderer.py",
+        "sha256": "3af0fcfea228612ea0e596e27a14b61b36bb2637a1456dd4e5ae1c2b5a3815f6"
+      },
+      {
+        "name": "packages/core_v3/reporting/report_builder.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\report_builder.py",
+        "sha256": "ac7292c6d14c42c384db48c8f3ff9900e1a3c23fbc2cc4137c5584c9b3e98dfc"
+      },
+      {
+        "name": "packages/core_v3/reporting/report_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\report_models.py",
+        "sha256": "98d89776994c5d6e5d102849a728e006bf8afce1b6c2019633897bd34d7e09bc"
+      },
+      {
+        "name": "packages/core_v3/reporting/snapshot.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\snapshot.py",
+        "sha256": "7366c642e36ada99686801b164094a50dce5505369854308ed0b953dfc1d70bc"
+      },
+      {
+        "name": "packages/core_v3/reporting/snapshot_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\snapshot_models.py",
+        "sha256": "7a63b7611f70b115b994b1d0a6a22ccdf4b18047a0b3b37fd21c0652bbfef65e"
+      },
+      {
+        "name": "packages/core_v3/reporting/storage.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\reporting\\storage.py",
+        "sha256": "b082a5db0f1232bd9b26a406c673c44c75716a3cc26d02206603cdafb3c12ba7"
+      },
+      {
+        "name": "packages/core_v3/research/__init__.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\__init__.py",
+        "sha256": "b82f44662fdacce3702a9eee40567ac9acc33c0851bfdbaa0fd38ce2bba60d14"
+      },
+      {
+        "name": "packages/core_v3/research/artifacts.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\artifacts.py",
+        "sha256": "59b1dea0450241e257a04552aab3c7e1b09d2c6d074e00e141405db2f82b99b3"
+      },
+      {
+        "name": "packages/core_v3/research/cassette.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\cassette.py",
+        "sha256": "956265cddd7a41a7c15bda019e3c87362c536f9386fe14566c40fcd1df0e08a5"
+      },
+      {
+        "name": "packages/core_v3/research/cassette_storage.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\cassette_storage.py",
+        "sha256": "a2b7c03709605804ab8938ed7093679b9185b2f74102530a89adcf5fce0f1108"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_events.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_events.py",
+        "sha256": "a2b31d58a192e6d6ddf0034ebd31b60de2828d06cf479adeb8a71ec436c4c7da"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_outcomes.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_outcomes.py",
+        "sha256": "d33077336e752b3875d7f2d5a54e4f08687bbbe927b7e0e73208ea5060f990c0"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_protocol.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_protocol.py",
+        "sha256": "0a31ec07c0551c1457daf714ab0e1c24563f959152dafb9c0e5bc8f9f4ac87a7"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_recording.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_recording.py",
+        "sha256": "c908711e9d723c8f6eff3edf4a727cab766ea465a4ce75998c08dbd728146357"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_session.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_session.py",
+        "sha256": "ccebe5c5448f95f71a5f4a0094f85715a2cbb1004699d49f91c8d749e09600fe"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_transport.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_transport.py",
+        "sha256": "53d56f234bb888aec8f3e0d7de0f83a0d99a1326f8ab7d28a17aa20159a9d858"
+      },
+      {
+        "name": "packages/core_v3/research/dsh_wire.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\dsh_wire.py",
+        "sha256": "f76d99a39faba43a6758b12e7788e3a74aa38c279d56f82445a4546dbba5f647"
+      },
+      {
+        "name": "packages/core_v3/research/evidence_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\evidence_models.py",
+        "sha256": "e6c5264fdd0b86f09214a67711975318df578c30a3e0c4b81ca4f2bddfb8de9f"
+      },
+      {
+        "name": "packages/core_v3/research/evidence_sources.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\evidence_sources.py",
+        "sha256": "f2ea3626fc9d9e38f5946b94afe5d04c5a952be40cb0a94a43fded48b5c7b2e6"
+      },
+      {
+        "name": "packages/core_v3/research/execution_store.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\execution_store.py",
+        "sha256": "41977147ecf032576c8e525908228b6ee991aa714ffd21f090b31e3e5049ac38"
+      },
+      {
+        "name": "packages/core_v3/research/forecast_rounds.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\forecast_rounds.py",
+        "sha256": "c9a90de42a2fed5797dbf3e7b6093a78f12b98cf49e964c7ec564861514a14c5"
+      },
+      {
+        "name": "packages/core_v3/research/market_selection.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\market_selection.py",
+        "sha256": "acee51774b1cd4ff335bca66c273713452c2cb8905af401bd53295fc7d887ad3"
+      },
+      {
+        "name": "packages/core_v3/research/model_turn.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\model_turn.py",
+        "sha256": "c85904ab2d4282a01ee041d934f44915763bb2f0a593db281d0c7b129b98b12b"
+      },
+      {
+        "name": "packages/core_v3/research/model_turn_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\model_turn_models.py",
+        "sha256": "7b96c43d267e60c70ab05527f80cfed677e8c7c1d8180bcca3a4f626a23b5abb"
+      },
+      {
+        "name": "packages/core_v3/research/model_turn_observer.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\model_turn_observer.py",
+        "sha256": "161e91b8ab9abe3c824e422572d210f95b7adbceb01986afca259ba9d525827d"
+      },
+      {
+        "name": "packages/core_v3/research/model_turn_store.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\model_turn_store.py",
+        "sha256": "6fa28481ec4dc222717aad0798f3930b3c35449b15ddde88a0b40de4ed53e35f"
+      },
+      {
+        "name": "packages/core_v3/research/prepared.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\prepared.py",
+        "sha256": "2607289039d5cd66a2c2afbcef9a44815c8a15842f3c7a758c611e079ef841bd"
+      },
+      {
+        "name": "packages/core_v3/research/publish_inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\publish_inputs.py",
+        "sha256": "f88d2a5bd42a14cc38c021c1cd1e390bd18916fea1aca1ee9b1bf7f72569b579"
+      },
+      {
+        "name": "packages/core_v3/research/publish_proof.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\publish_proof.py",
+        "sha256": "b8054da48b8b30196667c2a50f4cf941585f2ca7bd1371c3158ec63e2dba524a"
+      },
+      {
+        "name": "packages/core_v3/research/qualification.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\qualification.py",
+        "sha256": "c49a5acb4fbc67c28db88a40db78ed47c9a30f42dd3935ece216f4e82f71109c"
+      },
+      {
+        "name": "packages/core_v3/research/request_queue.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\request_queue.py",
+        "sha256": "4e290cf275b674723867e68f8d9b41fbba6c0215e808a0f67b0bf29d18a26a28"
+      },
+      {
+        "name": "packages/core_v3/research/review_bindings.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\review_bindings.py",
+        "sha256": "4fdecb566f9cc3867720cec66f6b4926d32ef78a95710c2c842030712c0fdefd"
+      },
+      {
+        "name": "packages/core_v3/research/review_inputs.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\review_inputs.py",
+        "sha256": "b7c6c253ef28c80b329eecb43053e5e651030e3a1809bb620c6bf9d9521ee7d7"
+      },
+      {
+        "name": "packages/core_v3/research/review_models.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\review_models.py",
+        "sha256": "9f1cd7bf53f7dd682380cc98b71d9048ed7d4a6c295fb0d9220812beca16526f"
+      },
+      {
+        "name": "packages/core_v3/research/review_provenance.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\review_provenance.py",
+        "sha256": "166711e24558eb27e6e7d1f13517243e292bf541a7b7568c2cd825d2e51e58db"
+      },
+      {
+        "name": "packages/core_v3/research/reviewer.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\reviewer.py",
+        "sha256": "355f4b8183c08cb8afc3ba3114949c4e2356c9be2baf828f377de988739fe387"
+      },
+      {
+        "name": "packages/core_v3/research/run_lock.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\run_lock.py",
+        "sha256": "8b68e06a069884c6500c78911407221d2973f7fa60aa6f11efcc2a1c60236756"
+      },
+      {
+        "name": "packages/core_v3/research/runner.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\runner.py",
+        "sha256": "392d6b5189d23f24d8fa7063e9726928c3141f516d34ae45378b7f1b6c0a4adc"
+      },
+      {
+        "name": "packages/core_v3/research/runner_types.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\runner_types.py",
+        "sha256": "e47198d975192b5f94e48d66f81a233115b2ecaee4ba90ea9a0d738a3886bc19"
+      },
+      {
+        "name": "packages/core_v3/research/session_log.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\session_log.py",
+        "sha256": "cb9dabe3cf1aba6b72dae8a3f365e39adc81fc465c6d6b89ef0577381c4d0db0"
+      },
+      {
+        "name": "packages/core_v3/research/stage_evidence.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\stage_evidence.py",
+        "sha256": "ec0dc0a261f64da62122375eb5af732e69292bd614d0f08bb3044df8d61b4e7c"
+      },
+      {
+        "name": "packages/core_v3/research/stage_forecast.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\stage_forecast.py",
+        "sha256": "ea88b056152e2eb97ffd550cda760495c6de7b3f2d329d70441f4ec5e6d2f314"
+      },
+      {
+        "name": "packages/core_v3/research/stage_plan.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\stage_plan.py",
+        "sha256": "c4b7ebb8d35278154aa30724fce4566f861cce125246d24fcdfc8577321cb1a4"
+      },
+      {
+        "name": "packages/core_v3/research/stage_prepare.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\stage_prepare.py",
+        "sha256": "ffeee141b4565056776b4482ae12383d665ae07f4acad17c0089fa14b3f9b6eb"
+      },
+      {
+        "name": "packages/core_v3/research/stage_publish.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\stage_publish.py",
+        "sha256": "3c56bfdc5c2b61952996c7317eaef40b71d160551fa674011e18cb261e9de739"
+      },
+      {
+        "name": "packages/core_v3/research/stage_review.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\stage_review.py",
+        "sha256": "a12f870d2ab08b5535af9ea6649eca9c5576baa0e6f52be6f6fc0770ebad3198"
+      },
+      {
+        "name": "packages/core_v3/research/state_machine.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\state_machine.py",
+        "sha256": "c5c4751e2827aa00b77f59723c02306ed44fe85dd01168564d3f6ca82bd68479"
+      },
+      {
+        "name": "packages/core_v3/research/web_evidence.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\web_evidence.py",
+        "sha256": "151a24ae2b5b14c0d03a2ac878ee548c0a39a29c48f7f9feb67e9571da4dd62d"
+      },
+      {
+        "name": "packages/core_v3/research/web_search.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\research\\web_search.py",
+        "sha256": "30ebf370585c1aa8896b54c9c06d1d9c4082883368e055dd080ef5dffbe865ac"
+      },
+      {
+        "name": "packages/core_v3/symbols.py",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\packages\\core_v3\\symbols.py",
+        "sha256": "ff47eb254edfcbf712224817f40a08678e4932a30995cc75f102dbf9f9c37a81"
+      },
+      {
+        "name": "pyproject.toml",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\pyproject.toml",
+        "sha256": "125f2e19c74a23e669edb54d9a430700c2f9f6dad62a7d98081df4858d1e357f"
+      },
+      {
+        "name": "requirements-dev.txt",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\requirements-dev.txt",
+        "sha256": "2bbe2fd72a691e275770212ba159fdc0ffb71ac3dcc9433c77ad2e0d16806864"
+      },
+      {
+        "name": "uv.lock",
+        "absolute_path": "E:\\project\\study\\codex\\dsh\\.worktrees\\decision-hub-v3\\uv.lock",
+        "sha256": "c420a67391d305fcde63b65b6a07e3b98b0e98067dec8b1f24559fdbf98e7e95"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "order": 1,
+      "request_id": "7d16f8b0-828e-4ecf-8f30-ba74f7ce3e85",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 2,
+      "request_id": "0fe02a81-9e1e-409c-91c5-bfbdd3fde17e",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 3,
+      "request_id": "581d5cab-a294-4498-b654-d3f287d2641b",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 4,
+      "request_id": "b5d412b3-29f3-44cd-964d-915b498434be",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 5,
+      "request_id": "1e03381a-3c12-4812-9eaa-6531d65a339a",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 6,
+      "request_id": "e142e45c-3b9e-49c8-9237-618f1deee5b6",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 7,
+      "request_id": "a3c970e9-4980-45c3-9991-929a6f8f6ac6",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 8,
+      "request_id": "e98b6ddf-e339-49eb-90d1-4aefe9f05f72",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 9,
+      "request_id": "e2f8a88f-519b-41c7-880f-0ef1823bb0ff",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 10,
+      "request_id": "48477c95-5195-4690-8f12-d0dd817260fb",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 11,
+      "request_id": "03b53a26-bc5f-49af-ab9b-179844614c1e",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 12,
+      "request_id": "df548217-1edd-4419-9349-c63c2e4ba5c4",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 13,
+      "request_id": "028bee9b-6d77-4c93-9af5-b6c1f18dd130",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 14,
+      "request_id": "60605865-8b9d-4902-80df-406c5c07c5d7",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 15,
+      "request_id": "75a34f64-15ad-4406-a989-84b684ce6853",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 16,
+      "request_id": "a6d31130-a290-4c85-bb55-7bebb3cd6961",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 17,
+      "request_id": "003600d8-35ac-4038-b68d-794e8589e425",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 18,
+      "request_id": "c0911212-3eb9-482f-b448-af3e44c6fea0",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 19,
+      "request_id": "184acc08-e3f4-41b1-b473-856bf22ead44",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 20,
+      "request_id": "d35822d3-fceb-45df-aa7d-586a3ff3b0fd",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 21,
+      "request_id": "7a7e7704-5d1b-4d6f-a3bb-4a80b69f3ca7",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 22,
+      "request_id": "39c8d262-f54f-4e3c-8c74-bf8c425d744a",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 23,
+      "request_id": "2b545f03-042e-49c3-9fb2-5ed438fa7cc4",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 24,
+      "request_id": "8786ec81-0911-4908-89cc-628109f2cb9a",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 25,
+      "request_id": "6d59ce34-98f9-419f-98c4-59960ba8d5de",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 26,
+      "request_id": "d2c9ba5b-55e0-4987-b2af-91d68f185632",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 27,
+      "request_id": "1428447e-e439-4c47-afe6-6fae5180996a",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 28,
+      "request_id": "24f83429-7b62-4b85-a485-12b503b7fbdc",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 29,
+      "request_id": "6a4550f1-00ab-4bde-b088-b81d15816582",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 30,
+      "request_id": "f419b0b8-f83e-4a83-959a-632ac8e67130",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 31,
+      "request_id": "87aa99f2-77ce-4d4d-93af-33ee50bb57d6",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 32,
+      "request_id": "a2be6cf4-402f-4185-9f5e-c1774bcf1801",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 33,
+      "request_id": "5d138ea8-3606-4578-93a1-04b63e936842",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 34,
+      "request_id": "8392a8b6-2f70-48bd-9c9f-e26b52031d4f",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 35,
+      "request_id": "48790654-e0f3-46f0-be28-43d053153f6a",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 36,
+      "request_id": "3ebad82d-16f4-453d-81b9-cba3952a9b96",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 37,
+      "request_id": "896f22f0-b68e-4e3a-af01-d7b4aaf34e43",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 38,
+      "request_id": "db40c04a-2e6b-40c5-86b4-b4debea0f2dc",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 39,
+      "request_id": "42b36bf4-bd0d-43ca-8d60-55de67f02b24",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 40,
+      "request_id": "cd942d3a-5bde-4956-83f8-57d102f713c8",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 41,
+      "request_id": "bcfe0872-d058-43d6-97fe-b09d03020299",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 42,
+      "request_id": "f39e1fa3-56cf-4d25-9f28-b7392cc94e61",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 43,
+      "request_id": "fe1a22bb-2c65-47c9-a006-fb4f949ff6e7",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 44,
+      "request_id": "0cbc6968-c6af-4df3-a793-e128795b99f2",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 45,
+      "request_id": "139a54a3-7ffd-4b96-9726-baf5299d0507",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 46,
+      "request_id": "e80614e1-05f3-480b-b502-c456eb6f398e",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 47,
+      "request_id": "d673c8d9-07eb-44ad-8e1f-65ab177ea582",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 48,
+      "request_id": "731fb019-7fae-45cd-bd99-ed42ee7d6b89",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 49,
+      "request_id": "36bd0965-93df-405e-8f83-ea7a5e92e75f",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 50,
+      "request_id": "0ff97dc4-16a2-40f9-b7a1-829feabeb887",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 51,
+      "request_id": "4b8b565a-165e-4069-b3ac-c9f9cc1893bb",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 52,
+      "request_id": "1ef96a6d-670b-4805-9394-883d1b3d1d2b",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 53,
+      "request_id": "1ff8b0a1-2245-43d3-9a5a-dfc221b5d2d0",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 54,
+      "request_id": "12df9f8a-f28b-4814-9bb7-8fe014d37ef9",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 55,
+      "request_id": "f655cff4-3827-4473-9eb7-beb33bfa4663",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 56,
+      "request_id": "bc839c64-bbb8-4a6e-b374-c7edc78d3d97",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h"
+    },
+    {
+      "order": 57,
+      "request_id": "39924a95-82f1-4433-9f57-1248ee73f459",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 58,
+      "request_id": "e382974c-dd1e-46d2-9331-673e22456b9c",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "24h"
+    },
+    {
+      "order": 59,
+      "request_id": "fb2bea73-211c-4337-9ca0-24d8ae67ee38",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h"
+    },
+    {
+      "order": 60,
+      "request_id": "6f12383b-de29-4b01-8965-856183573271",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h"
+    }
+  ]
+}
