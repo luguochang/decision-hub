@@ -76,11 +76,12 @@ def test_offset_timestamps_are_compared_as_utc_instants(
     [
         (),
         ({},),
-        ({"up": float("nan"), "down": 0.4},),
-        ({"up": float("inf"), "down": 0.4},),
-        ({"up": -float("inf"), "down": 0.4},),
+        ({"up": float("nan"), "down": 0.4, "neutral": 0.0},),
+        ({"up": True, "down": False, "neutral": False},),
+        ({"up": float("inf"), "down": 0.4, "neutral": 0.0},),
+        ({"up": -float("inf"), "down": 0.4, "neutral": 0.0},),
         ({"up": -0.01, "down": 1.0, "neutral": 0.01},),
-        ({"up": 1.01, "down": 0.0},),
+        ({"up": 1.01, "down": 0.0, "neutral": 0.0},),
         ({"up": 0.2, "down": 0.3, "neutral": 0.4},),
         ({"up": 0.5, "down": 0.5, "neutral": 0.000002},),
     ],
@@ -97,8 +98,8 @@ def test_invalid_probability_distribution_prevents_qualification(
     [
         {"up": 1.0, "down": 0.0, "neutral": 0.0},
         {"up": 0.333333, "down": 0.333333, "neutral": 0.333334},
-        {"up": 0.5, "down": 0.4999995},
-        {"up": 0.5, "down": 0.5000005},
+        {"up": 0.5, "down": 0.4999995, "neutral": 0.0},
+        {"up": 0.5, "down": 0.5000005, "neutral": 0.0},
     ],
 )
 def test_probability_endpoints_and_six_decimal_rounding_are_accepted(
@@ -112,8 +113,8 @@ def test_probability_endpoints_and_six_decimal_rounding_are_accepted(
     "distribution",
     [
         {"up": 0.333333, "down": 0.333333, "neutral": 0.333333},
-        {"up": 0.5, "down": 0.499999},
-        {"up": 0.5, "down": 0.500001},
+        {"up": 0.5, "down": 0.499999, "neutral": 0.0},
+        {"up": 0.5, "down": 0.500001, "neutral": 0.0},
     ],
 )
 def test_probability_sum_exactly_at_decimal_tolerance_boundary_qualifies(
@@ -128,7 +129,8 @@ def test_probability_sum_just_outside_decimal_tolerance_prevents_qualification(
     qualified_input: QualificationInput, other_probability: float
 ) -> None:
     value = replace(
-        qualified_input, probability_distributions=({"up": 0.5, "down": other_probability},)
+        qualified_input,
+        probability_distributions=({"up": 0.5, "down": other_probability, "neutral": 0.0},),
     )
     assert any("概率" in issue for issue in qualification_issues(value))
 
@@ -221,6 +223,8 @@ def test_all_event_p_and_conditional_q_distributions_are_checked(
 ) -> None:
     value = replace(
         qualified_input,
+        research_kind="event",
+        event_scenarios=("above", "consensus", "below"),
         probability_distributions=(
             {"above": 0.35, "consensus": 0.50, "below": 0.15},
             {"up": 0.10, "down": 0.70, "neutral": 0.20},
@@ -231,8 +235,55 @@ def test_all_event_p_and_conditional_q_distributions_are_checked(
     assert qualification_issues(value) == ()
     for index in range(4):
         distributions = list(value.probability_distributions)
-        distributions[index] = {"missing_mass": 0.9}
+        invalid = dict(distributions[index])
+        invalid[next(iter(invalid))] += 0.1
+        distributions[index] = invalid
         issues = qualification_issues(
             replace(value, probability_distributions=tuple(distributions))
         )
         assert len(issues) == 1 and "概率" in issues[0]
+
+
+@pytest.mark.parametrize(
+    "distributions",
+    [
+        ({"up": 1.0},),
+        ({"up": 0.5, "down": 0.5},),
+        ({"up": 0.5, "down": 0.5, "neutral": 0.0, "unknown": 0.0},),
+        ({"up": 1.0, "down": 0.0, "neutral": 0.0},) * 2,
+    ],
+)
+def test_ordinary_research_requires_exactly_one_complete_direction_distribution(
+    qualified_input: QualificationInput, distributions: tuple[Mapping[str, float], ...]
+) -> None:
+    issues = qualification_issues(replace(qualified_input, probability_distributions=distributions))
+    assert len(issues) == 1 and "概率" in issues[0]
+
+
+@pytest.mark.parametrize(
+    ("scenarios", "distributions"),
+    [
+        ((), ({"above": 1.0},)),
+        (("above", "above"), ({"above": 1.0},) * 3),
+        (("",), ({"": 1.0}, {"up": 1.0, "down": 0.0, "neutral": 0.0})),
+        ((" ",), ({" ": 1.0}, {"up": 1.0, "down": 0.0, "neutral": 0.0})),
+        (("above", "below"), ({"above": 1.0},)),
+        (("above",), ({"other": 1.0}, {"up": 1.0, "down": 0.0, "neutral": 0.0})),
+        (("above",), ({"above": 1.0}, {"up": 1.0})),
+        (("above",), ({"above": 1.0},) * 3),
+        (("above", "below"), ({"above": 0.5, "below": 0.5}, {"up": 1.0})),
+    ],
+)
+def test_event_research_rejects_missing_or_ambiguous_scenario_coverage(
+    qualified_input: QualificationInput,
+    scenarios: tuple[str, ...],
+    distributions: tuple[Mapping[str, float], ...],
+) -> None:
+    value = replace(
+        qualified_input,
+        research_kind="event",
+        event_scenarios=scenarios,
+        probability_distributions=distributions,
+    )
+    issues = qualification_issues(value)
+    assert len(issues) == 1 and "概率" in issues[0]
