@@ -36,6 +36,7 @@ from tools.v3_check import check_import_boundaries
         '__import__(name="packages.kernel.engine")',
         '__import__("packages", fromlist=["kernel"])',
         '__import__("apps", fromlist=("hub_api",))',
+        '__import__("packages", fromlist={"kernel"})',
         '__import__("kernel", {"__package__": "packages.core_v3.feature_store"}, level=3)',
     ],
 )

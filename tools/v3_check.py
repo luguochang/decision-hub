@@ -97,7 +97,7 @@ def _dynamic_imports(node: ast.Call, dynamic_names: set[str]) -> list[str]:
         except (ImportError, ValueError):
             return []
     names = [module]
-    if isinstance(fromlist, (ast.List, ast.Tuple)):
+    if isinstance(fromlist, (ast.List, ast.Tuple, ast.Set)):
         names.extend(f"{module}.{name}" for item in fromlist.elts if (name := _string(item)))
     return names
 
