@@ -1,0 +1,64 @@
+{
+  "task": "T-303",
+  "decision": "Q-021",
+  "state": "formal_local_v4_deployed_before_new_cohort",
+  "at": "2026-10-23T23:13:14.430377+00:00",
+  "source_commit": "ed89f7251bd7a97d556b29df3b4efa830d04e958",
+  "legacy_published_reports": 17,
+  "all_legacy_json_html_bytes_unchanged": true,
+  "all_recorded_prompts_unchanged": true,
+  "active_or_queued": 0,
+  "new_cohort_registered": false,
+  "phase_gate_passed": false,
+  "final_goal_complete": false,
+  "os": [
+    {
+      "role": "pc",
+      "pid": 9624,
+      "parent_pid": 11592,
+      "started_at": "2026-10-23T23:04:35.2703930Z",
+      "listener_port": 8051,
+      "observed_at": "2026-10-23T23:13:14.2399495Z",
+      "command_line": "\"E:\\software\\system\\nodejs\\node.exe\" E:/project/study/codex/dsh/.worktrees/decision-hub-v3/apps/pc_v3/node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 8051 --strictPort --outDir D:/DecisionHub-v3-development/temp/t303-activation/pc-preview-release"
+    },
+    {
+      "role": "api",
+      "pid": 6024,
+      "parent_pid": 13940,
+      "started_at": "2026-10-23T23:04:35.2821540Z",
+      "listener_port": 8050,
+      "observed_at": "2026-10-23T23:13:14.3413909Z",
+      "command_line": "\"E:\\project\\study\\codex\\_shared\\runtimes\\uv-python\\cpython-3.12-windows-x86_64-none\\python.exe\"  -m uvicorn apps.api_v3.main:app --host 127.0.0.1 --port 8050"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\before-summary.json",
+      "sha256": "c6a65508d631f77f48685b5e584ee410ccc72a87a3ce09ed554695019fa180cc"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\after-summary.json",
+      "sha256": "d6cf0a5eacd782316753af9ce02b9fcbe6f6abdbbae4a02fbcbaa971cef09186"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\before-service-upgrade.sqlite3",
+      "sha256": "84d1ea67dac490c5605ec71fa23acd8c777862376933dc2f3b3b2ecdbf126f47"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\before-os.json",
+      "sha256": "6a07fa911973a75efd2eeb2bfa83088283de5b67ede267c45d61b699fdafe7db"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\after-os.json",
+      "sha256": "0a5656639ec5b56395423658ec9de36e1b277271919d610ed8578831c81ab5ac"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\formal-legacy72.ax.txt",
+      "sha256": "624293aa8a7f8f3b95be2e193dd72992f40a15144baba1c55d43f92569d29946"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\service-upgrade\\formal-legacy72.png",
+      "sha256": "2f30fabd1046480724f22e4a503fdbf628ba5ff72e558960414fc2b3b4b72e57"
+    }
+  ]
+}
