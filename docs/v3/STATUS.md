@@ -60,7 +60,7 @@
 | T-103 | EVIDENCE 阶段实现 | READY → IN_PROGRESS (2026-10-24；进度登记，Q-007) | Codex / t101_runner / t101_dsh_session | 2026-10-24（进度登记） | - | reports/T-103.md | 独立复核及真实端到端验证中 |
 | T-104 | 不可变存储与原件归档 | READY → IN_PROGRESS (2026-10-24 00:16；同Phase独立并行) → REVIEW (2026-10-24 00:26；独立复核通过) | Codex | 2026-10-24 00:16 | 2026-10-24 00:26 | reports/T-104.md | 待正式验收 |
 | T-105 | 会话日志追加校验 | READY → IN_PROGRESS (2026-10-24 00:16；同Phase独立并行) → REVIEW (2026-10-24 00:26；独立复核通过) | Codex | 2026-10-24 00:16 | 2026-10-24 00:26 | reports/T-105.md | 待正式验收 |
-| T-106 | 研究快照生成 | READY → IN_PROGRESS (2026-10-24；进度登记，同Phase独立并行) | Codex / t101_dsh_transport | 2026-10-24（进度登记） | - | reports/T-106.md | 实现与独立聚焦复核通过，待根集成检查 |
+| T-106 | 研究快照生成 | READY → IN_PROGRESS (2026-10-24；进度登记，同Phase独立并行) → REVIEW (2026-10-24；独立复核与551项根集成通过) | Codex / t101_dsh_transport | 2026-10-24（进度登记） | 2026-10-24 | reports/T-106.md | 待正式验收 |
 
 ---
 
