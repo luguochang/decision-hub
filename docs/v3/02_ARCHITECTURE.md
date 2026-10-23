@@ -64,7 +64,7 @@
 - `okx_adapter.py`: OKX K线、资金费率、OI 采集与写入
 - `macro_adapter.py`: 宏观日历、CPI 实际值/共识（Phase 4）
 - `options_adapter.py`: Deribit 隐含波动、偏度（Phase 3/4）
-- `query.py`: `get_features_as_of(asset, known_at, feature_types)` → dict
+- `query.py`: `get_features_as_of(symbol, as_of, feature_types)` → list[Feature]
 
 **关键约束：**
 - 同一 `(feature_type, symbol, known_at, source_id)` 不可变，写入即冻结。
