@@ -149,7 +149,10 @@ def _new_trigger(
 def _effective(revision: MonitorRevision, evaluation: ConditionEvaluation) -> None:
     if evaluation.checked_at < revision.created_at:
         raise invalid("monitor_check_before_revision")
-    if revision.spec.condition.kind == "event_phase" and evaluation.result != "unknown":
+    if revision.spec.condition.kind == "event_phase" and evaluation.result not in (
+        "unknown",
+        "expired",
+    ):
         raise invalid("event_source_not_connected")
     expiry = revision.spec.expires_at
     condition = revision.spec.condition

@@ -29,6 +29,21 @@ from packages.core_v3.research.artifacts import ArtifactStore
 
 
 class MonitorStore:
+    def list_active(self) -> tuple[MonitorView, ...]:
+        from packages.core_v3.monitoring.queries import list_active
+
+        return list_active(self)
+
+    def latest_log(self, monitor_id: str) -> ConditionLog | None:
+        from packages.core_v3.monitoring.queries import latest_log
+
+        return latest_log(self, monitor_id)
+
+    def get_check(self, monitor_id: str, revision: int, tick_at: datetime) -> CheckCommit | None:
+        from packages.core_v3.monitoring.queries import get_check
+
+        return get_check(self, monitor_id, revision, tick_at)
+
     def record_check(
         self,
         monitor_id: str,
