@@ -37,7 +37,7 @@ export default function ResearchStatus({ progress }: { progress: ResearchProgres
   const code = progress.error_code ?? run?.error_code
   return <div className="research-status" aria-live="polite">
     <div className="status-heading"><span className={`status-dot ${code ? 'failed' : progress.status}`} />
-      <h3>{title(progress)}</h3><span className="status-label">{progress.symbol.startsWith('BTC') ? 'BTC' : 'ETH'} · 4h</span>
+      <h3>{title(progress)}</h3><span className="status-label">{progress.symbol.startsWith('BTC') ? 'BTC' : 'ETH'} · {progress.horizon}</span>
     </div>
     <p className="status-explanation">{progress.error_reason
       ? reasons[progress.error_reason] ?? '本次请求已保存，请根据当前状态检查执行环境。'

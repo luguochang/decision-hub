@@ -12,6 +12,16 @@ const progress: ResearchProgress = {
 }
 
 describe('真实研究进度', () => {
+  it.each(['BTC-USDT-PERP', 'ETH-USDT-PERP'] as const)('24h进度标签来自%s原请求，收取和研究阶段均不误标4h', symbol => {
+    for (const run of [null, progress.run]) {
+      const html = renderToStaticMarkup(<ResearchStatus progress={{ ...progress, symbol, horizon: '24h', status: 'active', error_reason: null, run }} />)
+      expect(html).toContain(`${symbol.slice(0, 3)} · 24h</span>`)
+      expect(html).not.toContain(`${symbol.slice(0, 3)} · 4h</span>`)
+      expect(html).toContain(progress.request_id)
+    }
+    const old = renderToStaticMarkup(<ResearchStatus progress={{ ...progress, symbol }} />)
+    expect(old).toContain(`${symbol.slice(0, 3)} · 4h</span>`)
+  })
   it('仅可读取的真实终态报告显示阅读链接', () => {
     const id = 'report-' + 'a'.repeat(64)
     const published: ResearchProgress = { ...progress, status: 'settled', error_reason: null, report_id: id,
