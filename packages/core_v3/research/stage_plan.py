@@ -86,7 +86,7 @@ class PlanStage:
             verified.inputs,
             verified.forecast,
             verified.costs,
-            schema_version=2 if context.run.horizon == "4h" else 3,
+            schema_version=4,
         )
         context.save_checkpoint(
             {

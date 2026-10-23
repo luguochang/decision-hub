@@ -8,6 +8,7 @@ from packages.core_v3.errors import CoreError, ErrorCode
 from packages.core_v3.forecast.aggregation_models import ForecastAggregate
 from packages.core_v3.forecast.aggregator import aggregate_views
 from packages.core_v3.forecast.input_models import ForecastInputs, digest
+from packages.core_v3.forecast.plan_activation import build_activation
 from packages.core_v3.forecast.plan_cost_models import PlanCostInputs
 from packages.core_v3.forecast.plan_math import invalid
 from packages.core_v3.forecast.plan_models import (
@@ -31,6 +32,13 @@ def _known_costs(value: object) -> PlanCostInputs:
     return PlanCostInputs.model_validate(value.model_dump(mode="python", warnings="error"))
 
 
+def _known_forecast(inputs: ForecastInputs, value: ForecastAggregate) -> ForecastAggregate:
+    verified = ForecastAggregate.model_validate(value.model_dump(mode="python", warnings="error"))
+    if verified != aggregate_views(inputs, verified.views):
+        raise invalid("plan_forecast_binding_mismatch")
+    return verified
+
+
 def build_plan(
     inputs: ForecastInputs,
     aggregate: ForecastAggregate,
@@ -40,12 +48,8 @@ def build_plan(
 ) -> PlanBundle:
     try:
         frozen = ForecastInputs.model_validate(inputs.model_dump(mode="python", warnings="error"))
-        verified = ForecastAggregate.model_validate(
-            aggregate.model_dump(mode="python", warnings="error")
-        )
+        verified = _known_forecast(frozen, aggregate)
         known_costs = _known_costs(costs)
-        if verified != aggregate_views(frozen, verified.views):
-            raise invalid("plan_forecast_binding_mismatch")
         funding = funding_projection(known_costs)
         long, short = (
             side_plan(verified, known_costs, funding, side) for side in ("long", "short")
@@ -79,6 +83,9 @@ def build_plan(
             price_status=price_status,
             scenario_clock=scenario_clock,
             geometry_label=plan_geometry_label(frozen.horizon),
+            activation=build_activation(verified, known_costs, long, short, selected)
+            if schema_version == 4
+            else None,
         )
     except (
         ValidationError,

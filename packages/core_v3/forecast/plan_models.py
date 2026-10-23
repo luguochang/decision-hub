@@ -1,13 +1,21 @@
 """理论多空方案保留推导、来源和时钟，不声称实际成交或路径概率。"""
 
 from datetime import datetime
-from typing import Literal, Self
+from typing import Literal, Self, cast
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import (
+    Field,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+    model_validator,
+)
 
 from packages.core_v3.forecast.aggregation_models import ForecastAggregate
 from packages.core_v3.forecast.base_rate_models import BaseRateModel, decimal_text, utc
 from packages.core_v3.forecast.input_models import digest
+from packages.core_v3.forecast.plan_activation import build_activation
+from packages.core_v3.forecast.plan_activation_models import PlanActivation
 from packages.core_v3.forecast.plan_cost_models import PlanCostInputs
 from packages.core_v3.forecast.plan_math import (
     geometry,
@@ -260,10 +268,18 @@ class PlanBundle(TimedModel):
     sizing_basis: Literal["每1 USDT入场名义，非实际仓位"] = "每1 USDT入场名义，非实际仓位"
     price_status: str = "理论未按tick/lot取整，非可下单报价"
     scenario_clock: str = "假设as_of按参考价入场并持有至target_end，非预计触达时刻"
+    activation: PlanActivation | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_version(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
+        data = cast(dict[str, object], handler(self))
+        if self.schema_version < 4:
+            data.pop("activation", None)
+        return data
 
     @model_validator(mode="after")
     def identity_and_sources(self) -> Self:
-        if (self.horizon == "4h") != (self.schema_version in (1, 2)):
+        if self.schema_version != 4 and (self.horizon == "4h") != (self.schema_version in (1, 2)):
             raise ValueError("旧方案v1/v2仅支持4h，长周期须显式采用v3。")
         if self.geometry_label != plan_geometry_label(self.horizon):
             raise ValueError("方案价距说明必须对应各自期限收益分位数。")
@@ -308,4 +324,11 @@ class PlanBundle(TimedModel):
             self.forecast, long, short, schema_version=self.schema_version
         ):
             raise ValueError("方案方向或观望解除条件与程序规则不一致。")
+        if self.schema_version < 4:
+            if self.activation is not None:
+                raise ValueError("旧方案不能附加新激活契约或改变原件序列化。")
+        elif self.activation != build_activation(
+            self.forecast, self.costs, long, short, self.selected_side
+        ):
+            raise ValueError("激活契约必须由同一冻结来源、候选选择与全侧前置条件重算。")
         return self
