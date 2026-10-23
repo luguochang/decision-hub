@@ -87,7 +87,7 @@
 |---|---|---|---|---|---|---|---|
 | T-301 | 24h期限支持 | READY → IN_PROGRESS (2026-10-24 04:38；Q-017事前契约与同任务独立文件并行) → REVIEW (2026-10-24 05:10；1322项/278文件strict零错、PC69项及BTC/ETH真实24h/独立审计/双导出/重启通过) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 04:38 | 2026-10-24 05:10 | reports/T-301.md、reports/T-301-real-summary.json | 本次2/2，累计产品8/7/1=87.50%，旧4h字节不变；72h仍关闭，继续T-302 |
 | T-302 | 72h期限支持 | READY → IN_PROGRESS (2026-10-24 05:12；Q-017，隔离验证后切正式入口) → REVIEW (2026-10-24 05:33；283文件strict零错/97项影响回归/PC76项，双资产真实72h及独立审计/导出/重启通过) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 05:12 | 2026-10-24 05:33 | reports/T-302.md、reports/T-302-real-summary.json、reports/T-302-history-summary.json | 本次2/2，累计产品10/9/1=90%；两年各17544原件/79匹配，旧7份兼容；继续T-303 |
-| T-303 | 六组合稳定性测试 | READY → IN_PROGRESS (2026-10-24 05:42；Q-018，60UUID及配置事前登记，先独立本地门禁再实际) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 05:42 | - | reports/T-303-registration.json | 每组10真实/至少8合格且连续3，逐60原件审计/PC阅读，失败分母保留；实际尚未受理 |
+| T-303 | 六组合稳定性测试 | READY → IN_PROGRESS (2026-10-24 05:42；Q-018，60UUID及配置事前登记，先独立本地门禁再实际) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 05:42 | - | reports/T-303-registration.json | 每组10真实/至少8合格且连续3；当前3已结束(2发布/1正常revise)+第4运行，退回5轮离线Replay且保分母，最终重启待整批后核验 |
 
 ## Phase 4—8: 待展开
 

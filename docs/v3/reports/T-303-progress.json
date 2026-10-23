@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-10-23T21:56:47.051307+00:00",
+  "batch_id": "six-combinations-20261023T214250854535Z",
+  "planned": 60,
+  "completed_outcomes": 3,
+  "confirmed_accepted_requests": 4,
+  "currently_active_request": "b5d412b3-29f3-44cd-964d-915b498434be",
+  "business_outcomes": {
+    "published": 2,
+    "revise": 1,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "published_and_pc_and_source_verified_pending_restart": 2,
+  "final_qualified_requests": 0,
+  "global_restart_pending": true,
+  "known_completed_logical_model_turns": 15,
+  "charge_amount": null,
+  "normal_business_rejections": [
+    {
+      "request_id": "581d5cab-a294-4498-b654-d3f287d2641b",
+      "kind": "revise",
+      "diagnosis_path": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-20261023T214250854535Z\\581d5cab-a294-4498-b654-d3f287d2641b\\local-diagnosis.json",
+      "replayed_logical_turns": 5
+    }
+  ],
+  "complete_60": false,
+  "phase_gate": false,
+  "long_term_goal_complete": false
+}
