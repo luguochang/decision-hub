@@ -1,0 +1,707 @@
+{
+  "provenance": {
+    "original_review_file_sha256": "99372eea0eb091e28bfbc03297724f886a1b3378fa9c0b931fd6b6649d1122b7",
+    "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+    "scope": "Actual successful native turn returning revise; business findings, not transport failure",
+    "verification_id": "independent-review-20261023T190740577751Z"
+  },
+  "review": {
+    "as_of": "2026-10-23T18:51:02.026921Z",
+    "attempt_id": "6349d50b-66e6-4723-850e-9e1ba0ad15a2",
+    "cassette_id": "model-turn:8ab6cca3ee82fbee84b29531869fdc366ab4585ee29ca821ad9b1da32f864ca8:review:b8db73d433324952331b2112d7ec31334b636c585e7fc28b47b40056b43d6a62:6349d50b-66e6-4723-850e-9e1ba0ad15a2",
+    "cost_manifest_sha256": "34d194e5b46bda96a1c57e6cfd57138b18be4ab4fe867facff892f6d279275be",
+    "end_seq": 807,
+    "evidence_sha256": "28bb39e39ab9db4690d32a52672c5786e7d163babd8c416a9e64248538628729",
+    "findings": [
+      {
+        "evidence_source_ids": [],
+        "message": "release_conditions仅要求重新研究并获得唯一占优的上涨或下跌方向，未要求解决当前来源核验、实际手续费与滑点缺失及执行参数问题。未校准方向概率即使唯一占优，也不能证明该止盈止损结构具有扣费后的交易优势。应明确解除观望须经过新的证据与成本审核，并核验执行条件；在这些条件满足前继续观望，不能仅凭方向排序放行。",
+        "severity": "major"
+      },
+      {
+        "evidence_source_ids": [
+          "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371"
+        ],
+        "message": "参考价所指向的18:50 K线来源未包含在当前五条证据中，无法独立核实其价格、完整性和时间口径。18:46 K线收盘也为81423，不能据此替代18:50来源核验。历史基率虽提供样本计数和哈希，但未提供可复核的样本明细、状态划分和标签生成过程；且声明的observed_start早于window_start，需要解释边界数据是预热输入还是计数样本。应补齐来源材料及样本纳入规则。",
+        "severity": "minor"
+      },
+      {
+        "evidence_source_ids": [],
+        "message": "多空触发区间均包含参考价，因此在该价格处两个候选触发条件可同时成立；同时，触发区间允许价格偏离参考价，而场景收益仍假设按固定参考价入场。当前watch状态下这不构成立即交易错误，但后续放行前应明确单方向互斥规则，并要求对实际入场条件重新审核场景成本与风险，避免将固定入场价的情景结果直接用于整个触发区间。",
+        "severity": "minor"
+      },
+      {
+        "evidence_source_ids": [
+          "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e"
+        ],
+        "message": "成本政策已明确标注为PAPER假设，窗口内资金结算次数为零也与所给报价时间一致；但政策中的官网链接本身不能证明账户适用费率，当前材料也没有滑点、价差或成交深度依据。因此现有net_return只能解释为该PAPER政策下的条件情景值，不能作为实际可实现净收益或完整交易成本估计。",
+        "severity": "minor"
+      }
+    ],
+    "forecast_sha256": "e6ad3b2484f50317c17a6062e8aeb55ba29938a2dcd03992b2f411c78c47a540",
+    "horizon": "4h",
+    "input_manifest": {
+      "materials": {
+        "evidence": {
+          "as_of": "2026-10-23T18:51:02.026921Z",
+          "cassette_id": "evidence:8ab6cca3ee82fbee84b29531869fdc366ab4585ee29ca821ad9b1da32f864ca8:c0103cc4-d43d-4163-99dc-2cfa228017ca",
+          "end_seq": 1001,
+          "horizon": "4h",
+          "items": [
+            {
+              "artifact_observation_id": "8a695b68e9cd36f2ee9b38febb7947a00a34798f8e6641a3dcb57dcdb874fd5a",
+              "claim": "18:46 UTC的1分钟K线由81450下跌至81423，并收于该分钟最低价，显示该分钟卖压。",
+              "known_at": "2026-10-23T18:50:59.309338Z",
+              "quote": "\"close\":\"81423\",\"event_time\":\"2026-10-23T18:46:00+00:00\",\"high\":\"81450.1\",\"low\":\"81423\",\"open\":\"81450\"",
+              "role": "key",
+              "source_id": "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371"
+            },
+            {
+              "artifact_observation_id": "5f2b5916a36153266ee8ce0a117989b5633e5a3bd1dd08842534914d54fabc7a",
+              "claim": "18:47 UTC的1分钟K线由81423.1下跌至81400，同样收于该分钟最低价，支持短时价格偏弱的判断；单分钟数据不能证明未来4小时持续下跌。",
+              "known_at": "2026-10-23T18:50:59.309338Z",
+              "quote": "\"close\":\"81400\",\"event_time\":\"2026-10-23T18:47:00+00:00\",\"high\":\"81423.1\",\"low\":\"81400\",\"open\":\"81423.1\"",
+              "role": "key",
+              "source_id": "okx:history-candles:BTC-USDT-SWAP:839d7af7745138a16af5947125c1662a969ba35629d0dd1f78af4b0bfce7b196"
+            },
+            {
+              "artifact_observation_id": "5a50d29506fc9c43213680b10031cab5a660886e198fd77004a4d8230fee3c41",
+              "claim": "18:50:16 UTC的资金费率报价为正0.01%，对应资金时间为次日00:00 UTC。该资金时间在本次4小时观察窗口之外，不能将此报价直接计为窗口内已发生的资金费用；材料未提供手续费及滑点数据。",
+              "known_at": "2026-10-23T18:50:58.690218Z",
+              "quote": "\"event_time\":\"2026-10-23T18:50:16.492000+00:00\",\"funding_rate\":\"0.0001000000000000\",\"funding_time\":\"2026-10-24T00:00:00+00:00\"",
+              "role": "key",
+              "source_id": "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e"
+            },
+            {
+              "artifact_observation_id": "c0d28054b24c983b9971f14a7aedf97ea8449fcd677fefd29e53f79ab4e97070",
+              "claim": "针对短时价格持续走弱的判断，18:48 UTC出现反向证据：价格最低触及81385.1后收于81417，高于81400的开盘价，显示该分钟存在反弹，削弱单边下跌判断。",
+              "known_at": "2026-10-23T18:50:59.309338Z",
+              "quote": "\"close\":\"81417\",\"event_time\":\"2026-10-23T18:48:00+00:00\",\"high\":\"81417.1\",\"low\":\"81385.1\",\"open\":\"81400\"",
+              "role": "counter",
+              "source_id": "okx:history-candles:BTC-USDT-SWAP:cc725336beaa69b87ddd16f199fd181bd62fdb274bf075de08a250968b14a296"
+            },
+            {
+              "artifact_observation_id": "07528677474da9d8acc7b11cd1bb70afcfc4662be2a56705e57c474343757668",
+              "claim": "最新一条持仓量记录的事件时间为18:51:04.876 UTC，晚于冻结截止时间18:51:02.026921 UTC，存在事件时间越界，不能据此确认截止时点的持仓量。",
+              "known_at": "2026-10-23T18:51:00.021536Z",
+              "quote": "\"event_time\":\"2026-10-23T18:51:04.876000+00:00\",\"oi\":\"3054620.48000001418\"",
+              "role": "key",
+              "source_id": "okx:open-interest:BTC-USDT-SWAP:39d9eb67e5208c56ebb3ee406d866a57c1e07a445fdb67febd05dd8bae4ecb50"
+            }
+          ],
+          "request_id": "624edc91-9bea-4ced-98d8-288bb4f115dd",
+          "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+          "schema_version": 1,
+          "session_id": "session-39217263-f7d0-47d9-9d02-bb90c4093697",
+          "symbol": "BTC-USDT-PERP",
+          "turn": 1
+        },
+        "plan": {
+          "as_of": "2026-10-23T18:51:02.026921Z",
+          "cost_inputs_sha256": "34d194e5b46bda96a1c57e6cfd57138b18be4ab4fe867facff892f6d279275be",
+          "costs": {
+            "as_of": "2026-10-23T18:51:02.026921Z",
+            "horizon": "4h",
+            "policy": {
+              "basis": "paper_cost_policy",
+              "configured_at": "2026-10-23T18:50:58.041950Z",
+              "label": "PAPER成本政策，非账户实测费率",
+              "policy_id": "decision-hub-paper-taker",
+              "source_uri": "https://www.okx.com/en-us/help/trading-fee-rules-faq",
+              "taker_entry_rate": "0.0005",
+              "taker_exit_rate": "0.0005",
+              "version": 1
+            },
+            "quote": {
+              "funding_rate": "0.0001000000000000",
+              "funding_time": "2026-10-24T00:00:00Z",
+              "known_at": "2026-10-23T18:50:58.690218Z",
+              "next_funding_time": "2026-10-24T08:00:00Z",
+              "raw": {
+                "formulaType": "withRate",
+                "fundingRate": "0.0001000000000000",
+                "fundingTime": "1792800000000",
+                "impactValue": "20000.0000000000000000",
+                "instId": "BTC-USDT-SWAP",
+                "instType": "SWAP",
+                "interestRate": "0.0001000000000000",
+                "maxFundingRate": "0.00375",
+                "method": "current_period",
+                "minFundingRate": "-0.00375",
+                "nextFundingRate": "",
+                "nextFundingTime": "1792828800000",
+                "premium": "-0.0003757335091668",
+                "prevFundingTime": "1792771200000",
+                "settFundingRate": "0.0000685721961385",
+                "settState": "settled",
+                "ts": "1792781416492"
+              },
+              "source_id": "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e",
+              "symbol": "BTC-USDT-PERP"
+            },
+            "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+            "symbol": "BTC-USDT-PERP",
+            "target_end": "2026-10-23T22:51:02.026921Z"
+          },
+          "expected_value": null,
+          "forecast": {
+            "aggregation_method": "coordinate_median_normalized",
+            "as_of": "2026-10-23T18:51:02.026921Z",
+            "base_rate": {
+              "calibrated": false,
+              "calibration_label": "经验频率，未校准",
+              "config_sha256": "81c9db146e38a47bf20631bceaaae8540137ac1b3f48bf1b9b13341a77f880f7",
+              "counts": {
+                "down": 118,
+                "neutral": 503,
+                "up": 101
+              },
+              "current_regime": "low",
+              "latest_known_at": "2026-10-23T18:15:13.835018Z",
+              "manifest_sha256": "fb0f83218b38fbfe1359c92946090470ea9b40968bd75e085f81a0ac31033b5e",
+              "matched_count": 722,
+              "observed_end": "2026-10-23T18:00:00Z",
+              "observed_start": "2025-10-22T18:00:00Z",
+              "probabilities": {
+                "down": 0.163435,
+                "neutral": 0.696676,
+                "up": 0.139889
+              },
+              "result_sha256": "e4d0e8ef59930178bda8227f6721d954378d131e2f7d494c4cc50c526bd84814",
+              "return_abs_quantiles": {
+                "q50": "0.002813898054848983446294315252660094774936226632365",
+                "q90": "0.010566376020272314461980560550093694419418163884289",
+                "q95": "0.01480262867019020960961505716096590062987423929825"
+              },
+              "window_start": "2025-10-23T18:51:02.026921Z"
+            },
+            "calibrated": false,
+            "calibration_label": "研究估计，未校准",
+            "calibrator": null,
+            "coordinate_medians": {
+              "down": 0.18,
+              "neutral": 0.69,
+              "up": 0.135
+            },
+            "disagreement": 0.01,
+            "disagreement_formula": "max(sum(abs(p_i-p_j))/2)",
+            "disagreement_metric": "max_pairwise_total_variation",
+            "horizon": "4h",
+            "input_manifest": {
+              "as_of": "2026-10-23T18:51:02.026921+00:00",
+              "base_rate_config_sha256": "81c9db146e38a47bf20631bceaaae8540137ac1b3f48bf1b9b13341a77f880f7",
+              "base_rate_inputs": {
+                "artifact_observation_id": "de907ace1a91b3d38a4a0818a1841aa0e8d17ae8e310a60a096c399f3b5543c8",
+                "as_of": "2026-10-23T18:51:02.026921Z",
+                "candle_count": 8784,
+                "config_sha256": "81c9db146e38a47bf20631bceaaae8540137ac1b3f48bf1b9b13341a77f880f7",
+                "horizon": "4h",
+                "latest_known_at": "2026-10-23T18:15:13.835018Z",
+                "manifest_sha256": "fb0f83218b38fbfe1359c92946090470ea9b40968bd75e085f81a0ac31033b5e",
+                "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+                "symbol": "BTC-USDT-PERP"
+              },
+              "base_rate_manifest_sha256": "fb0f83218b38fbfe1359c92946090470ea9b40968bd75e085f81a0ac31033b5e",
+              "base_rate_reference_sha256": "f55c670e89c530e417ec7ccbf8d933d951af8600678e4efcaa2e4e5e96730503",
+              "base_rate_result_sha256": "e4d0e8ef59930178bda8227f6721d954378d131e2f7d494c4cc50c526bd84814",
+              "evidence_attempt_id": "c0103cc4-d43d-4163-99dc-2cfa228017ca",
+              "evidence_cassette_id": "evidence:8ab6cca3ee82fbee84b29531869fdc366ab4585ee29ca821ad9b1da32f864ca8:c0103cc4-d43d-4163-99dc-2cfa228017ca",
+              "evidence_execution_sha256": "9af4dc2bd12320e89523483494ce677d678999c92753c56cd77d89d2cf866b44",
+              "evidence_proof_sha256": "693ae8e2020c2efebd645150c0c7f7b5cccf43f39a8b5d086fd23f11ab5b2baa",
+              "evidence_sha256": "28bb39e39ab9db4690d32a52672c5786e7d163babd8c416a9e64248538628729",
+              "horizon": "4h",
+              "prepared_sha256": "b6128fdddb6a86066b617392137294cfb3d6b3083a3fec3335e94e3220d7605c",
+              "reference": {
+                "artifact_observation_id": "f67c56abe28c81ab5b178ab4fd1d820baa773be448886c14fe75f2b67889ee0f",
+                "at": "2026-10-23T18:50:00Z",
+                "feature_sha256": "1aec983044424a2f537187eceae2c1640688f8d17127dac6b0c055014fcd4c0e",
+                "known_at": "2026-10-23T18:50:59.309338Z",
+                "price": "81423",
+                "raw_sha256": "c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e",
+                "source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e"
+              },
+              "reference_sha256": "fc9833bfea40d444f37e374212dc0987be296679b9091b5a8c8c6bf5bc360871",
+              "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+              "schema_version": 1,
+              "source_observation_ids": [
+                "032159bab38ec5aa0d3ce36b9beb51f0df52af2937cc0654a1cdccf56f214e4e",
+                "07528677474da9d8acc7b11cd1bb70afcfc4662be2a56705e57c474343757668",
+                "13165d9fa0135308301151245b1a1e28c6dcb445b69d3e7b1d6b4b325075d7eb",
+                "170a6a5be9e9c3295b7da6dc4dcf41ad10d759a4efb3eb422eabfebe5b1efe2f",
+                "1c4bf528494be5a338eb7720af4149ffbfc498ef33c994ed5578239c1051fec9",
+                "1c9d119c8b8a86754fa475ab54266247211732e2e53fb8a3b8efc854e8326b98",
+                "2085a0da0db968675a53d8276cebf657e2afb2720f12eedb73705560158517b1",
+                "2223560160927d84e5b5f9eb6836e8a4b3d54b549459ba881f6a92a65dabc81d",
+                "2d5ea95bbe05296e879e3bab9b1206e0915cbb3b527549ec908f2cd5bc8a8417",
+                "3229405e7fef1395b986b9544d8971700246cd356e46f6e108b4c5116a682ab8",
+                "32d2f382219e02c2dd93e5bd6aa7af6399c0fb0e2d0939ddee64fe61c61fdcb9",
+                "32e7642c7fc9f13741b6ef8d5ddffde3d0ab6b5ca0fdc2504cd3783df7608ac1",
+                "3878db0364cc307169cc65bffd9ac20a62f02125ce9895ba0aef8040f182d027",
+                "3993f6887cd4fb1355c91f782af4ca3e18e589e1fb621c3f6630b1197f8c4a00",
+                "3f4de05e26033c23c643486f8db61dbbdd1342d519f60fb19c485838765afa17",
+                "41e0d6201a81be561907808c981dd1e961183f4bf9d755e6eae810531453db2d",
+                "429b5cd8c3bc6f5d627fd872e121bafdd046fe9f4757dbfefe768d9e215a0090",
+                "565e98f3af77aa5615b83aaebda2fa810b355ddf06a7cc69fa30c241b789dd20",
+                "5a50d29506fc9c43213680b10031cab5a660886e198fd77004a4d8230fee3c41",
+                "5f2b5916a36153266ee8ce0a117989b5633e5a3bd1dd08842534914d54fabc7a",
+                "61f2e958e213fe569bb669af104e3c8690aa4cea3e2cb381a24018ede4186103",
+                "63313c2ea61671daa620b5f94a24c43265e7ab4f03e93be0ef7809003a9fc8b1",
+                "6ceec88e9a3bc35e4a35dc31870bcbf5d95d0b203817e70a22fb354a2673af4a",
+                "6ef2e21f10be1b4071b329755910b24bed7d275c83048568c81a3b0cdf9e3ea1",
+                "730df9fb0308d5c3e8dc099dbbfa65d39aa343c8154bddff757eda0406ecd594",
+                "7579f9ce118764e5e458e13fec2f59eeb2b4100d639ea63e91ffb866fe974dc2",
+                "7705ac65ac9d2503645464a7403bc13c9d6c75f730666901a39731cab11ecb63",
+                "7b424d29f2ae213be87d78690e6ed6e232f013a2efd6f2fbb7fd9e48a61d91bd",
+                "830e38b5468f5ec6fe2c82d09fe72d6ef1c57ecb8d39027cff546bdcbb4b7f45",
+                "8a695b68e9cd36f2ee9b38febb7947a00a34798f8e6641a3dcb57dcdb874fd5a",
+                "92698e666c2b6e434de44de4f135232b8183cc4d1d489e89d9c2710bc9602670",
+                "9cf91057025ff367b67b18cb3623e1d6c79da3f8189e6a5c3acbda66527be8f4",
+                "9d7bc81279758b214050eb15187e76d6301d6e75f47b97920c341e4b23243bed",
+                "9e7c56c69173ba57ab6c465adb8c96aa2c46e4d75db2c9e9269167e0bb5fa1c9",
+                "9f47466d18b8a34053cef2dc33e12701e7aba9507e1f78de033e07e335b18732",
+                "a8a17d73a44dd10e2a780226299bfb995fc794c8b5502bb0720fec8375195689",
+                "ab3567eb6cf114739cd82b38fbf116eea7bf613d280f552d05de169898ab2b88",
+                "ae131889d755ff30e6818ffd533f40ad6b24f1c0daac3717ab005b20f5e8e485",
+                "af0714b0c7de5d8869c257bb97e9bc213bd572e58649af26196593c40a2ff0d5",
+                "afde9339f47c8e089de7d05d50d6484f059203d0e286cd1c09f3df6bda2946c5",
+                "b27c54644d719ec28c818a5f66b36e3ae632c97ad6bd9d6052fd24d13e329bb1",
+                "b62e066aff85ad0472fdb3a95ccea815c8a0835b4a5d836e3ddd04baf1d40e50",
+                "c0d28054b24c983b9971f14a7aedf97ea8449fcd677fefd29e53f79ab4e97070",
+                "c751f223cd9f5d0c5ad5c941611fe575be71bae4e8fbe9db3febbcdb3021a6f6",
+                "c936d9b445093e215e3c62366449075585b7efabd546246bb8a2678dfac7b84e",
+                "cb42db640a37aefa3f98713ff577badaeaa421346959c82dfb18981ab887a573",
+                "cd192f596701b946726a51049104e7c8aa1d26690dd1089c4a46210b53619ad2",
+                "e2483b9dc8ad0e1fbac9f622ab9d38d059ed09ebba3d72fbe635941af6ae53cb",
+                "e307a6eeddcf52615884e64a429a3f6441b18d123cfc09d3225d14157d76a40f",
+                "eced20853d1a5fe2d14f0040ef5f81046bb9d26f4d1c36859e9e65c6c5b99575",
+                "f660ef9a36bc34dde0f0c573a29dc975ec5bb8e6bec85e81dd456900c001e341",
+                "f67c56abe28c81ab5b178ab4fd1d820baa773be448886c14fe75f2b67889ee0f",
+                "f88cf9eea3c8822bfff556cfae8293e453b36cc869f735b8ec54d4b086252a7b",
+                "f97da7e1e3023318bfed89f19f31ce591fc639bf4a0d72b1655531a1615701c4",
+                "fdaced81d90046a3f1cbc161504e5915eb11ea632be2aa9e02810f3610630d64"
+              ],
+              "symbol": "BTC-USDT-PERP",
+              "target_end": "2026-10-23T22:51:02.026921+00:00"
+            },
+            "inputs_sha256": "10b05235d007ce7ebfb75f4857228fc002d9ff24321374e940c812319c276b31",
+            "market_anchor": null,
+            "materials": {
+              "as_of": "2026-10-23T18:51:02.026921+00:00",
+              "base_rate": {
+                "calibration_label": "经验频率，未校准",
+                "config_sha256": "81c9db146e38a47bf20631bceaaae8540137ac1b3f48bf1b9b13341a77f880f7",
+                "counts": {
+                  "down": 118,
+                  "neutral": 503,
+                  "up": 101
+                },
+                "current_regime": "low",
+                "manifest_sha256": "fb0f83218b38fbfe1359c92946090470ea9b40968bd75e085f81a0ac31033b5e",
+                "matched_count": 722,
+                "probabilities": {
+                  "down": 0.163435,
+                  "neutral": 0.696676,
+                  "up": 0.139889
+                },
+                "return_abs_quantiles": {
+                  "q50": "0.002813898054848983446294315252660094774936226632365",
+                  "q90": "0.010566376020272314461980560550093694419418163884289",
+                  "q95": "0.01480262867019020960961505716096590062987423929825"
+                }
+              },
+              "calibration_label": "研究估计，未校准",
+              "calibrator": null,
+              "evidence": [
+                {
+                  "artifact_observation_id": "8a695b68e9cd36f2ee9b38febb7947a00a34798f8e6641a3dcb57dcdb874fd5a",
+                  "claim": "18:46 UTC的1分钟K线由81450下跌至81423，并收于该分钟最低价，显示该分钟卖压。",
+                  "known_at": "2026-10-23T18:50:59.309338Z",
+                  "quote": "\"close\":\"81423\",\"event_time\":\"2026-10-23T18:46:00+00:00\",\"high\":\"81450.1\",\"low\":\"81423\",\"open\":\"81450\"",
+                  "role": "key",
+                  "source_id": "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371"
+                },
+                {
+                  "artifact_observation_id": "5f2b5916a36153266ee8ce0a117989b5633e5a3bd1dd08842534914d54fabc7a",
+                  "claim": "18:47 UTC的1分钟K线由81423.1下跌至81400，同样收于该分钟最低价，支持短时价格偏弱的判断；单分钟数据不能证明未来4小时持续下跌。",
+                  "known_at": "2026-10-23T18:50:59.309338Z",
+                  "quote": "\"close\":\"81400\",\"event_time\":\"2026-10-23T18:47:00+00:00\",\"high\":\"81423.1\",\"low\":\"81400\",\"open\":\"81423.1\"",
+                  "role": "key",
+                  "source_id": "okx:history-candles:BTC-USDT-SWAP:839d7af7745138a16af5947125c1662a969ba35629d0dd1f78af4b0bfce7b196"
+                },
+                {
+                  "artifact_observation_id": "5a50d29506fc9c43213680b10031cab5a660886e198fd77004a4d8230fee3c41",
+                  "claim": "18:50:16 UTC的资金费率报价为正0.01%，对应资金时间为次日00:00 UTC。该资金时间在本次4小时观察窗口之外，不能将此报价直接计为窗口内已发生的资金费用；材料未提供手续费及滑点数据。",
+                  "known_at": "2026-10-23T18:50:58.690218Z",
+                  "quote": "\"event_time\":\"2026-10-23T18:50:16.492000+00:00\",\"funding_rate\":\"0.0001000000000000\",\"funding_time\":\"2026-10-24T00:00:00+00:00\"",
+                  "role": "key",
+                  "source_id": "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e"
+                },
+                {
+                  "artifact_observation_id": "c0d28054b24c983b9971f14a7aedf97ea8449fcd677fefd29e53f79ab4e97070",
+                  "claim": "针对短时价格持续走弱的判断，18:48 UTC出现反向证据：价格最低触及81385.1后收于81417，高于81400的开盘价，显示该分钟存在反弹，削弱单边下跌判断。",
+                  "known_at": "2026-10-23T18:50:59.309338Z",
+                  "quote": "\"close\":\"81417\",\"event_time\":\"2026-10-23T18:48:00+00:00\",\"high\":\"81417.1\",\"low\":\"81385.1\",\"open\":\"81400\"",
+                  "role": "counter",
+                  "source_id": "okx:history-candles:BTC-USDT-SWAP:cc725336beaa69b87ddd16f199fd181bd62fdb274bf075de08a250968b14a296"
+                },
+                {
+                  "artifact_observation_id": "07528677474da9d8acc7b11cd1bb70afcfc4662be2a56705e57c474343757668",
+                  "claim": "最新一条持仓量记录的事件时间为18:51:04.876 UTC，晚于冻结截止时间18:51:02.026921 UTC，存在事件时间越界，不能据此确认截止时点的持仓量。",
+                  "known_at": "2026-10-23T18:51:00.021536Z",
+                  "quote": "\"event_time\":\"2026-10-23T18:51:04.876000+00:00\",\"oi\":\"3054620.48000001418\"",
+                  "role": "key",
+                  "source_id": "okx:open-interest:BTC-USDT-SWAP:39d9eb67e5208c56ebb3ee406d866a57c1e07a445fdb67febd05dd8bae4ecb50"
+                }
+              ],
+              "horizon": "4h",
+              "market_anchor": null,
+              "reference": {
+                "at": "2026-10-23T18:50:00+00:00",
+                "known_at": "2026-10-23T18:50:59.309338+00:00",
+                "price": "81423",
+                "source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e"
+              },
+              "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+              "symbol": "BTC-USDT-PERP",
+              "target_definition": "历史按UTC每4小时锚收盘至4小时后收盘，±0.5%含边界为neutral；当前目标截止as_of+4h",
+              "target_end": "2026-10-23T22:51:02.026921+00:00"
+            },
+            "median_mass": 1.005,
+            "probabilities": {
+              "down": 0.179105,
+              "neutral": 0.686567,
+              "up": 0.134328
+            },
+            "reference_at": "2026-10-23T18:50:00Z",
+            "reference_known_at": "2026-10-23T18:50:59.309338Z",
+            "reference_price": "81423",
+            "reference_source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e",
+            "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+            "schema_version": 1,
+            "symbol": "BTC-USDT-PERP",
+            "target_end": "2026-10-23T22:51:02.026921Z",
+            "views": [
+              {
+                "adjustment_reason": "以722个匹配样本的未校准历史经验基率为起点：up为0.139889、down为0.163435、neutral为0.696676。冻结材料缺少利率、美元、宏观数据发布及政策事件等宏观证据，无法据此形成宏观方向性调整，因此维持接近基率、以中性为主的估计。仅因18:46和18:47两根1分钟K线连续下跌且收于各自最低价，小幅提高down、降低up；反证是18:48价格探低后收涨，削弱持续单边下跌判断，且这些分钟级波动不足以证明未来4小时突破±0.5%的中性区间。正0.01%的资金费率报价对应的结算时间在预测窗口之外，不作为窗口内已发生费用或明确方向信号。持仓量记录的事件时间晚于冻结截止时间，排除其方向性影响。市场锚点和校准器均未接入，以上仅为主观研究估计，未经校准，不代表历史预测成绩。",
+                "as_of": "2026-10-23T18:51:02.026921Z",
+                "base_rate_deltas": {
+                  "down": 0.006565,
+                  "neutral": -0.001676,
+                  "up": -0.004889
+                },
+                "base_rate_probabilities": {
+                  "down": 0.163435,
+                  "neutral": 0.696676,
+                  "up": 0.139889
+                },
+                "calibrated": false,
+                "calibration_label": "研究估计，未校准",
+                "calibrator": null,
+                "cassette_id": "model-turn:8ab6cca3ee82fbee84b29531869fdc366ab4585ee29ca821ad9b1da32f864ca8:forecast:fa759e37bcd5cdab93120837f87a2eaa4ca89edd8b8226b05683f45fe157fd6e:699be317-94c0-4be4-b866-2f02f693e301",
+                "end_seq": 589,
+                "evidence_source_ids": [
+                  "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371",
+                  "okx:history-candles:BTC-USDT-SWAP:839d7af7745138a16af5947125c1662a969ba35629d0dd1f78af4b0bfce7b196",
+                  "okx:history-candles:BTC-USDT-SWAP:cc725336beaa69b87ddd16f199fd181bd62fdb274bf075de08a250968b14a296",
+                  "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e",
+                  "okx:open-interest:BTC-USDT-SWAP:39d9eb67e5208c56ebb3ee406d866a57c1e07a445fdb67febd05dd8bae4ecb50"
+                ],
+                "horizon": "4h",
+                "input_sha256": "3246e368bb854f91c4b72f6c406a94403df086135e8c225953bda55a11a266fb",
+                "market_anchor": null,
+                "probabilities": {
+                  "down": 0.17,
+                  "neutral": 0.695,
+                  "up": 0.135
+                },
+                "reference_at": "2026-10-23T18:50:00Z",
+                "reference_known_at": "2026-10-23T18:50:59.309338Z",
+                "reference_price": "81423",
+                "reference_source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e",
+                "request_id": "14773211-5f98-4812-b802-21819e5f6f7a",
+                "role": "宏观视角",
+                "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+                "schema_version": 1,
+                "session_id": "session-2836f2e7-bcfd-4634-8bdf-52df47c1473f",
+                "symbol": "BTC-USDT-PERP",
+                "target_end": "2026-10-23T22:51:02.026921Z",
+                "turn": 1,
+                "view_key": "macro"
+              },
+              {
+                "adjustment_reason": "以722个低波动状态历史样本的经验频率为起点（up 0.139889、down 0.163435、neutral 0.696676），小幅提高下跌概率，略降上涨及中性概率。18:46与18:47两根1分钟K线连续下跌并收于各自最低价，支持短时卖压；反证是18:48价格触及81385.1后回升，收于81417且高于开盘81400，削弱持续单边下跌判断。分钟级证据对未来4小时的解释力有限，故仍以±0.5%范围内的中性结果为主。资金费率报价为正0.01%，但结算时间在本次窗口之外，不能作为窗口内已发生的费用，也不足以独立证明多头拥挤或方向。持仓量记录事件时间晚于冻结截止，予以排除；缺少有效持仓量变化及其他资金流证据，限制调整幅度。历史样本使用UTC每4小时锚点，当前目标从as_of起算，存在口径差异；市场锚点与校准器均未接入，以上仅为未校准主观研究估计，不代表历史预测成绩。",
+                "as_of": "2026-10-23T18:51:02.026921Z",
+                "base_rate_deltas": {
+                  "down": 0.016565,
+                  "neutral": -0.011676,
+                  "up": -0.004889
+                },
+                "base_rate_probabilities": {
+                  "down": 0.163435,
+                  "neutral": 0.696676,
+                  "up": 0.139889
+                },
+                "calibrated": false,
+                "calibration_label": "研究估计，未校准",
+                "calibrator": null,
+                "cassette_id": "model-turn:8ab6cca3ee82fbee84b29531869fdc366ab4585ee29ca821ad9b1da32f864ca8:forecast:88e87f5864669def37f4f2ee914e450fc2acf3bba75da6612e0dafaab6d92f7f:699be317-94c0-4be4-b866-2f02f693e301",
+                "end_seq": 593,
+                "evidence_source_ids": [
+                  "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371",
+                  "okx:history-candles:BTC-USDT-SWAP:839d7af7745138a16af5947125c1662a969ba35629d0dd1f78af4b0bfce7b196",
+                  "okx:history-candles:BTC-USDT-SWAP:cc725336beaa69b87ddd16f199fd181bd62fdb274bf075de08a250968b14a296",
+                  "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e",
+                  "okx:open-interest:BTC-USDT-SWAP:39d9eb67e5208c56ebb3ee406d866a57c1e07a445fdb67febd05dd8bae4ecb50"
+                ],
+                "horizon": "4h",
+                "input_sha256": "59d89315598d6c6a4fb81db77173c96c2492de31b300395c397b4592a1dc0862",
+                "market_anchor": null,
+                "probabilities": {
+                  "down": 0.18,
+                  "neutral": 0.685,
+                  "up": 0.135
+                },
+                "reference_at": "2026-10-23T18:50:00Z",
+                "reference_known_at": "2026-10-23T18:50:59.309338Z",
+                "reference_price": "81423",
+                "reference_source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e",
+                "request_id": "ae92bfd3-4d60-46aa-9a72-1832e1c1d19a",
+                "role": "市场资金与衍生品",
+                "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+                "schema_version": 1,
+                "session_id": "session-80fe1ff5-9c4e-406e-9b5b-062bb691d5bb",
+                "symbol": "BTC-USDT-PERP",
+                "target_end": "2026-10-23T22:51:02.026921Z",
+                "turn": 1,
+                "view_key": "flows"
+              },
+              {
+                "adjustment_reason": "以low状态下722个历史样本的经验频率为起点：up为0.139889、down为0.163435、neutral为0.696676。18:46与18:47两根1分钟K线连续下跌且均收于分钟最低价，支持小幅提高down概率；但18:48价格从81385.1反弹并收于81417，高于81400的开盘价，构成反证，限制下调方向的调整幅度。这些分钟级波动不足以证明未来4小时持续下跌或突破±0.5%的neutral边界，因此仍以neutral为主。正0.01%的资金费率对应次日00:00，位于本次窗口之外，不计为窗口内已发生费用，也不单独作为看空依据；手续费和滑点数据缺失。持仓量记录的事件时间晚于冻结截止时间，予以排除，无法据此确认截止时点持仓或提供方向佐证。市场锚点和校准器均未接入，以上仅为相对历史经验频率的小幅主观调整，未经校准，不代表历史预测成绩。",
+                "as_of": "2026-10-23T18:51:02.026921Z",
+                "base_rate_deltas": {
+                  "down": 0.016565,
+                  "neutral": -0.006676,
+                  "up": -0.009889
+                },
+                "base_rate_probabilities": {
+                  "down": 0.163435,
+                  "neutral": 0.696676,
+                  "up": 0.139889
+                },
+                "calibrated": false,
+                "calibration_label": "研究估计，未校准",
+                "calibrator": null,
+                "cassette_id": "model-turn:8ab6cca3ee82fbee84b29531869fdc366ab4585ee29ca821ad9b1da32f864ca8:forecast:74b7c83a67bc5a52e90801301fe90959e1fd8fe262108aa360bb51c21f9d5e08:699be317-94c0-4be4-b866-2f02f693e301",
+                "end_seq": 597,
+                "evidence_source_ids": [
+                  "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371",
+                  "okx:history-candles:BTC-USDT-SWAP:839d7af7745138a16af5947125c1662a969ba35629d0dd1f78af4b0bfce7b196",
+                  "okx:history-candles:BTC-USDT-SWAP:cc725336beaa69b87ddd16f199fd181bd62fdb274bf075de08a250968b14a296",
+                  "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e",
+                  "okx:open-interest:BTC-USDT-SWAP:39d9eb67e5208c56ebb3ee406d866a57c1e07a445fdb67febd05dd8bae4ecb50"
+                ],
+                "horizon": "4h",
+                "input_sha256": "e7a893cef944e01c4829330c7849402e100a955676063d88fdf572a2e9c592b9",
+                "market_anchor": null,
+                "probabilities": {
+                  "down": 0.18,
+                  "neutral": 0.69,
+                  "up": 0.13
+                },
+                "reference_at": "2026-10-23T18:50:00Z",
+                "reference_known_at": "2026-10-23T18:50:59.309338Z",
+                "reference_price": "81423",
+                "reference_source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e",
+                "request_id": "83dd6cb6-d337-4de7-8a30-bd54c1f7bcf5",
+                "role": "价格与反方核对",
+                "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+                "schema_version": 1,
+                "session_id": "session-d8ff2c79-00e8-4c4c-8673-0282aac15133",
+                "symbol": "BTC-USDT-PERP",
+                "target_end": "2026-10-23T22:51:02.026921Z",
+                "turn": 1,
+                "view_key": "price"
+              }
+            ]
+          },
+          "forecast_sha256": "e6ad3b2484f50317c17a6062e8aeb55ba29938a2dcd03992b2f411c78c47a540",
+          "funding": {
+            "basis": "frozen_indicative_rate_on_entry_notional",
+            "clock_count_label": "已公布结算时钟计数不代表独立资金费报价，其余时钟按原周期延伸",
+            "first_settlement": null,
+            "funding_rate": "0.0001000000000000",
+            "interval_microseconds": 28800000000,
+            "last_settlement": null,
+            "projected_time_count": 0,
+            "projection_label": "全部结算沿用同一冻结预估费率，非后续独立报价或实际结算成本",
+            "published_time_count": 0,
+            "settlement_count": 0
+          },
+          "geometry_label": "4h绝对终点收益价距工程规则，非首次触达分位",
+          "geometry_rule": "endpoint_abs_q50_q90_v1",
+          "horizon": "4h",
+          "inputs_sha256": "10b05235d007ce7ebfb75f4857228fc002d9ff24321374e940c812319c276b31",
+          "long": {
+            "entry_price": "81423",
+            "geometry_valid": true,
+            "invalidation": {
+              "entered_expiry": "exit",
+              "expires_at": "2026-10-23T22:51:02.026921Z",
+              "stop_operator": "le",
+              "stop_price": "81193.883978680031220852377969182657103140367618913",
+              "unentered_expiry": "cancel"
+            },
+            "side": "long",
+            "stop_price": "81193.883978680031220852377969182657103140367618913",
+            "stop_scenario": {
+              "exit_price": "81193.883978680031220852377969182657103140367618913",
+              "gross_return": "-0.00281389805484898344629431525266009477493622663236",
+              "holding_until": "2026-10-23T22:51:02.026921Z",
+              "net_return": "-0.0038124911058215589545711680950337647275487585190438",
+              "signed_funding_estimate": "0",
+              "taker_cost": "0.00099859305097257550827685284237366995261253188668382"
+            },
+            "target_price": "82283.346034698632660437843181670278880712285157951",
+            "target_scenario": {
+              "exit_price": "82283.346034698632660437843181670278880712285157951",
+              "gross_return": "0.0105663760202723144619805605500936944194181638843",
+              "holding_until": "2026-10-23T22:51:02.026921Z",
+              "net_return": "0.0095610928322621783047495702698186475722084548023578",
+              "signed_funding_estimate": "0",
+              "taker_cost": "0.0010052831880101361572309902802750468472097090819422"
+            },
+            "trigger": {
+              "expires_at": "2026-10-23T22:51:02.026921Z",
+              "expires_at_inclusive": false,
+              "lower_inclusive": false,
+              "lower_price": "81193.883978680031220852377969182657103140367618913",
+              "upper_inclusive": true,
+              "upper_price": "81423",
+              "valid_from": "2026-10-23T18:51:02.026921Z"
+            }
+          },
+          "price_status": "理论未按tick/lot取整，非可下单报价",
+          "reference_at": "2026-10-23T18:50:00Z",
+          "reference_known_at": "2026-10-23T18:50:59.309338Z",
+          "reference_price": "81423",
+          "reference_source_id": "okx:history-candles:BTC-USDT-SWAP:c00a3a0a43eb8084f0fb8e47ff8479648bcc59b2483787f39e4daf7408671b3e",
+          "release_conditions": [
+            "重新研究并获得唯一占优的上涨或下跌方向"
+          ],
+          "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+          "scenario_clock": "假设as_of按参考价入场并持有至target_end，非预计触达时刻",
+          "schema_version": 1,
+          "selected_side": "watch",
+          "short": {
+            "entry_price": "81423",
+            "geometry_valid": true,
+            "invalidation": {
+              "entered_expiry": "exit",
+              "expires_at": "2026-10-23T22:51:02.026921Z",
+              "stop_operator": "ge",
+              "stop_price": "81652.11602131996877914762203081734289685963238109",
+              "unentered_expiry": "cancel"
+            },
+            "side": "short",
+            "stop_price": "81652.11602131996877914762203081734289685963238109",
+            "stop_scenario": {
+              "exit_price": "81652.11602131996877914762203081734289685963238109",
+              "gross_return": "-0.0028138980548489834462943152526600947749362266324",
+              "holding_until": "2026-10-23T22:51:02.026921Z",
+              "net_return": "-0.0038153050038764079380174624102864248223236947457162",
+              "signed_funding_estimate": "0",
+              "taker_cost": "0.0010014069490274244917231471576263300473874681133162"
+            },
+            "target_price": "80562.653965301367339562156818329721119287714842049",
+            "target_scenario": {
+              "exit_price": "80562.653965301367339562156818329721119287714842049",
+              "gross_return": "0.0105663760202723144619805605500936944194181638843",
+              "holding_until": "2026-10-23T22:51:02.026921Z",
+              "net_return": "0.0095716592082824506192115508303687412666278729662422",
+              "signed_funding_estimate": "0",
+              "taker_cost": "0.00099471681198986384276900971972495315279029091805785"
+            },
+            "trigger": {
+              "expires_at": "2026-10-23T22:51:02.026921Z",
+              "expires_at_inclusive": false,
+              "lower_inclusive": true,
+              "lower_price": "81423",
+              "upper_inclusive": false,
+              "upper_price": "81652.11602131996877914762203081734289685963238109",
+              "valid_from": "2026-10-23T18:51:02.026921Z"
+            }
+          },
+          "sizing_basis": "每1 USDT入场名义，非实际仓位",
+          "stop_hit_probability": null,
+          "symbol": "BTC-USDT-PERP",
+          "take_profit_hit_probability": null,
+          "target_end": "2026-10-23T22:51:02.026921Z",
+          "watch_reasons": [
+            "neutral_or_tied_direction"
+          ]
+        }
+      },
+      "review_inputs": {
+        "as_of": "2026-10-23T18:51:02.026921+00:00",
+        "base_rate_reference_sha256": "f55c670e89c530e417ec7ccbf8d933d951af8600678e4efcaa2e4e5e96730503",
+        "base_rate_result_sha256": "e4d0e8ef59930178bda8227f6721d954378d131e2f7d494c4cc50c526bd84814",
+        "cost_manifest_sha256": "34d194e5b46bda96a1c57e6cfd57138b18be4ab4fe867facff892f6d279275be",
+        "evidence_sha256": "28bb39e39ab9db4690d32a52672c5786e7d163babd8c416a9e64248538628729",
+        "forecast_inputs_sha256": "10b05235d007ce7ebfb75f4857228fc002d9ff24321374e940c812319c276b31",
+        "forecast_sha256": "e6ad3b2484f50317c17a6062e8aeb55ba29938a2dcd03992b2f411c78c47a540",
+        "horizon": "4h",
+        "plan_attempt_id": "2286ddd1-e1fc-4a49-99f4-7747521b7a7c",
+        "plan_cost_reference_sha256": "6b23c10256b482eba01c38660b6df6e8eb72bb34ec66776c217eff284c6f1550",
+        "plan_sha256": "2e8fc9ca0709ee8a620ba95d54e5a8f9e3be376bfe10698c7030c7a230b7053e",
+        "prepared_sha256": "b6128fdddb6a86066b617392137294cfb3d6b3083a3fec3335e94e3220d7605c",
+        "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+        "symbol": "BTC-USDT-PERP",
+        "target_end": "2026-10-23T22:51:02.026921+00:00"
+      },
+      "role": "独立审核"
+    },
+    "input_sha256": "80a70928d8e738aa788e3f82795a355b298db60762b2a904152b052d070d26c4",
+    "original_response": {
+      "findings": [
+        {
+          "evidence_source_ids": [],
+          "message": "release_conditions仅要求重新研究并获得唯一占优的上涨或下跌方向，未要求解决当前来源核验、实际手续费与滑点缺失及执行参数问题。未校准方向概率即使唯一占优，也不能证明该止盈止损结构具有扣费后的交易优势。应明确解除观望须经过新的证据与成本审核，并核验执行条件；在这些条件满足前继续观望，不能仅凭方向排序放行。",
+          "severity": "major"
+        },
+        {
+          "evidence_source_ids": [
+            "okx:history-candles:BTC-USDT-SWAP:2fba9f63c44aefbe60fcfeafec1245018ae25fdbb1ab6a9368d254ac9f990371"
+          ],
+          "message": "参考价所指向的18:50 K线来源未包含在当前五条证据中，无法独立核实其价格、完整性和时间口径。18:46 K线收盘也为81423，不能据此替代18:50来源核验。历史基率虽提供样本计数和哈希，但未提供可复核的样本明细、状态划分和标签生成过程；且声明的observed_start早于window_start，需要解释边界数据是预热输入还是计数样本。应补齐来源材料及样本纳入规则。",
+          "severity": "minor"
+        },
+        {
+          "evidence_source_ids": [],
+          "message": "多空触发区间均包含参考价，因此在该价格处两个候选触发条件可同时成立；同时，触发区间允许价格偏离参考价，而场景收益仍假设按固定参考价入场。当前watch状态下这不构成立即交易错误，但后续放行前应明确单方向互斥规则，并要求对实际入场条件重新审核场景成本与风险，避免将固定入场价的情景结果直接用于整个触发区间。",
+          "severity": "minor"
+        },
+        {
+          "evidence_source_ids": [
+            "okx:funding-rate:BTC-USDT-SWAP:1a17a4914e5274b2417e9f1a7b77c4ffeb9b4e16d177d929b425c03bc7dd7c1e"
+          ],
+          "message": "成本政策已明确标注为PAPER假设，窗口内资金结算次数为零也与所给报价时间一致；但政策中的官网链接本身不能证明账户适用费率，当前材料也没有滑点、价差或成交深度依据。因此现有net_return只能解释为该PAPER政策下的条件情景值，不能作为实际可实现净收益或完整交易成本估计。",
+          "severity": "minor"
+        }
+      ],
+      "summary": "当前观望结论与中性占优、分钟级证据有限及反弹反证一致。三视角聚合与分歧指标未见明显计算矛盾；方案正确排除了越界持仓量的方向性影响，未将窗口外资金结算计入窗口成本，也未把方向概率当作首次触价概率或编造期望收益。但解除观望的条件不足以约束后续交易放行，且参考价格与历史基率的来源核验仍有缺口，需修订后再批准。",
+      "verdict": "revise"
+    },
+    "plan_sha256": "2e8fc9ca0709ee8a620ba95d54e5a8f9e3be376bfe10698c7030c7a230b7053e",
+    "request_id": "02573eec-280f-4e59-9654-0f607572f21f",
+    "role": "独立审核",
+    "run_id": "costed-plan-20261023T185058041950Z:btc-4h",
+    "schema_version": 1,
+    "session_id": "session-8984ca5c-3fc1-4afc-9d2d-4f32d1dc8755",
+    "slot": "review:independent",
+    "summary": "当前观望结论与中性占优、分钟级证据有限及反弹反证一致。三视角聚合与分歧指标未见明显计算矛盾；方案正确排除了越界持仓量的方向性影响，未将窗口外资金结算计入窗口成本，也未把方向概率当作首次触价概率或编造期望收益。但解除观望的条件不足以约束后续交易放行，且参考价格与历史基率的来源核验仍有缺口，需修订后再批准。",
+    "symbol": "BTC-USDT-PERP",
+    "target_end": "2026-10-23T22:51:02.026921Z",
+    "turn": 1,
+    "verdict": "revise"
+  }
+}

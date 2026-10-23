@@ -75,11 +75,11 @@
 | T-203 | FORECAST阶段—多视角聚合 | READY → IN_PROGRESS (2026-10-24；T-202本地781项/strict及独立复核通过，同Phase并行新模块) → REVIEW (2026-10-24 02:35；真实3独立会话/停服Replay/脱库复算及829项通过) | Codex / t101_dsh_transport / t101_runner | 2026-10-24（进度登记） | 2026-10-24 02:35 | reports/T-203.md | PLAN/RUNNING未发布；独立只读复核通过 |
 | T-204 | PLAN阶段实现 | READY → IN_PROGRESS (2026-10-24；T-203真实技术验收通过，Q-010) → REVIEW (2026-10-24 02:57；新真实研究事前成本/停服复算及964项根集成通过) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24（进度登记） | 2026-10-24 02:57 | reports/T-204.md | REVIEW/RUNNING未审核发布；独立只读复核通过 |
 | T-205 | REVIEW阶段—独立审核 | READY → IN_PROGRESS (2026-10-24；T-204真实成本方案验收通过，Q-011) → REVIEW (2026-10-24 03:12；1067项/strict及真实退回暂停与停服回放通过) | Codex / t101_dsh_transport / t101_dsh_session / t101_runner | 2026-10-24（进度登记） | 2026-10-24 03:12 | reports/T-205.md | 真实revise保留，未发布/不计合格；方案修订跟踪中 |
-| T-206 | PUBLISH阶段实现 | READY → IN_PROGRESS (2026-10-24 03:11；T-205技术复核通过，Q-012) | Codex / t101_runner / t101_dsh_session / t101_dsh_transport | 2026-10-24 03:11 | - | reports/T-206.md | 真实退回不绕过，发布原件/持久化/接口并行 |
-| T-207 | 报告HTML渲染 | READY | Codex | - | - | - | 依赖T-206 |
+| T-206 | PUBLISH阶段实现 | READY → IN_PROGRESS (2026-10-24 03:11；T-205技术复核通过，Q-012) → REVIEW (2026-10-24 03:37；待提交独立代码1169项/233文件strict零错误，互审通过) | Codex / t101_runner / t101_dsh_session / t101_dsh_transport | 2026-10-24 03:11 | 2026-10-24 03:37 | reports/T-206.md | 本地完整发布/重启/JSON通过；真实发布待T-210统一，不强改退回 |
+| T-207 | 报告HTML渲染 | READY → IN_PROGRESS (2026-10-24 03:24；T-206公开读接口专项通过，Q-014，同Phase独立渲染并行) | Codex / t101_dsh_session | 2026-10-24 03:24 | - | reports/T-207.md | 离线JSON到HTML与导出接口；未提前声称真实发布 |
 | T-208 | PC研究发起页 | READY → IN_PROGRESS (2026-10-24；同Phase独立依赖已满足) → REVIEW (2026-10-24 01:42；实际浏览器/根668项/PC23项通过) | Codex / t101_dsh_transport | 2026-10-24（进度登记） | 2026-10-24 01:42 | reports/T-208.md | 待正式验收 |
-| T-209 | PC报告展示页 | READY | Codex | - | - | - | 依赖T-207 |
-| T-210 | 4h普通市场端到端测试 | READY | Codex | - | - | - | 依赖T-209 |
+| T-209 | PC报告展示页 | READY → IN_PROGRESS (2026-10-24 03:29；稳定报告接口，Q-015，同Phase独立PC并行) | Codex / t101_dsh_transport | 2026-10-24 03:29 | - | reports/T-209.md | 报告读取/路由/安全来源/JSON+HTML导出；实际浏览器待根验证 |
+| T-210 | 4h普通市场端到端测试 | READY → IN_PROGRESS (2026-10-24 03:32；Q-016，同Phase运行装配先行，真实验收待PC就绪) | Codex / t101_runner | 2026-10-24 03:32 | - | reports/T-210.md | 公开输入/完整runtime装配与三次真实研究验收 |
 
 ## Phase 3—8: 待展开
 

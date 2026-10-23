@@ -10,6 +10,7 @@ from packages.core_v3.forecast.base_rate_models import BaseRateModel, canonical_
 from packages.core_v3.forecast.input_models import digest
 from packages.core_v3.forecast.plan_models import PlanBundle
 from packages.core_v3.research.evidence_models import EvidenceBundle
+from packages.core_v3.research.review_provenance import validate_review_provenance
 from packages.core_v3.research.state_machine import JsonValue
 
 
@@ -69,9 +70,16 @@ def _bound_materials(
         raise ValueError("审核槽角色及冻结输入绑定不完整。")
     manifest = _object(binding["review_inputs"])
     materials = _object(binding["materials"])
-    if set(materials) != {"plan", "evidence"}:
-        raise ValueError("审核材料须是已核方案及当前证据。")
     plan = PlanBundle.model_validate_json(canonical_bytes(materials["plan"]))
+    expected = (
+        {"plan", "evidence", "audit_provenance"}
+        if plan.schema_version == 2
+        else {"plan", "evidence"}
+    )
+    if set(materials) != expected:
+        raise ValueError("审核材料须是已核方案、当前证据及对应版本来源材料。")
+    if plan.schema_version == 2:
+        validate_review_provenance(plan, _object(materials["audit_provenance"]))
     evidence = EvidenceBundle.model_validate_json(canonical_bytes(materials["evidence"]))
     return manifest, plan, evidence
 

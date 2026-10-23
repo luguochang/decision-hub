@@ -82,7 +82,7 @@ class PlanStage:
             preset=self.preset,
             session_logs=self.logs,
         )
-        plan = build_plan(verified.inputs, verified.forecast, verified.costs)
+        plan = build_plan(verified.inputs, verified.forecast, verified.costs, schema_version=2)
         context.save_checkpoint(
             {
                 **context.run.checkpoint,

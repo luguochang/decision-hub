@@ -16,6 +16,7 @@ from packages.core_v3.forecast.plan_models import (
     select_side,
     side_plan,
 )
+from packages.core_v3.forecast.plan_policy import PlanVersion, plan_labels
 
 
 def _known_costs(value: object) -> PlanCostInputs:
@@ -31,7 +32,11 @@ def _known_costs(value: object) -> PlanCostInputs:
 
 
 def build_plan(
-    inputs: ForecastInputs, aggregate: ForecastAggregate, costs: PlanCostInputs
+    inputs: ForecastInputs,
+    aggregate: ForecastAggregate,
+    costs: PlanCostInputs,
+    *,
+    schema_version: PlanVersion = 1,
 ) -> PlanBundle:
     try:
         frozen = ForecastInputs.model_validate(inputs.model_dump(mode="python", warnings="error"))
@@ -45,8 +50,12 @@ def build_plan(
         long, short = (
             side_plan(verified, known_costs, funding, side) for side in ("long", "short")
         )
-        selected, reasons, release = select_side(verified, long, short)
+        selected, reasons, release = select_side(
+            verified, long, short, schema_version=schema_version
+        )
+        price_status, scenario_clock = plan_labels(schema_version)
         return PlanBundle(
+            schema_version=schema_version,
             run_id=frozen.run_id,
             symbol=frozen.symbol,
             horizon=frozen.horizon,
@@ -67,6 +76,8 @@ def build_plan(
             selected_side=selected,
             watch_reasons=reasons,
             release_conditions=release,
+            price_status=price_status,
+            scenario_clock=scenario_clock,
         )
     except (
         ValidationError,

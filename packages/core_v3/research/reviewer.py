@@ -23,6 +23,7 @@ from packages.core_v3.research.review_bindings import (
 )
 from packages.core_v3.research.review_inputs import VerifiedReviewInputs
 from packages.core_v3.research.review_models import ReviewDecision, ReviewResponse
+from packages.core_v3.research.review_provenance import build_review_provenance
 from packages.core_v3.research.runner_types import StageContext
 from packages.core_v3.research.state_machine import JsonValue, ResearchStage, ResearchState
 
@@ -86,7 +87,9 @@ def _parents(context: StageContext, inputs: VerifiedReviewInputs) -> None:
         run.as_of,
     ):
         raise invalid("review_input_identity_mismatch")
-    if plan != build_plan(parents.inputs, parents.forecast, parents.costs):
+    if plan != build_plan(
+        parents.inputs, parents.forecast, parents.costs, schema_version=plan.schema_version
+    ):
         raise invalid("review_plan_derivation_mismatch")
     expected = _expected(context, inputs)
     if inputs.input_manifest != expected:
@@ -127,9 +130,18 @@ def _validate(context: StageContext, raw: VerifiedReviewInputs) -> VerifiedRevie
         )
         plan = PlanBundle.model_validate(raw.plan.model_dump(mode="python", warnings="error"))
         inputs = VerifiedReviewInputs(
-            parents, plan, _JSON.validate_python(raw.input_manifest, strict=True)
+            parents,
+            plan,
+            _JSON.validate_python(raw.input_manifest, strict=True),
+            None
+            if raw.audit_provenance is None
+            else _JSON.validate_python(raw.audit_provenance, strict=True),
         )
         _parents(context, inputs)
+        if plan.schema_version == 2 and inputs.audit_provenance != build_review_provenance(
+            run, parents
+        ):
+            raise invalid("review_provenance_mismatch")
         return inputs
     except (
         ValueError,

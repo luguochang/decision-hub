@@ -15,6 +15,7 @@ from packages.core_v3.forecast.plan_math import (
     scenario_values,
     settlement_schedule,
 )
+from packages.core_v3.forecast.plan_policy import REVIEWED_RELEASE, PlanVersion, plan_labels
 
 type Side = Literal["long", "short"]
 type Selection = Literal["long", "short", "watch"]
@@ -195,7 +196,11 @@ def side_plan(
 
 
 def select_side(
-    forecast: ForecastAggregate, long: SidePlan, short: SidePlan
+    forecast: ForecastAggregate,
+    long: SidePlan,
+    short: SidePlan,
+    *,
+    schema_version: PlanVersion = 1,
 ) -> tuple[Selection, tuple[WatchReason, ...], tuple[str, ...]]:
     probabilities = forecast.probabilities
     leaders = [key for key, value in probabilities.items() if value == max(probabilities.values())]
@@ -212,11 +217,14 @@ def select_side(
         if number(chosen.target_scenario.net_return) <= 0:
             reasons.append("nonpositive_net_target")
     selected: Selection = preferred if preferred and not reasons else "watch"
-    return selected, tuple(reasons), tuple(RELEASE_REQUIREMENTS[reason] for reason in reasons)
+    release = tuple(RELEASE_REQUIREMENTS[reason] for reason in reasons)
+    if selected == "watch" and schema_version == 2:
+        release += REVIEWED_RELEASE
+    return selected, tuple(reasons), release
 
 
 class PlanBundle(TimedModel):
-    schema_version: Literal[1] = 1
+    schema_version: PlanVersion = 1
     run_id: str
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
     horizon: Literal["4h"]
@@ -245,12 +253,8 @@ class PlanBundle(TimedModel):
         "4h绝对终点收益价距工程规则，非首次触达分位"
     )
     sizing_basis: Literal["每1 USDT入场名义，非实际仓位"] = "每1 USDT入场名义，非实际仓位"
-    price_status: Literal["理论未按tick/lot取整，非可下单报价"] = (
-        "理论未按tick/lot取整，非可下单报价"
-    )
-    scenario_clock: Literal["假设as_of按参考价入场并持有至target_end，非预计触达时刻"] = (
-        "假设as_of按参考价入场并持有至target_end，非预计触达时刻"
-    )
+    price_status: str = "理论未按tick/lot取整，非可下单报价"
+    scenario_clock: str = "假设as_of按参考价入场并持有至target_end，非预计触达时刻"
 
     @model_validator(mode="after")
     def identity_and_sources(self) -> Self:
@@ -284,13 +288,15 @@ class PlanBundle(TimedModel):
 
     @model_validator(mode="after")
     def derived_values(self) -> Self:
+        if (self.price_status, self.scenario_clock) != plan_labels(self.schema_version):
+            raise ValueError("方案执行边界说明须与契约版本一致。")
         funding = funding_projection(self.costs)
         long = side_plan(self.forecast, self.costs, funding, "long")
         short = side_plan(self.forecast, self.costs, funding, "short")
         if (self.funding, self.long, self.short) != (funding, long, short):
             raise ValueError("方案情景、触发或结算投影与冻结输入不一致。")
         if (self.selected_side, self.watch_reasons, self.release_conditions) != select_side(
-            self.forecast, long, short
+            self.forecast, long, short, schema_version=self.schema_version
         ):
             raise ValueError("方案方向或观望解除条件与程序规则不一致。")
         return self

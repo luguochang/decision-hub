@@ -16,6 +16,7 @@ from packages.core_v3.forecast.planner import build_plan
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.cassette import CassetteStore
 from packages.core_v3.research.execution_store import ExecutionStore
+from packages.core_v3.research.review_provenance import build_review_provenance
 from packages.core_v3.research.session_log import SessionLogStore
 from packages.core_v3.research.state_machine import (
     JsonValue,
@@ -47,6 +48,7 @@ class VerifiedReviewInputs:
     parents: VerifiedPlanInputs
     plan: PlanBundle
     input_manifest: dict[str, JsonValue]
+    audit_provenance: dict[str, JsonValue] | None = None
 
 
 def _invalid(reason: str) -> CoreError:
@@ -94,7 +96,9 @@ def _plan(run: ResearchRun, parents: VerifiedPlanInputs) -> PlanBundle:
     original = _CHECKPOINT.validate_python(value, strict=True)
     parsed = PlanBundle.model_validate_json(canonical_bytes(original))
     parsed = PlanBundle.model_validate(parsed.model_dump(mode="python", warnings="error"))
-    expected = build_plan(parents.inputs, parents.forecast, parents.costs)
+    expected = build_plan(
+        parents.inputs, parents.forecast, parents.costs, schema_version=parsed.schema_version
+    )
     if parsed != expected or canonical_bytes(original) != canonical_bytes(
         expected.model_dump(mode="json")
     ):
@@ -154,7 +158,8 @@ async def load_review_inputs(
         _authority(run, executions, expected_stage)
         if _owner(run, executions) != owner:
             raise _invalid("review_plan_owner_changed")
-        return VerifiedReviewInputs(parents, plan, _manifest(run, parents, plan, owner))
+        provenance = build_review_provenance(run, parents) if plan.schema_version == 2 else None
+        return VerifiedReviewInputs(parents, plan, _manifest(run, parents, plan, owner), provenance)
     except (
         ValidationError,
         ValueError,
