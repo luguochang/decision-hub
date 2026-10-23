@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|---|---|
 | T-000 | Git 基线与分支策略 | PLANNING → BLOCKED (2026-10-23；Q-001) → IN_PROGRESS (2026-10-23；Q-001 已批准) → BLOCKED (2026-10-23；Q-002 读取权限) → IN_PROGRESS (2026-10-23；用户批准先建 v3 基线，完整旧存档待补) | - | 2026-10-23 15:38 | - | - | - |
 | T-001 | v3 代码骨架与模块划分 | PLANNING → IN_PROGRESS (2026-10-23；用户要求继续主流程) → REVIEW (2026-10-23 19:32；独立技术复核通过) | Codex | 2026-10-23 19:02 | 2026-10-23 19:32 | reports/T-001.md | 待架构师验收 |
-| T-002 | 特征仓库核心（按 known_at 索引） | PLANNING → IN_PROGRESS (2026-10-23；用户授权自主设计，Phase 0 并行) | Codex / t002_storage | 2026-10-23 22:20（进度登记） | - | reports/T-002.md | - |
+| T-002 | 特征仓库核心（按 known_at 索引） | PLANNING → IN_PROGRESS (2026-10-23；用户授权自主设计，Phase 0 并行) → REVIEW (2026-10-23 22:48；live 与独立技术复核通过) | Codex / t002_storage | 2026-10-23 22:20（进度登记） | 2026-10-23 22:48 | reports/T-002.md | 待架构师验收 |
 | T-003 | 回放框架与 cassette 存储 | PLANNING → IN_PROGRESS (2026-10-23 22:28；用户授权自主设计，Phase 0 并行) | Codex / t003_cassettes | 2026-10-23 22:28（进度登记） | - | reports/T-003.md | - |
 | T-004 | v3 检查工具 (`tools/v3_check.py`) | PLANNING → IN_PROGRESS (2026-10-23 19:34；用户要求继续主流程，Q-003) → REVIEW (2026-10-23 22:14；验收通过，复核问题已修复) | Codex | 2026-10-23 19:34 | 2026-10-23 22:14 | reports/T-004.md | 待架构师验收 |
 | T-005 | 合格研究定义与状态机 | PLANNING | - | - | - | - | - |
