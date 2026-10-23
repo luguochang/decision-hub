@@ -52,7 +52,12 @@ _BUSINESS_KEYS = (
 
 
 def _authority(run: ResearchRun, executions: ExecutionStore, expected_stage: ResearchStage) -> None:
-    if expected_stage not in (ResearchStage.FORECAST, ResearchStage.PLAN):
+    if expected_stage not in (
+        ResearchStage.FORECAST,
+        ResearchStage.PLAN,
+        ResearchStage.REVIEW,
+        ResearchStage.PUBLISH,
+    ):
         raise invalid("forecast_expected_stage_invalid")
     actual = executions.store.get_run(run.run_id)
     if (

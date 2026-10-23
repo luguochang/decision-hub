@@ -15,6 +15,8 @@
 7. 新审核轮先按内容SHA去重归档旧review并清当前业务结果；原始模型槽及segment/history仍交公共执行壳。恢复同输入只Replay成功原答，未知受理只观察；旧审核不得冒充新方案审核。
 8. 后续PUBLISH还须反查最新已完成REVIEW owner、相同输入/方案、独立会话以及原生approve成功原件。报告行和文件存在、读取/导出以及PC展示均需实测，不能把模型approve等同于完整交付或14天合格指标。
 
+错误码分层：REVIEW_REJECTED仅用于模型审核原答的schema、引用或verdict/问题严重性自相矛盾。上游owner/stage/原件损坏/缺特征保留原STAGE_TRANSITION_INVALID、REPLAY_MISMATCH或FEATURE_NOT_FOUND；Stage不统一包装这些错误，DSH timeout/cancel同样保留原码，避免把程序/基础设施问题误计为模型审核拒绝。
+
 ## 必须验证
 
 程序坏方案/坏来源在模型调用前拒绝；独立session与role输入绑定；approve/revise与严重问题一致性、未知引用/空理由/extra字段拒绝；NaN不能序列化成null后接受；未知受理/落盘失败/坏业务恢复不重发；旧整套审核回滚、新PLAN或FORECAST owner不一致拒绝；退回确实停EVIDENCE、不自动付费第三轮；快照和独立原件回放可核验。真实一次验证由根统一执行，失败仍按真实录制RED/GREEN规则。

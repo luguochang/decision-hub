@@ -65,16 +65,18 @@ def invalid(reason: str) -> CoreError:
     )
 
 
-def _authority(run: ResearchRun, executions: ExecutionStore) -> None:
+def _authority(run: ResearchRun, executions: ExecutionStore, expected_stage: ResearchStage) -> None:
+    if expected_stage not in (ResearchStage.PLAN, ResearchStage.REVIEW, ResearchStage.PUBLISH):
+        raise invalid("plan_expected_stage_invalid")
     actual = executions.store.get_run(run.run_id)
     if (
         actual is None
         or (actual.run_id, actual.symbol, actual.horizon, actual.as_of)
         != (run.run_id, run.symbol, run.horizon, run.as_of)
         or actual.state is not ResearchState.RUNNING
-        or actual.stage is not ResearchStage.PLAN
+        or actual.stage is not expected_stage
         or run.state is not ResearchState.RUNNING
-        or run.stage is not ResearchStage.PLAN
+        or run.stage is not expected_stage
     ):
         raise invalid("plan_run_identity_or_stage_mismatch")
     if any(
@@ -267,8 +269,9 @@ async def load_plan_inputs(
     workspace_path: Path,
     preset: str = "decision-hub-v3",
     session_logs: SessionLogStore | None = None,
+    expected_stage: ResearchStage = ResearchStage.PLAN,
 ) -> VerifiedPlanInputs:
-    _authority(run, executions)
+    _authority(run, executions, expected_stage)
     try:
         inputs = await load_forecast_inputs(
             run,
@@ -276,7 +279,7 @@ async def load_plan_inputs(
             artifacts,
             cassettes,
             executions,
-            expected_stage=ResearchStage.PLAN,
+            expected_stage=expected_stage,
             session_logs=session_logs,
         )
         forecast = await _forecast(
@@ -288,7 +291,7 @@ async def load_plan_inputs(
             session_logs,
         )
         costs = load_plan_cost_inputs(run, artifacts)
-        _authority(run, executions)
+        _authority(run, executions, expected_stage)
         _round(run, inputs, executions)
         return VerifiedPlanInputs(inputs, forecast, costs)
     except (ValidationError, ValueError, TypeError, OverflowError) as error:
