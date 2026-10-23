@@ -1,0 +1,40 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import ResearchStatus from './ResearchStatus'
+import type { ResearchProgress } from '../api/research'
+
+const progress: ResearchProgress = {
+  request_id: 'b7e1e4da-4c48-4ad2-82df-78f9d721456a', symbol: 'BTC-USDT-PERP', horizon: '4h',
+  status: 'waiting', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z',
+  error_code: null, error_reason: 'stage_handler_missing', report_id: null,
+  run: { run_id: 'b7e1e4da-4c48-4ad2-82df-78f9d721456a', state: 'running', stage: 'forecast',
+    last_active_stage: 'forecast', as_of: '2026-01-01T01:00:00Z', updated_at: '2026-01-01T01:00:00Z', error_code: null },
+}
+
+describe('真实研究进度', () => {
+  it('展示实际阶段、北京时间与等待，不编造报告或百分比', () => {
+    const html = renderToStaticMarkup(<ResearchStatus progress={progress} />)
+    expect(html).toContain('等待阶段能力')
+    expect(html).toContain('概率预测')
+    expect(html).toContain('2026/01/01 09:00:00')
+    expect(html).toContain('尚无可读取的报告')
+    expect(html).not.toContain('%')
+    expect(html).not.toContain('href=')
+  })
+
+  it('收取失败展示失败码，不冒充研究已经完成', () => {
+    const html = renderToStaticMarkup(<ResearchStatus progress={{ ...progress, run: null,
+      status: 'settled', error_code: 'feature_not_found', error_reason: 'input_collection_failed' }} />)
+    expect(html).toContain('研究未完成')
+    expect(html).toContain('feature_not_found')
+    expect(html).toContain('输入收取失败')
+  })
+
+  it('真实取消带失败码时仍明确展示取消', () => {
+    const html = renderToStaticMarkup(<ResearchStatus progress={{ ...progress,
+      status: 'settled', error_code: 'dsh_session_cancelled', error_reason: 'research_cancelled',
+      run: { ...progress.run!, state: 'cancelled', error_code: 'dsh_session_cancelled' } }} />)
+    expect(html).toContain('<h3>研究已取消</h3>')
+    expect(html).not.toContain('<h3>研究未完成</h3>')
+  })
+})

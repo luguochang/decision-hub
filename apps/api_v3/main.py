@@ -1,13 +1,46 @@
-"""v3 API 入口；当前只提供健康检查，业务路由在后续阶段实现。"""
+"""独立 v3 API；健康检查不打开库，研究请求按需持久化。"""
+
+from functools import lru_cache
+from pathlib import Path
 
 from fastapi import FastAPI
 
-app = FastAPI(title="Decision Hub v3 API", version="0.1.0")
+from apps.api_v3.config import database_path
+from apps.api_v3.research_routes import research_router
+from packages.core_v3.research.request_queue import RequestStore
+from packages.core_v3.research.state_machine import ResearchStore
 
 
-@app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok"}
+def create_app(
+    *,
+    db_path: Path | None = None,
+    requests: RequestStore | None = None,
+    runs: ResearchStore | None = None,
+) -> FastAPI:
+    path = (
+        db_path
+        or (requests.db_path if requests else None)
+        or (runs.db_path if runs else None)
+        or database_path()
+    ).resolve()
+    if any(store is not None and store.db_path != path for store in (requests, runs)):
+        raise ValueError("API 注入的请求库与研究库必须相同。")
+
+    @lru_cache(maxsize=1)
+    def stores() -> tuple[RequestStore, ResearchStore]:
+        return requests or RequestStore(path), runs or ResearchStore(path)
+
+    application = FastAPI(title="Decision Hub v3 API", version="0.1.0")
+    application.include_router(research_router(stores))
+
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    application.add_api_route("/health", health, methods=["GET"])
+    return application
+
+
+app = create_app()
 
 
 def run() -> None:

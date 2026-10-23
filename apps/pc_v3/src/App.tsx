@@ -1,9 +1,14 @@
-// 用途：显示 PC 前端占位入口；后续页面在第二阶段起实现。
+import ResearchPage from './pages/ResearchPage'
+
 export default function App() {
   return (
-    <div>
-      <h1>Decision Hub v3</h1>
-      <p>PC 前端占位页面，功能将在后续阶段实现。</p>
+    <div className="app-shell">
+      <header className="app-header"><div className="brand-mark" aria-hidden="true">D</div>
+        <h1>Decision Hub v3</h1><span className="header-divider" /><span className="header-section">研究工作台</span>
+        <span className="environment-label"><span /> 本地研究环境</span>
+      </header>
+      <main><ResearchPage /></main>
+      <footer>Decision Hub <span>可追溯的研究过程</span></footer>
     </div>
   )
 }
