@@ -24,7 +24,7 @@ class ResearchSubmission(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_id: UUID
     symbol: Literal["BTC-USDT-PERP", "ETH-USDT-PERP"]
-    horizon: Literal["4h", "24h"]
+    horizon: Literal["4h", "24h", "72h"]
 
 
 class RunProgress(BaseModel):

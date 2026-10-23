@@ -62,7 +62,7 @@ class MarketPrepareStage:
 
     def _stage(self, context: StageContext) -> PrepareStage:
         horizon = context.run.horizon
-        if horizon not in ("4h", "24h"):
+        if horizon not in ("4h", "24h", "72h"):
             raise CoreError(
                 ErrorCode.FEATURE_NOT_FOUND,
                 "运行入口尚未开放此研究期限。",

@@ -167,7 +167,7 @@ class PublicInputCollector:
         self.transport_factory, self.clock = transport_factory, clock
 
     async def __call__(self, request: ResearchRequest) -> None:
-        if request.horizon not in ("4h", "24h"):
+        if request.horizon not in ("4h", "24h", "72h"):
             raise _missing("unsupported_runtime_horizon")
         cassette_id = f"public-inputs:{request.request_id}:{uuid4()}"
         recorded = RecordingTransport(self.cassettes, cassette_id, self.transport_factory())

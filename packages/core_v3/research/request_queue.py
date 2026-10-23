@@ -110,8 +110,8 @@ class RequestStore:
 
     def enqueue(self, request_id: str, symbol: str, horizon: str) -> tuple[ResearchRequest, bool]:
         request_id = str(UUID(request_id))
-        if symbol not in ("BTC-USDT-PERP", "ETH-USDT-PERP") or horizon not in ("4h", "24h"):
-            raise ValueError("当前支持 BTC/ETH 永续的 4h、24h 研究。")
+        if symbol not in ("BTC-USDT-PERP", "ETH-USDT-PERP") or horizon not in ("4h", "24h", "72h"):
+            raise ValueError("当前支持 BTC/ETH 永续的 4h、24h、72h 研究。")
         now = utc_text(self.clock())
         with closing(sqlite3.connect(self.db_path)) as db, db:
             db.execute("BEGIN IMMEDIATE")

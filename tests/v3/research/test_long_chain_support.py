@@ -8,7 +8,9 @@ import pytest
 
 from apps.worker_v3.market_prepare import MarketPrepareStage
 from packages.core_v3.feature_store.storage import Feature, FeatureStore
+from packages.core_v3.forecast.base_rate_models import HourlyCandle
 from packages.core_v3.forecast.plan_cost_models import initial_paper_cost_policy
+from packages.core_v3.horizons import Horizon
 from packages.core_v3.research.artifacts import ArtifactStore
 from packages.core_v3.research.cassette import CassetteStore
 from packages.core_v3.research.dsh_session import DshSessionManager
@@ -72,15 +74,24 @@ def seed_web(features: FeatureStore, artifacts: ArtifactStore) -> None:
     )
 
 
-@pytest.fixture
-async def long_chain(
-    feature_store: FeatureStore, db_path: Path, tmp_path: Path, cassette: CassetteStore
+async def make_long_chain(
+    feature_store: FeatureStore,
+    db_path: Path,
+    tmp_path: Path,
+    cassette: CassetteStore,
+    *,
+    horizon: Horizon = "24h",
+    candle_count: int = 1700,
+    extra_features: tuple[Feature, ...] = (),
+    hourly_candles: tuple[HourlyCandle, ...] | None = None,
 ) -> ForecastHarness:
-    seed_market(feature_store, candles(1700))
+    seed_market(feature_store, candles(candle_count) if hourly_candles is None else hourly_candles)
     seed_latest_minute(feature_store)
     seed_costs(feature_store)
+    if extra_features:
+        feature_store.write_features(list(extra_features))
     runs = ResearchStore(db_path)
-    runs.create_run("r1", "BTC-USDT-PERP", "24h", AS_OF)
+    runs.create_run("r1", "BTC-USDT-PERP", horizon, AS_OF)
     artifacts = ArtifactStore(db_path, tmp_path / "originals")
     seed_web(feature_store, artifacts)
     logs = SessionLogStore(db_path)
@@ -104,3 +115,10 @@ async def long_chain(
         feature_store, runs, artifacts, cassette, logs, runner.executions, connection, run, runner
     )
     return make_harness(env, tmp_path)
+
+
+@pytest.fixture
+async def long_chain(
+    feature_store: FeatureStore, db_path: Path, tmp_path: Path, cassette: CassetteStore
+) -> ForecastHarness:
+    return await make_long_chain(feature_store, db_path, tmp_path, cassette)

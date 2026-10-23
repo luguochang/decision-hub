@@ -53,7 +53,7 @@ describe('研究 HTTP 契约', () => {
     { ...progressFixture, report_id: 'invented' },
     { ...progressFixture, created_at: '2026-01-01T00:00:00' },
     { ...progressFixture, status: 'success' },
-    { ...progressFixture, horizon: '72h' },
+    { ...progressFixture, horizon: '48h' },
     { ...progressFixture, run: { state: 'running' } },
   ])('拒绝不完整或身份错误的服务器响应', (value) => {
     expect(() => parseProgress(value, id)).toThrow('响应格式')

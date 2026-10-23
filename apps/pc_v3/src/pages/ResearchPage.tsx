@@ -26,8 +26,8 @@ export default function ResearchPage() {
           <select id="symbol" value={symbol} disabled={view.requestId !== null} onChange={(event) => setSymbol(event.target.value as SymbolName)}>
             <option value="BTC-USDT-PERP">BTC / USDT 永续</option><option value="ETH-USDT-PERP">ETH / USDT 永续</option>
           </select>
-          <label htmlFor="horizon">研究期限</label><select id="horizon" value={horizon} disabled={view.requestId !== null} onChange={(event) => setHorizon(event.target.value as ResearchHorizon)}><option value="4h">4 小时</option><option value="24h">24 小时</option></select>
-          <p className="field-note">当前开放 BTC、ETH 的 4h、24h 研究。</p>
+          <label htmlFor="horizon">研究期限</label><select id="horizon" value={horizon} disabled={view.requestId !== null} onChange={(event) => setHorizon(event.target.value as ResearchHorizon)}><option value="4h">4 小时</option><option value="24h">24 小时</option><option value="72h">72 小时</option></select>
+          <p className="field-note">当前开放 BTC、ETH 的 4h、24h、72h 研究。</p>
           <div className="time-note"><span className="note-icon" aria-hidden="true">◷</span><p>数据截止时间将在输入收取完成后冻结；恢复研究将继续使用原时点。</p></div>
           <button className="primary-button" type="submit" disabled={view.requestId !== null || view.submitting}>
             {view.submitting ? '正在提交…' : '发起研究'}<span aria-hidden="true">↗</span>

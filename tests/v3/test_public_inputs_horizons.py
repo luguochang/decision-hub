@@ -38,7 +38,7 @@ async def test_24h_collects_real_window_without_reusing_4h_as_the_target(db_path
         assert backend.closed == 1
         backend.requests.clear()
         with pytest.raises(CoreError) as error:
-            await collector(replace(request, horizon="72h"))
+            await collector(replace(request, horizon="48h"))
         assert error.value.context["reason"] == "unsupported_runtime_horizon"
         assert not backend.requests and backend.closed == 1
 

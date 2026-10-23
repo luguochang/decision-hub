@@ -1,4 +1,4 @@
-"""24h 入口与真实队列表迁移；72h 仍由后续实际验收开放。"""
+"""期限入口与真实队列表迁移；非法期限仍不能受理。"""
 
 import sqlite3
 from contextlib import closing
@@ -22,9 +22,9 @@ def test_public_24h_submission_is_idempotent_and_not_interchangeable_with_4h(db_
         assert client.post("/api/v3/research", json=body).status_code == 200
         assert client.post("/api/v3/research", json={**body, "horizon": "4h"}).status_code == 409
         assert client.get(f"/api/v3/research/{body['request_id']}").json()["horizon"] == "24h"
-        assert client.post("/api/v3/research", json={**body, "horizon": "72h"}).status_code == 422
+        assert client.post("/api/v3/research", json={**body, "horizon": "48h"}).status_code == 422
     with pytest.raises(ValueError):
-        RequestStore(db_path).enqueue(str(uuid4()), body["symbol"], "72h")
+        RequestStore(db_path).enqueue(str(uuid4()), body["symbol"], "48h")
 
 
 def test_migration_preserves_existing_rows_and_immutable_guards(tmp_path: Path) -> None:

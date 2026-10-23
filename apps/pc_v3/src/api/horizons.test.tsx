@@ -14,7 +14,7 @@ const progressFixture = { request_id: id, symbol: 'BTC-USDT-PERP', horizon: '4h'
 const body = { request_id: id, symbol: 'BTC-USDT-PERP', horizon: '24h' } as const
 
 describe('24h期限选择与恢复', () => {
-  it('24h提交先保存原期限，刷新只GET，72h仍未开放', async () => {
+  it('24h提交先保存原期限，刷新只GET，未声明期限仍拒绝', async () => {
     const sent: ResearchSubmission[] = [], saved: (ResearchSubmission | null)[] = []
     const progress = { ...progressFixture, ...body, status: 'settled' } as const
     const controller = new ResearchController({ createId: () => id, remember: value => saved.push(value),
@@ -22,17 +22,17 @@ describe('24h期限选择与恢复', () => {
     await controller.submit('BTC-USDT-PERP', '24h')
     expect(saved).toEqual([body]); expect(sent).toEqual([body]); controller.dispose()
     expect(pendingFromSearch(`?request=${id}&symbol=BTC-USDT-PERP&horizon=24h`)).toEqual(body)
-    expect(pendingFromSearch(`?request=${id}&symbol=BTC-USDT-PERP&horizon=72h`)).toBeNull()
+    expect(pendingFromSearch(`?request=${id}&symbol=BTC-USDT-PERP&horizon=48h`)).toBeNull()
     expect(parseProgress(progress, id).horizon).toBe('24h')
-    expect(() => parseProgress({ ...progress, horizon: '72h' }, id)).toThrow('响应格式')
+    expect(() => parseProgress({ ...progress, horizon: '48h' }, id)).toThrow('响应格式')
     const restored = new ResearchController({ initialId: id, initialPending: body,
       post: async value => { sent.push(value); return progress }, get: async () => progress })
     await restored.start(); expect(sent).toHaveLength(1); restored.dispose()
   })
-  it('界面可选24h，尚未暴露72h', () => {
+  it('界面保持24h可选，不暴露未声明期限', () => {
     const html = renderToStaticMarkup(<ResearchPage />)
     expect(html).toContain('<option value="24h">24 小时</option>')
-    expect(html).not.toContain('<option value="72h">')
+    expect(html).not.toContain('<option value="48h">')
     expect(html).not.toContain('id="horizon" disabled')
   })
 })

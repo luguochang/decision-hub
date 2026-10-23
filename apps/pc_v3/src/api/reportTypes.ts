@@ -1,7 +1,7 @@
 export type Probabilities = { up: number; down: number; neutral: number }
-export type ReportHorizon = '4h' | '24h'
+export type ReportHorizon = '4h' | '24h' | '72h'
 export type LongWindowContext = {
-  schema_version: 1; run_id: string; symbol: 'BTC-USDT-PERP' | 'ETH-USDT-PERP'; horizon: '24h'; as_of: string; target_end: string
+  schema_version: 1; run_id: string; symbol: 'BTC-USDT-PERP' | 'ETH-USDT-PERP'; horizon: '24h' | '72h'; as_of: string; target_end: string
   crosses_utc_weekend: boolean; minute_window_start: string; minute_window_end: string
   hourly_window_start: string; hourly_window_end: string; funding_window_start: string; funding_window_end: string
   calendar_coverage: 'not_connected'; event_overlap: 'unknown'; liquidity: 'not_measured'; weekend_impact: 'unknown'
