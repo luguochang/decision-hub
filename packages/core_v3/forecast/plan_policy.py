@@ -4,7 +4,7 @@ from typing import Literal
 
 from packages.core_v3.horizons import Horizon
 
-type PlanVersion = Literal[1, 2, 3]
+type PlanVersion = Literal[1, 2, 3, 4]
 
 REVIEWED_RELEASE = (
     "进行新冻结研究并核验全部来源与关键证据，晚到数据不得回填旧研究",

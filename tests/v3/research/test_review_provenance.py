@@ -31,7 +31,7 @@ async def test_auditor_receives_actual_reference_row_and_explicit_warmup_rules(
         workspace_path=tmp_path,
         session_logs=env.logs,
     )
-    assert inputs.plan.schema_version == 2 and inputs.audit_provenance is not None
+    assert inputs.plan.schema_version == 4 and inputs.audit_provenance is not None
     provenance = inputs.audit_provenance
     validate_review_provenance(inputs.plan, provenance)
     assert review_materials(inputs)["audit_provenance"] == provenance

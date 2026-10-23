@@ -144,7 +144,7 @@ async def test_72h_five_native_sessions_publish_and_export_without_database(
     checkpoint = stored.snapshot.body.run.checkpoint
     plan = PlanBundle.model_validate_json(canonical_bytes(checkpoint["plan"]))
     decision = ReviewDecision.model_validate_json(canonical_bytes(checkpoint["review"]))
-    assert plan.schema_version == 3 and plan.horizon == decision.horizon == "72h"
+    assert plan.schema_version == 4 and plan.horizon == decision.horizon == "72h"
     assert plan.target_end == plan.costs.target_end == AS_OF + timedelta(hours=72)
     assert plan.long.geometry_valid and plan.short.geometry_valid
     verify_cost_clock(plan)

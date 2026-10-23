@@ -1,0 +1,262 @@
+{
+  "task_id": "T-303",
+  "decision": "Q-021",
+  "recorded_at": "2026-10-23T23:01:14.556010+00:00",
+  "state": "activation_implementation_verified_new_cohort_not_yet_registered",
+  "old_cohort_preserved": true,
+  "phase_gate_passed": false,
+  "final_goal_complete": false,
+  "plan_version_for_new_studies": 4,
+  "legacy_versions_preserved": [
+    1,
+    2,
+    3
+  ],
+  "full_regression": {
+    "passed": 1370,
+    "failed": 1,
+    "seconds": 321.65,
+    "failure": "old exact watch heading assertion; production unchanged; version4 assertion updated with retained release checks"
+  },
+  "post_fix_reporting": {
+    "passed": 108,
+    "failed": 0,
+    "seconds": 58.42
+  },
+  "python_static": {
+    "files": 291,
+    "ruff_errors": 0,
+    "strict_errors": 0
+  },
+  "pc": {
+    "test_files": 10,
+    "passed": 110,
+    "tsc_exit": 0,
+    "build_milliseconds": 782
+  },
+  "independent_cross_language": {
+    "synthetic_native_exports": 3,
+    "directions": [
+      "watch",
+      "short",
+      "long"
+    ],
+    "production_parser_ssr_passed": 3,
+    "tampering_rejected": 12
+  },
+  "legacy_actual": {
+    "report_json_html_byte_equal": 8,
+    "review_prompt_byte_equal": 12,
+    "published_v1_html_available": false
+  },
+  "browser_preflight": {
+    "synthetic_only": true,
+    "actual_model_calls": 0,
+    "checked_at": "2026-10-23T22:59:57.068Z",
+    "watch_gate_expanded": true,
+    "short_all_four_gate_controls_expanded": true,
+    "short_candidate_unactivated": true,
+    "long_candidate_unactivated": true,
+    "direct_refresh_ok": true,
+    "api_stopped_error_visible": true,
+    "api_restart_retry_restored": true,
+    "actual_json_download": "C:\\Users\\90603\\Downloads\\report-903ff7c9befb7273e46827c24a2f948979a377d4069963c6ec1ed611ba794f1a.json",
+    "actual_html_download": "C:\\Users\\90603\\Downloads\\report-903ff7c9befb7273e46827c24a2f948979a377d4069963c6ec1ed611ba794f1a.html",
+    "screenshot_files": [
+      "browser-watch.png",
+      "browser-short.png",
+      "browser-short-details.png",
+      "browser-long.png"
+    ]
+  },
+  "independent_review": {
+    "critical": 0,
+    "important": 0
+  },
+  "files": [
+    {
+      "path": "apps/pc_v3/src/api/activation.test.tsx",
+      "lines": 108,
+      "sha256": "e8a3894a50250098520c2746023d1f20d30c191987201d72f04d7e3d797d40f4"
+    },
+    {
+      "path": "apps/pc_v3/src/api/reportActivation.ts",
+      "lines": 77,
+      "sha256": "40ba711601dc6c1ef5aa228db0549ef6e314ce425e69f6fb54d941814308acac"
+    },
+    {
+      "path": "apps/pc_v3/src/api/reportActivationFixture.ts",
+      "lines": 27,
+      "sha256": "615f3085a4e0fd1142d5019f01835557bc12732b9b91888fbafda48b42f2ba23"
+    },
+    {
+      "path": "apps/pc_v3/src/api/reportActivationPolicy.ts",
+      "lines": 79,
+      "sha256": "bf070d15516f94265324e8a5f00001f5e3f581f60b6c2baceaf441f2431ab0ea"
+    },
+    {
+      "path": "apps/pc_v3/src/api/reportActivationTypes.ts",
+      "lines": 22,
+      "sha256": "a40985ba964f046cd5636646b0eb3da6254bb88500efea06cb5430003c1ce063"
+    },
+    {
+      "path": "apps/pc_v3/src/api/reportPlan.ts",
+      "lines": 69,
+      "sha256": "1fd82e6a0a539709041f8199e68cf9542610dfbc564e895accbeb752b85ec877"
+    },
+    {
+      "path": "apps/pc_v3/src/api/reportTypes.ts",
+      "lines": 34,
+      "sha256": "57e07ba277550f20ae245d40cee33e6a3f547cb11a11b60034ef9fe8037e9634"
+    },
+    {
+      "path": "apps/pc_v3/src/components/reportActivation.tsx",
+      "lines": 21,
+      "sha256": "aa836caa48052cb7de1ecc60d4342fdabffc0b00134f9e3c9a681a108d49014d"
+    },
+    {
+      "path": "apps/pc_v3/src/components/reportOverview.tsx",
+      "lines": 49,
+      "sha256": "f33fe536aff7a7853e8bc2d48e9c19bf9b8989e63b7beea56deb5534df63b76e"
+    },
+    {
+      "path": "packages/core_v3/forecast/plan_activation.py",
+      "lines": 196,
+      "sha256": "521c32d9e7916c68ab655eddcc2a24eab722bc7a57876a4f59c805c6d038b991"
+    },
+    {
+      "path": "packages/core_v3/forecast/plan_activation_models.py",
+      "lines": 101,
+      "sha256": "c4642b2789b3f9aac1fd3c30f4ff11d8e48023f04487b466274633629d917452"
+    },
+    {
+      "path": "packages/core_v3/forecast/plan_models.py",
+      "lines": 334,
+      "sha256": "127d4173ae52e47c91531b3274a97573d26182d0e6d0053f1a17cc6e883bdc96"
+    },
+    {
+      "path": "packages/core_v3/forecast/plan_policy.py",
+      "lines": 37,
+      "sha256": "2300adc8989863023b20d414083035eec4370653146a35adc1f3cdf1fe7c18c4"
+    },
+    {
+      "path": "packages/core_v3/forecast/planner.py",
+      "lines": 98,
+      "sha256": "ade63c1e4fce4ba5710e1ac9462be8c769d4ff76476933a7f6a8e3e5c1b40115"
+    },
+    {
+      "path": "packages/core_v3/reporting/html_activation.py",
+      "lines": 62,
+      "sha256": "9b71a649f6ea676307235d7b8d3af8809fc6f0ef6a430193e748a19d21098f97"
+    },
+    {
+      "path": "packages/core_v3/reporting/html_sections.py",
+      "lines": 276,
+      "sha256": "c10834a60d16e36641761bc342ace15d275ca4281bcfffa239e5f766e8ee4045"
+    },
+    {
+      "path": "packages/core_v3/reporting/renderer.py",
+      "lines": 56,
+      "sha256": "39fa66f4fd144c13ace0bda2ebe1d053503598661a47b5fcd697a565d64caf6d"
+    },
+    {
+      "path": "packages/core_v3/research/stage_plan.py",
+      "lines": 97,
+      "sha256": "41d32cab58bd393ce5c0ac1130834f39cf8c7563572b890454d7da3e5dcaf7c8"
+    },
+    {
+      "path": "tests/v3/forecast/test_plan_activation.py",
+      "lines": 93,
+      "sha256": "6696ffd9ca7bf52a4f46f312e0e37108bd2358fa9058d0b8a163e8fe975d5807"
+    },
+    {
+      "path": "tests/v3/forecast/test_plan_activation_compatibility.py",
+      "lines": 43,
+      "sha256": "d80d034e0a161606eafa4245aa1bd0b247af39000424a02cc6860aba36db0a93"
+    },
+    {
+      "path": "tests/v3/forecast/test_plan_activation_validation.py",
+      "lines": 119,
+      "sha256": "7989c4e8df065a6e3abfaeb95edebcec815808ce71693bff6885dd896020ab4a"
+    },
+    {
+      "path": "tests/v3/reporting/test_renderer_activation.py",
+      "lines": 59,
+      "sha256": "d91dddb14fe453b498bc8fe4271dd26ed2d619d44e913b4b1a4bb19c782cee56"
+    },
+    {
+      "path": "tests/v3/reporting/test_renderer_watch.py",
+      "lines": 61,
+      "sha256": "bdbc1c7eda505176c8afde1afcfff1876d0e296ec42ac8d427037ec0ce4e6e9b"
+    },
+    {
+      "path": "tests/v3/research/test_long_72h_chain.py",
+      "lines": 193,
+      "sha256": "cf6c6b8281c49659911ea811c4c391156101d56a5dc966282e180cd342fea65a"
+    },
+    {
+      "path": "tests/v3/research/test_long_chain.py",
+      "lines": 105,
+      "sha256": "22c5efe629bea4e33096b31df96f8428ec20274b0f5af09f25680acdf430ecf0"
+    },
+    {
+      "path": "tests/v3/research/test_plan_activation_stage.py",
+      "lines": 38,
+      "sha256": "768c7a03ae4ea3289c0b397e8d51c2a8721721826dbf3352d408617e5b82aecc"
+    },
+    {
+      "path": "tests/v3/research/test_review_provenance.py",
+      "lines": 47,
+      "sha256": "a2be4a4645272b5f96fb36adc405dd32281343f4c1c58a09557f18de77b2f20c"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\full-v3.log",
+      "sha256": "03c4634e57ab9ac3499b4bdd2c73fe902d1e2561fe7728d9baa522fa3d43e35a"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\reporting-green.log",
+      "sha256": "f013dab53e2251b3a88345834317050c0a18f252466d257874a1598cf50dec39"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\v3-final-check.log",
+      "sha256": "0d1a4f2b6051d62f20667aa6e4ea85d4f6b246efe79331e865e40c2085581649"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\pc-all.log",
+      "sha256": "1f5e54a6f3a922a23dcb39f208930678549a0c0d9d320b6127c5b6ac2a8e96ad"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\browser-preflight-proof.json",
+      "sha256": "88ea358f02928dc81d8f119486fc83799f4434305958b5c422c79825dcb7a235"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\html-red.log",
+      "sha256": "c26f32f6100421ba6101b37dfbf3f7cef02a38d0292acb7713e9a09eede53746"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\t303-activation\\html-green.log",
+      "sha256": "8d8dd318cfc1288d347f6c3a3ada790c896f73ed2d2b3e60fb17b6dfc79c18d3"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\q021-cross-language\\pc-proof.json",
+      "sha256": "679b075b15e3c02b6fa47884094410d13f38052bd079601149c7a469a7375b08"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\q021-cross-language\\pc-proof.log",
+      "sha256": "27f67354ee01d570699a33cf7245c9646dff59086b1546dcfb832d208e0b8344"
+    },
+    {
+      "path": "D:\\DecisionHub-v3-development\\temp\\q021-cross-language\\legacy-root-proof.log",
+      "sha256": "2c9cdc6e58d93dbf33289c0d808a4ef8d949b7b0bd417351b4370f935a92d724"
+    }
+  ],
+  "limits": [
+    "No new paid model case executed for this change yet.",
+    "Synthetic preflight is not business qualification.",
+    "No fresh full-suite rerun after assertion-only update; all reporting tests rerun.",
+    "Actual finalization/restart and complete60 new cohort still required.",
+    "No formal integration of private T401/T402/T501/T601."
+  ]
+}

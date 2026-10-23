@@ -66,7 +66,7 @@ async def test_long_plan_cannot_bypass_actual_reference_and_sample_audit(
         workspace_path=tmp_path,
         session_logs=env.logs,
     )
-    assert inputs.plan.schema_version == 3 and inputs.plan.horizon == "24h"
+    assert inputs.plan.schema_version == 4 and inputs.plan.horizon == "24h"
     assert inputs.audit_provenance is not None
     base = inputs.audit_provenance["base_rate"]
     assert isinstance(base, dict) and "24小时样本" in str(base["sample_inclusion"])
@@ -89,7 +89,7 @@ async def test_long_report_preserves_complete_native_chain_and_offline_unknown_d
     checkpoint = snapshot.body.run.checkpoint
     plan = PlanBundle.model_validate_json(canonical_bytes(checkpoint["plan"]))
     decision = ReviewDecision.model_validate_json(canonical_bytes(checkpoint["review"]))
-    assert plan.schema_version == 3 and decision.horizon == "24h"
+    assert plan.schema_version == 4 and decision.horizon == "24h"
     assert plan.target_end == AS_OF + timedelta(hours=24)
     assert plan.costs.target_end == plan.target_end
     assert len(snapshot.body.session_logs) == 5 and len(review.backend.prompts) == 1

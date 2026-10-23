@@ -3,6 +3,7 @@ import type { Probabilities, ReportData } from '../api/reportTypes'
 import { beijingTime } from './ResearchStatus'
 import { reportDecimal } from './reportDecimal'
 import ReportLongWindow from './reportLongWindow'
+import ReportActivation from './reportActivation'
 
 const directions = [['up', '上涨'], ['down', '下跌'], ['neutral', '横盘']] as const
 export function ProbabilityRow({ values }: { values: Probabilities }) {
@@ -24,7 +25,7 @@ export default function ReportOverview({ report }: { report: ReportData }) {
       <p className="subtitle">{beijingTime(report.as_of)} 北京时间 · 数据冻结后独立审核</p>
     </div><span className="phase-badge">PAPER · 未校准</span></div>
     <section className="panel report-hero" aria-labelledby="decision-title">
-      <div className="report-decision"><div><p className="report-kicker">本次结论</p><h2 id="decision-title">{watch ? '观望' : plan.selected_side === 'long' ? '做多理论候选' : '做空理论候选'}</h2></div>
+      <div className="report-decision"><div><p className="report-kicker">本次结论</p><h2 id="decision-title">{watch ? '观望' : plan.activation ? `${plan.selected_side === 'long' ? '做多' : '做空'}研究候选 · 未激活` : plan.selected_side === 'long' ? '做多理论候选' : '做空理论候选'}</h2></div>
         <p>{watch ? '两侧候选均不激活，满足解除条件后仍需重新研究与审核。' : '仅所选方向为理论候选，PAPER执行条件另行核验。'}</p></div>
       <ProbabilityRow values={plan.forecast.probabilities} />
       <dl className="report-facts"><div><dt>冻结参考价 · USDT</dt><dd className="decimal-value">{reportDecimal(plan.reference_price)}</dd></div>
@@ -35,6 +36,7 @@ export default function ReportOverview({ report }: { report: ReportData }) {
       <details className="report-details"><summary>原始参考价</summary><code>{plan.reference_price}</code></details>
     </section>
     {plan.forecast.long_window && <ReportLongWindow context={plan.forecast.long_window} />}
+    {plan.activation && <ReportActivation activation={plan.activation} />}
     {watch && <section className="report-watch" aria-labelledby="watch-title"><h2 id="watch-title">观望解除条件</h2>
       <ul>{plan.release_conditions.map((condition, index) => <li key={index}>{condition}</li>)}</ul></section>}
     <section className="report-reasons" aria-labelledby="reasons-title"><h2 id="reasons-title">三视角判断依据</h2>

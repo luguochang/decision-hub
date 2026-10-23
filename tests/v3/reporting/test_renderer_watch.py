@@ -50,9 +50,10 @@ async def test_actual_watch_branch_renders_every_release_requirement(
     await plan_runner(forecasting.env, tmp_path).run_until("r1", ResearchStage.PLAN)
     stored = await stored_case(ReviewHarness(forecasting, ReviewBackend(), tmp_path), tmp_path)
     plan = cast(dict[str, JsonValue], stored.snapshot.body.run.checkpoint["plan"])
+    assert plan["schema_version"] == 4
     assert plan["selected_side"] == "watch"
     html = render_report(stored)
-    assert '<p class="decision">观望</p>' in html
+    assert '<p class="decision">观望 · 未激活</p>' in html
     assert "解除条件（须全部满足）" in html
     conditions = cast(list[JsonValue], plan["release_conditions"])
     assert len(conditions) >= 6

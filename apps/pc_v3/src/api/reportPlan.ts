@@ -1,5 +1,6 @@
 import type { ForecastView, Invalidation, ReportPlan, Scenario, SidePlan, Trigger } from './reportTypes'
 import { parseLongWindow } from './reportLongWindow'
+import { parseActivation } from './reportActivation'
 import { array, bad, bool, decimal, integer, object, probabilities, sameIdentity, text, texts, timeKey, timestamp, type Identity } from './reportValidation'
 
 function scenario(value: unknown, end: string): Scenario {
@@ -57,9 +58,12 @@ function funding(value: unknown, id: Identity, quote: ReportPlan['costs']['quote
 export function parsePlan(value: unknown, id: Identity, trusted: Set<string>): ReportPlan {
   const raw = sameIdentity(value, id), version = raw.schema_version, selected = raw.selected_side
   const at = timestamp(raw.reference_at), known = timestamp(raw.reference_known_at), entry = decimal(raw.reference_price, true)
-  if ((id.horizon === '4h' ? version !== 1 && version !== 2 : version !== 3) || !['long', 'short', 'watch'].includes(String(selected)) || timeKey(at) > timeKey(known) || timeKey(known) >= timeKey(id.as_of) || ['expected_value', 'stop_hit_probability', 'take_profit_hit_probability'].some(key => raw[key] !== null)) return bad()
+  if ((version !== 4 && (id.horizon === '4h' ? version !== 1 && version !== 2 : version !== 3)) || !['long', 'short', 'watch'].includes(String(selected)) || timeKey(at) > timeKey(known) || timeKey(known) >= timeKey(id.as_of) || ['expected_value', 'stop_hit_probability', 'take_profit_hit_probability'].some(key => raw[key] !== null)) return bad()
   const reasons = texts(raw.watch_reasons), release = texts(raw.release_conditions), cost = costs(raw.costs, id)
   if ((selected === 'watch' && (!reasons.length || !release.length)) || (selected !== 'watch' && (reasons.length || release.length))) return bad()
-  return { schema_version: version as ReportPlan['schema_version'], reference_price: entry, reference_at: at, reference_known_at: known, reference_source_id: text(raw.reference_source_id), selected_side: selected as ReportPlan['selected_side'], watch_reasons: reasons, release_conditions: release,
+  const plan: ReportPlan = { schema_version: version as ReportPlan['schema_version'], reference_price: entry, reference_at: at, reference_known_at: known, reference_source_id: text(raw.reference_source_id), selected_side: selected as ReportPlan['selected_side'], watch_reasons: reasons, release_conditions: release,
     expected_value: null, stop_hit_probability: null, take_profit_hit_probability: null, geometry_label: text(raw.geometry_label), sizing_basis: text(raw.sizing_basis), price_status: text(raw.price_status), scenario_clock: text(raw.scenario_clock), long: side(raw.long, id, 'long', entry), short: side(raw.short, id, 'short', entry), forecast: forecast(raw.forecast, id, trusted), costs: cost, funding: funding(raw.funding, id, cost.quote) }
+  if (version === 4) return { ...plan, activation: parseActivation(raw.activation, raw, plan) }
+  if ('activation' in raw) return bad()
+  return plan
 }

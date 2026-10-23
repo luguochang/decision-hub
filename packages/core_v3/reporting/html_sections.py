@@ -63,6 +63,9 @@ def link(uri: str, label: str | None = None) -> str:
 
 def hero(value: OfflineReport) -> str:
     plan = value.plan
+    decision = SIDE_LABELS[plan.selected_side]
+    if plan.schema_version == 4:
+        decision += " · 未激活"
     cards = "".join(
         f'<div class="prob"><span>{label}</span><strong>'
         f"{decimal_display(str(plan.forecast.probabilities[key]), percent=True)}</strong>"
@@ -79,7 +82,7 @@ def hero(value: OfflineReport) -> str:
         f'<span class="tag">{text(plan.horizon)} 研究</span>'
         '<span class="tag warning">PAPER 理论方案</span>'
         f"<h1>{text(plan.symbol)} 决策报告</h1>"
-        f'<p class="decision">{SIDE_LABELS[plan.selected_side]}</p>'
+        f'<p class="decision">{decision}</p>'
         '<p class="muted">研究估计，未校准；终点方向概率不代表触价概率。</p></div><dl>'
         f"<dt>研究时点 · Asia/Shanghai</dt><dd>{time_text(plan.as_of)}</dd>"
         f"<dt>目标时点 · Asia/Shanghai</dt><dd>{time_text(plan.target_end)}</dd>"
