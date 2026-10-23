@@ -72,7 +72,7 @@
 |---|---|---|---|---|---|---|---|
 | T-201 | FORECAST阶段—历史基率 | READY → IN_PROGRESS (2026-10-24；Q-008) → REVIEW (2026-10-24 01:42；两资产真实冻结/复算及根668项集成通过) | Codex / t101_runner / t101_dsh_session | 2026-10-24（进度登记） | 2026-10-24 01:42 | reports/T-201.md | 待正式验收 |
 | T-202 | FORECAST阶段—LLM主观估计 | READY → IN_PROGRESS (2026-10-24；T-201技术复核通过，Q-009) → REVIEW (2026-10-24 02:20；真实单视角/停服Replay/脱库复算及781项根集成通过) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24（进度登记） | 2026-10-24 02:20 | reports/T-202.md | 未发布；独立真实只读复核通过 |
-| T-203 | FORECAST阶段—多视角聚合 | READY → IN_PROGRESS (2026-10-24；T-202本地781项/strict及独立复核通过，同Phase并行新模块) | Codex / t101_dsh_transport / t101_runner | 2026-10-24（进度登记） | - | reports/T-203.md | Q-009；不改正在真实验收的T-202源码 |
+| T-203 | FORECAST阶段—多视角聚合 | READY → IN_PROGRESS (2026-10-24；T-202本地781项/strict及独立复核通过，同Phase并行新模块) → REVIEW (2026-10-24 02:35；真实3独立会话/停服Replay/脱库复算及829项通过) | Codex / t101_dsh_transport / t101_runner | 2026-10-24（进度登记） | 2026-10-24 02:35 | reports/T-203.md | PLAN/RUNNING未发布；独立只读复核通过 |
 | T-204 | PLAN阶段实现 | READY | Codex | - | - | - | 依赖T-203 |
 | T-205 | REVIEW阶段—独立审核 | READY | Codex | - | - | - | 依赖T-204 |
 | T-206 | PUBLISH阶段实现 | READY | Codex | - | - | - | 依赖T-205/T-106 |
