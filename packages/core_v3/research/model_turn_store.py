@@ -18,13 +18,19 @@ from packages.core_v3.research.model_turn_models import (
     invalid,
 )
 from packages.core_v3.research.runner_types import StageContext
-from packages.core_v3.research.state_machine import JsonValue
+from packages.core_v3.research.state_machine import JsonValue, ResearchStage
 
 
 def namespace(context: StageContext, slot: str, attempt_id: str) -> str:
-    run = hashlib.sha256(context.run.run_id.encode()).hexdigest()
+    if context.run.stage is None:
+        raise invalid("model_turn_stage_missing")
+    return recorded_namespace(context.run.run_id, context.run.stage, slot, attempt_id)
+
+
+def recorded_namespace(run_id: str, stage: ResearchStage, slot: str, attempt_id: str) -> str:
+    run = hashlib.sha256(run_id.encode()).hexdigest()
     role = hashlib.sha256(slot.encode()).hexdigest()
-    return f"model-turn:{run}:{context.run.stage}:{role}:{attempt_id}"
+    return f"model-turn:{run}:{stage}:{role}:{attempt_id}"
 
 
 def mapping(value: JsonValue) -> dict[str, JsonValue]:
@@ -126,9 +132,16 @@ class TurnStore:
             execution.stage,
         ) != (run.run_id, run.symbol, run.horizon, run.as_of, run.stage):
             raise invalid("model_turn_identity_mismatch")
+        context.get_attempt(execution.attempt_id)
+        self.verify_recorded(execution)
+
+    def verify_recorded(self, execution: ModelTurnExecution) -> None:
+        """只核既有原件；调用方另核实际研究、最新阶段owner及父链。"""
         if (execution.workspace_path, execution.preset) != (self.workspace, self.preset):
             raise invalid("model_turn_configuration_mismatch")
-        if execution.cassette_id != namespace(context, execution.slot, execution.attempt_id):
+        if execution.cassette_id != recorded_namespace(
+            execution.run_id, execution.stage, execution.slot, execution.attempt_id
+        ):
             raise invalid("model_turn_namespace_mismatch")
         if execution.input_sha256 != input_hash(execution.input_manifest):
             raise invalid("model_turn_input_hash_mismatch")
@@ -144,7 +157,6 @@ class TurnStore:
             execution.observed_baseline is not None or execution.turn_recorded
         ):
             raise invalid("model_turn_unarmed")
-        context.get_attempt(execution.attempt_id)
         self.baseline(execution)
 
     def baseline(self, execution: ModelTurnExecution) -> int:

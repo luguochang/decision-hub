@@ -21,3 +21,9 @@
 2026-10-24检索官方[Trading Fee Rules FAQ](https://www.okx.com/en-us/help/trading-fee-rules-faq)：费率依账户tier，示例不是用户实测率；[OKX API guide](https://my.okx.com/docs-v5/)的funding-rate字段定义说明当前报价为预估、周期应使用真实时间差。这里只把示例值作为显式PAPER政策，不擅称账户权限或实际收费已读取。
 
 必须测试：两侧Decimal手算、外部精度独立、非恒定退出名义费、正/负资金费、边界结算时点/零次与未知区别、周期变化/原件身份/严格known_at、恢复不追新源、无几何假floor、观望解除条件、方向概率不作触达概率、所有数值及配置来源可回溯。实际集成统一由根进行，不额外重试或降低验收阈值。
+
+## 下游原件核验接线
+
+load_forecast_inputs新增显式expected_stage=PLAN访问，默认仍FORECAST，不接受其他阶段；两次权威检查仍真实读取当前研究，不伪造run.stage。TurnStore.verify_recorded只公开既有原件校验，recorded_namespace公开原有命名算法；PLAN加载器另核真实run、最新已完成FORECAST owner及父链、三槽全部原生成功输出，再复算聚合。StageContext.get_attempt继续限制当前stage，不放宽边界。
+
+PLAN入口先把旧plan按canonical SHA去重保存至plan_history并清当前值，再读取原件和计算；恢复失败不留下旧方案冒充本轮成功，也不因重复接管无限追加同一归档。

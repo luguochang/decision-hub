@@ -51,14 +51,16 @@ _BUSINESS_KEYS = (
 )
 
 
-def _authority(run: ResearchRun, executions: ExecutionStore) -> None:
+def _authority(run: ResearchRun, executions: ExecutionStore, expected_stage: ResearchStage) -> None:
+    if expected_stage not in (ResearchStage.FORECAST, ResearchStage.PLAN):
+        raise invalid("forecast_expected_stage_invalid")
     actual = executions.store.get_run(run.run_id)
     if (
         actual is None
         or (actual.run_id, actual.symbol, actual.horizon, actual.as_of)
         != (run.run_id, run.symbol, run.horizon, run.as_of)
         or actual.state is not ResearchState.RUNNING
-        or actual.stage is not ResearchStage.FORECAST
+        or actual.stage is not expected_stage
     ):
         raise invalid("forecast_run_identity_or_stage_mismatch")
     if any(
@@ -302,12 +304,13 @@ async def load_forecast_inputs(
     executions: ExecutionStore,
     *,
     session_logs: SessionLogStore | None = None,
+    expected_stage: ResearchStage = ResearchStage.FORECAST,
 ) -> ForecastInputs:
     if any(
         store.db_path != executions.db_path for store in (feature_store, artifacts, cassettes)
     ) or (session_logs is not None and session_logs.db_path != executions.db_path):
         raise invalid("forecast_store_mismatch")
-    _authority(run, executions)
+    _authority(run, executions, expected_stage)
     try:
         prepared, sources, observations, reference = _sources(run, feature_store, artifacts)
         execution = _execution(run, prepared, sources, executions)
@@ -339,7 +342,7 @@ async def load_forecast_inputs(
             "reference": reference.model_dump(mode="json"),
             "reference_sha256": digest(reference.model_dump(mode="json")),
         }
-        _authority(run, executions)
+        _authority(run, executions, expected_stage)
         return _assemble(run, base_rate, evidence, cast(dict[str, JsonValue], manifest), reference)
     except (ValidationError, ValueError, TypeError, DecimalException, OverflowError) as error:
         raise invalid("forecast_input_original_invalid") from error
