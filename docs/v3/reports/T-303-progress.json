@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-10-23T21:56:47.051307+00:00",
+  "updated_at": "2026-10-23T22:04:02.732521+00:00",
   "batch_id": "six-combinations-20261023T214250854535Z",
   "planned": 60,
-  "completed_outcomes": 3,
-  "confirmed_accepted_requests": 4,
-  "currently_active_request": "b5d412b3-29f3-44cd-964d-915b498434be",
+  "completed_outcomes": 6,
+  "confirmed_accepted_requests": 7,
+  "currently_active_request": "a3c970e9-4980-45c3-9991-929a6f8f6ac6",
   "business_outcomes": {
-    "published": 2,
+    "published": 5,
     "revise": 1,
     "failed": 0,
     "cancelled": 0
   },
-  "published_and_pc_and_source_verified_pending_restart": 2,
+  "published_and_pc_and_source_verified_pending_restart": 5,
   "final_qualified_requests": 0,
   "global_restart_pending": true,
-  "known_completed_logical_model_turns": 15,
+  "known_completed_logical_model_turns": 30,
   "charge_amount": null,
   "normal_business_rejections": [
     {
