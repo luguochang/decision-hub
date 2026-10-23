@@ -22,6 +22,7 @@ from packages.core_v3.research.state_machine import JsonValue
 
 SAFE_REASONS = frozenset(
     {
+        "turn_ended_error",
         "stream_ended",
         "invalid_json_object",
         "invalid_json",

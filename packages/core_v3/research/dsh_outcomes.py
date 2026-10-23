@@ -16,7 +16,13 @@ from packages.core_v3.research.cassette_storage import (
     ResponseData,
     mismatch,
 )
-from packages.core_v3.research.dsh_events import DshTurnResult, EventJournal, integer, invalid
+from packages.core_v3.research.dsh_events import (
+    PROVIDER_CREDENTIAL_ERRORS,
+    DshTurnResult,
+    EventJournal,
+    integer,
+    invalid,
+)
 from packages.core_v3.research.dsh_recording import SAFE_REASONS
 from packages.core_v3.research.dsh_session import PromptIntent
 
@@ -33,11 +39,16 @@ class SessionOutcome(BaseModel):
     result: DshTurnResult | None = None
     error_code: ErrorCode | None = None
     reason: str | None = None
+    provider_error_code: str | None = None
 
     @model_validator(mode="after")
     def consistent(self) -> Self:
         if self.reason is not None and self.reason not in SAFE_REASONS:
             raise ValueError("录制原因必须属于固定安全白名单。")
+        if self.provider_error_code is not None and (
+            self.kind != "error" or self.provider_error_code not in PROVIDER_CREDENTIAL_ERRORS
+        ):
+            raise ValueError("上游错误只保留已定义的安全凭据错误码。")
         if self.kind == "success":
             valid = self.result is not None and self.error_code is None and self.reason is None
         elif self.kind == "error":
@@ -113,12 +124,19 @@ class RecordingDshSession:
             raise
         except CoreError as error:
             reason = error.context.get("reason")
+            provider_code = error.context.get("provider_error_code")
             self._append(
                 request,
                 SessionOutcome(
                     kind="error",
                     error_code=error.code,
                     reason=reason if isinstance(reason, str) and reason in SAFE_REASONS else None,
+                    provider_error_code=(
+                        provider_code
+                        if isinstance(provider_code, str)
+                        and provider_code in PROVIDER_CREDENTIAL_ERRORS
+                        else None
+                    ),
                 ),
             )
             raise
@@ -157,6 +175,8 @@ class ReplayDshSession:
             raise asyncio.CancelledError
         if outcome.error_code is not None:
             context = {} if outcome.reason is None else {"reason": outcome.reason}
+            if outcome.provider_error_code is not None:
+                context["provider_error_code"] = outcome.provider_error_code
             raise CoreError(outcome.error_code, "录制中的 DSH 会话未完成。", **context)
         if outcome.result is None:
             raise mismatch(self.channel, self.sequence - 1)

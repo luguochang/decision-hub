@@ -9,9 +9,20 @@ from typing import cast
 from packages.core_v3.errors import CoreError, ErrorCode
 from packages.core_v3.research.state_machine import JsonValue
 
+PROVIDER_CREDENTIAL_ERRORS = frozenset({"MISSING_CREDENTIAL", "INVALID_CREDENTIAL"})
+
 
 def invalid(reason: str) -> CoreError:
     return CoreError(ErrorCode.STAGE_TRANSITION_INVALID, "DSH 会话证据无效", reason=reason)
+
+
+def failed_turn(reason: dict[str, JsonValue], request_id: str) -> CoreError:
+    failure = reason.get("error")
+    code = failure.get("code") if isinstance(failure, dict) else None
+    context: dict[str, object] = {"reason": "turn_ended_error", "request_id": request_id}
+    if isinstance(code, str) and code in PROVIDER_CREDENTIAL_ERRORS:
+        context["provider_error_code"] = code
+    return CoreError(ErrorCode.STAGE_TRANSITION_INVALID, "DSH 模型请求失败。", **context)
 
 
 def object_value(value: JsonValue) -> dict[str, JsonValue]:
@@ -228,12 +239,15 @@ class EventJournal:
         after: list[tuple[int, dict[str, JsonValue]]],
     ) -> DshTurnResult:
         end_seq, end = ending
-        reason = object_value(object_value(end.get("data")).get("reason")).get("kind")
+        ending_reason = object_value(object_value(end.get("data")).get("reason"))
+        reason = ending_reason.get("kind")
         if reason == "aborted":
             raise CoreError(
                 ErrorCode.DSH_SESSION_CANCELLED, "DSH 研究会话已取消", request_id=request_id
             )
         if reason != "completed":
+            if reason == "error":
+                raise failed_turn(ending_reason, request_id)
             raise invalid(f"turn_ended_{reason}")
         assistants = [
             (seq, event)
