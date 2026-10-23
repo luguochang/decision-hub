@@ -35,7 +35,7 @@
 | T-001 | v3 代码骨架与模块划分 | PLANNING → IN_PROGRESS (2026-10-23；用户要求继续主流程) → REVIEW (2026-10-23 19:32；独立技术复核通过) | Codex | 2026-10-23 19:02 | 2026-10-23 19:32 | reports/T-001.md | 待架构师验收 |
 | T-002 | 特征仓库核心（按 known_at 索引） | PLANNING | - | - | - | - | - |
 | T-003 | 回放框架与 cassette 存储 | PLANNING | - | - | - | - | - |
-| T-004 | v3 检查工具 (`tools/v3_check.py`) | PLANNING | - | - | - | - | - |
+| T-004 | v3 检查工具 (`tools/v3_check.py`) | PLANNING → IN_PROGRESS (2026-10-23 19:34；用户要求继续主流程，Q-003) | Codex | 2026-10-23 19:34 | - | reports/T-004.md | - |
 | T-005 | 合格研究定义与状态机 | PLANNING | - | - | - | - | - |
 | T-006 | 错误码体系与日志结构 | PLANNING | - | - | - | - | - |
 | T-007 | 测试基础设施与 fixture | PLANNING | - | - | - | - | - |
