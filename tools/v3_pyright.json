@@ -1,0 +1,17 @@
+{
+  "typeCheckingMode": "strict",
+  "pythonVersion": "3.12",
+  "include": [
+    "../packages/core_v3",
+    "../apps/api_v3",
+    "../apps/worker_v3",
+    "../tests/v3",
+    "../migrations_v3",
+    "v3_check.py"
+  ],
+  "venvPath": "..",
+  "venv": ".venv",
+  "executionEnvironments": [
+    {"root": "..", "extraPaths": [".."]}
+  ]
+}
