@@ -21,6 +21,8 @@
 7. 底层runner返回真实研究进度；未接入处理器明确暂停。run_research仅在真实PUBLISH/DONE并有report_id后返回报告ID。
 8. 保留FeatureStore通用<=查询契约，研究引用另执行严格known_at < run.as_of。冻结后收取的搜索资料按本机真实收取时刻归档，只可用于后继研究；published_at不能冒充known_at。调用方先预采集再冻结。
 9. T-104以字节哈希去重原件，但来源与观察时点分别保留。T-105前缀链允许正常追加，不把上下文增长判为冲突。T-106中间快照可明确缺后续阶段，不能填造概率或报告。
+10. 每个执行attempt使用新逻辑cassette_id，构造器拒绝复用已有segment；恢复保存新segment与旧segment关联，不静默追加至旧follow序号。会话级outcome另保存Manager最终成功/领域错误/外部取消；可快速复现截止超时语义，不谎称复刻墙钟。高层成功必须由真实原件重新证明，恢复baseline不能抬高。
+11. 所需before-baseline控制事件也保留为真实原件；已知event先验证结构再允许付费副作用。认证/握手日志用当前异步任务限定的精准脱敏，保持其他日志。嵌入式Alembic保留既有logger，避免迁移关闭连接器审计。
 
 ## 验证与限制
 

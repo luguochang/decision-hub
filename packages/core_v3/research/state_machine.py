@@ -73,7 +73,7 @@ class ResearchState(StrEnum):
     CANCELLED = "cancelled"
 
 
-_NEXT_STAGE = {
+NEXT_STAGE = {
     None: ResearchStage.PREPARE,
     ResearchStage.PREPARE: ResearchStage.EVIDENCE,
     ResearchStage.EVIDENCE: ResearchStage.FORECAST,
@@ -100,13 +100,13 @@ class ResearchRun:
     version: int
 
 
-def _utc_text(value: datetime) -> str:
+def utc_text(value: datetime) -> str:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError("研究时点必须携带时区，使用 UTC 存储。")
     return value.astimezone(UTC).isoformat(timespec="microseconds")
 
 
-def _checkpoint_text(checkpoint: object) -> str:
+def checkpoint_text(checkpoint: object) -> str:
     if not isinstance(checkpoint, dict):
         raise ValueError("检查点必须是 JSON 对象。")
     return json.dumps(
@@ -131,7 +131,7 @@ def _decode(row: RunRow) -> ResearchRun:
     )
 
 
-def _invalid(run_id: str) -> CoreError:
+def invalid_transition(run_id: str) -> CoreError:
     return CoreError(
         ErrorCode.STAGE_TRANSITION_INVALID,
         "研究不存在、已结束、版本过期或阶段流转不合法。",
@@ -139,7 +139,7 @@ def _invalid(run_id: str) -> CoreError:
     )
 
 
-def _load(connection: sqlite3.Connection, run_id: str) -> ResearchRun | None:
+def load_run(connection: sqlite3.Connection, run_id: str) -> ResearchRun | None:
     row = cast(
         RunRow | None,
         connection.execute(
@@ -149,18 +149,18 @@ def _load(connection: sqlite3.Connection, run_id: str) -> ResearchRun | None:
     return _decode(row) if row is not None else None
 
 
-def _active_run(connection: sqlite3.Connection, run_id: str, expected_version: int) -> ResearchRun:
-    run = _load(connection, run_id)
+def active_run(connection: sqlite3.Connection, run_id: str, expected_version: int) -> ResearchRun:
+    run = load_run(connection, run_id)
     if (
         run is None
         or run.version != expected_version
         or run.state not in (ResearchState.IDLE, ResearchState.RUNNING)
     ):
-        raise _invalid(run_id)
+        raise invalid_transition(run_id)
     return run
 
 
-def _update(
+def update_run(
     connection: sqlite3.Connection,
     run: ResearchRun,
     state: ResearchState,
@@ -168,7 +168,7 @@ def _update(
     checkpoint: str,
     error_code: ErrorCode | None = None,
 ) -> ResearchRun:
-    last_active = stage if stage in _NEXT_STAGE else run.last_active_stage
+    last_active = stage if stage in NEXT_STAGE else run.last_active_stage
     cursor = connection.execute(
         "UPDATE research_runs SET state = ?, stage = ?, last_active_stage = ?, "
         "checkpoint_json = ?, error_code = ?, updated_at = ?, version = version + 1 "
@@ -179,16 +179,16 @@ def _update(
             last_active,
             checkpoint,
             error_code,
-            _utc_text(datetime.now(UTC)),
+            utc_text(datetime.now(UTC)),
             run.run_id,
             run.version,
         ),
     )
     if cursor.rowcount != 1:
-        raise _invalid(run.run_id)
-    updated = _load(connection, run.run_id)
+        raise invalid_transition(run.run_id)
+    updated = load_run(connection, run.run_id)
     if updated is None:
-        raise _invalid(run.run_id)
+        raise invalid_transition(run.run_id)
     return updated
 
 
@@ -208,8 +208,8 @@ class ResearchStore:
             raise ValueError("研究 ID 不能为空。")
         if symbol not in ("BTC-USDT-PERP", "ETH-USDT-PERP") or horizon not in ("4h", "24h", "72h"):
             raise ValueError("研究仅支持 BTC/ETH 永续与 4h/24h/72h 期限。")
-        frozen_as_of = _utc_text(as_of)
-        now = _utc_text(datetime.now(UTC))
+        frozen_as_of = utc_text(as_of)
+        now = utc_text(datetime.now(UTC))
         try:
             with closing(sqlite3.connect(self.db_path)) as connection, connection:
                 connection.execute(
@@ -230,18 +230,18 @@ class ResearchStore:
                         0,
                     ),
                 )
-                run = _load(connection, run_id)
+                run = load_run(connection, run_id)
                 if run is None:
-                    raise _invalid(run_id)
+                    raise invalid_transition(run_id)
                 return run
         except sqlite3.IntegrityError as error:
             if str(error) != ErrorCode.STAGE_TRANSITION_INVALID.value:
                 raise
-            raise _invalid(run_id) from error
+            raise invalid_transition(run_id) from error
 
     def get_run(self, run_id: str) -> ResearchRun | None:
         with closing(sqlite3.connect(self.db_path)) as connection:
-            return _load(connection, run_id)
+            return load_run(connection, run_id)
 
     def transition(
         self,
@@ -250,23 +250,51 @@ class ResearchStore:
         checkpoint: dict[str, JsonValue],
         expected_version: int,
     ) -> ResearchRun:
-        encoded = _checkpoint_text(checkpoint)
+        encoded = checkpoint_text(checkpoint)
         with closing(sqlite3.connect(self.db_path)) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
-            run = _active_run(connection, run_id, expected_version)
-            if _NEXT_STAGE.get(run.stage) is not next_stage and not (
+            run = active_run(connection, run_id, expected_version)
+            if NEXT_STAGE.get(run.stage) is not next_stage and not (
                 run.stage is ResearchStage.REVIEW and next_stage is ResearchStage.EVIDENCE
             ):
-                raise _invalid(run_id)
+                raise invalid_transition(run_id)
             state = (
                 ResearchState.PUBLISHED
                 if next_stage is ResearchStage.DONE
                 else ResearchState.RUNNING
             )
-            return _update(connection, run, state, next_stage, encoded)
+            return update_run(connection, run, state, next_stage, encoded)
 
     def fail(self, run_id: str, error: CoreError, expected_version: int) -> ResearchRun:
         return self._terminate(run_id, ResearchState.FAILED, error.code, expected_version)
+
+    def save_checkpoint(
+        self, run_id: str, checkpoint: dict[str, JsonValue], expected_version: int
+    ) -> ResearchRun:
+        encoded = checkpoint_text(checkpoint)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("BEGIN IMMEDIATE")
+            run = active_run(connection, run_id, expected_version)
+            if run.state is not ResearchState.RUNNING:
+                raise invalid_transition(run_id)
+            return update_run(connection, run, run.state, run.stage, encoded)
+
+    def resume_failed(self, run_id: str, expected_version: int) -> ResearchRun:
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("BEGIN IMMEDIATE")
+            run = load_run(connection, run_id)
+            if (
+                run is None
+                or run.version != expected_version
+                or run.state is not ResearchState.FAILED
+            ):
+                raise invalid_transition(run_id)
+            state = (
+                ResearchState.RUNNING if run.last_active_stage is not None else ResearchState.IDLE
+            )
+            return update_run(
+                connection, run, state, run.last_active_stage, checkpoint_text(run.checkpoint)
+            )
 
     def cancel(self, run_id: str, expected_version: int) -> ResearchRun:
         return self._terminate(
@@ -278,6 +306,6 @@ class ResearchStore:
     ) -> ResearchRun:
         with closing(sqlite3.connect(self.db_path)) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
-            run = _active_run(connection, run_id, expected_version)
+            run = active_run(connection, run_id, expected_version)
             stage = ResearchStage.FAILED if state is ResearchState.FAILED else run.stage
-            return _update(connection, run, state, stage, _checkpoint_text(run.checkpoint), code)
+            return update_run(connection, run, state, stage, checkpoint_text(run.checkpoint), code)

@@ -290,7 +290,7 @@ def test_alembic_upgrade_creates_compatible_research_table_in_temp_db(tmp_path: 
     config = Config(str(root / "migrations_v3" / "alembic.ini"))
     path = tmp_path / "migrated.sqlite3"
     config.set_main_option("sqlalchemy.url", f"sqlite+pysqlite:///{path.as_posix()}")
-    command.upgrade(config, "head")
+    command.upgrade(config, "v3_research_runs_003")
     with closing(sqlite3.connect(path)) as connection:
         assert connection.execute("SELECT version_num FROM alembic_version").fetchone() == (
             "v3_research_runs_003",
