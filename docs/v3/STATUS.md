@@ -38,7 +38,7 @@
 | T-004 | v3 检查工具 (`tools/v3_check.py`) | PLANNING → IN_PROGRESS (2026-10-23 19:34；用户要求继续主流程，Q-003) → REVIEW (2026-10-23 22:14；验收通过，复核问题已修复) | Codex | 2026-10-23 19:34 | 2026-10-23 22:14 | reports/T-004.md | 待架构师验收 |
 | T-005 | 合格研究定义与状态机 | PLANNING → IN_PROGRESS (2026-10-23 22:51；按用户授权统一状态契约) → REVIEW (2026-10-23 23:19；独立复核修复后通过) | Codex | 2026-10-23 22:51 | 2026-10-23 23:19 | reports/T-005.md | 待正式验收 |
 | T-006 | 错误码体系与日志结构 | PLANNING → IN_PROGRESS (2026-10-23 22:14；Q-004 按用户自主决策授权采用架构契约) → REVIEW (2026-10-23 22:25；独立技术复核通过) | Codex | 2026-10-23 22:14 | 2026-10-23 22:25 | reports/T-006.md | 待架构师验收 |
-| T-007 | 测试基础设施与 fixture | PLANNING → IN_PROGRESS (2026-10-23 23:21；按已复核存储接口实现临时库 fixtures) | Codex / t007_fixtures | 2026-10-23 23:21 | - | reports/T-007.md | 待技术复核 |
+| T-007 | 测试基础设施与 fixture | PLANNING → IN_PROGRESS (2026-10-23 23:21；按已复核存储接口实现临时库 fixtures) → REVIEW (2026-10-23 23:35；独立复核通过) | Codex / t007_fixtures | 2026-10-23 23:21 | 2026-10-23 23:35 | reports/T-007.md | 待正式验收 |
 
 **阶段验收标准：**
 - [ ] v3 代码通过 ruff 与 pyright strict
