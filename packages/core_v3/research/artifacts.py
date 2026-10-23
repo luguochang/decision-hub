@@ -239,3 +239,17 @@ class ArtifactStore:
     def get_observation(self, observation_id: str) -> ArtifactObservation | None:
         with closing(sqlite3.connect(self.db_path)) as connection:
             return _observation(connection, observation_id)
+
+    def find_observation(
+        self,
+        *,
+        content_sha256: str,
+        source_id: str,
+        source_uri: str,
+        known_at: datetime,
+        media_type: str,
+    ) -> ArtifactObservation | None:
+        if re.fullmatch("[0-9a-f]{64}", content_sha256) is None:
+            raise ValueError("原件 SHA256 必须为 64 位小写十六进制。")
+        identity = _identity(content_sha256, source_id, source_uri, _utc_text(known_at), media_type)
+        return self.get_observation(identity)

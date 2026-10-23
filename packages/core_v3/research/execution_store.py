@@ -139,6 +139,18 @@ class ExecutionStore:
         with closing(sqlite3.connect(self.db_path)) as connection:
             return _attempt(connection, attempt_id)
 
+    def latest_attempt(self, run_id: str, stage: ResearchStage) -> StageAttempt | None:
+        with closing(sqlite3.connect(self.db_path)) as connection:
+            row = cast(
+                AttemptRow | None,
+                connection.execute(
+                    f"SELECT {_COLUMNS} FROM research_stage_attempts "
+                    "WHERE run_id = ? AND stage = ? ORDER BY rowid DESC LIMIT 1",
+                    (run_id, stage.value),
+                ).fetchone(),
+            )
+            return _decode(row) if row is not None else None
+
     def begin(self, run: ResearchRun) -> StageAttempt:
         with closing(sqlite3.connect(self.db_path)) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
