@@ -52,3 +52,11 @@ build/
 .cache/dsh-upstream/
 data/dsh-web/
 data/dsh-live/
+
+# v3 runtime data
+!data/v3/
+data/v3/*.sqlite3
+data/v3/*.sqlite3-shm
+data/v3/*.sqlite3-wal
+data/v3/cassettes/
+!data/v3/.gitkeep
