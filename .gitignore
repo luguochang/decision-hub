@@ -59,4 +59,7 @@ data/v3/*.sqlite3
 data/v3/*.sqlite3-shm
 data/v3/*.sqlite3-wal
 data/v3/cassettes/
+data/v3/artifacts/
+data/v3/locks/
+data/v3/dsh-home/
 !data/v3/.gitkeep

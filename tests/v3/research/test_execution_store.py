@@ -113,7 +113,7 @@ def test_migration_creates_attempt_schema_and_retains_attempt_identity(tmp_path:
     config = Config(str(root / "migrations_v3/alembic.ini"))
     db_path = tmp_path / "migrated.sqlite3"
     config.set_main_option("sqlalchemy.url", f"sqlite+pysqlite:///{db_path.as_posix()}")
-    command.upgrade(config, "head")
+    command.upgrade(config, "v3_stage_attempts_004")
     with closing(sqlite3.connect(db_path)) as connection:
         assert connection.execute("SELECT version_num FROM alembic_version").fetchone() == (
             "v3_stage_attempts_004",
