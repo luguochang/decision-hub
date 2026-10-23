@@ -16,7 +16,7 @@
 | Phase 0: 基线与基础设施 | PLANNING → TECHNICALLY_VERIFIED_WITH_EXCEPTION (2026-10-23) | 2026-10-23 | - | T-001—007技术验证通过；T-000旧完整存档待补，按用户授权不阻塞；acceptance/phase-0.md |
 | Phase 1: 架构主干 | NOT_STARTED → IN_PROGRESS (2026-10-23；按阶段技术验收与用户自主授权) → TECHNICALLY_VERIFIED_WITH_LIMITATIONS (2026-10-24；真实阶段与离线验收通过) | 2026-10-23 | 2026-10-24（技术验收） | acceptance/phase-1.md；旧真实故障样本与最终交付指标另跟踪 |
 | Phase 2: 普通市场 4h | NOT_STARTED → IN_PROGRESS (2026-10-24；按Phase1技术验收与用户自主授权) → TECHNICALLY_VERIFIED_WITH_LIMITATIONS (2026-10-24 04:32；实际修复后三连/PC/双导出/停服重开通过) | 2026-10-24 | 2026-10-24（技术验收） | acceptance/phase-2.md；总体6/5/1=83.33%，五自然日及自动触发观察继续跟踪 |
-| Phase 3: 期限扩展 | NOT_STARTED | - | - | 依赖 Phase 2 |
+| Phase 3: 期限扩展 | NOT_STARTED → IN_PROGRESS (2026-10-24 04:38；Phase2技术过门，Q-017) | 2026-10-24 | - | acceptance/phase-2.md；五自然日等限制继续跟踪 |
 | Phase 4: 事件研究 | NOT_STARTED | - | - | 依赖 Phase 2 |
 | Phase 5: 监控与提醒 | NOT_STARTED | - | - | 依赖 Phase 4 |
 | Phase 6: PAPER 闭环 | NOT_STARTED | - | - | 依赖 Phase 2 |
@@ -81,7 +81,15 @@
 | T-209 | PC报告展示页 | READY → IN_PROGRESS (2026-10-24 03:29；稳定报告接口，Q-015，同Phase独立PC并行) → REVIEW (2026-10-24 03:51；53项/tsc构建、实际API契约及浏览器刷新/停止重启/导出通过) | Codex / t101_dsh_transport | 2026-10-24 03:29 | 2026-10-24 03:51 | reports/T-209.md | 合成原生主链产品验收通过；T-210真实新研究/双导出已通过，独立复核无遗留重要项 |
 | T-210 | 4h普通市场端到端测试 | READY → IN_PROGRESS (2026-10-24 03:32；Q-016，同Phase运行装配先行，真实验收待PC就绪) → REVIEW (2026-10-24 04:32；259文件strict零错，修复后三次真实完整成功及独立审计/PC/导出/重启通过) | Codex / t101_runner | 2026-10-24 03:32 | 2026-10-24 04:32 | reports/T-210.md、reports/T-210-real-summary.json | 原2成功/1失败保留，总6/5/1=83.33%；五自然日另跟踪，仅技术过门 |
 
-## Phase 3—8: 待展开
+## Phase 3：期限扩展
+
+| 任务ID | 任务名 | 状态 | 负责人 | 开始 | 结束 | 报告 | 验收 |
+|---|---|---|---|---|---|---|---|
+| T-301 | 24h期限支持 | READY → IN_PROGRESS (2026-10-24 04:38；Q-017事前契约与同任务独立文件并行) | Codex / t101_dsh_session / t101_dsh_transport / t101_runner | 2026-10-24 04:38 | - | reports/T-301.md | 旧4h字节兼容、24h原生纵向与BTC/ETH实际验证待执行 |
+| T-302 | 72h期限支持 | READY | - | - | - | - | 依赖T-301；730d/非重叠锚/min60与周末/未知缺口契约已预声明 |
+| T-303 | 六组合稳定性测试 | READY | - | - | - | - | 依赖T-302；每组10真实/至少8合格且连续3，分母保留 |
+
+## Phase 4—8: 待展开
 
 后续阶段按总表及实际依赖展开；详细卡缺失按用户自主授权记录决策执行，不删减范围。
 
