@@ -619,6 +619,31 @@ def _verify_archive_owners(
             raise _fail("product_provenance_owner_closure_invalid")
 
 
+def _plugin_build_inputs(required: set[str]) -> set[str]:
+    # Reuse the fresh, link-checked current inventory, never the declared inputs.
+    names = {
+        name for name in required
+        if name.startswith(("extensions/dsh/decision-hub/src/", "packages/contracts_ts/src/"))
+        and name != "extensions/dsh/decision-hub/src/generated-build-identity.ts"
+    }
+    names.update({
+        "extensions/dsh/decision-hub/package.json",
+        "extensions/dsh/decision-hub/cordis.patch.yml",
+        "extensions/dsh/decision-hub/scripts/generate-build-identity.mjs",
+        "extensions/dsh/decision-hub/scripts/build-client.mjs",
+        "extensions/dsh/decision-hub/vite.host.config.ts",
+        "extensions/dsh/decision-hub/tsconfig.json",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/contracts_ts/package.json",
+        "infra/dsh/presets/decision-research/agent.cordis.yml",
+        "infra/dsh/presets/decision-research/preset.yml",
+        "infra/dsh/upstream.lock.json",
+    })
+    return names
+
+
 def verify_product_receipt_v2(root: Path, receipt_path: Path) -> dict[str, Any]:
     """Full v2 standard guard. It is separate from the fixed v1 verifier."""
     relative = receipt_path.absolute().relative_to(root.absolute()).as_posix()
@@ -731,31 +756,7 @@ def verify_product_receipt_v2(root: Path, receipt_path: Path) -> dict[str, Any]:
     identity = read("extensions/dsh/decision-hub/src/generated-build-identity.ts").decode("utf-8")
     plugin_match = re.search(r'PLUGIN_BUILD_HASH\s*=\s*"([a-f0-9]{64})"', identity)
     inputs_match = re.search(r"PLUGIN_BUILD_INPUTS\s*=\s*(\[[^\r\n]*\])\s+as const;", identity)
-    expected_inputs = [
-        "extensions/dsh/decision-hub/src/" + name
-        for name in (
-            "index.ts",
-            "research-tool.ts",
-            "query-catalog.ts",
-            "synthesis-tool.ts",
-            "client/index.js",
-            "final-review-gate.ts",
-            "reviewer-tool.ts",
-            "frozen-review-prompt.ts",
-        )
-    ]
-    expected_inputs += [
-        "extensions/dsh/decision-hub/package.json",
-        "extensions/dsh/decision-hub/cordis.patch.yml",
-        "infra/dsh/presets/decision-research/agent.cordis.yml",
-        "infra/dsh/presets/decision-research/preset.yml",
-        "infra/dsh/upstream.lock.json",
-    ]
-    expected_inputs += [
-        path.relative_to(root).as_posix()
-        for path in (root / "extensions/dsh/decision-hub/src/host").rglob("*")
-        if path.is_file()
-    ]
+    expected_inputs = _plugin_build_inputs(required)
     if (
         plugin_match is None
         or inputs_match is None

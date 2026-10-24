@@ -27,3 +27,9 @@ Q042 原正常 build 在 2026-10-24 10:40:44Z 退出 1。UI/Host 各 exit 0、bu
 6. 只有受控 Main 集成后，新目录/当前 544 输出完整备份/8GiB 构建子进程预算下的一次原 producer 与实际 verifier 才能产生新合格收据；不得手写收据、复用失败 tmp、伪造 builds=2 或切换 installed pointer。
 
 Q042 原件见 `D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q042-normal-build/final-receipt.json` 与 `plugin-input-contract-readonly.json`。本卡不宣布 Host/研究/PAPER/长期金融指标通过，目标 ACTIVE。
+
+## 与 Q043 合并核验的 Main 边界
+
+为避免对同一候选重复执行长 normal build，允许 Root 在两卡定向/strict/非作者 review 后进行一次具名 Main 源码采纳并统一构建。采用前必须核所有旧 SHA/新文件 absence、完整逐字备份，并将 prior49c 仍引用且将被修改的原始 codec/saved-report/API decoder（以及经逐 SHA 实证确需保留的旧测试原件）create-only 补到 `artifacts/incremental-delivery-20261024/original-sources/` 的相同相对路径；现有18原件不覆盖。它们必须确与 prior49c 原 sources 映射一致，不能用新候选重造旧源。
+
+当前544实际产物与2辅助文件（tsbuildinfo、generated identity）已只读备份，共546文件/118989557B；新manifest SHA55554288c463ed62dbf5ae975c70972887ee27e08beb3c9750a70dc912ed62a3。初备份脚本把544误认为包含2辅助，集合断言在创建目录/复制之前拒绝；后按实际库存区分544+2后完成，未改Main输出。新正常构建仅用全新 `guard-build` 目录，旧失败目录/备份保留，编译子进程仍8GiB且启动前free≥10GiB；不复用已失败的tmp收据。
