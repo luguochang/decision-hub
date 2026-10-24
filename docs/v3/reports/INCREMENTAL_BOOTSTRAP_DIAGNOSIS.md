@@ -80,3 +80,14 @@ PAPER另一条独立功能实证：一次匿名3GET均200/4captures，原bracket
 前端整数修复已Root精确接Main，当前13聚合298131b4…0c4ed，normal936c已仅历史。完整产物565+2aux=567文件/123890719B已独立保全，备份1091781a…a669，Main集合/字节/mtime不变。新正常producer q043-outbox-normal-build只prepared cfdc/尚未启动；ui-ls04又暴露binding_hash合同误读，故先等待D最小修复+完整真实UI，再重封最终来源，不执行过时prepared、不拼normalreceipt或套旧1928。
 
 下一仍是实际同Run读/导出与浏览器、最终完整normalbuild、新receipt绑定Durable工具freshnh05；原300安装/API45/Host HTTP20/原URL等候120/Worker240和原assert保持，SDK/权限/正式数据不改。尚无完整Host研究成功或真实PAPER/14天/四周资格。
+
+
+## 当前运行基线参数已纠正，新标准构建进行中
+
+上一reading-build唯一运行14:35:50.488924Z→14:35:54.622667Z，4.133689s/exit1，原retention_maintenance_producer_changed。Root误把未部署的936c本地候选当Prior；实际installed pointer仍指49c/2bc144fc4bdc3dcaa11766aea1927d71e9d8dfe32753baaad9a71d7138d567e6，和原成功guard-build参数相同。[失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-reading-normal-build/failure-proof.json) acaed01c…ca5d和[B只读原因](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-reading-normal-build/retention-prior-readonly-review.json) d250aa2c…02c4a保留。此为调用选择错误，不修改原producer、硬编码维护allowlist、任何pointer或旧receipt；正确直接分支仍执行后续完整registry/source认证。
+
+前端真实DTO已闭合整数和完整snapshot哈希两处合同缺口，当前15聚合a9f256a0…1cac3；原页ui-ls05真实1PASS，原JSON/HTML按钮Blob保真，但controlled transport不是实际HTTP/鉴权/浏览器下载，file://自动浏览器目检因安全策略拒绝仍待人工，不能绕过策略或冒通过。详见保存报告报告最新段。
+
+最终匹配当前15源的新包scope184c86da…c1dc/preparedb9282fcb…19b2e/controller00ba372a…1e55，独立peercb4020ba…7cd3/C0I0。全新runtime-baseline标准build14:46:11.380640Z已启动，session97474/PID21472/FILETIME134373267713829543，free14962855936B、原8GiB child/10GiBfree策略，27控制/71native/24bank/567backup。当前RUNNING而非PASS，不套用历史936c；安装300/API45/HostHTTP20/URL120/Worker240不变，未启动新Host。
+
+成功后仅以实际新normal receipt、当前15及17stage逐字绑定freshnh05；旧1928/936c/b86 manifest是历史，不能直接运行。Durable env1技术RED/GREEN保持，原权限/SDK/Run session不放宽。真正Worker进程恢复、PAPER入场至退出/结算/重启、全局UTC/PIT、14自然日/四周等实测仍待，目标ACTIVE。原profile、正式服务及正式库未部署更改。

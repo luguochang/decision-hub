@@ -96,3 +96,14 @@ ls01实际13:36:46.747702Z→13:42:25.151141Z，338.406秒/exit0，pytest1PASS33
 ui-ls04实际进入decoder、越过整数层，但checkHashes70把comparison.binding_hash当hash(comparison.bindings)而拒，1FAIL/Node8.870秒，36pins前后同。原后端action_comparison.py121/396明确定义为完整snapshot哈希，perpetual_publication.py469–472已保存该完整wire_inputs原件；a992中实际binding_hash与derivation.comparison_inputs_ref.hash相同，hash(bindings)本应不同。其它4seal和6ref hash逐原raw核对均正确，并非schema strip或数字canonical故障。
 
 下一最小D修复只改前端这条语义链接，并保derivation已签链/全部seal/ref/identity/time/falseflags；新增exact a992 golden与来源记录及完整纯decoder正回归，避免合成fixture自行reseal掩盖规范误读。尚未接Main，无真实render、按钮JSON/HTML或脱库浏览器结果。标准完整重建prepared cfdc尚未执行，先等最终实际UI闭合再重封匹配源码，避免用过时来源消耗构建。
+
+
+## 实际完整前端合同修复与导出结果
+
+完整snapshot的binding_hash语义已按原后端修正，保其余seal/ref/identity/time/false flags；exact536181B a992同Run黄金原件新增回归，D提交b825eea/独立peer07d95079…29e。定向4文件71PASS13.5779s，局部strict0/7.3676s；当前Main15源[采纳聚合](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/comparison-binding-followup/current-source-adoption.json) SHAa9f256a063f53bcb011d0e67ec633443a45700420b7561bfb6f281ff52e1cac3，原backend未变。
+
+ui-ls05已真正用同一a992 DTO调用物理Main完整decoder和原Boundary，1PASS/case455ms/Node9.8581s，38显式pins同、stderr空。原JSON/HTML两按钮Blob逐字等原helpers，脱库HTML的CSP、无外部脚本/图像/iframe/link/nav/按钮和嵌入JSON均经断言。[成功证据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls05/success-proof.json) SHAdecb2435706f174fc2bbcf5ddd8900ac32476f92632d4f02113217a71faa5a71。
+
+可本机打开[HTML阅读件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls05/reading.html)（1480367B/a38eec15…68fb8）及[JSON](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls05/reading.json)（965704B/5aa3e3bf…4bcd7）。全部原wire逐值保真，额外artifact/payload是原helper既有parsed字段。测试为两次controlled GET和Blob捕获，不是真HTTP/鉴权/浏览器下载。应用内浏览器因URL安全策略拒本地file://，自动目检未完成；未用HTTP代理、其它浏览器或间接执行绕过，不能宣布浏览器验收通过。所有旧失败仍保留，报告/action金融与执行两组false flags不变。
+
+Main新前端需新完整标准构建，历史936c不认证它。旧reading-build因Root误用未部署candidate936c为Prior而4.133689s拒，实际installed49c才是运行基线。已仅修调用参数，不改产品guard；新runtime-baseline build于14:46:11.380640Z真实启动session97474/PID21472，尚RUNNING。旧567输出备份、24源码原件及原失败保留，无部署/正式数据变更。最终交付与长期真实门仍未达。
