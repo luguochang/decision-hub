@@ -116,3 +116,8 @@ Main新前端需新完整标准构建，历史936c不认证它。旧reading-buil
 实际官方Host nh05动态1933pins/同新normal执行，初始化/head、Hostready、受理、catalog及4execute200已发生；原外层worker.wait240截断第5步，349.5714秒/exit1，collect/assert没有到达。[失败证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/failure-proof.json)1a1c0183…8c2d9和[有序只读原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/session-readonly-review.json)a83b41bf…6ac4ac保留；4步结果不是完整Host/报告成功，也不能替换原a992同Run。
 
 按Q046，下一仅修私有观察窗口至原Task真实deadline，保所有业务判定和实际性能统计，未执行freshnh06。原UI、SDK和业务流程继续复用；最终报告发布、原页实际HTTP下载/目检、Worker/PAPER恢复与长期真实门仍分别待验，目标ACTIVE。
+
+
+## 最新实际运行登记（北京时间2026-10-25）
+
+fresh q043nh06已UTC2026-10-24T16:00:29.613102Z启动，session57095/PID27436/FILETIME134373312297221821，D:/DH-host-q043nh06；当前仅RUNNING/新库初始化，无业务结论。采用Q046执行前细化的最终scope0dabe967…1676047、1934pins c427d1fd…4345cfe、helper e2d1aba5…3cb200b，独立peer981577f5…435bae/C0I0；Root实际旧冻结原件RO parser probe03387fd5…b28d通过，原DB不变、不执行旧Run。当前normal9fa/final314c/15a9/17stage保持；原产品时限、权限与业务assert不变，只父观察到真Task截止，完整计时不冒性能修复。旧nh05FAIL保留，不拼其它Run结果。只继续监测本轮，不重启/不并发其它业务；最终Host、Worker/PAPER恢复、原页浏览器及全部长期硬门仍待，目标ACTIVE。

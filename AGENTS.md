@@ -202,3 +202,8 @@ fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新
 
 
 30续，执行前细化：Q046原accepted60只读就绪选择过窄，actual nh05 accepted约在Worker观察第59秒。观察Task截止不需要代替产品accepted权限；新私有observer改为原有240秒前置上限内每0.5秒mode=ro等同Run三冻结原件及Link，唯一暂缺状态才继续；hash/schema/身份/数据库/时钟异常或Worker提前退出立即失败。原件一齐即固定真实Task剩余<=1800的mono/UTC端点，无额外HTTP轮询。此项覆盖点30上文accepted60前置选择，不改产品accepted/业务assert/任何deadline或阈值，尚未执行。
+
+
+31. 2026-10-25（北京时间）当前实际运行接点：fresh q043nh06已唯一启动，UTC2026-10-24T16:00:29.613102Z，session57095/outer MainPython PID27436/FILETIME134373312297221821，工作区D:/DH-host-q043nh06。最终私有观察包scope0dabe9676d50c2c30d85ae300f3c3b39622a9b1e9ff48f8a983ebbbcb1676047、1934pins c427d1fd2d7cd18f522ac06be8939e391bc5a7073a4be5682a3fa2b484345cfe、helper e2d1aba55353827f0bc754be1043d4fe90f8b69c1498c0f6bff6fbeef3cb200b。A限定非作者peer981577f5…435bae/C0I0；Root用该实际helper仅RO解析旧nh05三冻结原件已PASS，旧DB SHA798ec3e2…5220前后同、结果仅新evidence目录，proof03387fd5…b28d；旧过期Task没有执行/更新。
+
+本轮按Q046执行前细化：前置240内每0.5秒只读等冻结原件，不新增accepted60门；已有原件立即核raw/canonical/schema/Run/Link/请求hash/可核deadline，只有精确missing才等。原件齐备后必须0<原剩余<=1800，固定mono/UTC端点，不刷新截止；原API/安装/lease/模型步限/业务assert保持。最终run逆去观察imports/计时/调用后raw等父包，原6辅助/plan字节同，1925非私有row无漂移，当前normal仍9fa/final314c/15a9/17stage。当前只是RUNNING，尚在clone/新库初始化，未有本轮Run终态/报告/合格资格；不得重启nh06、运行旧b127/b637包、用ls01其它Run报告拼本轮或并发profiler/恢复/业务。监测C实际日志及原截止终态后再归因。原nh05FAIL和所有旧原件保留，恢复候选静态未执行，原完整App私有保活入口尚未启动，浏览器file://策略拒绝目检仍待人工。原profile/正式服务/数据/pointers无部署变更，整体目标ACTIVE，长期14自然日/四周/PAPER等门未达。
