@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from ..persistence.action_execution_repository import canonical, seal
 from ..persistence.action_quote_sampling_records import QuoteSamplingHead
 from ..persistence.action_repository import ActionRepository, make_command_receipt
+from ..persistence.callback_source_lease import callback_source_lease_scope
 from ..persistence.db import RawCaptureRecord, RunRecord, as_utc, utcnow
 from ..persistence.original_preparation import begin_immediate, prepare_originals
 from ..persistence.perpetual_execution_adapter import PerpetualExecutionAdapter
@@ -839,298 +840,309 @@ class PerpetualManualPaperService:
         from .perpetual_manual_preparation import prepare_manual_execution
         from .perpetual_paper import require_prepared_bundle, verify_prepared_bundle_after_writes
 
-        preparation = prepare_manual_execution(self, intent, command, now, checkpoint=checkpoint)
-        value = preparation.value.value
-        entry_auth, account_auth = value["entry_auth"], value["account_auth"]
-        observations, proof = value["observations"], value["proof"]
-        selected = (
-            (value["selected_entry"], preparation)
-            if value["selected_entry"] is not None else None
-        )
-        if selected is None and now < intent.quote_deadline:
-            return None
-        with self.database.session() as session:
-            begin_immediate(session)
-            adapter = PerpetualExecutionAdapter(session)
-            old = adapter.result(intent)
-            if old is not None:
-                return old
-            self._authority(session, intent)
-            quote = require_prepared_bundle(session, preparation).quote
-            now = aware_utc(self.clock())
-            reason = None
-            planned_loss_assessment = None
-            if intent.phase == "entry" and condition_new_exposure_blocked_in_session(
-                session,
-                owner_id=intent.owner_id,
-                plan_id=intent.plan_id,
-                revision_ref=intent.revision.model_dump(mode="json"),
-            ):
-                reason = "perpetual_condition_invalidated_new_exposure"
-            elif entry_auth is not None and now >= aware_utc(
-                datetime.fromisoformat(entry_auth["latest_entry_at"])
-            ):
-                reason = "entry_permission_elapsed"
-            elif selected is None:
-                reason = "no_eligible_quote_before_deadline"
-            else:
-                selected_entry, prepared = selected
-                book = quote.book
-                if (
-                    book.observed_local_lower > intent.quote_deadline
-                    or now > intent.quote_deadline
-                    or now - book.observed_local_lower > timedelta(seconds=5)
-                    or book.observed_local_upper > now
-                ):
-                    reason = "first_eligible_quote_missed_or_expired"
-            result = dict(
-                schema_version="perpetual-manual-execution-result.v1",
-                intent_id=intent.id,
-                status="no_fill" if reason else "filled",
-                reason=reason,
-                decided_at=now.isoformat(),
-                quote_selection_proof=proof,
-                fill_id=None,
-                ledger_revision=None,
-                episode_id=None,
+        with callback_source_lease_scope(checkpoint) as source_lease:
+            preparation = prepare_manual_execution(
+                self, intent, command, now, checkpoint=checkpoint, source_lease=source_lease
             )
-            if not reason:
-                ledger = account_auth["ledger"]
-                buy = (
-                    (intent.target_side == "long")
-                    if intent.phase == "entry"
-                    else (intent.target_side == "short")
-                )
-                side = "buy" if buy else "sell"
-                with localcontext() as ctx:
-                    ctx.prec = 100
-                    price = execution_price_usdt(
-                        quote.spec,
-                        order_side=side,
-                        bid=Decimal(book.bid),
-                        ask=Decimal(book.ask),
-                        slippage_bps=Decimal("2"),
-                    )
-                    if intent.phase == "entry":
-                        qty = floor_contracts(
-                            quote.spec,
-                            Decimal(command.max_entry_notional_usdt)
-                            / linear_base_quantity(quote.spec, Decimal(1))
-                            / price,
-                        )
-                        stop, take = (
-                            Decimal(command.stop_price_usdt),
-                            Decimal(command.take_profit_price_usdt),
-                        )
-                        if not ((stop < price < take) if buy else (take < price < stop)):
-                            reason = "first_quote_outside_user_exit_bounds"
-                    else:
-                        qty = abs(Decimal(ledger["positions"][instrument_id]["signed_contracts"]))
-                    if qty <= 0:
-                        reason = "user_amount_below_contract_minimum"
-                    if not reason:
-                        from ..decision.perpetual_accounting import paper_fill_contracts
-                        from ..persistence.perpetual_paper_records import (
-                            PerpetualPaperCapacityRecord,
-                        )
-
-                        capacity = session.get(
-                            PerpetualPaperCapacityRecord,
-                            (ledger["account_key"], book.capacity_key, side),
-                            populate_existing=True,
-                        )
-                        available_qty = paper_fill_contracts(
-                            quote.spec,
-                            requested_contracts=qty,
-                            opposing_size_contracts=Decimal(
-                                book.ask_contracts if buy else book.bid_contracts
-                            ),
-                            already_consumed_contracts=Decimal(capacity.consumed_contracts)
-                            if capacity
-                            else Decimal(0),
-                        )
-                        if not available_qty:
-                            reason = "first_quote_capacity_exhausted"
-                        elif (
-                            intent.phase == "entry"
-                            and entry_auth["planned_loss_limit_usdt"] is not None
-                        ):
-                            # available_qty is the same lot/depth/capacity result
-                            # apply_fill will use under this writer lock/CAS.
-                            planned_loss_assessment = self._planned_stop_loss(
-                                quote.spec,
-                                contracts=available_qty,
-                                entry_price=price,
-                                stop_price=Decimal(command.stop_price_usdt),
-                                target_side=intent.target_side,
-                                protocol=entry_auth["protocol"],
-                                limit=Decimal(entry_auth["planned_loss_limit_usdt"]),
-                            )
-                            if not planned_loss_assessment["within_limit"]:
-                                reason = "perp_manual_planned_loss_limit_exceeded"
-                if reason:
-                    result.update(status="no_fill", reason=reason)
+            value = preparation.value.value
+            entry_auth, account_auth = value["entry_auth"], value["account_auth"]
+            observations, proof = value["observations"], value["proof"]
+            selected = (
+                (value["selected_entry"], preparation)
+                if value["selected_entry"] is not None else None
+            )
+            if selected is None and now < intent.quote_deadline:
+                return None
+            with self.database.session() as session:
+                begin_immediate(session)
+                adapter = PerpetualExecutionAdapter(session)
+                old = adapter.result(intent)
+                if old is not None:
+                    return old
+                self._authority(session, intent)
+                quote = require_prepared_bundle(session, preparation).quote
+                now = aware_utc(self.clock())
+                reason = None
+                planned_loss_assessment = None
+                if intent.phase == "entry" and condition_new_exposure_blocked_in_session(
+                    session,
+                    owner_id=intent.owner_id,
+                    plan_id=intent.plan_id,
+                    revision_ref=intent.revision.model_dump(mode="json"),
+                ):
+                    reason = "perpetual_condition_invalidated_new_exposure"
+                elif entry_auth is not None and now >= aware_utc(
+                    datetime.fromisoformat(entry_auth["latest_entry_at"])
+                ):
+                    reason = "entry_permission_elapsed"
+                elif selected is None:
+                    reason = "no_eligible_quote_before_deadline"
                 else:
-                    updated = PerpetualPaperRepository(session).apply_fill(
-                        prepared=prepared,
-                        owner_id=intent.owner_id,
-                        account_id=intent.account_id,
-                        expected_version=ledger["state_version"],
-                        request_id="manualfill_" + canonical_hash(intent.id),
-                        phase=intent.phase,
-                        order_side=side,
-                        requested_contracts=qty,
-                        fee_rate=Decimal("0.0005"),
-                        slippage_bps=Decimal("2"),
-                        cost_assumption_ref=intent.protocol_ref.ref,
-                        now=now,
+                    selected_entry, prepared = selected
+                    book = quote.book
+                    if (
+                        book.observed_local_lower > intent.quote_deadline
+                        or now > intent.quote_deadline
+                        or now - book.observed_local_lower > timedelta(seconds=5)
+                        or book.observed_local_upper > now
+                    ):
+                        reason = "first_eligible_quote_missed_or_expired"
+                result = dict(
+                    schema_version="perpetual-manual-execution-result.v1",
+                    intent_id=intent.id,
+                    status="no_fill" if reason else "filled",
+                    reason=reason,
+                    decided_at=now.isoformat(),
+                    quote_selection_proof=proof,
+                    fill_id=None,
+                    ledger_revision=None,
+                    episode_id=None,
+                )
+                if not reason:
+                    ledger = account_auth["ledger"]
+                    buy = (
+                        (intent.target_side == "long")
+                        if intent.phase == "entry"
+                        else (intent.target_side == "short")
                     )
-                    event = updated["event"]
-                    previous = account_auth["episode"]
-                    episode_id, head_version, old_body = self._episode_predecessor(previous, intent)
-                    fill = dict(
-                        schema_version="perpetual-manual-fill.v1",
-                        id="perp_fill_" + canonical_hash(intent.id),
-                        intent_id=intent.id,
-                        episode_id=episode_id,
-                        quote_capture_id=book.capture_id,
-                        quote_capture_hash=book.capture_hash,
-                        quote_capacity_key=book.capacity_key,
-                        sampling_receipt=selected_entry["ref"],
-                        protocol_ref=intent.protocol_ref.model_dump(mode="json"),
-                        order_side=side,
-                        filled_contracts=event["filled_contracts"],
-                        fill_price_usdt=event["fill_price"],
-                        filled_notional_usdt=number(
-                            Decimal(event["base_quantity"]) * Decimal(event["fill_price"])
-                        ),
-                        trade_fee_usdt=event["trade_fee_usdt"],
-                        gross_pnl_usdt=event["gross_pnl_usdt"],
-                        ledger_parent=ledger["revision"],
-                        ledger_revision=updated["revision"],
-                        funding_cash_usdt=None,
-                    )
-                    fill_ref = adapter.append_fill(intent, fill, now)
-                    remaining = number(
-                        abs(Decimal(updated["positions"][instrument_id]["signed_contracts"]))
-                    )
-                    episode = dict(
-                        old_body,
-                        episode_id=episode_id,
-                        version=head_version + 1,
-                        owner_id=intent.owner_id,
-                        account_id=intent.account_id,
-                        entry_intent_id=old_body.get("entry_intent_id", intent.id),
-                        command_json=intent.command_json,
-                        remaining_contracts=remaining,
-                        target_side=intent.target_side,
-                        last_fill_ref=fill_ref,
-                        ledger_revision=updated["revision"],
-                        last_quote_capacity_key=book.capacity_key,
-                        sampling_generation=selected_entry["body"]["generation"],
-                        initial_trade_cash_usdt=old_body.get(
-                            "initial_trade_cash_usdt", ledger["trade_cash_usdt"]
-                        ),
-                        gross_pnl_usdt=number(
-                            Decimal(old_body.get("gross_pnl_usdt", "0"))
-                            + Decimal(event["gross_pnl_usdt"])
-                        ),
-                        trade_fees_usdt=number(
-                            Decimal(old_body.get("trade_fees_usdt", "0"))
-                            + Decimal(event["trade_fee_usdt"])
-                        ),
-                        outcome_id=None,
-                        entry_at=old_body.get("entry_at", now.isoformat()),
-                        initial_ledger_revision=old_body.get(
-                            "initial_ledger_revision", ledger["revision"]
-                        ),
-                        updated_at=now.isoformat(),
-                    )
-                    if planned_loss_assessment is not None:
-                        episode["planned_loss_assessment"] = planned_loss_assessment
-                    if intent.phase != "entry":
-                        trigger = ActionRepository(session).get_command(
-                            "system:perp-paper:v1", intent.trigger_ref.ref
+                    side = "buy" if buy else "sell"
+                    with localcontext() as ctx:
+                        ctx.prec = 100
+                        price = execution_price_usdt(
+                            quote.spec,
+                            order_side=side,
+                            bid=Decimal(book.bid),
+                            ask=Decimal(book.ask),
+                            slippage_bps=Decimal("2"),
                         )
-                        episode.update(
-                            exit_latched_reason=trigger.response["reason"],
-                            first_exit_eligible_at=old_body.get(
-                                "first_exit_eligible_at", intent.eligible_at.isoformat()
-                            ),
-                        )
-                        episode["exit_alarm"] = remaining != "0" and now >= (
-                            aware_utc(datetime.fromisoformat(episode["first_exit_eligible_at"]))
-                            + timedelta(seconds=30)
-                        )
-                    if remaining == "0":
-                        episode["outcome_id"] = "perp_outcome_" + canonical_hash(episode_id)
-                        episode["funding_status"] = "pending_coverage"
-                    adapter.append_episode(intent, episode, now=now, expected_version=head_version)
-                    result.update(
-                        fill_id=fill["id"],
-                        ledger_revision=updated["revision"],
-                        episode_id=episode_id,
-                    )
-                    if remaining == "0":
-                        revision = ActionRepository(session).get_revision(intent.revision.ref)
-                        adapter.append_outcome(
-                            intent,
-                            dict(
-                                schema_version="perpetual-manual-outcome.v1",
-                                id=episode["outcome_id"],
-                                episode_id=episode_id,
-                                opportunity_id=revision.opportunity_id,
-                                status="unscorable",
-                                gross_pnl_usdt=episode["gross_pnl_usdt"],
-                                trade_fees_usdt=episode["trade_fees_usdt"],
-                                trade_cash_delta_usdt=number(
-                                    Decimal(updated["trade_cash_usdt"])
-                                    - Decimal(episode["initial_trade_cash_usdt"])
+                        if intent.phase == "entry":
+                            qty = floor_contracts(
+                                quote.spec,
+                                Decimal(command.max_entry_notional_usdt)
+                                / linear_base_quantity(quote.spec, Decimal(1))
+                                / price,
+                            )
+                            stop, take = (
+                                Decimal(command.stop_price_usdt),
+                                Decimal(command.take_profit_price_usdt),
+                            )
+                            if not ((stop < price < take) if buy else (take < price < stop)):
+                                reason = "first_quote_outside_user_exit_bounds"
+                        else:
+                            qty = abs(
+                                Decimal(ledger["positions"][instrument_id]["signed_contracts"])
+                            )
+                        if qty <= 0:
+                            reason = "user_amount_below_contract_minimum"
+                        if not reason:
+                            from ..decision.perpetual_accounting import paper_fill_contracts
+                            from ..persistence.perpetual_paper_records import (
+                                PerpetualPaperCapacityRecord,
+                            )
+
+                            capacity = session.get(
+                                PerpetualPaperCapacityRecord,
+                                (ledger["account_key"], book.capacity_key, side),
+                                populate_existing=True,
+                            )
+                            available_qty = paper_fill_contracts(
+                                quote.spec,
+                                requested_contracts=qty,
+                                opposing_size_contracts=Decimal(
+                                    book.ask_contracts if buy else book.bid_contracts
                                 ),
-                                funding_cash_usdt=None,
-                                net_pnl_usdt=None,
-                                ledger_revision=updated["revision"],
-                                gaps=[
-                                    "funding_settlement_mark_and_holding_coverage_unavailable",
-                                    "mark_risk_path_unavailable",
-                                ],
-                                authority="user_explicit_paper_simulation",
-                                native_reviewed=False,
-                                financial_qualified=False,
+                                already_consumed_contracts=Decimal(capacity.consumed_contracts)
+                                if capacity
+                                else Decimal(0),
+                            )
+                            if not available_qty:
+                                reason = "first_quote_capacity_exhausted"
+                            elif (
+                                intent.phase == "entry"
+                                and entry_auth["planned_loss_limit_usdt"] is not None
+                            ):
+                                # available_qty is the same lot/depth/capacity result
+                                # apply_fill will use under this writer lock/CAS.
+                                planned_loss_assessment = self._planned_stop_loss(
+                                    quote.spec,
+                                    contracts=available_qty,
+                                    entry_price=price,
+                                    stop_price=Decimal(command.stop_price_usdt),
+                                    target_side=intent.target_side,
+                                    protocol=entry_auth["protocol"],
+                                    limit=Decimal(entry_auth["planned_loss_limit_usdt"]),
+                                )
+                                if not planned_loss_assessment["within_limit"]:
+                                    reason = "perp_manual_planned_loss_limit_exceeded"
+                    if reason:
+                        result.update(status="no_fill", reason=reason)
+                    else:
+                        updated = PerpetualPaperRepository(session).apply_fill(
+                            prepared=prepared,
+                            owner_id=intent.owner_id,
+                            account_id=intent.account_id,
+                            expected_version=ledger["state_version"],
+                            request_id="manualfill_" + canonical_hash(intent.id),
+                            phase=intent.phase,
+                            order_side=side,
+                            requested_contracts=qty,
+                            fee_rate=Decimal("0.0005"),
+                            slippage_bps=Decimal("2"),
+                            cost_assumption_ref=intent.protocol_ref.ref,
+                            now=now,
+                        )
+                        event = updated["event"]
+                        previous = account_auth["episode"]
+                        episode_id, head_version, old_body = self._episode_predecessor(
+                            previous, intent
+                        )
+                        fill = dict(
+                            schema_version="perpetual-manual-fill.v1",
+                            id="perp_fill_" + canonical_hash(intent.id),
+                            intent_id=intent.id,
+                            episode_id=episode_id,
+                            quote_capture_id=book.capture_id,
+                            quote_capture_hash=book.capture_hash,
+                            quote_capacity_key=book.capacity_key,
+                            sampling_receipt=selected_entry["ref"],
+                            protocol_ref=intent.protocol_ref.model_dump(mode="json"),
+                            order_side=side,
+                            filled_contracts=event["filled_contracts"],
+                            fill_price_usdt=event["fill_price"],
+                            filled_notional_usdt=number(
+                                Decimal(event["base_quantity"]) * Decimal(event["fill_price"])
                             ),
-                            now,
+                            trade_fee_usdt=event["trade_fee_usdt"],
+                            gross_pnl_usdt=event["gross_pnl_usdt"],
+                            ledger_parent=ledger["revision"],
+                            ledger_revision=updated["revision"],
+                            funding_cash_usdt=None,
                         )
-            if result["status"] == "no_fill" and intent.phase != "entry":
-                old_body = account_auth["episode"][0]
-                trigger = ActionRepository(session).get_command(
-                    "system:perp-paper:v1", intent.trigger_ref.ref
-                )
-                first_exit = old_body.get("first_exit_eligible_at", intent.eligible_at.isoformat())
-                retained = dict(
-                    old_body,
-                    version=old_body["version"] + 1,
-                    exit_latched_reason=trigger.response["reason"],
-                    first_exit_eligible_at=first_exit,
-                    exit_alarm=now
-                    >= aware_utc(datetime.fromisoformat(first_exit)) + timedelta(seconds=30),
-                    last_exit_gap=reason,
-                    updated_at=now.isoformat(),
-                    sampling_generation=(
-                        selected[0]["body"]["generation"]
-                        if selected
-                        else (
-                            observations[-1]["body"]["generation"]
-                            if observations
-                            else intent.sampling_generation
+                        fill_ref = adapter.append_fill(intent, fill, now)
+                        remaining = number(
+                            abs(Decimal(updated["positions"][instrument_id]["signed_contracts"]))
                         )
-                    ),
-                )
-                adapter.append_episode(
-                    intent, retained, now=now, expected_version=old_body["version"]
-                )
-            adapter.append_result(intent, result, now)
-            verify_prepared_bundle_after_writes(session, preparation)
-            return result
+                        episode = dict(
+                            old_body,
+                            episode_id=episode_id,
+                            version=head_version + 1,
+                            owner_id=intent.owner_id,
+                            account_id=intent.account_id,
+                            entry_intent_id=old_body.get("entry_intent_id", intent.id),
+                            command_json=intent.command_json,
+                            remaining_contracts=remaining,
+                            target_side=intent.target_side,
+                            last_fill_ref=fill_ref,
+                            ledger_revision=updated["revision"],
+                            last_quote_capacity_key=book.capacity_key,
+                            sampling_generation=selected_entry["body"]["generation"],
+                            initial_trade_cash_usdt=old_body.get(
+                                "initial_trade_cash_usdt", ledger["trade_cash_usdt"]
+                            ),
+                            gross_pnl_usdt=number(
+                                Decimal(old_body.get("gross_pnl_usdt", "0"))
+                                + Decimal(event["gross_pnl_usdt"])
+                            ),
+                            trade_fees_usdt=number(
+                                Decimal(old_body.get("trade_fees_usdt", "0"))
+                                + Decimal(event["trade_fee_usdt"])
+                            ),
+                            outcome_id=None,
+                            entry_at=old_body.get("entry_at", now.isoformat()),
+                            initial_ledger_revision=old_body.get(
+                                "initial_ledger_revision", ledger["revision"]
+                            ),
+                            updated_at=now.isoformat(),
+                        )
+                        if planned_loss_assessment is not None:
+                            episode["planned_loss_assessment"] = planned_loss_assessment
+                        if intent.phase != "entry":
+                            trigger = ActionRepository(session).get_command(
+                                "system:perp-paper:v1", intent.trigger_ref.ref
+                            )
+                            episode.update(
+                                exit_latched_reason=trigger.response["reason"],
+                                first_exit_eligible_at=old_body.get(
+                                    "first_exit_eligible_at", intent.eligible_at.isoformat()
+                                ),
+                            )
+                            episode["exit_alarm"] = remaining != "0" and now >= (
+                                aware_utc(datetime.fromisoformat(episode["first_exit_eligible_at"]))
+                                + timedelta(seconds=30)
+                            )
+                        if remaining == "0":
+                            episode["outcome_id"] = "perp_outcome_" + canonical_hash(episode_id)
+                            episode["funding_status"] = "pending_coverage"
+                        adapter.append_episode(
+                            intent, episode, now=now, expected_version=head_version
+                        )
+                        result.update(
+                            fill_id=fill["id"],
+                            ledger_revision=updated["revision"],
+                            episode_id=episode_id,
+                        )
+                        if remaining == "0":
+                            revision = ActionRepository(session).get_revision(intent.revision.ref)
+                            adapter.append_outcome(
+                                intent,
+                                dict(
+                                    schema_version="perpetual-manual-outcome.v1",
+                                    id=episode["outcome_id"],
+                                    episode_id=episode_id,
+                                    opportunity_id=revision.opportunity_id,
+                                    status="unscorable",
+                                    gross_pnl_usdt=episode["gross_pnl_usdt"],
+                                    trade_fees_usdt=episode["trade_fees_usdt"],
+                                    trade_cash_delta_usdt=number(
+                                        Decimal(updated["trade_cash_usdt"])
+                                        - Decimal(episode["initial_trade_cash_usdt"])
+                                    ),
+                                    funding_cash_usdt=None,
+                                    net_pnl_usdt=None,
+                                    ledger_revision=updated["revision"],
+                                    gaps=[
+                                        "funding_settlement_mark_and_holding_coverage_unavailable",
+                                        "mark_risk_path_unavailable",
+                                    ],
+                                    authority="user_explicit_paper_simulation",
+                                    native_reviewed=False,
+                                    financial_qualified=False,
+                                ),
+                                now,
+                            )
+                if result["status"] == "no_fill" and intent.phase != "entry":
+                    old_body = account_auth["episode"][0]
+                    trigger = ActionRepository(session).get_command(
+                        "system:perp-paper:v1", intent.trigger_ref.ref
+                    )
+                    first_exit = old_body.get(
+                        "first_exit_eligible_at", intent.eligible_at.isoformat()
+                    )
+                    retained = dict(
+                        old_body,
+                        version=old_body["version"] + 1,
+                        exit_latched_reason=trigger.response["reason"],
+                        first_exit_eligible_at=first_exit,
+                        exit_alarm=now
+                        >= aware_utc(datetime.fromisoformat(first_exit)) + timedelta(seconds=30),
+                        last_exit_gap=reason,
+                        updated_at=now.isoformat(),
+                        sampling_generation=(
+                            selected[0]["body"]["generation"]
+                            if selected
+                            else (
+                                observations[-1]["body"]["generation"]
+                                if observations
+                                else intent.sampling_generation
+                            )
+                        ),
+                    )
+                    adapter.append_episode(
+                        intent, retained, now=now, expected_version=old_body["version"]
+                    )
+                adapter.append_result(intent, result, now)
+                verify_prepared_bundle_after_writes(session, preparation)
+                return result
 
     def read_execution(self, owner_id, intent_id):
         from ..persistence.action_execution_records import ExecutionFillRecord

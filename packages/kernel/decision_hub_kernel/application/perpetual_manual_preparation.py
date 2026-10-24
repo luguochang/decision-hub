@@ -6,6 +6,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from ..persistence.callback_source_lease import CallbackSourceLease
 from ..persistence.original_preparation import PreparedOriginals
 from ..ports.market_path import aware_utc
 from .perpetual_paper import PreparedPaperQuote, PreparedQuoteBundle
@@ -67,6 +68,7 @@ def prepare_manual_execution(
     now: datetime,
     *,
     checkpoint: Callable[[], None] | None = None,
+    source_lease: CallbackSourceLease | None = None,
 ) -> PreparedOriginals[PreparedQuoteBundle[dict[str, Any]]]:
     entry_at = aware_utc(service.clock()) if intent.phase == "entry" else None
 
@@ -94,4 +96,6 @@ def prepare_manual_execution(
             proof=proof,
         ), quote
 
-    return service.paper.prepare_quote_bundle(originals)
+    if source_lease is None:
+        return service.paper.prepare_quote_bundle(originals)
+    return service.paper.prepare_quote_bundle(originals, source_lease=source_lease)

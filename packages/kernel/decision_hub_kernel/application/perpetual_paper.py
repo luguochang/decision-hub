@@ -34,6 +34,7 @@ from packages.provider_adapters.research.raw_capture import (
 
 from ..decision.perpetual_accounting import LinearContractSpec
 from ..persistence.action_quote_repository import _capture
+from ..persistence.callback_source_lease import CallbackSourceLease
 from ..persistence.db import Database, RawCaptureRecord, utcnow
 from ..persistence.original_preparation import PreparedOriginals, begin_immediate, prepare_originals
 from ..persistence.perpetual_paper_records import PerpetualPaperHeadRecord as Head
@@ -539,9 +540,14 @@ class PerpetualPaperService:
     def prepare_quote_bundle[T](
         self, operation: Callable[
             [Session, Callable[..., PreparedPaperQuote]], tuple[T, PreparedPaperQuote | None]
-        ]
+        ], *, source_lease: CallbackSourceLease | None = None,
     ) -> PreparedOriginals[PreparedQuoteBundle[T]]:
         """Issue only a native member decoded within this one read transaction."""
+        if source_lease is not None and (
+            type(source_lease) is not CallbackSourceLease
+            or source_lease.defer_unselected_recipe_archives is not False
+        ):
+            raise ValueError("original_preparation_source_changed")
         collected: dict[int, tuple[PreparedPaperQuote, str]] = {}
         value_binding: list[tuple[Any, str]] = []
 
@@ -567,7 +573,10 @@ class PerpetualPaperService:
             value_binding.append((value, canonical_hash(_bundle_value(value))))
             return PreparedQuoteBundle(value, selected)
 
-        prepared = prepare_originals(self.database, originals)
+        prepared = (
+            prepare_originals(self.database, originals) if source_lease is None
+            else prepare_originals(self.database, originals, source_lease=source_lease)
+        )
         original_value, value_hash = value_binding[0]
         if (prepared.value.value is not original_value
                 or canonical_hash(_bundle_value(prepared.value.value)) != value_hash):
