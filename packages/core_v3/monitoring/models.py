@@ -216,7 +216,7 @@ class ReportReference(MonitorModel):
 
 
 class NotificationTarget(MonitorModel):
-    channel: Literal["webhook", "email"]
+    channel: Literal["webhook", "email", "telegram"]
     profile_id: ProfileId
     profile_revision: int = Field(ge=1)
 

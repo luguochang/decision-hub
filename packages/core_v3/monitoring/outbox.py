@@ -109,10 +109,15 @@ def pending_actions(store: "MonitorStore") -> tuple[MonitorAction, ...]:
         return tuple(decoded(MonitorAction, row) for row in rows)
 
 
-def _acknowledgement(db: sqlite3.Connection, action: MonitorAction, receipt: str | None) -> None:
+def _acknowledgement(
+    store: "MonitorStore", db: sqlite3.Connection, action: MonitorAction, receipt: str | None
+) -> None:
     if action.kind == "notification":
         if receipt is None:
             raise invalid("notification_ack_receipt_missing")
+        from packages.core_v3.monitoring.notification_ack import verify_action_ack
+
+        verify_action_ack(store, db, action, receipt)
         return
     if not db.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_requests'"
@@ -183,7 +188,7 @@ def append_event(
         if recorded < current.recorded_at:
             raise invalid("monitor_action_clock_regressed")
         if state == "acknowledged":
-            _acknowledgement(db, action, receipt_sha256)
+            _acknowledgement(store, db, action, receipt_sha256)
         return insert_event(
             db,
             {
