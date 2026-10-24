@@ -8,7 +8,7 @@ const id = z.string().min(1), sha = z.string().regex(/^[a-f0-9]{64}$/), at = z.s
 const ref = decisionSourceRefV1Schema
 const observed = z.object({ output_id: id, role: id, schema_version: id, payload_hash: sha, recorded_at: at }).strict()
 const branch = z.object({ position_context: z.enum(['flat', 'long', 'short', 'unknown']),
-  plan_id: id, revision_id: id, revision_hash: sha, outbox_id: id }).strict()
+  plan_id: id, revision_id: id, revision_hash: sha, outbox_id: z.number().int().positive().safe() }).strict()
 const response = z.object({ status: z.literal('published'), opportunity_id: id, decision_id: id,
   snapshot_hash: sha, branches: z.tuple([branch]), qualification: z.literal('research_trial'),
   execution: z.literal('paper_only'), uncovered_branches: z.array(id), gaps: z.array(id), server_time: at,

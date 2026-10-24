@@ -100,12 +100,36 @@ async function commandReceipt(run: string, s: typeof advice.snapshot, r: typeof 
     request_id: 'publish_' + await hash([run, s.opportunity_id]), plan_id: r.plan_id, operation: 'publish',
     payload_hash: 'b'.repeat(64), accepted_at: at, response: { status: 'published', opportunity_id: s.opportunity_id,
       decision_id: s.id, snapshot_hash: s.snapshot_hash, branches: [{ position_context: r.position_context,
-        plan_id: r.plan_id, revision_id: r.revision_id, revision_hash: r.payload_hash, outbox_id: 'synthetic:outbox' }],
+        plan_id: r.plan_id, revision_id: r.revision_id, revision_hash: r.payload_hash, outbox_id: 2 }],
       qualification: 'research_trial', execution: 'paper_only', uncovered_branches: ['long', 'short'],
       gaps: ['synthetic_unknown'], server_time: at } }
   return { ...receipt, receipt_hash: await hash(receipt) }
 }
 type Action = Awaited<ReturnType<typeof action>>
+it('retains the original integer outbox identity from the actual receipt shape', async () => {
+  const saved = await action() // The preserved a992e436 same-Run receipt has integer outbox_id 2.
+  vi.spyOn(settingsApi, 'session').mockReturnValue(null)
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify({ ...report(), action_publication: saved })))
+  const decoded = await readSavedPerpetualReport(fixture.run_id)
+  if (decoded?.action_publication?.status !== 'available') throw new Error('Expected available action')
+  expect(decoded.action_publication.command_receipt.response.branches[0].outbox_id).toBe(2)
+  expect(decoded.action_publication.command_receipt).toEqual(saved.command_receipt)
+})
+
+it.each([['string', '2'], ['boolean', true], ['zero', 0], ['negative', -1],
+  ['fraction', 1.5], ['unsafe integer', Number.MAX_SAFE_INTEGER + 1]] as const)(
+  'rejects %s outbox identity even with a consistent receipt hash', async (_label, outboxId) => {
+    const saved = await action(), { receipt_hash: _oldHash, ...body } = saved.command_receipt
+    const response = { ...body.response, branches: [{ ...body.response.branches[0], outbox_id: outboxId }] }
+    const command = { ...body, response }, receipt = { ...command, receipt_hash: await hash(command) }
+    vi.spyOn(settingsApi, 'session').mockReturnValue(null)
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify({
+      ...report(), action_publication: { ...saved, command_receipt: receipt },
+    })))
+    await expect(readSavedPerpetualReport(fixture.run_id)).rejects.toThrow()
+  },
+)
+
 async function reseal(value: Action) {
   const { snapshot: s, revision: r, comparison: c, derivation: d, command_receipt: receipt } = value
   c.target_ref.hash = await hash(value.target)
