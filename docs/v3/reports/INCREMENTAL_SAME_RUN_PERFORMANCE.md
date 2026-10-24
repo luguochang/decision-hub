@@ -1,5 +1,8 @@
 # 原系统同Run前置PAPER性能诊断
 
+> **最新实际结果（Q033，2026-10-24；优先于下文历史WIP）：** 本地源码提交`e6ab691`及Windows生命周期局部验证完成，三源受控接回Main但未部署。新65pin原sameRun唯一运行仍在原5秒门失败：**6.0007603999983985s，pytest1failed73.69s/exit1**，尚未到研究/native/报告。三源暂保已审本地候选，不作为性能采用/成功；Main三源strict1129→1130及旧Q03119项类型债务均保留。[本轮完整边界](D:/DecisionHub-legacy-incremental/docs/v3/reports/INCREMENTAL_MANUAL_SOURCE_LEASE.md) / [独立实际收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/manual-source-lease-repair/transport-runtime-review.json)。以下旧状态/下一步按历史原文保留；本页末节给出最新闭合，目标ACTIVE。
+
+
 ## 任务信息
 
 - 任务：Q-027原系统渐进交付的性能微切片，不冒认T-803或实际PAPER验收。
@@ -198,3 +201,22 @@ Q-031已明确允许路径、金融/签发/时点和必要负例。当前Main ma
 
 
 Q032后续：仅旧Advice fixture材料接线修复4d9966e并精确集成测试，定向2PASS79.77s；不是整批14或5s通过。旧63pin历史化，不重跑。下步按Q033现成default full-pin接线TDD/生命周期验证；真实长期目标ACTIVE。
+
+
+## Q033默认full-pin接线与唯一实际失败（最新）
+
+单parent接线本地提交`e6ab691`，只改manual/helper/paper三生产源，精确接Main本地工作副本；未部署原profile/服务/正式库。默认完整pin显式传给唯一preparer，scope跨writer物理COMMIT/rollback/ACK未知退出，原terminal/idempotence、entry时钟、SQL/CAS/原件hash及5秒门保留；None保原2args，不使用defer/extend/seal或权限缓存。
+
+局部RED9FAIL/3PASS→12PASS；新15＋原38共53PASS42.59s，测试辅助拆分后仅新15再PASS6.80s。真实Windows测试仅小D私有源/HANDLE/临时SQLite＋合成no-fill业务，不替代完整Main/native/实际PAPER。新test/support2文件strict0；虚拟Main filename＋Main配置五文件Ruff0，裸D新两测试仍2I001（生产三源0），[上下文已封存](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/manual-source-lease-repair/ruff-context-addendum.json)。Main真实同配置三源strict1129→1130，唯一新增是旧checkpoint在新lease调用点暴露Unknown，暂不改冻结源；旧Q03119项未清，不能称whole0/新增0。
+
+```text
+attempt: D:/DH-q033-same-run-20261024T0727
+MANUAL_EXECUTE_WALL elapsed_seconds=6.0007603999983985 status=filled
+assert elapsed < 5  # 原门保持
+1 failed in 73.69s (0:01:13)
+actual exit_code=1; denied=[]; children=[]; HTTP=[]
+```
+
+[preflight](D:/DH-q033-same-run-20261024T0727/preflight.json)与[after](D:/DH-q033-same-run-20261024T0727/after.json)逐字同，含65个显式来源pin；453个已报告模块origin均在Main。guard只观测1个D临时SQLite目标、5个临时loopback事件（3bind/2connect）；`full_readset_observed=false / directory_enumeration_observed=false`，空读集不是零I/O。原失败位于normal_queue_lifecycle前置manual fill之后的helper:254，外层test:51因此中止，研究/native/报告未执行；没有真实Host/Provider/实际金融成交。[stdout](D:/DH-q033-same-run-20261024T0727/pytest.stdout.log)、[result](D:/DH-q033-same-run-20261024T0727/result.json)、[observations](D:/DH-q033-same-run-20261024T0727/observations.json)、[独立RO runtime review](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/manual-source-lease-repair/transport-runtime-review.json)（SHA`2cb8ed2c…e0c`）均保留。
+
+5.6261252s与6.0007604s都是不同运行的失败单样本，不能据差额归因或宣称性能采用；filled不代表时效或金融合格。三源保为已审本地候选而非性能交付，旧63pin包保持历史、不改写重跑。官方Host独立原入口临时执行器另行准备，本次无Host成功结果；后续实测须根另定有证据的动作，不盲重试。真实长期验收未达，项目目标ACTIVE。
