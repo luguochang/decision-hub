@@ -1,18 +1,18 @@
 {
   "batch_id": "six-combinations-v4-20261023T231314937807Z",
   "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
-  "updated_at": "2026-10-23T23:37:28.003796+00:00",
-  "status": "actual_outcome_requires_local_diagnosis",
+  "updated_at": "2026-10-24T00:03:16.020122+00:00",
+  "status": "sealed_environment_clock_unverified",
   "registered_count": 60,
-  "accepted_including_active": 4,
-  "terminal_outcomes_observed": 4,
+  "accepted_including_active": 8,
+  "terminal_outcomes_observed": 8,
   "active_accepted": 0,
-  "unaccepted_count": 56,
-  "published_count": 3,
-  "normal_revise_count": 0,
+  "unaccepted_count": 52,
+  "published_count": 6,
+  "normal_revise_count": 1,
   "failed_count": 1,
   "cancelled_count": 0,
-  "all_non_restart_checks_passed": 3,
+  "all_non_restart_checks_passed": 6,
   "qualified_with_restart": 0,
   "phase_gate": false,
   "final_product_accepted": false,
@@ -24,14 +24,14 @@
     "cancellation_policy": "retain_all",
     "worker_mode": "single_no_paid_retry",
     "planned_count": 60,
-    "accepted_count": 4,
-    "pending_count": 56,
+    "accepted_count": 8,
+    "pending_count": 52,
     "complete_60": false,
     "qualified_count": 0,
     "qualified_rate": 0.0,
     "kind_counts": {
-      "published": 3,
-      "revise": 0,
+      "published": 6,
+      "revise": 1,
       "failed": 1,
       "cancelled": 0
     },
@@ -40,12 +40,12 @@
         "symbol": "BTC-USDT-PERP",
         "horizon": "4h",
         "planned_count": 10,
-        "accepted_count": 1,
-        "pending_count": 9,
+        "accepted_count": 2,
+        "pending_count": 8,
         "qualified_count": 0,
         "qualified_rate": 0.0,
         "kind_counts": {
-          "published": 1,
+          "published": 2,
           "revise": 0,
           "failed": 0,
           "cancelled": 0
@@ -54,9 +54,9 @@
         "quality_gate": false,
         "latency": {
           "all_completed": {
-            "sample_count": 1,
-            "p50_seconds": 98.392308,
-            "p95_seconds": 98.392308,
+            "sample_count": 2,
+            "p50_seconds": 100.2327945,
+            "p95_seconds": 102.073281,
             "p50_method": "median_even_mean",
             "p95_method": "nearest_rank",
             "duration_basis": "finished_at_minus_accepted_at_including_queue"
@@ -110,12 +110,12 @@
         "symbol": "BTC-USDT-PERP",
         "horizon": "72h",
         "planned_count": 10,
-        "accepted_count": 0,
-        "pending_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
         "qualified_count": 0,
-        "qualified_rate": null,
+        "qualified_rate": 0.0,
         "kind_counts": {
-          "published": 0,
+          "published": 1,
           "revise": 0,
           "failed": 0,
           "cancelled": 0
@@ -124,9 +124,9 @@
         "quality_gate": false,
         "latency": {
           "all_completed": {
-            "sample_count": 0,
-            "p50_seconds": null,
-            "p95_seconds": null,
+            "sample_count": 1,
+            "p50_seconds": 100.003233,
+            "p95_seconds": 100.003233,
             "p50_method": "median_even_mean",
             "p95_method": "nearest_rank",
             "duration_basis": "finished_at_minus_accepted_at_including_queue"
@@ -145,13 +145,13 @@
         "symbol": "ETH-USDT-PERP",
         "horizon": "4h",
         "planned_count": 10,
-        "accepted_count": 1,
-        "pending_count": 9,
+        "accepted_count": 2,
+        "pending_count": 8,
         "qualified_count": 0,
         "qualified_rate": 0.0,
         "kind_counts": {
           "published": 1,
-          "revise": 0,
+          "revise": 1,
           "failed": 0,
           "cancelled": 0
         },
@@ -159,8 +159,8 @@
         "quality_gate": false,
         "latency": {
           "all_completed": {
-            "sample_count": 1,
-            "p50_seconds": 103.94935,
+            "sample_count": 2,
+            "p50_seconds": 95.212172,
             "p95_seconds": 103.94935,
             "p50_method": "median_even_mean",
             "p95_method": "nearest_rank",
@@ -215,12 +215,12 @@
         "symbol": "ETH-USDT-PERP",
         "horizon": "72h",
         "planned_count": 10,
-        "accepted_count": 0,
-        "pending_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
         "qualified_count": 0,
-        "qualified_rate": null,
+        "qualified_rate": 0.0,
         "kind_counts": {
-          "published": 0,
+          "published": 1,
           "revise": 0,
           "failed": 0,
           "cancelled": 0
@@ -229,9 +229,9 @@
         "quality_gate": false,
         "latency": {
           "all_completed": {
-            "sample_count": 0,
-            "p50_seconds": null,
-            "p95_seconds": null,
+            "sample_count": 1,
+            "p50_seconds": 109.583477,
+            "p95_seconds": 109.583477,
             "p50_method": "median_even_mean",
             "p95_method": "nearest_rank",
             "duration_basis": "finished_at_minus_accepted_at_including_queue"
@@ -315,36 +315,62 @@
         "symbol": "BTC-USDT-PERP",
         "horizon": "72h",
         "order": 5,
-        "status": "pending",
-        "unqualified_reasons": [],
-        "latency_seconds": null
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 100.003233,
+        "kind": "published"
       },
       {
         "request_id": "1d277f63-521c-4ec5-8ca6-7b23a44c10f2",
         "symbol": "ETH-USDT-PERP",
         "horizon": "72h",
         "order": 6,
-        "status": "pending",
-        "unqualified_reasons": [],
-        "latency_seconds": null
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 109.583477,
+        "kind": "published"
       },
       {
         "request_id": "471e514c-ee17-420b-ae00-737f8ee77635",
         "symbol": "BTC-USDT-PERP",
         "horizon": "4h",
         "order": 7,
-        "status": "pending",
-        "unqualified_reasons": [],
-        "latency_seconds": null
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 102.073281,
+        "kind": "published"
       },
       {
         "request_id": "695af33d-c68b-4ed9-8f2d-c46c2626a65a",
         "symbol": "ETH-USDT-PERP",
         "horizon": "4h",
         "order": 8,
-        "status": "pending",
-        "unqualified_reasons": [],
-        "latency_seconds": null
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "kind",
+          "run_state",
+          "run_stage",
+          "review_verdict",
+          "report_id",
+          "information_frozen",
+          "probabilities_valid",
+          "evidence_valid",
+          "costs_valid",
+          "independent_review_passed",
+          "pc_readable",
+          "restart_readable",
+          "native_replay_verified",
+          "json_export_valid",
+          "html_export_valid"
+        ],
+        "latency_seconds": 86.474994,
+        "kind": "revise"
       },
       {
         "request_id": "d7e4c4a1-5436-4698-b29a-d704235b228d",
@@ -817,8 +843,8 @@
     ],
     "latency": {
       "all_completed": {
-        "sample_count": 4,
-        "p50_seconds": 101.170829,
+        "sample_count": 8,
+        "p50_seconds": 101.038257,
         "p95_seconds": 111.467174,
         "p50_method": "median_even_mean",
         "p95_method": "nearest_rank",
@@ -839,21 +865,21 @@
     "final_product_accepted": false,
     "final_observation_requirement": "14 natural days; a single batch cannot satisfy this",
     "logical_model_turns": null,
-    "known_logical_model_turns": 15,
+    "known_logical_model_turns": 35,
     "unknown_model_usage_count": 1,
     "unknown_terminal_clock_count": 0,
     "normal_complete_qualified_batch_expected_minimum_logical_turns": 300,
     "money_spent": null,
     "optional_check_coverage": {
       "actual_http_exports_ok": {
-        "passed": 3,
+        "passed": 6,
         "failed": 0,
-        "unmeasured": 1
+        "unmeasured": 2
       },
       "raw_sources_verified": {
-        "passed": 3,
+        "passed": 6,
         "failed": 0,
-        "unmeasured": 1
+        "unmeasured": 2
       }
     }
   },
@@ -1157,6 +1183,299 @@
       "request_status": "settled",
       "error_code": "evidence_insufficient",
       "error_reason": "input_collection_failed"
+    },
+    {
+      "order": 5,
+      "request_id": "d1bcf77f-6365-46d9-8d48-61418b5ab1b4",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "72h",
+      "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+      "accepted_at": "2026-10-23T23:37:32.534302Z",
+      "created_at": "2026-10-23T23:37:32.534302Z",
+      "started_at": "2026-10-23T23:37:32.591099+00:00",
+      "finished_at": "2026-10-23T23:39:12.537535+00:00",
+      "settled_at": "2026-10-23T23:39:12.537535+00:00",
+      "automatic_paid_retry": false,
+      "logical_model_turns": 5,
+      "model_charge_amount": null,
+      "kind": "published",
+      "run_state": "published",
+      "run_stage": "done",
+      "review_verdict": "approve",
+      "report_id": "report-50d8f805623351c606aa749615ad82fb23937fcce151dbdc22dd8a3ab94c75bb",
+      "checks": {
+        "information_frozen": true,
+        "probabilities_valid": true,
+        "evidence_valid": true,
+        "costs_valid": true,
+        "independent_review_passed": true,
+        "pc_readable": true,
+        "restart_readable": null,
+        "native_replay_verified": true,
+        "json_export_valid": true,
+        "html_export_valid": true,
+        "actual_http_exports_ok": true,
+        "raw_sources_verified": true
+      },
+      "request_status": "settled",
+      "error_code": null,
+      "error_reason": null,
+      "published": true,
+      "as_of": "2026-10-23T23:37:44.813552+00:00",
+      "target_end": "2026-10-26T23:37:44.813552+00:00",
+      "verdict": "approve",
+      "selected_side": "short",
+      "probabilities": {
+        "down": 0.435643,
+        "neutral": 0.178218,
+        "up": 0.386139
+      },
+      "snapshot_sha256": "34d39cad9fa10f4f51ed3a6a2bfe7e9f2b61b0ec826d2c7a60acc4c2293c3f99",
+      "file_sha256": "0af5a9c429d4b58870492e600a6e815cd7634dbf20f360aaff3abb163c1d4608",
+      "artifacts": 335,
+      "sessions": 5,
+      "evidence_replayed": true,
+      "model_turns_replayed": [
+        {
+          "slot": "forecast:flows",
+          "session_id": "session-94e5ee70-7908-4ad2-95c6-8e5c52e8216e",
+          "request_id": "e6fd2ada-39fe-4037-a1a1-41bc96a54ca2",
+          "end_seq": 574,
+          "cassette_id": "model-turn:d4cdea4708cf817f7303f9f6f90a594881cf24e36ac0e5b03a0e32068c84ce0d:forecast:88e87f5864669def37f4f2ee914e450fc2acf3bba75da6612e0dafaab6d92f7f:dd968079-7ee2-40f8-834c-06c9947100f4"
+        },
+        {
+          "slot": "forecast:macro",
+          "session_id": "session-991bd092-a60b-434a-8113-1f53326b6e0f",
+          "request_id": "a564a60e-0a4e-487f-a885-552683d09f4d",
+          "end_seq": 564,
+          "cassette_id": "model-turn:d4cdea4708cf817f7303f9f6f90a594881cf24e36ac0e5b03a0e32068c84ce0d:forecast:fa759e37bcd5cdab93120837f87a2eaa4ca89edd8b8226b05683f45fe157fd6e:dd968079-7ee2-40f8-834c-06c9947100f4"
+        },
+        {
+          "slot": "forecast:price",
+          "session_id": "session-e7cede18-2ba7-46c1-aec7-a967ee2e8b42",
+          "request_id": "191aff45-5c4b-4061-9b08-af5af0b66a0e",
+          "end_seq": 549,
+          "cassette_id": "model-turn:d4cdea4708cf817f7303f9f6f90a594881cf24e36ac0e5b03a0e32068c84ce0d:forecast:74b7c83a67bc5a52e90801301fe90959e1fd8fe262108aa360bb51c21f9d5e08:dd968079-7ee2-40f8-834c-06c9947100f4"
+        },
+        {
+          "slot": "review:independent",
+          "session_id": "session-22bf7da6-ac86-48d0-9317-bb6225f935ac",
+          "request_id": "96852361-9b2d-4fbf-a38e-79d99ff6e7f0",
+          "end_seq": 1004,
+          "cassette_id": "model-turn:d4cdea4708cf817f7303f9f6f90a594881cf24e36ac0e5b03a0e32068c84ce0d:review:b8db73d433324952331b2112d7ec31334b636c585e7fc28b47b40056b43d6a62:baafa65d-79ce-4a16-ba9b-45c6a6013ab9"
+        }
+      ],
+      "offline_equal": true,
+      "validation_finished_at": "2026-10-23T23:45:05.275843+00:00"
+    },
+    {
+      "order": 6,
+      "request_id": "1d277f63-521c-4ec5-8ca6-7b23a44c10f2",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "72h",
+      "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+      "accepted_at": "2026-10-23T23:45:05.475119Z",
+      "created_at": "2026-10-23T23:45:05.475119Z",
+      "started_at": "2026-10-23T23:45:05.524999+00:00",
+      "finished_at": "2026-10-23T23:46:55.058596+00:00",
+      "settled_at": "2026-10-23T23:46:55.058596+00:00",
+      "automatic_paid_retry": false,
+      "logical_model_turns": 5,
+      "model_charge_amount": null,
+      "kind": "published",
+      "run_state": "published",
+      "run_stage": "done",
+      "review_verdict": "approve",
+      "report_id": "report-9767bf1bcba59563f9b361dff1a135d5b8e96fa8b2b7c0821cb11ba27686c3ad",
+      "checks": {
+        "information_frozen": true,
+        "probabilities_valid": true,
+        "evidence_valid": true,
+        "costs_valid": true,
+        "independent_review_passed": true,
+        "pc_readable": true,
+        "restart_readable": null,
+        "native_replay_verified": true,
+        "json_export_valid": true,
+        "html_export_valid": true,
+        "actual_http_exports_ok": true,
+        "raw_sources_verified": true
+      },
+      "request_status": "settled",
+      "error_code": null,
+      "error_reason": null,
+      "published": true,
+      "as_of": "2026-10-23T23:45:22.642867+00:00",
+      "target_end": "2026-10-26T23:45:22.642867+00:00",
+      "verdict": "approve",
+      "selected_side": "short",
+      "probabilities": {
+        "down": 0.46,
+        "neutral": 0.12,
+        "up": 0.42
+      },
+      "snapshot_sha256": "6db80afb8d667ca8ead5c92f35591248036d696b3269783d76660942fd337fc5",
+      "file_sha256": "942debb084853c14ed5ac55f47ee58cbc582ab78be5690d72d06c8baea6490fd",
+      "artifacts": 335,
+      "sessions": 5,
+      "evidence_replayed": true,
+      "model_turns_replayed": [
+        {
+          "slot": "forecast:flows",
+          "session_id": "session-59cb1f19-41e8-4cad-972f-ba7d9c64043b",
+          "request_id": "27b87c5c-0ade-48ec-922f-5b073daa325e",
+          "end_seq": 605,
+          "cassette_id": "model-turn:200ccc27dc8959bbf791579ad2c997c20401b87b5e9666d9ec851437fb4380e8:forecast:88e87f5864669def37f4f2ee914e450fc2acf3bba75da6612e0dafaab6d92f7f:6e2599fb-cafa-425a-8860-34cb588d8c4f"
+        },
+        {
+          "slot": "forecast:macro",
+          "session_id": "session-861ce142-5980-4906-a918-65bc72943ae4",
+          "request_id": "e6e3b0f3-2bd1-44cf-82f6-ce0270fd75a6",
+          "end_seq": 619,
+          "cassette_id": "model-turn:200ccc27dc8959bbf791579ad2c997c20401b87b5e9666d9ec851437fb4380e8:forecast:fa759e37bcd5cdab93120837f87a2eaa4ca89edd8b8226b05683f45fe157fd6e:6e2599fb-cafa-425a-8860-34cb588d8c4f"
+        },
+        {
+          "slot": "forecast:price",
+          "session_id": "session-cbf521f1-274f-46d1-9f20-5b71c4ae83b7",
+          "request_id": "0cddf77b-814f-4e6e-b00c-c3aebef29259",
+          "end_seq": 617,
+          "cassette_id": "model-turn:200ccc27dc8959bbf791579ad2c997c20401b87b5e9666d9ec851437fb4380e8:forecast:74b7c83a67bc5a52e90801301fe90959e1fd8fe262108aa360bb51c21f9d5e08:6e2599fb-cafa-425a-8860-34cb588d8c4f"
+        },
+        {
+          "slot": "review:independent",
+          "session_id": "session-9ef1ed6c-76ed-415e-ac20-c4db3aaab64e",
+          "request_id": "985adf40-7b76-4a09-b799-b4349aa280c2",
+          "end_seq": 1052,
+          "cassette_id": "model-turn:200ccc27dc8959bbf791579ad2c997c20401b87b5e9666d9ec851437fb4380e8:review:b8db73d433324952331b2112d7ec31334b636c585e7fc28b47b40056b43d6a62:524b1790-d93a-4668-8727-526f02070b88"
+        }
+      ],
+      "offline_equal": true,
+      "validation_finished_at": "2026-10-23T23:47:49.925148+00:00"
+    },
+    {
+      "order": 7,
+      "request_id": "471e514c-ee17-420b-ae00-737f8ee77635",
+      "symbol": "BTC-USDT-PERP",
+      "horizon": "4h",
+      "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+      "accepted_at": "2026-10-23T23:47:50.096856Z",
+      "created_at": "2026-10-23T23:47:50.096856Z",
+      "started_at": "2026-10-23T23:47:50.236356+00:00",
+      "finished_at": "2026-10-23T23:49:32.170137+00:00",
+      "settled_at": "2026-10-23T23:49:32.170137+00:00",
+      "automatic_paid_retry": false,
+      "logical_model_turns": 5,
+      "model_charge_amount": null,
+      "kind": "published",
+      "run_state": "published",
+      "run_stage": "done",
+      "review_verdict": "approve",
+      "report_id": "report-893bd9a407135fe38a5d4110d8cf606f3cb78489e6ab5e2ec2afd1a10973aa8f",
+      "checks": {
+        "information_frozen": true,
+        "probabilities_valid": true,
+        "evidence_valid": true,
+        "costs_valid": true,
+        "independent_review_passed": true,
+        "pc_readable": true,
+        "restart_readable": null,
+        "native_replay_verified": true,
+        "json_export_valid": true,
+        "html_export_valid": true,
+        "actual_http_exports_ok": true,
+        "raw_sources_verified": true
+      },
+      "request_status": "settled",
+      "error_code": null,
+      "error_reason": null,
+      "published": true,
+      "as_of": "2026-10-23T23:47:59.141770+00:00",
+      "target_end": "2026-10-24T03:47:59.141770+00:00",
+      "verdict": "approve",
+      "selected_side": "watch",
+      "probabilities": {
+        "down": 0.171717,
+        "neutral": 0.676768,
+        "up": 0.151515
+      },
+      "snapshot_sha256": "ba50ed71fa7adc159702b12fd0cd80423eac1064601ae4722b5fbef4d7f6cbf7",
+      "file_sha256": "dbe47ea73f3bffabcebc88641fae2af95b5ac29358259a2659693f11086413b2",
+      "artifacts": 257,
+      "sessions": 5,
+      "evidence_replayed": true,
+      "model_turns_replayed": [
+        {
+          "slot": "forecast:flows",
+          "session_id": "session-9489f052-90a6-4cce-988f-500531932400",
+          "request_id": "0da2fd6d-6c93-4009-a143-561c4d81cd89",
+          "end_seq": 596,
+          "cassette_id": "model-turn:5c34fdcb73abfc5f0bc4995a566d99b925959a0b80a482119e0123efaac4a4e7:forecast:88e87f5864669def37f4f2ee914e450fc2acf3bba75da6612e0dafaab6d92f7f:007312f6-f4f0-4a40-aa94-bb9a72921630"
+        },
+        {
+          "slot": "forecast:macro",
+          "session_id": "session-7e6a21a7-4bf0-40fa-bea1-9e99bd22ca64",
+          "request_id": "9d9b7e59-c1c4-4fe8-b30a-4f3486198faa",
+          "end_seq": 544,
+          "cassette_id": "model-turn:5c34fdcb73abfc5f0bc4995a566d99b925959a0b80a482119e0123efaac4a4e7:forecast:fa759e37bcd5cdab93120837f87a2eaa4ca89edd8b8226b05683f45fe157fd6e:007312f6-f4f0-4a40-aa94-bb9a72921630"
+        },
+        {
+          "slot": "forecast:price",
+          "session_id": "session-7170aa00-62d9-4cbd-b632-67026a3d6867",
+          "request_id": "40c6d3f0-a549-4eeb-a185-9270ac6509b6",
+          "end_seq": 615,
+          "cassette_id": "model-turn:5c34fdcb73abfc5f0bc4995a566d99b925959a0b80a482119e0123efaac4a4e7:forecast:74b7c83a67bc5a52e90801301fe90959e1fd8fe262108aa360bb51c21f9d5e08:007312f6-f4f0-4a40-aa94-bb9a72921630"
+        },
+        {
+          "slot": "review:independent",
+          "session_id": "session-5a469f04-4f93-4682-8a2e-05fd7c1edd4a",
+          "request_id": "d919c5ae-69b1-4ac0-8e1b-91d61708f74a",
+          "end_seq": 1064,
+          "cassette_id": "model-turn:5c34fdcb73abfc5f0bc4995a566d99b925959a0b80a482119e0123efaac4a4e7:review:b8db73d433324952331b2112d7ec31334b636c585e7fc28b47b40056b43d6a62:323b5680-980e-4f9b-8b87-a8682da5ed47"
+        }
+      ],
+      "offline_equal": true,
+      "validation_finished_at": "2026-10-23T23:50:23.535306+00:00"
+    },
+    {
+      "order": 8,
+      "request_id": "695af33d-c68b-4ed9-8f2d-c46c2626a65a",
+      "symbol": "ETH-USDT-PERP",
+      "horizon": "4h",
+      "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+      "accepted_at": "2026-10-23T23:50:23.803799Z",
+      "created_at": "2026-10-23T23:50:23.803799Z",
+      "started_at": "2026-10-23T23:50:23.898026+00:00",
+      "finished_at": "2026-10-23T23:51:50.278793+00:00",
+      "settled_at": "2026-10-23T23:51:50.278793+00:00",
+      "automatic_paid_retry": false,
+      "logical_model_turns": 5,
+      "model_charge_amount": null,
+      "kind": "revise",
+      "run_state": "running",
+      "run_stage": "evidence",
+      "review_verdict": "revise",
+      "report_id": null,
+      "checks": {
+        "information_frozen": null,
+        "probabilities_valid": null,
+        "evidence_valid": null,
+        "costs_valid": null,
+        "independent_review_passed": null,
+        "pc_readable": null,
+        "restart_readable": null,
+        "native_replay_verified": null,
+        "json_export_valid": null,
+        "html_export_valid": null,
+        "actual_http_exports_ok": null,
+        "raw_sources_verified": null
+      },
+      "request_status": "waiting",
+      "error_code": null,
+      "error_reason": "stage_paused",
+      "normal_revise_diagnosis": {
+        "path": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-v4-20261023T231314937807Z\\695af33d-c68b-4ed9-8f2d-c46c2626a65a\\local-diagnosis.json",
+        "sha256": "ba2b649a95a40560b8dbe6da34f3de657a8c0070de84a21979c998811eadd7b9"
+      }
     }
   ],
   "operator_recovery_policy": {
@@ -1168,5 +1487,19 @@
     "operator_sha256": "96bc76facffeb3399e168098574f524e4d579283b15a2833332118a31781714d",
     "original_main_resume_path_used": false,
     "external_acceptance_asserted": false
+  },
+  "environment_clock": {
+    "decision": "docs/v3/questions/Q-024-verified-utc-clock.md",
+    "verified": false,
+    "current_measured_offsets_seconds": [
+      "6.3554649",
+      "6.3463827",
+      "6.3539936"
+    ],
+    "historical_offset_not_asserted": true,
+    "resync_error": "0x80070005",
+    "all_original_timestamps_preserved": true,
+    "new_paid_dispatch_allowed": false,
+    "clock_qualified_count": 0
   }
 }

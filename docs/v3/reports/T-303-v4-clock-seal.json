@@ -1,0 +1,901 @@
+{
+  "batch_id": "six-combinations-v4-20261023T231314937807Z",
+  "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+  "sealed_at": "2026-10-24T00:02:59.838990+00:00",
+  "status": "sealed_environment_clock_unverified",
+  "accepted": 8,
+  "published": 6,
+  "normal_revise": 1,
+  "failed": 1,
+  "unaccepted": 52,
+  "complete60": false,
+  "phase_gate": false,
+  "final_product_accepted": false,
+  "clock_qualified_count": 0,
+  "summary_before_seal_path": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-v4-20261023T231314937807Z\\summary-before-clock-seal.json",
+  "summary_before_seal_sha256": "4df0a8e5e792f34b9b6b58d9622e2de993661cd29d7547459d73a9d5b51bbac4",
+  "summary_after_seal_path": "D:\\DecisionHub-v3-verification\\T-303\\six-combinations-v4-20261023T231314937807Z\\summary.json",
+  "summary_after_seal_sha256": "462a97426e55ac3cd50f8c92d863da3beb86219ff469368e5ce626276078b836",
+  "environment_clock": {
+    "decision": "docs/v3/questions/Q-024-verified-utc-clock.md",
+    "verified": false,
+    "current_measured_offsets_seconds": [
+      "6.3554649",
+      "6.3463827",
+      "6.3539936"
+    ],
+    "historical_offset_not_asserted": true,
+    "resync_error": "0x80070005",
+    "all_original_timestamps_preserved": true,
+    "new_paid_dispatch_allowed": false,
+    "clock_qualified_count": 0
+  },
+  "statistics_before_global_restart": {
+    "schema_version": 1,
+    "batch_id": "six-combinations-v4-20261023T231314937807Z",
+    "configuration_sha256": "10b528fdb97ec5657bd2b62429275d18e5f82ff25325f4a527e29fedff2deee5",
+    "cancellation_policy": "retain_all",
+    "worker_mode": "single_no_paid_retry",
+    "planned_count": 60,
+    "accepted_count": 8,
+    "pending_count": 52,
+    "complete_60": false,
+    "qualified_count": 0,
+    "qualified_rate": 0.0,
+    "kind_counts": {
+      "published": 6,
+      "revise": 1,
+      "failed": 1,
+      "cancelled": 0
+    },
+    "groups": [
+      {
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "planned_count": 10,
+        "accepted_count": 2,
+        "pending_count": 8,
+        "qualified_count": 0,
+        "qualified_rate": 0.0,
+        "kind_counts": {
+          "published": 2,
+          "revise": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "max_consecutive_qualified": 0,
+        "quality_gate": false,
+        "latency": {
+          "all_completed": {
+            "sample_count": 2,
+            "p50_seconds": 100.2327945,
+            "p95_seconds": 102.073281,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          },
+          "qualified": {
+            "sample_count": 0,
+            "p50_seconds": null,
+            "p95_seconds": null,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          }
+        }
+      },
+      {
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "planned_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
+        "qualified_count": 0,
+        "qualified_rate": 0.0,
+        "kind_counts": {
+          "published": 1,
+          "revise": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "max_consecutive_qualified": 0,
+        "quality_gate": false,
+        "latency": {
+          "all_completed": {
+            "sample_count": 1,
+            "p50_seconds": 111.467174,
+            "p95_seconds": 111.467174,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          },
+          "qualified": {
+            "sample_count": 0,
+            "p50_seconds": null,
+            "p95_seconds": null,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          }
+        }
+      },
+      {
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "planned_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
+        "qualified_count": 0,
+        "qualified_rate": 0.0,
+        "kind_counts": {
+          "published": 1,
+          "revise": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "max_consecutive_qualified": 0,
+        "quality_gate": false,
+        "latency": {
+          "all_completed": {
+            "sample_count": 1,
+            "p50_seconds": 100.003233,
+            "p95_seconds": 100.003233,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          },
+          "qualified": {
+            "sample_count": 0,
+            "p50_seconds": null,
+            "p95_seconds": null,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          }
+        }
+      },
+      {
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "planned_count": 10,
+        "accepted_count": 2,
+        "pending_count": 8,
+        "qualified_count": 0,
+        "qualified_rate": 0.0,
+        "kind_counts": {
+          "published": 1,
+          "revise": 1,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "max_consecutive_qualified": 0,
+        "quality_gate": false,
+        "latency": {
+          "all_completed": {
+            "sample_count": 2,
+            "p50_seconds": 95.212172,
+            "p95_seconds": 103.94935,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          },
+          "qualified": {
+            "sample_count": 0,
+            "p50_seconds": null,
+            "p95_seconds": null,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          }
+        }
+      },
+      {
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "planned_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
+        "qualified_count": 0,
+        "qualified_rate": 0.0,
+        "kind_counts": {
+          "published": 0,
+          "revise": 0,
+          "failed": 1,
+          "cancelled": 0
+        },
+        "max_consecutive_qualified": 0,
+        "quality_gate": false,
+        "latency": {
+          "all_completed": {
+            "sample_count": 1,
+            "p50_seconds": 7.380391,
+            "p95_seconds": 7.380391,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          },
+          "qualified": {
+            "sample_count": 0,
+            "p50_seconds": null,
+            "p95_seconds": null,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          }
+        }
+      },
+      {
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "planned_count": 10,
+        "accepted_count": 1,
+        "pending_count": 9,
+        "qualified_count": 0,
+        "qualified_rate": 0.0,
+        "kind_counts": {
+          "published": 1,
+          "revise": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "max_consecutive_qualified": 0,
+        "quality_gate": false,
+        "latency": {
+          "all_completed": {
+            "sample_count": 1,
+            "p50_seconds": 109.583477,
+            "p95_seconds": 109.583477,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          },
+          "qualified": {
+            "sample_count": 0,
+            "p50_seconds": null,
+            "p95_seconds": null,
+            "p50_method": "median_even_mean",
+            "p95_method": "nearest_rank",
+            "duration_basis": "finished_at_minus_accepted_at_including_queue"
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "request_id": "124a038c-2993-4a79-ad9e-3240e92fb0b7",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 1,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 98.392308,
+        "kind": "published"
+      },
+      {
+        "request_id": "a979cd73-8a3e-4a98-8a0e-cd2ead50761b",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 2,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 103.94935,
+        "kind": "published"
+      },
+      {
+        "request_id": "451abf42-2861-49f7-a509-7be431e1ba4f",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 3,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 111.467174,
+        "kind": "published"
+      },
+      {
+        "request_id": "09c14447-27f0-42ab-9ad3-2523995aba03",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 4,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "kind",
+          "run_state",
+          "run_stage",
+          "review_verdict",
+          "report_id",
+          "information_frozen",
+          "probabilities_valid",
+          "evidence_valid",
+          "costs_valid",
+          "independent_review_passed",
+          "pc_readable",
+          "restart_readable",
+          "native_replay_verified",
+          "json_export_valid",
+          "html_export_valid"
+        ],
+        "latency_seconds": 7.380391,
+        "kind": "failed"
+      },
+      {
+        "request_id": "d1bcf77f-6365-46d9-8d48-61418b5ab1b4",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 5,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 100.003233,
+        "kind": "published"
+      },
+      {
+        "request_id": "1d277f63-521c-4ec5-8ca6-7b23a44c10f2",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 6,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 109.583477,
+        "kind": "published"
+      },
+      {
+        "request_id": "471e514c-ee17-420b-ae00-737f8ee77635",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 7,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "restart_readable"
+        ],
+        "latency_seconds": 102.073281,
+        "kind": "published"
+      },
+      {
+        "request_id": "695af33d-c68b-4ed9-8f2d-c46c2626a65a",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 8,
+        "status": "unqualified",
+        "unqualified_reasons": [
+          "kind",
+          "run_state",
+          "run_stage",
+          "review_verdict",
+          "report_id",
+          "information_frozen",
+          "probabilities_valid",
+          "evidence_valid",
+          "costs_valid",
+          "independent_review_passed",
+          "pc_readable",
+          "restart_readable",
+          "native_replay_verified",
+          "json_export_valid",
+          "html_export_valid"
+        ],
+        "latency_seconds": 86.474994,
+        "kind": "revise"
+      },
+      {
+        "request_id": "d7e4c4a1-5436-4698-b29a-d704235b228d",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 9,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "79d7e5c0-76ab-401e-9877-8181e6724104",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 10,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "a614eed6-4441-402e-89ea-8bcd9f78fea3",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 11,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "2ba6e322-f8c6-44a8-ad2c-23359e8fd807",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 12,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "2089e03d-624c-4d98-a35a-0e5ad1a116a4",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 13,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "d0f09b8e-6ad3-4a40-be08-502598e74acf",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 14,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "9d2e451f-8c19-4d58-8eb4-6ac157fe3cb7",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 15,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "766044fd-3cb9-475d-b597-5289194e7c87",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 16,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "88f10c79-dcab-4192-be53-ceb0db57244e",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 17,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "30d9f676-2e43-498e-bf57-90010adb60f4",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 18,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "f4ecb479-8699-4a45-bcee-ca9fa74cb952",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 19,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "e51bae25-4a80-44f9-a2b4-57d4c6eb0cd0",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 20,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "5aed5fe7-6649-432d-988b-01139991d2ea",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 21,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "7090d686-98a1-4c82-8167-087d23e7226d",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 22,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "78199e0e-a3c0-48de-b478-d3c456811ae7",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 23,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "f17d37b8-d5f4-46c4-b8a4-2c6562f51b73",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 24,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "4cd55a60-cb83-4542-a2d5-8d8d315851f3",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 25,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "b46859ac-25a8-48ae-abb6-361c63420e08",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 26,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "ceab8ffd-62dc-4ce9-9153-3d9e55608d1e",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 27,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "ad168664-d66a-47cb-9be0-79f213395194",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 28,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "1b9e655c-e1cc-40e0-a729-6cc12e95cde2",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 29,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "58f1a0c7-06a9-4dd2-8e63-8122b92773cc",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 30,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "56fbb621-5730-43cf-bf26-b257b6222df1",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 31,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "34ca2938-2403-450a-8e25-d14cdd5fa00e",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 32,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "d6f24108-9a7b-4f5f-9ad6-b6647c787f41",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 33,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "5d2e9ecf-ec52-43fb-86d6-92a4d952a030",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 34,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "1e8c4833-430d-444b-8f1e-2600898863a2",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 35,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "24cf4020-48ab-49a5-abeb-89dfd98b0ea9",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 36,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "18148318-63af-47a1-865e-e6671d6d62a8",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 37,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "d88b2045-b7f1-440a-beb7-0918f7e7061a",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 38,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "90bd0c2e-05c4-4d9f-973e-72e31dc64edf",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 39,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "095d2aa2-302e-4299-955e-48d8ea8fe289",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 40,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "5c279e90-0f36-443f-9845-65b23836dca8",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 41,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "d88ed1bb-9e89-4ba9-9403-44446a0c11c1",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 42,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "9c2b9e96-765d-4da9-a551-db6a4541ade8",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 43,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "98daab69-51b3-4ad2-ac87-8090843f9451",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 44,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "467c15af-4efb-4293-a392-25836dba8ef1",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 45,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "3a41ab27-5d70-486e-a1f9-7d2152650db1",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 46,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "2ae3967c-3013-4489-b1c5-7269126fe3cf",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 47,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "55fe99e0-e4c8-4327-98bd-276459335207",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 48,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "4c8fa09a-5638-4277-8520-d1623f70f0f1",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 49,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "700e3b49-dc93-4586-bf8a-c588e45af1dc",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 50,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "eb362bb5-e12e-4059-9cc9-cefa87407916",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 51,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "2cade937-3466-424f-89f7-8a4e184f5863",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 52,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "30c26365-a4eb-45ec-8799-9bc6e27185c6",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 53,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "0d676030-e464-45bb-8205-558057ced324",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 54,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "c923f61d-9585-40bd-b7e4-f3d4e8dec95c",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "4h",
+        "order": 55,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "ad4a9a9b-1f56-4e64-86bb-d91e8b00d6e4",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "4h",
+        "order": 56,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "a4cbc39e-bedb-4fdd-a662-5c9d34ff079a",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "24h",
+        "order": 57,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "38b79ab7-7f9e-4beb-90c6-e4b92a3527cf",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "24h",
+        "order": 58,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "e221da86-f42a-4094-add2-0f5eee598aa1",
+        "symbol": "BTC-USDT-PERP",
+        "horizon": "72h",
+        "order": 59,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      },
+      {
+        "request_id": "eb59eab1-4900-46cc-8aa5-dfeda30a622e",
+        "symbol": "ETH-USDT-PERP",
+        "horizon": "72h",
+        "order": 60,
+        "status": "pending",
+        "unqualified_reasons": [],
+        "latency_seconds": null
+      }
+    ],
+    "latency": {
+      "all_completed": {
+        "sample_count": 8,
+        "p50_seconds": 101.038257,
+        "p95_seconds": 111.467174,
+        "p50_method": "median_even_mean",
+        "p95_method": "nearest_rank",
+        "duration_basis": "finished_at_minus_accepted_at_including_queue"
+      },
+      "qualified": {
+        "sample_count": 0,
+        "p50_seconds": null,
+        "p95_seconds": null,
+        "p50_method": "median_even_mean",
+        "p95_method": "nearest_rank",
+        "duration_basis": "finished_at_minus_accepted_at_including_queue"
+      }
+    },
+    "phase_latency_gate": false,
+    "phase_gate": false,
+    "final_latency_gate": false,
+    "final_product_accepted": false,
+    "final_observation_requirement": "14 natural days; a single batch cannot satisfy this",
+    "logical_model_turns": null,
+    "known_logical_model_turns": 35,
+    "unknown_model_usage_count": 1,
+    "unknown_terminal_clock_count": 0,
+    "normal_complete_qualified_batch_expected_minimum_logical_turns": 300,
+    "money_spent": null,
+    "optional_check_coverage": {
+      "actual_http_exports_ok": {
+        "passed": 6,
+        "failed": 0,
+        "unmeasured": 2
+      },
+      "raw_sources_verified": {
+        "passed": 6,
+        "failed": 0,
+        "unmeasured": 2
+      }
+    }
+  },
+  "all_data_retained": true,
+  "model_charge_amount": null
+}
