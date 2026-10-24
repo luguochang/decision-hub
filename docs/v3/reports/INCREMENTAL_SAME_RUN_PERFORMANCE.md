@@ -5,7 +5,7 @@
 - 任务：Q-027原系统渐进交付的性能微切片，不冒认T-803或实际PAPER验收。
 - 执行者：Codex根智能体；独立实现和只读复核见具名收据。
 - 日期：2026-10-24，时间输出为本机记录，不作真实UTC健康认证。
-- 状态：纯manifest memo最小修复已验证并本地提交；单文件已接回Main本地工作副本；受控同Run仍失败，原5秒门实测21.527167秒。
+- 状态：原同Run仍未闭合。Q-029/Q-030组合无profile实测27.232045秒，原5秒门失败；两项性能切片已撤回Main集成，保留隔离提交和原件。Q-031一次真实RO业务聚合实施中。
 - 前一目标轮分类：PROGRESS。原plugin51文件/556项、完整102入口strict均通过并本地提交，随后现成同Run测试产生了改变下一动作的真实失败证据。
 
 ## 执行摘要
@@ -130,3 +130,63 @@ actual exit 1; source_pins_unchanged=true; denied=[]; children=[]; HTTP=[]
 原门槛继续失败，未到研究/native/报告。`preflight.json`与`after.json`均实际存在并相等；所有仓库模块来源仍为Main。`native_validation_not_reached`仅说明非零pytest导致后置native检查跳过；此例无实际child另由observations的空children确认，不由该flag推断。进程文件读取集为空是显式关闭临时全读集观测的结果，不表示产品未读取或全部运行闭包不变。
 
 这个21.53秒和前两次54.87/78.28秒使用不同源码和临时观测配置，不能把差额全归因于memo，不能当作真实PAPER性能统计。剩余阻塞已实际确认；下一步低开销profile只定位剩余产品热点，不作为5秒合格结果。没有同配置盲重跑，也没有修改原helper、clock或断言。
+
+## 剩余热点的实际profile（续记）
+
+根随后单次执行新`same-run-control-diagnostic`包，原control的Isolation逐字不变，仅挂原字节`WriterDiagnostic`透明包装真实unbound方法；没有实例化带逐audit计时的DiagnosticIsolation。8文件scope SHA`f22c694c8e9f9a0a4cf8fb69824b0ff76d5b1c8a00e2ad00524cccf27f5db020`；保原49来源身份、更新两个装配pin并加collector第50项；非作者RO关闭。原件位于`D:/DecisionHub-v3-development/evidence/legacy-same-run/control-diagnostic-20261024T0504-root/`。
+
+```text
+<Main .venv>/python.exe -B <same-run-control-diagnostic>/run.py --execute
+  <同上固定source/candidate/SDK/Node，新独立work-root>
+MANUAL_EXECUTE_WALL elapsed_seconds=35.99690810000175 status=filled
+assert elapsed < 5, "authentication+writer exceed the unchanged quote age budget"
+1 failed in 102.75s (0:01:42)
+actual exit 1; 50pin preflight==after; denied=[]; children=[]; HTTP=[]
+```
+
+窗口35.9968951秒、进程CPU35.5秒；pstats SHA`e83a6759836037b52c4d2e2e6bae5ab9b558935bd83005208a28827990dc9f6c`。完整1618个函数记录中builder确无entry，而manifest入口5次、指纹10次；结合真实命中分支，说明本窗口5次warm memo实际命中，不只是在top100里未找到builder。冷启动填充不在此结论范围。
+
+剩余具名累计热点：完整库存22次/15.6185731秒；manifest入口5次/13.0540446秒，其中指纹10次/13.0434591秒及来源解析27310次/9.2177053秒；splitext2376178次/4.5492267秒与库存互含。SQLcontext/querydigest/rowdigest约0.0195/0.0286/0.0223秒。这些累计时间互含且有profile开销，不能相加、不能从35.99秒扣差推算21.53秒或5秒。临时audit/path/read计数和hash体积本次均未采集，collector空字段不表示无IO；原collector中关于独立audit计时的文字属于本次未启用能力。
+
+结果独立RO短收据`D:/DecisionHub-v3-development/evidence/same-run-control-diagnostic/profile-0504-readonly.json` SHA`9edd2cd2049abbb778f6f268eb8c1daa71171b1c45b80ee0129037940fa567ec`，核原pstats、top100、原失败和50pin前后相等；未打开正式DB。
+
+基于上述真实热点，下一微切片Q-029仅优化完整库存循环的无关后缀处理，完整遍历/原检查点不变；Q-030仅优化来源路径的纯词法运算，解析和每次fresh resolve不变。D此前没有binding模块，已从当前Main逐字保全3039行/128404B/SHA`2844facd75ddc73b05bac680b6fd65af1d7b190b731d6f307ce00e0bd00e94ca`，单独基线提交`74ed38b`。这不是产品修复，也不说明其余Python已同步。
+
+## Host装配的独立进展（续记）
+
+原ScenarioRuntime接缝已定位。D插件现有node_modules会把Cordis解析到Main npm版本，而官方CLI使用锁定SDK vendor，故没有复用该依赖目录。已审`host-candidate-staging/stage.mjs`后，根实际执行prepare、阅读计划，再用精确plan SHA`170b269187ab2471d13cd921f9cd779975307113103630fe410530fa866dfc05`执行stage。仅新UUID`67ebed59-6400-40dd-81b2-f2839f83356e`内物理复制15个已封lib和原package/patch，建7个新SDK junction；没有替换或删除现有链接、安装或重建。
+
+实际收据状态`STAGED_RESOLVER_CHECKED_NO_HOST`：四个公共入口及各SDK external解析同一锁定SDK，tools/subagent/replay的Cordis亦落同一vendor入口。原件在`D:/DecisionHub-v3-development/temp/legacy-reuse/host-candidate-staging/staged/67ebed59-6400-40dd-81b2-f2839f83356e/staging-receipt.json`。这些只证明实际文件与resolver装配，未evaluate插件/SDK、未调用apply或启动Host/DB/网络，不替代admission/retained/Provider或真实研究验收。原Main profile和服务仍未切换。
+
+## 两项等价循环修复的完成与接回（续记）
+
+Q-029已提交`3621347`。只改完整库存循环：继续原顺序调用目录/文件元数据，匹配候选仍用原splitext处理点名，只减少不可能后缀的分拆和无关文件词法路径拼接。新增10项真实D模块测试通过0.07秒，原函数oracle AST逐项一致；整树保留目录、新增/删除/改名、真实硬链接/junction、元数据和scandir原异常均覆盖。owned函数及测试strict/Ruff0。整binding模块比较时baseline/candidate均20条strict，固定cwd的8条E501同原；外部备份另有位置相关I001，不冒称修复或整模块0。只有该28行函数AST改变，其余模块AST原样。非作者RO收据`complete-inventory-peer-final.json` SHA`9eea7b410d832f0337c766f14f3c7fff46e7423ec50fa05a3bc5e532b439e2f6`，C0/I0。
+
+Q-030已提交`3b07b97`。只改纯词法相对路径及其loaded-helper身份绑定，保持原`_module_file`和每次`resolve(strict=True)`，不加路径/文件缓存。Windows原生绝对路径使用lower组件语义；外来类型、方法漂移或不适合输入回原relative_to/as_posix。根审发现is_relative_to动态替换的具体反例，真实RED后补原方法/代码绑定再GREEN。原26项memo+新增38项共64项通过2.66秒；Ruff/strict0。最终仅tuple纯布局调整后全模块AST与已测代码相等，未冒称重新运行了该格式字节。非作者新改动RO收据`source-path-peer-final.json` SHA`d63d1fc7028a234b3da7f2257e35859cf885fc3a90b5d378919d8bf8e952df3b`，C0/I0。
+
+两份已核验源在逐字备份、旧SHA及8047/3097无监听前置核对后接回Main本地：binding `2844facd…e94ca`→`8352ed0c1495de4bf14a77080ee5bf80d87bb17d7d0d9838b1ef1bf91132f591`（3044行LF）；recipe `5ce02ead…0f9d16`→`1641b1ca003f919a6223aca88b4fa78a4b7b636aba24b02ef14a59d68a662091`（931行CRLF）。原件及端口快照见`D:/DecisionHub-v3-development/evidence/legacy-sdk-review/performance-loop-main-integration/receipt.json`。未启动服务、未改Main其他源码或正式数据库。
+
+新`same-run-loop-control`仅复制原已核验7文件control装配，不改其实际代码，49来源pin中只更新这两个Main源，其余47项原样；完整读集/目录观测仍明确false。原clock、5秒、原件、完整库存、SQL/身份/权限/CAS不变。根只启动新attempt `loop-control-20261024T0534-root`，其最终结论必须待实际终态，不以局部74项测试替代。
+
+后续业务方案已只读核清：`manual-single-ro-bundle/decision.md`建议用现成prepare_originals的一次真实RO事务收联合entry/account/observations和实际检查的quote前缀，并保真issued parent/选中quote hash与仓库前后验证；报价读取无网络，但Advice.current目前另开session，不能嵌套包装后冒充同一快照。尚未实施/测试，若本轮仍失败将优先验证此业务方案，不继续搭全局文件缓存或抬时限。
+
+## 组合实测失败、撤回及业务决策（最终续记）
+
+上述唯一无profile用例已终态，原件`D:/DecisionHub-v3-development/evidence/legacy-same-run/loop-control-20261024T0534-root/`：
+
+```text
+<Main .venv>/python.exe -B <same-run-loop-control>/run.py --execute
+  <原source/candidate/SDK/Node，work-root=loop-control-20261024T0534-root>
+MANUAL_EXECUTE_WALL elapsed_seconds=27.232045099997777 status=filled
+assert elapsed < 5, "authentication+writer exceed the unchanged quote age budget"
+1 failed in 94.43s (0:01:34)
+actual exit 1; source_pins_unchanged=true; denied=[]; children=[]; HTTP=[]
+```
+
+49个显式pin执行前后相同，after/result/observations均已落盘。新运行仍未进入研究/native/报告。该配置没有profiler；临时file-open策略仍有开销，未观测完整读集和目录，不是纯产品基准或真实金融延迟样本。与21.53秒的单样本比较不足以推断两项改动各自的因果性能，但当前结果不能支持采用它们来解决5秒门。
+
+因此根自主决定撤回这两项Main集成：核对实际新SHA、逐字备份及8047/3097无监听后，Main binding恢复`2844facd75ddc73b05bac680b6fd65af1d7b190b731d6f307ce00e0bd00e94ca`，recipe恢复`5ce02ead1bf1531077383c45b3da33f9e6789368e7ad0175a1330323ad0f9d16`。原源码备份和`rollback-receipt.json`在`performance-loop-main-integration/`。D的`3621347`/`3b07b97`保留为未采用的隔离实验，不改Git历史、不删除失败材料。没有再跑回退后业务，不据此声称已恢复21.53秒或通过5秒。
+
+Q-031已明确允许路径、金融/签发/时点和必要负例。当前Main manual/advice/paper三份原件已逐字保全到D，基线提交`73c544d`，不是实现：SHA分别`8fb0b14b…13717`、`875f78f3…b6fff`、`8e278bdc…805ec`。C实现一次真实RO聚合与session helpers，B只读审真issued parent/quote成员边界；不改原original_preparation和repository SQL/CAS/既有5秒断言，不跑真实模型或正式库。尤其禁止仅凭“任意真parent+裸book”签发，必须证明选中quote确由受限真实reader在同session读取并收集，再绑定其身份及hash。当前尚无Q031 GREEN或Main集成声明。
+
+最终决策保持原产品路线：保原界面，问题逐个复现、原代码修复和实测；文档作为需求/验收清单，不能把全部重写或55个状态当作可用交付。真实六组合/14天/四周/实际PAPER等目标仍未达，目标ACTIVE。下一步优先完成Q031真实负例与原5秒链，再接已经完成resolver staging的官方Host，而非继续堆叠局部路径优化。
