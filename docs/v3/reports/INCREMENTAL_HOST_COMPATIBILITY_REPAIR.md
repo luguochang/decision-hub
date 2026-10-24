@@ -39,7 +39,7 @@ Root对Host分支非作者审查C0/I0（bcf90fdd…ff2619a），另一个agent�
 
 纯字符串suffix预筛候选虽保94357个完整名称逐字一致，热遍却0.447606→0.453037秒，未证稳定收益，已拒采；不删除fresh库存/源码鉴真或放宽五秒门。
 
-E盘一度只余约1.2GB，不足原10GiB构建门。只对16份具名旧测试SQLite快照做独占HANDLE下NTFS原地无损压缩，未打开SQL/改记录/移动删除文件或改ACL。每份前后SHA、大小、mtime、创建时间、fileID、单hardlink均同；两个scope物理allocated共减少13313175552B，E实际恢复约13.52GiB。原15白名单耗尽后另独立授权1文件；原始状态如实保留，独立seal标明最终容量已达。见[原15收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/ntfs-old-test-artifact-compression/final-receipt.json)与[单文件seal](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/ntfs-old-apply02-backup-compression/seal.json)。正式data/服务/profile/pointers未触碰。
+E盘一度只余约1.2GB，存在后续构建空间不足风险。这里更正先前混淆：原控制器10GiB门检查的是可用物理内存，不是磁盘；空间恢复是本轮资源处理，没有新增生产磁盘硬门。只对16份具名旧测试SQLite快照做独占HANDLE下NTFS原地无损压缩，未打开SQL/改记录/移动删除文件或改ACL。每份前后SHA、大小、mtime、创建时间、fileID、单hardlink均同；两个scope物理allocated共减少13313175552B，E实际恢复约13.52GiB。原15白名单耗尽后另独立授权1文件；原始状态如实保留，独立seal标明最终容量已达。见[原15收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/ntfs-old-test-artifact-compression/final-receipt.json)与[单文件seal](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/ntfs-old-apply02-backup-compression/seal.json)。正式data/服务/profile/pointers未触碰。
 
 ## 下一实际动作与未达项
 
@@ -48,3 +48,10 @@ E盘一度只余约1.2GB，不足原10GiB构建门。只对16份具名旧测试S
 原PC真实鉴权/浏览器下载和离线打开、真实永续官方Host全链、Worker进程恢复/未知ACK、PAPER入场到止损/止盈/到期退出/结算与重启均未完成。file://自动浏览器安全拒绝不绕过。六组合14自然日≥90%、P50≤15分钟/P95≤30分钟、两真实事件族、至少10笔实际PAPER、四周真实评分、30例完整真实失败回放和最终质量门均仍待。目标ACTIVE，不提前交付签收。
 
 物理Main回归原件：[result.json](D:/DecisionHub-v3-development/temp/legacy-reuse/nh06-request-model-boundary/physical-main-verification/result.json)，SHA afeeea0bb736df34caa997f619a74a42e18e760ca44d901d215ebceb34f19a23。
+
+
+## 新标准构建已实际启动
+
+UTC2026-10-24T16:56:06.7529919Z，session51214/outer MainPython PID18300/FILETIME134373345668856959；实际原producer子进程于16:56:09.705905Z启动，pwsh PID4800/FILETIME134373345697081867，状态RUNNING而非PASS。启动时free physical12766502912B>=10737418240B，8GiB Node child选项只传本次子进程。scope97a19908…ad2ee46/prepared3c82f5e3…22eb6d/controller8a3c0496…6f75f9；Root非作者9ef5895f…92cf019/C0I0。控制器除两处literal外raw等先前成功00ba，私有薄PS仅将old24＋new2作为真数组传原producer，原消歧按prior源码SHA精确匹配；生产脚本未改。此段覆盖上文“尚未启动”，之后只监测同session，不重启/不并发其它业务，不以当前启动记录称新normal或Host成功。
+
+D本地c98fa9e包含从旧D基点同步的Main mapper既有内容，不能把其较大Git diff称为本次Main新写逻辑；本次Main生产实际差异仅已保存4c514395→a4b77be3的严格DTO边界与f8d4c015→e106c3a6的Host两分支，完整preimage及精确逆差另存。Main没有执行Git操作，正式数据/profile/pointers未部署。
