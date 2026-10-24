@@ -50,7 +50,19 @@ SELECTION_ROLE = "graph_recipe_selection"
 SELECTION_SCHEMA = "research-graph-recipe-selection.v2"
 RECIPE_VERSION_V2 = "research-graph-projection.v2"
 _ROOT = Path(__file__).resolve().parents[4]
-_FINITE_METHOD_SOURCE_REF = "docs/design/decision-product-control-2026-10-17/02_DECISION_METHOD_AND_EVALUATION.md"
+_FINITE_METHOD_SOURCE_REF = (
+    "docs/design/decision-product-control-2026-10-17/02_DECISION_METHOD_AND_EVALUATION.md"
+)
+
+
+_GRAPH_RECIPE_ROOTS = (
+    "packages.kernel.decision_hub_kernel.application.research_graph_binding",
+    "packages.kernel.decision_hub_kernel.application.research_graph_recipe",
+    "packages.kernel.decision_hub_kernel.application.research_graph_projection_v2",
+    "packages.kernel.decision_hub_kernel.decision.citation_membership_v2",
+    "packages.kernel.decision_hub_kernel.decision.action_comparison",
+    "packages.kernel.decision_hub_kernel.decision.perpetual_publication",
+)
 
 
 class _Closed(BaseModel):
@@ -225,15 +237,7 @@ def _build_graph_recipe_manifest_v2() -> GraphRecipeManifestV2:
     Unknown external runtime dependencies are not silently represented as repo
     files; relevant validator/ORM package versions are separately frozen.
     """
-    initial = (
-        "packages.kernel.decision_hub_kernel.application.research_graph_binding",
-        "packages.kernel.decision_hub_kernel.application.research_graph_recipe",
-        "packages.kernel.decision_hub_kernel.application.research_graph_projection_v2",
-        "packages.kernel.decision_hub_kernel.decision.citation_membership_v2",
-        "packages.kernel.decision_hub_kernel.decision.action_comparison",
-        "packages.kernel.decision_hub_kernel.decision.perpetual_publication",
-    )
-    pending = [path for name in initial if (path := _module_file(name)) is not None]
+    pending = [path for name in _GRAPH_RECIPE_ROOTS if (path := _module_file(name)) is not None]
     seen: dict[str, GraphRecipeDependencyV2] = {}
     while pending:
         path = pending.pop()
@@ -252,7 +256,8 @@ def _build_graph_recipe_manifest_v2() -> GraphRecipeManifestV2:
     if "packages/kernel/decision_hub_kernel/application/perpetual_close_source.py" in seen:
         source = _ROOT / _FINITE_METHOD_SOURCE_REF
         seen[_FINITE_METHOD_SOURCE_REF] = GraphRecipeDependencyV2(
-            path=_FINITE_METHOD_SOURCE_REF, payload_hash=hashlib.sha256(source.read_bytes()).hexdigest()
+            path=_FINITE_METHOD_SOURCE_REF,
+            payload_hash=hashlib.sha256(source.read_bytes()).hexdigest()
         )
     schemas = [
         GraphRecipeDependencyV2(
@@ -321,13 +326,20 @@ def _memo_metadata(value: object) -> str | None:
 
 
 def _memo_helpers() -> _MemoHelpers | None:
+    if type(_GRAPH_RECIPE_ROOTS) is not tuple or any(
+        type(name) is not str for name in _GRAPH_RECIPE_ROOTS
+    ):
+        return None
     tokens: list[tuple[object, object | None, str, str]] = []
     for value in (
+        _GRAPH_RECIPE_ROOTS,
         _build_graph_recipe_manifest_v2,
         _import_names,
         _parse_import_names,
         _module_file,
         _manifest_fingerprint,
+        _source_resolution,
+        _schema_read_set,
         _package_python_inventory,
         _manifest_runtime_versions,
         _memo_helpers,
@@ -430,32 +442,38 @@ def _package_python_inventory(root: Path) -> tuple[str, ...] | None:
 
 
 def _manifest_fingerprint(manifest: GraphRecipeManifestV2) -> str | None:
-    root = _ROOT.resolve()
-    inventory = _package_python_inventory(root)
-    if inventory is None:
-        return None
+    root = _ROOT.resolve(strict=True)
+    names: set[str] = set(_GRAPH_RECIPE_ROOTS)
+    sources: list[tuple[str, str]] = []
     for item in manifest.source_files:
-        actual = hashlib.sha256((root / item.path).read_bytes()).hexdigest()
-        if actual != item.payload_hash:
+        path = root / item.path
+        payload = path.read_bytes()
+        if hashlib.sha256(payload).hexdigest() != item.payload_hash:
             return None
-    schemas = [
-        {
-            "path": path.relative_to(root).as_posix(),
-            "payload_hash": hashlib.sha256(path.read_bytes()).hexdigest(),
-        }
-        for path in sorted((root / "contracts" / "schemas").rglob("*"))
-        if path.is_file() and path.suffix in {".json", ".yaml", ".yml"}
-    ]
+        sources.append((item.path, str(path.resolve(strict=True))))
+        names.update(_import_names(item.path, payload, item.payload_hash))
+    resolutions = tuple(_source_resolution(name) for name in sorted(names))
+    selected = {relative for _, relative, _ in resolutions if relative is not None}
+    if "packages/kernel/decision_hub_kernel/application/perpetual_close_source.py" in selected:
+        selected.add(_FINITE_METHOD_SOURCE_REF)
+    # A new resolution between construction and eligibility cannot seed a
+    # memo for an incomplete closure. All original source guards stay separate.
+    if selected != {item.path for item in manifest.source_files}:
+        return None
+    schemas = _schema_read_set()
     runtime = _manifest_runtime_versions()
     if (
-        schemas != [item.model_dump(mode="json") for item in manifest.schema_files]
+        [(name, digest) for name, digest, _ in schemas]
+        != [(item.path, item.payload_hash) for item in manifest.schema_files]
         or runtime != manifest.runtime_versions
     ):
         return None
     return observation_sha(
         {
             "root": str(root),
-            "python_inventory": inventory,
+            "initial_roots": _GRAPH_RECIPE_ROOTS,
+            "source_resolutions": resolutions,
+            "source_paths": sources,
             "source_files": [item.model_dump(mode="json") for item in manifest.source_files],
             "schema_files": schemas,
             "runtime_versions": runtime,
@@ -518,12 +536,13 @@ def _prepared_manifest_helpers() -> _MemoHelpers | None:
     inherited = _memo_helpers()
     if inherited is None:
         return None
+    wrapped_attribute = "__wrapped__"
     own = (
         prepare_graph_recipe_manifest_v2, _source_resolution, _schema_read_set,
         _prepared_manifest_signature, _prepared_manifest_helpers,
         _check_prepared_manifest, _check_manifest_scope, _scoped_manifest,
         graph_recipe_prepared_manifest_scope,
-        graph_recipe_prepared_manifest_scope.__wrapped__,
+        getattr(graph_recipe_prepared_manifest_scope, wrapped_attribute),
         PreparedGraphRecipeManifest, PreparedGraphRecipeManifest.__init__,
         _PreparedManifestScope, _PreparedManifestScope.__init__, graph_recipe_manifest_v2,
     )
