@@ -60,3 +60,10 @@ Root将这个独立测试工具问题与正常构建依赖分开：原normal pro
 lf01 的路径编码问题经实际 launcher 表达式探针2RED→2GREEN后另封新132 pins，pr01已真实运行，整体84.022096s/exit1、pytest1FAIL80.77s。此时guard已安装，但配置加载先拒Rollup Windows header元数据spawnSync，再拒esbuild服务；Node两denied，Python denied=[]，132前后同，native output/view均0。[完整原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-lawful-pr01/failure-proof-final.json) SHA `cda9e9ae6739c48fa25e7a163f4f990d809adc86f4723d93b8838c9505590704`。
 
 来源分析发现真实Vitest2.1.9依赖Vite5.4.21/esbuild0.21.5，旧工具却从插件目录解析Vite6/esbuild0.25。新私有最小真实configload已复现准确的Rollup脚本与service argv；正在仅修工具闭包选择及精确许可。还没有业务GREEN、完整同Run DTO或原UI真实导出结果，不能拼接其它Run或把guard启动当通过。当前源/normal receipt未改变，下一业务执行需新工具及实际闭包输入身份。
+
+
+## 完整Vitest启动验证与可选系统探测边界
+
+es01已经越过Rollup及esbuild服务，在Vite默认localhost DNS被私有网络guard拒，85.359秒/exit1、无output/view。[原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-lawful-es01/failure-proof.json) SHA `be2174491d987748d4b7d2fa4ba238d02f57aff09a45c4c6726832e41d185d51`；140显式pins前后同。晚到5个CLI/chunk/manifest仅作实际观测/终态核，不冒启动前已冻结。
+
+下一私有业务config只明确127.0.0.1（保原native-v2 include），不放行DNS。完整真实Vitest CLI marker经历RED→1PASS/1.199s，证明启动、收集、单例执行和退出；它没有导业务/SQL，不能代替完整报告。Vite5对可选net use的原错误回调会使用既有fs.realpathSync fallback；工具仅精确两参数异步回调EACCES，原exec调用0、OS命令未启动，保denied事件optional_net_use_rejected/actual_process_started:false。不能写零拒绝、net use成功或放行通用exec；其它拒绝均失败，6非法形状保持拒绝。scope e6bfc5ae…005fed，B限定复核与C新业务来源准备中，实际完整同Run DTO仍待取得。
