@@ -25,3 +25,11 @@ Q036已完成纯注解修复与实际strict差量；[Q037](INCREMENTAL_REVIEWED_
 Q038卡范围f14f827e…0857已三处记录：18旧源只按真实hash补入全新Main/artifacts树；bce为已封合成测试材料，非实际金融数据；完整备份Main既有lib/dist/编译cache后，原build-product只各一次UI/host构建，真实source-stability、retention union、产物guard和2MiB边界不变，不安装/更新依赖，不指定Spot/capture/DB。成功仍需实际API/Host等验证；失败保新stage/log后定位，不自动再跑。
 
 完整V5审计封包仍缺typed envelope、正常issuer内全物料捕获及可信离线验证；[有限方案](D:/DecisionHub-v3-development/temp/legacy-reuse/original-host-next-step/perpetual-full-bundle-plan.md)已明确generic下载/reading-only不是替代品。实际PAPER/六组合14天/四周等长期指标未完成；没有新增ACCEPTED，目标ACTIVE。
+
+## 后续实证与需求范围纠偏
+
+Q038实际原build-only在retention失败：archive要求builder内唯一literal initial，Q028缓存把它移到global。UI/Host各attempt0，旧输出未变；详见 [正常构建失败原件](INCREMENTAL_NORMAL_BUILD.md)。Q039恢复声明兼容性，同时保留已有memo动态root失效/cold fallback契约，不放松归档器或旧断言。
+
+上文“完整V5审计封包仍缺”是额外方案状态，不能作为01_REQUIREMENTS §5.4/T106/T207的强制推论。需求要求所有合格研究PC一键自包含JSON+HTML、快照脱DB可读；不等于每次下载必须全部后台Python/SQL/session。Q034已具阅读副本，但仍需实际脱库浏览器和真实合格报告路径验收，不能用方案复杂度代替验收。
+
+旧sameRun的5秒失败发生在合成manual helper前置（tests/research/test_perpetual_manual_execution.py:241–254），未到研究POST；它不是需求的P50≤15分钟/P95≤30分钟。保持失败/风险记录及旧断言，独立官方Host功能验证继续。生产报价新鲜度≤5秒是另一真实业务守门，不改它，也不据此称PAPER/性能通过。

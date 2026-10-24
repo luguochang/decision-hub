@@ -40,3 +40,7 @@ Q036类型补全和Q03732源采纳已实际接Main；当前71 native输入指纹
 执行前核guard/producer关键源码、prior metadata/pointer和当前native71输入；检查8047/3097无监听。8051已实际确认为PID9624的pc_v3静态预览（D私有outDir），不是Main plugin服务；不停止或改它。保留原profile、settings、installed-release与V3 installed pointers、正式DB、旧artifacts内容。
 
 保持正常producer的source-stability、retention union、实际构建、产物/来源guard及2MiB回执边界；不新造通过receipt或放宽阈值。任何失败原日志/stage原样保留，先定位再处理，不盲跑第二次。build-only成功也仅candidate，仍须核新receipt、native实际解析与私有Host业务；不得称已部署、完整V5 bundle/整体strict0/sameRun5s/真实PAPER/14天或四周通过。目标ACTIVE。
+
+## 实际终态
+
+唯一一次原 build-only 于09:35:51Z开始、09:40:41Z以exit1结束，289.2326s，在retention的finite initial声明解析失败；UI/Host各attempt0、无新validated receipt。525旧输出逐SHA未变，18旧来源、71输入、具名producer/pointer等前后同。失败目录保留，不盲重跑。详见 [真实失败报告](../reports/INCREMENTAL_NORMAL_BUILD.md)；Q039按实际契约复现和最小修复，后续只能在全新validated-build目录执行。
