@@ -76,3 +76,14 @@ lo01（13:17:32.501867Z→13:21:55.557613Z）外层263.063秒/exit1、pytest259.
 RO证明同一临时SQLite有174表、没有Alembic head，模型在create_all后才被动态导入；正式0091迁移有表，未改生产Database/迁移。仅把新test中action helper的导入提前到collection，并加9行真实SQLite schema回归。独立新进程RED1FAIL5.19s/174表缺表→GREEN1PASS5.65s/178表含表；原16断言逐AST不变。两次socket.bind被拒与既有asyncio warning保留，无native/Node业务。D提交b53e217，scope e7511cf3…4d43，独立peer e88267a1…f603/C0I0。
 
 Root备份原3ca后只接Main新test bdad6e1c…4f81，8生产文件不变。[当前13source聚合](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/schema-registration-followup/current-source-adoption.json) SHA b86f36d676a9dffc78326b1491b1ca2f9ed42952b223a1815f92532317c13731，保parent58a与followup8fdc8b83…da90。实际Main同原strict配置3files0/1.543s，newtest Ruff0，原件752811c7…6187。normal936c sources不含该test，构建来源和产物未改。下一新145pins/fresh ls01尚待真实终态；前端实际DTO/导出与脱库浏览器仍待完整同Run view，不拼数据，不冒金融或整体strict资格。
+
+
+## 同Run完整保存报告通过，实际前端暴露整数合同缺口
+
+ls01实际13:36:46.747702Z→13:42:25.151141Z，338.406秒/exit0，pytest1PASS334.70秒；原native-v2选中1PASS/27未选。[成功原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-lawful-ls01/success-proof.json) SHA7814ecd0e7562d77ed4bb042bcedb782c0f8cb6504174cbc0a60bad913ee7485。145前后同、全部物理Main origins/foreign0、Python denied0，Node一条可选net use拒绝且actual_process_started=false；不能冒零拒绝。
+
+完整[真实同Run view](D:/DH-q043-ls01/pytest-temp/test_lawful_native_report_proj0/lawful-native-saved-action-report.json)536181B，SHAa992e436cbe049a29e91867f3b94c10f7919c9ac8f2d76c0dc4346b0c177309f，run_0af22931ea4e4fd69689cbf21896cb13，action available。report及action financial_qualified/execution_authorized皆false。证明认证合成native、真实SQL和同Run固定保存读取；不证明正式Host/真实Provider或金融资格。
+
+真正使用该DTO的原前端验证仍失败：ui-ls01缺jsx-dev私有alias，ui-ls02跨盘cwd引起vite-node路径错误，均未collect。全部实际Main imports经D cwd RED→E cwd GREEN1PASS9.000秒（只导入）后，ui-ls03真正进入decoder，发现后端command_receipt.response.branches[0].outbox_id为整数2，而前端第11行要求string。测试31ms失败/Node9.991秒/36pins前后同；[完整原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls03/failure-proof.json)SHA24919792b010dbbdaf769e29a67fdfc79be8e92eeedf7b042b0bc07c136bdf9c。此前26合成测试没覆盖实际wire整数，不能拿其GREEN冒真实合同通过。
+
+下一精确D范围仅perpetualSavedAction.ts解码器与对应新test，以实际整数先RED，再严格正安全整数，拒string/bool/零负/小数/超安全范围；保后端原wire/hash、auth/false flags及全部原assert逻辑。候选未接Main，当前normal936c/Main13 b86不变；采纳生产TS后须重新核构建来源并生成对应真实构建，不复用旧receipt冒新源。尚未有真实页面render、JSON/HTML按钮结果或浏览器脱库通过。

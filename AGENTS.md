@@ -1,5 +1,13 @@
 # AGENTS.md — 执行智能体（Codex）必须遵守的规则
 
+## 当前执行入口：按用户最新裁决渐进交付
+
+当前沿原系统修复，保留 apps/decision-desk 原界面、导航、设置、身份与业务流程。历史重建路线不能作为重新搭前端或禁止必要旧代码修复的依据；具体决策见 docs/v3/questions/Q-027-evidence-based-incremental-repair.md。
+常规文档冲突由执行者依真实代码和运行证据裁决、记录后继续；不从T-000重启，不逐项等待外部审批。56任务/9阶段作为需求覆盖账本，真实金融、14自然日、四周评分和最终质量门保留，局部通过不等于交付。
+Main真实源码在 E:/project/study/codex/dsh/decision-hub；D:/DecisionHub-legacy-incremental 仅隔离增量修复，后端不是完整当前Main克隆。不得伪造来源、改正式数据或付费失败盲重跑。当前进度以本文件最后续接点及对应报告实际终态为准。
+以下保留原始重建规则与历史续接记录；与本段及用户最新指令冲突的流程不作为当前操作前提。
+
+
 本仓库正在按 `docs/v3/` 重建产品主链（代号 v3）。你是执行者，不是设计者。设计与验收由架构师/产品负责人负责。
 开始任何工作前，按顺序完整阅读：本文件 → `docs/v3/README.md` → `docs/v3/STATUS.md` → 你被分配任务的任务卡。
 
@@ -157,3 +165,12 @@ native es01也真实失败85.359s/pytest1FAIL81.99s：实际Rollup metadata与�
 官方nh03也终态失败108.313s：新库原initialize70.875s/head0103通过，API/MCP通过，fileURL确已加载guard/官方CLI；ensureSymlink422的unlinkSync私有SDK junction被通用writable跟随final leaf落SDK而拒。scope f08d/1928pins同/Owned cleanup errors[]，proof532970ba…34f6d。精确cordis路径由官方确定顺序、仅一条dsh heal及已有metadata推导，原guard没有denied参数日志；不要冒直接观测。最小下一准备优先让clone种子lexical alias匹配官方fallback，保持同SDK实物/manifest/entry，不放宽通用unlink或改SDK。Hostready/worker/admit仍未取得。
 
 时钟RO另确认原硬要求是可靠aware UTC/PIT，不指定Windows NTP健康/管理员/0.25秒；Q024是后加操作政策。但已实测约+6.5秒偏差与timeout是真问题，不能删除状态条件就宣告真实资格。后续替代授时须事前有界误差、来源与连续性且真正接入产品；现未实施、不追认封存批次。先继续独立Host/报告/Worker/PAPER功能，实际金融与14天/四周等门仍未达，目标ACTIVE。
+
+
+27. 2026-10-24实际ls01已完整PASS，优先于点26“尚待运行”：13:36:46.747702Z→13:42:25.151141Z、338.406s/exit0，pytest1PASS334.70s，原native1PASS/27未选。完整同Run view536181B/SHAa992e436cbe049a29e91867f3b94c10f7919c9ac8f2d76c0dc4346b0c177309f，run_0af22931ea4e4fd69689cbf21896cb13/available；145pin同/foreign0/Python拒绝0，Node仍1可选net use拒绝且未启动，report/action两组false flags全保。proof7814ecd0…7485。该结果是原认证合成native持久化及历史读取，不是真实Provider/Host/金融资格。
+
+实际前端ui-ls01/02收集装配失败保留；jsx-dev精确alias补齐后，跨盘vite-node取cwd盘符的问题已用全部Main主要imports最小RED D→GREEN E cwd1PASS9.000s闭合。ui-ls03终于执行原decoder，但真实合同RED：后端branch outbox_id=2（整数），前端perpetualSavedAction.ts:11要求string，Zod拒绝（31ms/Node9.991s），尚未render/export/HTML。proof24919792…df9c。只允许D候选API解码器+对应tests按真实正安全整数TDD修复，不改后端原件/将number转string/放宽auth/hash或旧断言；Main当前仍bdad/b86，normal936c有效。前端生产变更采纳后必须重核真实normal来源，不能套旧receipt。
+
+nh04首次真实Hostready/SDK+plugin身份/Run受理/Worker启动均已走到研究，但201.641s/exit1，原session完整8records明确research_catalog_http_503；不是新启动guard问题。MCP配置只replay.research且无DURABLE_PROGRESS显式开关，走无scoped_query_catalog的thin gateway，SDK带实际session请求因此503；scope_reader_unavailable分支由冻结env+代码推导，body没录不能冒直接观察。后续cancel不授权和GETresult409是后果。1928pins同/6owned cleanup errors=[]，proofe7648f88…b427/cause9920c763…616b。下一私有候选只用现成DURABLE_PROGRESS=1接真Durable scope，先原route/真实Run权限离线RED/GREEN，不给thin伪scope或删session，再freshnh05；尚未执行。
+
+PAPER公共time/book/time已真采一次，均HTTP200、4capture原件完整，bracket通过而decode原5s worst-age拒绝：age4.143367..5.542991s，cutoff13:47:02.675146Z，book13:46:58.458Z；此次同源offset区间[-.073779,+1.325845]s不代表全局UTC校准，也不能沿用历史+6.5当此次偏差。没有Date/Age原记录，不能猜上游cache/完整fsync归因。未开户/下单/重采。其真实原件严格离线回放1casePASS2.115s、21输入SHA前后同，无网络/SQL/child，结果0feecbcf…de47；原采集FAILED保持，不计30完整研究/金融资格。下一主线为真实contract解码修复→原UI导出/浏览器，Durable Host→Worker恢复，再PAPER完整生命周期；整体目标ACTIVE，14天/四周等长期门未达。
