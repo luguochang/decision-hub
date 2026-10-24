@@ -121,3 +121,8 @@ fresh q043nh06已UTC2026-10-24T16:00:29.613102Z启动，session57095/PID27436/FI
 [本轮失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh06/failure-proof.json) SHA 0efedd46a1456a4b5d87754a0d8973f984bab6be6d869192eafbb806c7067d37；1934来源前后相同，normal9fa/final314c保持；6个owned Jobs全部关闭、所属root退出已观测，cleanup errors=[]。这些不是全系统进程清查。nh06队列已释放，原件保全，不重试旧Run。
 
 原PC→永续研究→官方Host主接线源码已存在；V5保存报告不要求新Task或重搭前端。后续沿现成接口修最小实际缺口，generic Host录制不能冒BTC/ETH domain或金融资格。原PAPER writer单例profile仅获一次隔离诊断授权，原五秒assert/报价新鲜度不变；尚未有诊断终态，不计实际PAPER。原正式服务/DB/profile/installed pointers无部署更改，目标ACTIVE，14自然日/四周评分/两事件族/10笔真实PAPER/30例完整失败回放等最终门未达。
+
+
+## nh06首个异常已同录制复现并修复
+
+实际checkpoint340B错误为generated与public同名ResearchContextManifest类不相容。保原失败，精确generated请求RED后，在公开mapper严格完整wire重验；原候选4PASS，采用后的物理Main4PASS4.69s。另修Host v3条件分支漏binding/child鉴真，6新＋84相关PASS及局部TSstrict0。当前23源f10cf925…0daab2已Main+D采用；旧normal9fa只历史，新完整build仅prepare未启动。E经16具名旧快照无损压缩恢复13.52GiB，588当前输出已备份。完整证据/静态遗留/误选边界/下一动作见INCREMENTAL_HOST_COMPATIBILITY_REPAIR.md；原金融/性能/恢复及长期门未达，目标ACTIVE。

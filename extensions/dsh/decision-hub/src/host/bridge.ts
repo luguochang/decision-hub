@@ -58,6 +58,7 @@ import { TerminalQuiescence, terminalAuthoritySchema } from './terminal-quiescen
 import { PLUGIN_BUILD_HASH } from '../generated-build-identity.js'
 import type { SynthesisReviewContext } from '../final-review-gate.js'
 import { perpetualSnapshotSourceCallId } from '../final-review-gate.js'
+import { synthesisProtocol } from '../synthesis-protocol.js'
 import { NativeConversationCensusCollector, type NativeCensusAgent } from './native-conversation-census.js'
 import { readChildResearchSources, declaredChildResearchDelivery } from './child-research-context.js'
 
@@ -448,12 +449,12 @@ export class DecisionHubHostBridge {
       if (detail.run.run_id !== binding.runId) throw new Error('decision_hub_review_context_evidence_run_mismatch')
       const admittedEvidence = structuredClone(detail.evidence)
       freeze(admittedEvidence)
-      const perpetual = request.output_schema_ref === 'decision_product_v2.schema.yaml#/$defs/research_decision_synthesis_v2'
+      const perpetual = synthesisProtocol(request.output_schema_ref) === 'decision_v2'
         ? await this.hub.perpetualResearchBinding(binding.runId, binding.requestHash, binding.generation, controller.signal, new Date(expiresAt).toISOString(), perpetualSnapshotSourceCallId(events,currentCallId)) : undefined
       current()
       if (perpetual) freeze(perpetual)
       let childContext: Pick<SynthesisReviewContext, 'childResearchSources' | 'deliveredPendingEvidence'> = {}
-      if (request.output_schema_ref === 'decision_product_v2.schema.yaml#/$defs/research_decision_synthesis_v2') {
+      if (synthesisProtocol(request.output_schema_ref) === 'decision_v2') {
         const delivered = childDelivery && 'refresh' in childDelivery ? undefined
           : declaredChildResearchDelivery(events, childDelivery && 'messages' in childDelivery
             ? childDelivery.messages : agent.session?.deriveMessages?.() ?? [])
