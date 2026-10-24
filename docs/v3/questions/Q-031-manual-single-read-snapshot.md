@@ -8,3 +8,8 @@
 - 必要RED/GREEN：首个quote不合格/第二个合格、尾部坏quote不预读、未来/陈旧clock、cutoff/deadline边界、无eligible提前返回；联合读集任意owner/Run/设置/账户/quote原件或范围漂移在writer拒绝；parent/member/hash换件拒绝；幂等、未知ACK、取消与异常原样回滚。原已有5秒业务测试完整保留，最终仍以真实无profile受控用例终态为准，不用调用次数或合成测试冒充实际PAPER。
 - 装配：D并非完整当前后端克隆，D的Q029/Q030仍是未采用实验代码。单测明确装载具名D候选并只读当前Main依赖，禁止伪造`__file__`；依赖必须是Main已恢复2844/5ce，不能无意混入D实验binding/recipe。单元验证不冒称真实源码认证。Main接回须具名验证、非作者复核、旧SHA前置匹配和字节备份后进行，8047/3097/正式库不部署不改写。
 - 详细只读建议：`D:/DecisionHub-v3-development/temp/legacy-reuse/manual-single-ro-bundle/decision.md`及同目录6源pin。新增代码有界、无新依赖/默认假数据/静默异常，报告既存静态诊断，不用新抑制掩盖。
+
+
+## 实际结果（2026-10-24）
+
+范围仅为守新增模块400/函数60拆出tests/decision_product/manual_preparation_support.py，未扩大生产四源。提交71225da并受控接回Main；38单元GREEN、最终类型/格式定向4GREEN，六源Ruff0，新helper真实Main strict0；旧三源仍1385诊断且保19项新增/变形，不报全0。真实旧14items12PASS/2夹具FAIL；原sameRun5.6261252s仍FAIL原5s门。未ACCEPTED或金融交付；日志/备份/peer及下一步见INCREMENTAL_MANUAL_READ_SNAPSHOT.md，夹具单独按Q032处理。
