@@ -601,7 +601,7 @@ def prepare_graph_recipe_manifest_v2() -> PreparedGraphRecipeManifest:
         "packages.kernel.decision_hub_kernel.application.research_graph_projection_v2",
         "packages.kernel.decision_hub_kernel.decision.citation_membership_v2",
     }
-    paths = []
+    paths: list[tuple[str, str]] = []
     for item in manifest.source_files:
         path = _ROOT / item.path
         payload = path.read_bytes()
