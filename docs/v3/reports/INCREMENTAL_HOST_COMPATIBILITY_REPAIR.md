@@ -1,0 +1,50 @@
+# 原 Host 与冻结请求兼容修复
+
+状态：本地源码已精确采用，真实 Main 录制回归通过；新完整标准构建尚未启动，未部署，未取得新 Host 业务成功或金融资格。北京时间2026-10-25记录。
+
+## 两个具体问题与修改
+
+nh06中原Host会话已completed，8次工具调用、9份Evidence与最终输出均有原件，但Worker的产品Run失败。实际Graph checkpoint保留的340B错误明确指向context_manifest的model_type：冻结ResearchExecutionRequestReceiptV3嵌入的generated ResearchContextManifest与公开ResearchSessionResult所接收的同名模型不是同一个Python类。首轮先将请求转为public DTO时mapper通过；用真实冻结generated request原实例后才精确复现，不能将先前dsh_session_links readset_conflict日志直接当根因。
+
+修复在原公开mapper的消费边界将完整request.model_dump(mode="json")交原ResearchSessionRequest.model_validate严格重验。保留完整manifest、Run/request身份与原None语义；坏manifest仍拒绝，不捕获后丢字段、默认补值或改Task/原件哈希。生产变化仅此转换、输入注解及说明。
+
+独立的条件性缺口发生在原永续agenda选择synthesis_v3时：原协议分类已将v2/v3都归为decision_v2，Host context reader的两处分支却只识别v2，导致缺失perpetualBinding/reviewOriginals及child来源核验。沿原分类器修这两处分支；保留v2、legacy、foreign child拒绝和unknown schema拒绝，不新造Task、协议、界面或翻译层。
+
+原PC→永续研究→官方Host主接线已经存在。本修复继续沿Main代码和原apps/decision-desk界面工作；generic Host回放与真实BTC/ETH domain验收分别取证。
+
+## 已实际验证
+
+| 范围 | 实际结果 | 边界 |
+| --- | --- | --- |
+| 真实nh06冻结请求与Host原件 | 精确RED 2失败/2通过；候选永久回归4通过/5.15秒 | 非新的Host运行；原失败与340B错误保留 |
+| 采用后的物理Main | 4通过/4.69秒，进程exit0；6项输入前后同，实际Main mapper来源，denied=[] | 1个故意坏revision的Pydantic序列化warning保留；local gethostname单列；无SQL/外连/子进程/模型 |
+| Host context新用例 | 精确RED 3失败/3通过→同用例6通过/7.58秒 | 真实public resolve入口，受控session/transport边界，非官方Host金融链 |
+| 相关原Host/child测试 | 84通过/9.80秒 | 有限2文件，不冒全suite通过 |
+| 局部TypeScript strict | 2入口exit0/111.953秒、双log空 | 已审SDK映射及继承skipLibCheck；不是全项目strict0 |
+| Python静态 | 新永久测试Ruff0；baseline/candidate均保留同一旧E501（419→422） | 未声称全mapper/全旧后端ruff或pyright0 |
+
+Host context误选测试范围的一次进程已仅owned终止，日志记录337个PASS行/15文件，但没有完整suite终态，不纳入上述通过数。新用例装配中的两次夹具错误、Python首轮NUL日志配置和中间自有断言错误均保留原件，未当成产品RED或覆盖为成功。
+
+## 采用、审查与源码保全
+
+本次2生产、2测试、3原始JSON夹具及1来源说明共8文件，连同此前15项形成23项当前采用清单：[实际采用收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/host-compatibility-main-integration/current-source-adoption.json)，SHA f10cf925b8de6376f64dd5824f6ca248d489aa2c231e2d29b08771a62d0daab2。Main与D共46个实际路径逐个核无reparse/别名、字节等采用清单。D后端仍不是完整当前Main克隆，测试来源以物理Main及具名候选为准。
+
+Root对Host分支非作者审查C0/I0（bcf90fdd…ff2619a），另一个agent对mapper及最终6文件审查C0/I0（8b7665f1…09a4d96、6edfff51…b508008）。审查不是最终产品验收。
+
+两个Main生产preimage另存Main/artifacts/incremental-delivery-20261024/contract-compatibility-originals，原24份bank不动；新构建前的全部586个lib/dist＋2aux共588文件/128791804B已create-only备份，清单SHA f36b9734e9ab2ef3348138e15e1e6ba89e61d9e56a396bd12cb687cb4a74f070，原集合/字节/mtime不变。新源使旧normal9fa仅为旧源历史产物，不能用它认证新代码；installed Prior仍实际49c/2bc144fc…67e6，不能把未部署9fa作为Prior。
+
+## 实际性能问题与资源恢复
+
+原Q033 writer单例profile实际失败：外层87.266秒，原pytest1FAIL/81.90秒，带cProfile的filled execute10.781919秒触原<5秒断言。122输入SHA同、guard denied=[]、方法恢复、物理Main来源；这不是实际PAPER成交或无观察性能。7次完整库存遍历与6次source.matches_identity为此窗口主要CPU项，quote/SQL不是大头；嵌套累计不相加，也不相减推算未观测性能。
+
+纯字符串suffix预筛候选虽保94357个完整名称逐字一致，热遍却0.447606→0.453037秒，未证稳定收益，已拒采；不删除fresh库存/源码鉴真或放宽五秒门。
+
+E盘一度只余约1.2GB，不足原10GiB构建门。只对16份具名旧测试SQLite快照做独占HANDLE下NTFS原地无损压缩，未打开SQL/改记录/移动删除文件或改ACL。每份前后SHA、大小、mtime、创建时间、fileID、单hardlink均同；两个scope物理allocated共减少13313175552B，E实际恢复约13.52GiB。原15白名单耗尽后另独立授权1文件；原始状态如实保留，独立seal标明最终容量已达。见[原15收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/ntfs-old-test-artifact-compression/final-receipt.json)与[单文件seal](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/ntfs-old-apply02-backup-compression/seal.json)。正式data/服务/profile/pointers未触碰。
+
+## 下一实际动作与未达项
+
+按当前23源、真实installed Prior和588输出备份准备新完整normal，原UI＋Host各一次build、资源/源码/registry守门保持。新normal成功后才按其真实native指纹、17stage字节和新来源封下一fresh Host，不重跑旧Run，不沿用a925或旧1934包。
+
+原PC真实鉴权/浏览器下载和离线打开、真实永续官方Host全链、Worker进程恢复/未知ACK、PAPER入场到止损/止盈/到期退出/结算与重启均未完成。file://自动浏览器安全拒绝不绕过。六组合14自然日≥90%、P50≤15分钟/P95≤30分钟、两真实事件族、至少10笔实际PAPER、四周真实评分、30例完整真实失败回放和最终质量门均仍待。目标ACTIVE，不提前交付签收。
+
+物理Main回归原件：[result.json](D:/DecisionHub-v3-development/temp/legacy-reuse/nh06-request-model-boundary/physical-main-verification/result.json)，SHA afeeea0bb736df34caa997f619a74a42e18e760ca44d901d215ebceb34f19a23。

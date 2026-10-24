@@ -210,3 +210,6 @@ fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新
 
 
 32. 当前nh06已真实终态FAILED，覆盖点31的RUNNING状态；详见docs/v3/reports/INCREMENTAL_BOOTSTRAP_DIAGNOSIS.md最新段。UTC16:00:29.613102Z→16:10:00.882766Z/571.269687s/exit1；Host completed/seq82且Link completed/8tools，但产品Run failed/ValidationError/artifactnull，原collect内assert1188失败。1934来源同、6owned Jobs清理errors=[]，proof0efedd46a1456a4b5d87754a0d8973f984bab6be6d869192eafbb806c7067d37。原Task截止16:32:50.908960Z未变，Worker460.641s正常被观察到退出，非外层等待超时。readset_conflict只是待核线索，先同录制定位/离线复现再修，不盲重跑或放宽断言。主PC/永续/官方Host接线原已存在，不重新搭界面。队列释放后仅授权一次原Q033 writer profile诊断（fresh D:/DH-q033-wp01/source63d182ec…363b2，原5s不改），其合成诊断不计PAPER/性能资格。产品源码normal9fa与正式数据/服务/pointers保持，目标ACTIVE，长期最终门未达。
+
+
+33. 当前已精确采用mapper严格wire类型边界与Host v2/v3 context两处兼容修复，23项当前源f10cf925…0daab2；物理Main实际4PASS4.69s，原nh06 FAIL不改。Host新6＋相关84PASS、局部TSstrict0；完整新normal尚未启动，旧9fa/a925不能认证新源。详情docs/v3/reports/INCREMENTAL_HOST_COMPATIBILITY_REPAIR.md。E经16具名旧快照独占NTFS无损压缩恢复13.52GiB，所有SHA/metadata同；未SQL/删除/正式数据变更。588当前输出备份f36b9734…4f070和两新源码preimage独立保全，原24bank/old567不动。新构建Prior仅实际installed49c，原UI+Host完整producer/资源/权限/断言保持；候选suffix无稳定收益已拒采。下一由C准备全新normal再Root启动，不重跑旧Host、不用新Run拼旧报告。目标ACTIVE，原PAPER5s、真实官方金融domain/恢复/浏览器及长期验收门未达。
