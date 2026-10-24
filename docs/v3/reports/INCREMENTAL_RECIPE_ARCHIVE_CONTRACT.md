@@ -31,3 +31,7 @@
 根于 **2026-10-24T09:58:49.101308Z** 按旧/新 SHA、备份及受保护服务条件，将 recipe `09c40117…45a3c2` 与新测试 `5b3ab87c…8d823` 精确接回 Main 本地源码，[integration receipt](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/recipe-archive-contract-main-integration/receipt.json) 记录 archive 未变、`deployed=false`。原 D 实验和 Q038 失败原件均保留；这不是服务/profile/installed pointer/正式库部署。
 
 下一次原 `build-product.ps1` 尚无本报告可采用的终态，不写构建成功。此次未跑 UI98/native556、sameRun、Host/API/数据库/付费模型或性能验收；28项仅证明声明契约及 memo 回归，不能替代实际 build、原5秒门、金融/PAPER、14天或四周验收。
+
+## 后续真实构建
+
+Q039原正常build确已越过retention/assessment，随后UI默认约4GiB V8堆OOM、exit134，Host未开始，完整791.518s/exit1、无validated receipt。不是原声明错误再现。见 INCREMENTAL_NORMAL_BUILD_AFTER_ARCHIVE_FIX.md；不能把28项GREEN等同整体build成功。

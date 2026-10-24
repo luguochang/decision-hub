@@ -26,3 +26,7 @@
 ## 未验收边界
 
 当前正常 build/官方Host来源仍绑定09c401，不能用其回执认证本候选。若未来采纳，应先核旧SHA/备份，再对实际 Main 两文件重取同 fresh strict 结果，并为新源码取得相应正常构建回执；本报告不预告那些结果。全项目 strict、原5秒门、Host/PAPER、14天和四周等目标仍未据此通过，项目保持 ACTIVE。
+
+## 后续实际Main验证
+
+单行候选本地提交c8d2aeb，Root非作者C0/I0；10:16:25.946092Z核旧09c401/新8d79/完整备份/8047及3097无监听后已接Main源码。随后直接对实际Main recipe＋实际新test运行同fresh strict配置（无extends/抑制、五Unknown error），实际2files0errors0warnings/1.381s/exit0，源和配置前后相同，stderr0。原件 recipe-strict-type-main-integration/main-pyright-result.json；这才是实际Main两目标的严格静态结果，仍不是完整项目0。Q039失败build身份保09c401，不能改称8d79；新字节正常回执尚未取得。
