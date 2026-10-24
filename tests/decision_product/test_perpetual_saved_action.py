@@ -11,8 +11,6 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
-from perpetual_saved_action_support import text_value as _text
-from perpetual_saved_action_support import unit_reader as _unit_reader
 from pydantic import JsonValue, TypeAdapter
 from sqlalchemy import delete, event
 from sqlalchemy.orm import Session
@@ -25,6 +23,8 @@ from packages.kernel.decision_hub_kernel.persistence.db import (
     RunRecord,
     RunRoleOutputRecord,
 )
+from tests.decision_product.perpetual_saved_action_support import text_value as _text
+from tests.decision_product.perpetual_saved_action_support import unit_reader as _unit_reader
 
 PREFIX = "packages.kernel.decision_hub_kernel.application."
 OBJECT = TypeAdapter(dict[str, JsonValue])

@@ -30,3 +30,11 @@
 Root独立核冻结来源与日志SHA、两个ref层/receipt/成本/历史读取边界、旧文案测试仅1 literal差分、原导出helper/contracts不变。与Q044合并的13文件manifest SHA09e7f8fcbd2f7ab78e7e2bed71b1849e4dace90a77b1e4fdb6d5301f9dac660c；含8生产源与5具名tests/support。此时Main尚未采纳。
 
 下一步是逐字备份/保全prior原件后受控接Main，实际物理Main strict和lawful纵向、新正常构建真实receipt、官方Host与脱库浏览器逐项实测。所有长期真实门槛保持，项目目标ACTIVE。
+
+## 实际Main源码采纳及当前验证续接
+
+2026-10-24已本地提交5f9f79d，并与Q044的2f5579e共同在先核旧SHA/新absence/完整旧字节备份后接Main，共13文件（8prod+5tests）。[采纳收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/receipt.json) SHA0be56e56c3c52b87f2e396e0c8ea22d43c4d6ba61daf128bd6a5ba0a083afbae。为prior49c create-only补原codec/saved_report/API decoder/旧UI测试4份，共22旧源，未覆盖原18；两installed pointers不变，未部署服务。
+
+真实物理Main新helper/test/support同fresh fullUnknown已实际3files0/1.609s（wall2.085s），三pin前后同；[收据](D:/DecisionHub-v3-development/temp/legacy-reuse/saved-action-projection/real-main-strict-final.json) SHAeaeee505c4aa997bc116315cfd5843b1a25c993b228079d5a46fe1a75f2ae536。最初跨盘include忽略导致0files的输出保留且不算通过。
+
+唯一新lawful attempt1127已实际exit4、收集错误0.09s：Main tests为package，裸support import失败，未启动native/SQL/Host/模型，132pins前后同，children/denied/views空。失败原件[33d7cd8f…f10c](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-backend-repair/first-lawful-attempt-summary.json)保留。Root裁决只修新test为仓库package-qualified导入，不给私有runner加sibling sys.path掩盖；待具名test-only采纳、真实Main strict与全新pins/WORK，不能复用旧132/0be冒新源认证。目前无完整同Run view或有效normal receipt。

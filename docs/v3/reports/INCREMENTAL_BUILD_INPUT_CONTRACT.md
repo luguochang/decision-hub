@@ -48,3 +48,9 @@ SHA `17ad93eb5e15ece1664c532bd5b3ce99c0c040ff59c4ec49dc6b5dc02dfc3fb2`。
 Root非作者独立核全部冻结source/原始证据SHA、模块AST（仅helper与expected赋值不同）、当前Main实际完整输入集合71和原framing重算a925…01ec64；C0/I0。收据见[scope-final](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q044-build-input-contract/scope-final.json)及[root review](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q044-build-input-contract/root-nonauthor-review.json)。证据按实际字节核验，未无理由重跑同19项。
 
 本节时点仅D候选已验证，Main仍原b0b8…f8652d；未再正常构建、未取得有效normal receipt或Host/金融资格。后续与Q043合并采纳必须保全prior49c仍引用的旧codec/saved_report/API decoder/必要旧测试原件，并重新绑定真正当前Main源，不能重用Q042临时收据。
+
+## Main采纳续接
+
+Q044真实候选及报告已精确提交2f5579e，Main codec已按13文件[采纳回执](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/receipt.json)变为180c726a…e68691；原b0b8codec逐字备份且作为prior49c原件create-only保全。Main产品服务未部署，Q042输出不是新Q043界面的构建认证。
+
+新正常构建仅prepare：prepared6c28b44a…a91527/run c0911e19…9d01fa，Root/C final peer340d33b4…d4b1fd，546输出备份/22旧源/71native/13来源均具名。尚未执行guard-build或取得有效normal receipt。下一lawful验证已暴露新test裸support导入的Main包收集失败；该test若修订，当前prepared13-source身份随之成为历史，必须封新来源prepared，不能改写6c原件或假称已构建。
