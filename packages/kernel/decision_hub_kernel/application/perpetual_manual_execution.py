@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable
 from copy import deepcopy
 from datetime import datetime, timedelta
 from decimal import Decimal, localcontext
@@ -815,7 +816,7 @@ class PerpetualManualPaperService:
             return "perp_episode_" + canonical_hash(intent.id), head_version, {}
         return previous[0]["episode_id"], head_version, previous[0]
 
-    def execute_intent(self, intent_id, *, checkpoint=None):
+    def execute_intent(self, intent_id, *, checkpoint: Callable[[], None] | None = None):
         from ..decision.perpetual_accounting import (
             execution_price_usdt,
             floor_contracts,
