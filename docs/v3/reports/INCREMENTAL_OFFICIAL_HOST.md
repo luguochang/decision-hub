@@ -31,3 +31,19 @@
 - API-only [原始栈](D:/DH-host-ap1024a/logs/hub-api-only.log)、[completion](D:/DH-host-ap1024a/diagnostic-completion.json)、[收据](D:/DecisionHub-v3-development/temp/legacy-reuse/original-host-execution/api-only-diagnostic/receipt.json)，收据 SHA `4afd5e4b…6956`。
 
 当前先只读核对启动防护与路径解析，依据具体证据选择更小的下一诊断，不盲跑第三次完整 Host、不增加时限。独立的 Q034 在原报告页补阅读快照 JSON/离线 HTML，按自己的 TDD 和验收推进。实际 Host/live-root/Provider、实际 PAPER、六组合连续 14 天与四周评分仍未验收；没有新增 ACCEPTED。
+
+
+## 2026-10-24 后续有限诊断（08:50Z 截止）
+
+原防护的纯文件原语探针 `D:/DH-gp-c241` 0.156s/exit0，mkdir/write/readback/resolve/parents 合法私有路径通过、同前缀兄弟目录拒绝；整数深度峰值1。其[收据](D:/DecisionHub-v3-development/temp/legacy-reuse/original-host-execution/pure-guard-probe/receipt.json)只证明这些原语，不能解释或排除之前的原生异常。
+
+随后两次是新增具名阶段诊断，不是第三次完整 Host：两者都只启动一个 API 子进程，保原 guard、45s上限、真实 Main 文件身份、私有 D cwd 和 owned Job；未发 health HTTP、未 MCP/Host/Worker/admission。
+
+| 私有目录与新增观测 | 实际结果 | 限制 |
+| --- | --- | --- |
+| [bc1024a](D:/DH-host-bc1024a/diagnostic-observation.json)，模块/函数 call-return | 45.093s 仍运行；仅 API_MODULE CALL、DB_MODULE CALL/RETURN，没有 CREATE_APP | 未到 create_app、数据库 initialize 或 publication factory；不能据此认为数据目录已解释超时 |
+| [bc1024b](D:/DH-host-bc1024b/diagnostic-observation.json)，仅 API `<module>` 8个固定一次性行标记 | 45.0s 仍运行；实际有 BEFORE_FASTAPI、BEFORE_ASSET_ROUTES、AFTER_ASSET_ROUTES、BEFORE_FACT_ROUTES，后续标记未达 | 仅将区间缩到原API line40 `fact_routes` 导入及依赖；不能断言该模块有缺陷，profile/trace时间不作性能验收 |
+
+bc1024a PID23960/FILETIME134373050375605774，bc1024b PID16832/FILETIME134373054061062722；均由自身 Job 结束，子exit1、root_exit_observed/job_closed=true。外层 runner exit0只代表诊断收据完成，**不是 API ready**；各 source-before/after逐字相同。原件分别在两目录的 logs/hub-api-only.log、diagnostic-completion.json 与 logs/hub-api-only.cleanup.json。阶段scope为 `f1aa4d92…3147e`，有限行scope为 `718e1110…e1ffd`，原8文件/scope及旧失败日志保留。
+
+Q034 原页导出已完成局部验证并接 Main 本地源码，见[阅读导出报告](INCREMENTAL_PERPETUAL_READING_EXPORT.md)。Q035 显式数据目录亦已提交并精确接 Main 本地源码，见[实例数据报告](INCREMENTAL_PUBLICATION_INSTANCE_DATA.md)；这改变旧执行器 pin中的 API/Worker 两项，**旧 source-pins 不可直接重跑**。后续只基于具名当前源码建立新输入身份，保留历史包，不放开正式写入或增大时限。下一步先 source-only 检查 fact_routes 的导入依赖及顶层副作用，尚未找到根因，不连续追加盲目启动。原 sameRun5s、完整Host、真实长期指标及整体strict0仍未通过；目标ACTIVE。

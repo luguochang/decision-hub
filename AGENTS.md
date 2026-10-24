@@ -91,3 +91,8 @@
 
 
 16. 2026-10-24官方Host原链路续接：沿用原ScenarioRuntime的已审临时执行器两次装配，D:/DH-host-h1024a首次API因相对migrations缺失失败；补新D迁移junction后仅目录发现GREEN(head0103_perp_funding_reconcile)，D:/DH-host-h1024b仍原45s API未ready且log0B。两次均只到clone/API，未MCP/Host/Worker/admit，owned Job清理errors[]。随后一次API-only D:/DH-host-ap1024a只获15s不完整pathlib栈，19.922s原生退出0xC0000005，不能据此归因Main/guard/faulthandler；具名源前后pin同，进程已退出，不盲重试/调时限。原scope79cf及旧8字节保留，新scope-with-migrations45413d78…43e6b。详情docs/v3/reports/INCREMENTAL_OFFICIAL_HOST.md；下一步只读定位启动路径与防护，原UI/profile/服务/正式库未部署。Q034范围卡已三处提交(D d458e08/formal259575a)，原页已有source JSON，现仅D原页+新helper/2tests按TDD补自含阅读快照JSON/离线HTML；API/旧断言/权限保持，只在ready当前报告上导出，不冒完整审计bundle或历史未保存恢复。B负责UI测试队列，无活动Host/API业务进程；原5s门仍6.0007604s FAIL，整体strict0和长期实际指标未达，目标ACTIVE。
+
+
+17. 2026-10-24最新续接：Q034 原报告页 JSON/HTML阅读副本四文件提交203c785，最后新13PASS、相关增量strict0、一次Vite33产物成功，非作者C0/I0；08:46:48Z备份后接Main本地源码。原UI主体/API/sourceJSON/PDF事实保留，非完整审计bundle，未实际浏览器下载/服务或dist部署。Q035 optional publication_data_root及显式DECISION_HUB_PUBLICATION_DATA_DIR三源＋test提交d299070，20PASS1真实symlinkSKIP；最终测试仅两断行AST等，newtest strict/Ruff0，三旧Ruff96/11/8原样，未wholetyping。08:55:52Z核旧SHA/absence/备份/无8047及3097监听后接Main四文件；API1cc35ada…a2e2、Worker6988f0a0…5f27d、runtimef8657da3…ee66b、新testae2e502a…2e1bb。未应用新环境/迁移归档/部署/改正式数据。详见 INCREMENTAL_PERPETUAL_READING_EXPORT.md 与 INCREMENTAL_PUBLICATION_INSTANCE_DATA.md。
+
+Q035 Main API/Worker已改变，旧官方Host source-pins及旧sameRun控制包均作为历史保留，不能直接重跑/改写身份。两次仅API阶段诊断bc1024a/b在集成前执行，均45s未CREATE_APP；后者最后BEFORE_FACT_ROUTES，仅夹到真Main API line40 fact_routes及依赖，不是根因或性能通过，owned Job已关闭，无活动API/Host。pure guard原语小探针通过亦不解释此前AV。下一步先只读查该import依赖/顶层副作用，必要新诊断先按当前源另封明确pin差量；不要第三次完整Host盲跑或抬5s/45s。旧sameRun6.0007604s仍FAIL、整体strict0/真实PAPER/六组合14天/四周未达，目标ACTIVE；56任务/9阶段覆盖清单仍为验收账本，不能把局部GREEN或文档存在当最终交付。

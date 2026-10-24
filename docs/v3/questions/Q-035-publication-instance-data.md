@@ -30,3 +30,8 @@ D 隔离实现只允许三个现有生产文件：
 当前重测试队列归 Q034；本切片先基线、测试和代码准备，得到队列后才运行 focused RED/GREEN/必要静态。非作者复核、精确提交后才考虑 Main 源集成（旧 SHA、备份、受保护服务检查）；不直接部署原服务、profile 或正式库。没有付费模型或业务重试授权，仍按失败原件定位推进，原 45s 和 5s 时限不改。
 
 本配置能力是后续隔离官方 Host 验证的接缝，不替代未定位的 API 原生异常、真实 Host/live-root/Provider、PAPER 或长期指标；目标 ACTIVE，不新增 ACCEPTED。
+
+
+## 2026-10-24 实施续记
+
+精确三源＋新测试提交 `d299070`；真实 RED18失败/2通过/1跳过→GREEN20通过/1跳过3.65s，最终仅测试断行且 AST相同，新测试 strict/Ruff0，旧三模块 Ruff96/11/8与基线相同；非作者最终 C0/I0。已备份接回 Main 本地源码，未应用新环境或部署。构造器替身、真实 symlink跳过、无完整发布/API启动验收等边界见 [Q035报告](../reports/INCREMENTAL_PUBLICATION_INSTANCE_DATA.md)。旧 Host 输入 pin 是集成前历史，不能原包重跑；此实现不冒为 API 异常根因修复。
