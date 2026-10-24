@@ -325,17 +325,6 @@ def _memo_metadata(value: object) -> str | None:
     return json.dumps(value, sort_keys=True, separators=(",", ":")) if primitive(value) else None
 
 
-_SOURCE_PATH_TYPE = type(Path())
-_SOURCE_PATH_BINDINGS = tuple(
-    (value, getattr(getattr(value, "fget", value), "__code__", None))
-    for value in (
-        Path.relative_to, Path.as_posix, Path.with_segments, Path.is_absolute,
-        Path.is_relative_to,
-        Path.__str__, Path.__eq__, Path.__init__, Path.parts, Path.parents,
-    )
-)
-
-
 def _memo_helpers() -> _MemoHelpers | None:
     if type(_GRAPH_RECIPE_ROOTS) is not tuple or any(
         type(name) is not str for name in _GRAPH_RECIPE_ROOTS
@@ -349,8 +338,7 @@ def _memo_helpers() -> _MemoHelpers | None:
         _parse_import_names,
         _module_file,
         _manifest_fingerprint,
-        _source_resolution, _source_path_text,
-        _SOURCE_PATH_TYPE, _SOURCE_PATH_BINDINGS,
+        _source_resolution,
         _schema_read_set,
         _package_python_inventory,
         _manifest_runtime_versions,
@@ -375,17 +363,6 @@ def _memo_helpers() -> _MemoHelpers | None:
         Path.resolve,
         Path.is_symlink,
         Path.is_junction,
-        Path.relative_to,
-        Path.as_posix,
-        Path.with_segments,
-        Path.is_absolute,
-        Path.is_relative_to,
-        Path.__str__,
-        Path.__eq__,
-        Path.parts,
-        Path.parents,
-        getattr(Path.parts, "fget", None),
-        getattr(Path.parents, "fget", None),
         os.scandir,
     ):
         if getattr(value, "__closure__", None) is not None:
@@ -533,34 +510,9 @@ _PREPARED_MANIFEST_SCOPE: ContextVar[_PreparedManifestScope | None] = ContextVar
 
 def _source_resolution(name: str) -> tuple[str, str | None, str | None]:
     path = _module_file(name)
-    return (name, _source_path_text(path, _ROOT), str(path.resolve(strict=True))) if (
+    return (name, path.relative_to(_ROOT).as_posix(), str(path.resolve(strict=True))) if (
         path is not None
     ) else (name, None, None)
-
-
-def _source_path_text(path: Path, root: Path) -> str:
-    methods = (
-        Path.relative_to, Path.as_posix, Path.with_segments, Path.is_absolute,
-        Path.is_relative_to,
-        Path.__str__, Path.__eq__, Path.__init__, Path.parts, Path.parents,
-    )
-    known = len(methods) == len(_SOURCE_PATH_BINDINGS) and all(
-        value is original
-        and getattr(getattr(value, "fget", value), "__code__", None) is code
-        for value, (original, code) in zip(methods, _SOURCE_PATH_BINDINGS, strict=True)
-    )
-    if (
-        not known or os.name != "nt" or type(path) is not _SOURCE_PATH_TYPE
-        or type(root) is not _SOURCE_PATH_TYPE or not path.is_absolute()
-        or not root.is_absolute()
-    ):
-        return path.relative_to(root).as_posix()
-    parts, base = path.parts, root.parts
-    if len(parts) < len(base) or any(
-        left.lower() != right.lower() for left, right in zip(parts, base, strict=False)
-    ):
-        return path.relative_to(root).as_posix()
-    return "/".join(parts[len(base):]) or "."
 
 
 def _schema_read_set() -> tuple[tuple[str, str, str], ...]:
