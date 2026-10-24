@@ -1,7 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import type { ProbabilityEstimateV1 } from '../../../../packages/contracts_ts/src/generated/r2'
 import { apiUrl } from '../api/client'
 import { classifySavedReportReadError, perpetualReportPath, primarySavedPerpetualSynthesis, readSavedPerpetualReport, type SavedPerpetualReport, type SavedReportReadErrorKind } from '../api/perpetualSavedReport'
+import { settingsApi } from '../api/decisionSettings'
+import { buildPerpetualReadingSnapshot, downloadPerpetualReading, renderPerpetualReadingHtml } from './perpetualReportExport'
 
 const sideNames = { flat: '空仓', long: '多头', short: '空头' }
 const actionNames = { open: '开仓', add: '加仓', reduce: '减仓', close: '平仓', conditional: '条件动作', no_change: '维持' }
@@ -63,7 +65,30 @@ function SavedEventScenarios({ rows, summaries }: { rows: string[]; summaries: s
   </section>
 }
 
-function SavedReport({ value }: { value: SavedPerpetualReport }) {
+function ReadingExport({ value, section, canExport }: {
+  value: SavedPerpetualReport; section: RefObject<HTMLElement | null>; canExport: () => boolean
+}) {
+  const [error, setError] = useState<string | null>(null)
+  const save = (format: 'json' | 'html') => {
+    setError(null)
+    try {
+      const owner = settingsApi.session()
+      if (!canExport() || !section.current || owner && owner.owner_id !== value.owner_id) throw new Error('Reading value is no longer current')
+      const content = format === 'json' ? buildPerpetualReadingSnapshot(value)
+        : renderPerpetualReadingHtml(value, section.current)
+      downloadPerpetualReading(content, value.run_id, format)
+    } catch { setError('阅读副本尚未保存成功，请重新核对报告后重试；原报告和资格保持不变。') }
+  }
+  return <nav aria-label="保存报告阅读副本">
+    <button className="button secondary" onClick={() => save('json')}>保存阅读快照 JSON</button>
+    <button className="button secondary" onClick={() => save('html')}>保存离线 HTML</button>
+    <p>阅读副本只保存这次已核对的正文和定义，不是完整审计封包，不授予交易权限；浏览器保存完成后可离线阅读。</p>
+    {error && <p role="alert">{error}</p>}
+  </nav>
+}
+
+function SavedReport({ value, canExport }: { value: SavedPerpetualReport; canExport: () => boolean }) {
+  const section = useRef<HTMLElement | null>(null)
   const { artifact, payload } = value, outer = payload.perpetual_synthesis.synthesis
   const eventMode = outer.schema_version === 'research-decision-synthesis.v3'
   const synthesis = primarySavedPerpetualSynthesis(outer), analysis = synthesis.analysis
@@ -86,7 +111,7 @@ function SavedReport({ value }: { value: SavedPerpetualReport }) {
     { title: '事件发生后的结果概率', value: synthesis.event_probability.outcome_given_occurrence, targetDefinition: definitions?.[2].definition.statement },
     { title: '市场方向概率', value: synthesis.market_distribution.direction_distribution, direction: true }]
   const paragraphs = [{ title: '事实与依据', rows: payload.facts }, { title: '推断与假说', rows: ordinaryInferences }, { title: '传导机制', rows: payload.transmission_chain }, { title: '限制与未解问题', rows: payload.uncertainty }]
-  return <section className="research-section" aria-label="已保存的永续研究报告">
+  return <section ref={section} className="research-section" aria-label="已保存的永续研究报告">
     <h3>{artifact.headline}</h3><p style={{ whiteSpace: 'pre-wrap' }}>{summary}</p>
     <section aria-label="已核对报告审核状态"><strong>{reviewText}</strong><p>审核结论仅对应这份已核对的报告；不表示预测已经校准，也不授予成交权限。</p></section>
     <p>这是该次任务保存的事前研究。主观概率和机制假说尚未取得金融资格；本页不授权模拟成交或真实交易。</p>
@@ -139,7 +164,8 @@ function SavedReport({ value }: { value: SavedPerpetualReport }) {
       {[{ title: '主要机制', links: analysis.main_chain }, { title: '反方机制', links: analysis.opposite_chain }].map(item => <section key={item.title}><h4>{item.title}</h4><ol>{item.links.map(link => <li key={link.link_id}><p>{link.claim_type === 'fact' ? '事实主张' : link.claim_type === 'scenario' ? '情景假设' : '机制假说'}：{link.statement}</p><p>确认：{link.confirmation}</p><p>失效：{link.invalidation}</p></li>)}</ol></section>)}
       <ul>{analysis.unresolved_questions.map((row, index) => <li key={index}>{row}</li>)}</ul>
     </details>
-    <p>阅读版及 PDF 导出尚未接通；原始 JSON 可核验。</p>
+    <ReadingExport value={value} section={section} canExport={canExport} />
+    <p>PDF 导出尚未接通；原始 JSON 可核验。</p>
     <a className="button secondary" href={apiUrl(perpetualReportPath(value.run_id) + '/source')} download={`perpetual-research-${value.run_id}-source.json`}>下载已保存原件 JSON</a>
     <details><summary>核对原件与概率、候选方案</summary><p>源内容 SHA-256：<code>{value.source_sha256}</code></p><pre>{JSON.stringify(payload.perpetual_synthesis, null, 2)}</pre></details>
   </section>
@@ -147,16 +173,25 @@ function SavedReport({ value }: { value: SavedPerpetualReport }) {
 
 export function PerpetualSavedReportBoundary({ runId, visible = true, readRevision = 0, children, technicalRecords }: { runId: string; visible?: boolean; readRevision?: number; children: ReactNode; technicalRecords?: ReactNode }) {
   const [state, setState] = useState<{ run: string; value: SavedPerpetualReport | null; status: 'loading' | 'legacy' | 'ready' | 'error'; failure?: SavedReportReadErrorKind }>({ run: runId, value: null, status: 'loading' })
+  const readable = useRef<SavedPerpetualReport | null>(null)
   const [retry, setRetry] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
+    readable.current = null
     setState({ run: runId, value: null, status: 'loading' })
     if (visible) void readSavedPerpetualReport(runId, controller.signal).then(value => {
-      if (!controller.signal.aborted) setState({ run: runId, value, status: value ? 'ready' : 'legacy' })
+      if (!controller.signal.aborted) {
+        readable.current = value
+        setState({ run: runId, value, status: value ? 'ready' : 'legacy' })
+      }
     }).catch(error => { if (!controller.signal.aborted) setState({ run: runId, value: null, status: 'error', failure: classifySavedReportReadError(error) }) })
-    const renew = () => setRetry(value => value + 1)
+    const renew = () => {
+      readable.current = null
+      setState({ run: runId, value: null, status: 'loading' })
+      setRetry(value => value + 1)
+    }
     window.addEventListener('decision-hub-settings-session-changed', renew)
-    return () => { controller.abort(); window.removeEventListener('decision-hub-settings-session-changed', renew) }
+    return () => { readable.current = null; controller.abort(); window.removeEventListener('decision-hub-settings-session-changed', renew) }
   }, [runId, visible, readRevision, retry])
   const records = technicalRecords ? <details key={runId} className="research-section" aria-label="取证与过程记录">
     <summary>取证与过程记录</summary><p>此区保留原过程统计；独立审核结论以已核对报告为准</p>{technicalRecords}
@@ -164,7 +199,7 @@ export function PerpetualSavedReportBoundary({ runId, visible = true, readRevisi
   if (!visible) return records
   if (state.run !== runId || state.status === 'loading') return <><p role="status">正在核对已保存报告…</p>{records}</>
   if (state.status === 'legacy') return <>{children}</>
-  if (state.status === 'ready' && state.value) return <><SavedReport value={state.value} />{records}</>
+  if (state.status === 'ready' && state.value) return <><SavedReport value={state.value} canExport={() => visible && state.run === runId && readable.current === state.value} />{records}</>
   const message = state.failure === 'identity'
     ? '尚未完成这份报告的身份核对。请从本次产品启动入口恢复本地会话后重试；原报告不会被重新生成。'
     : state.failure === 'integrity'
