@@ -261,9 +261,16 @@ def create_app(
         create_managed_publication_bundle_service,
     )
 
-    publication_service = create_managed_publication_bundle_service(
-        database=db, repository_root=Path(__file__).resolve().parents[2],
-    )
+    publication_data_dir = os.getenv("DECISION_HUB_PUBLICATION_DATA_DIR")
+    if publication_data_dir is None:
+        publication_service = create_managed_publication_bundle_service(
+            database=db, repository_root=Path(__file__).resolve().parents[2],
+        )
+    else:
+        publication_service = create_managed_publication_bundle_service(
+            database=db, repository_root=Path(__file__).resolve().parents[2],
+            publication_data_root=Path(publication_data_dir),
+        )
     def confirmed_report_snapshot_in_session(session: Session, run_id: str):
         # Same caller snapshot; this read scope never verifies external material.
         snapshot = publication_service.lifecycle._confirmed_report_snapshot(session, run_id)

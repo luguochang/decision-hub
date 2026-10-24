@@ -1435,7 +1435,39 @@ class ManagedPublicationBundleService:
             self.lifecycle.close()
 
 
-def create_managed_publication_bundle_service(*,database: Database,repository_root: Path):
+def _publication_instance_paths(root: Path, data_root: Path) -> tuple[Path, Path]:
+    if (not isinstance(data_root, Path) or not data_root.is_absolute()
+            or ".." in data_root.parts):
+        raise ValueError("publication_instance_data_root_invalid")
+    if data_root == root or root in data_root.parents:
+        raise ValueError("publication_instance_data_root_inside_source")
+    stage, archive = data_root / "stage", data_root / "archive"
+    # Validate all existing parents and both children before creating either.
+    for candidate in (data_root, stage, archive):
+        current = Path(candidate.anchor)
+        for part in candidate.parts[1:]:
+            current /= part
+            try:
+                status = current.lstat()
+            except FileNotFoundError:
+                continue
+            if current.is_symlink() or getattr(status, "st_file_attributes", 0) & 0x400:
+                raise ValueError("publication_instance_data_root_link_forbidden")
+            if not current.is_dir():
+                raise ValueError("publication_instance_data_root_directory_required")
+    resolved = data_root.resolve()
+    if resolved != data_root or resolved == root.resolve() or root.resolve() in resolved.parents:
+        raise ValueError("publication_instance_data_root_alias_forbidden")
+    data_root.mkdir(parents=True, exist_ok=True)
+    _owned_parent(data_root)
+    for child in (stage, archive):
+        child.mkdir(exist_ok=True)
+        _owned_parent(child)
+    return stage, archive
+
+
+def create_managed_publication_bundle_service(*,database: Database,repository_root: Path,
+        publication_data_root: Path | None = None):
     root=repository_root.absolute()
     if root!=normal_history._CURRENT_ROOT.absolute() or normal_history._REGISTRY_BINDING is None:
         raise ValueError("publication_service_normal_registered_root_required")
@@ -1446,12 +1478,15 @@ def create_managed_publication_bundle_service(*,database: Database,repository_ro
         "research_publication_bundle_confirmations","research_publication_bundle_state_events"}
     if not required<=set(inspect(database.engine).get_table_names()):
         raise ValueError("publication_service_migration_0091_required")
-    # The data stage intentionally stays outside Root. A same-volume short
-    # sibling avoids Windows long paths and cannot qualify Root data fallback.
-    stage=root.parent/".decision-hub-publication-stage"
-    stage.mkdir(exist_ok=True);_owned_parent(stage)
+    if publication_data_root is None:
+        # The default stage stays outside Root without changing existing storage.
+        stage=root.parent/".decision-hub-publication-stage"
+        stage.mkdir(exist_ok=True);_owned_parent(stage)
+        archive_root=root/"artifacts/research-publication-bundles"
+    else:
+        stage,archive_root=_publication_instance_paths(root,publication_data_root)
     preparer=ManagedFrozenPublicationPreparer(root,stage)
-    archive=BundleArchive(root/"artifacts/research-publication-bundles",
+    archive=BundleArchive(archive_root,
         max_bundle_bytes=BUNDLE_BOUND,max_material_bytes=MATERIAL_BOUND)
     lifecycle=DurablePublicationLifecycle(database,archive,preparer=preparer)
     def observe_execution(value):

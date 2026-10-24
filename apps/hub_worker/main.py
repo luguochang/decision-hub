@@ -272,11 +272,20 @@ async def _run_loop(
             create_managed_publication_bundle_service,
         )
 
-        publication_service = (
-            create_managed_publication_bundle_service(
-                database=database, repository_root=Path(__file__).resolve().parents[2],
-            ) if research.worker.min_priority is None else None
-        )
+        publication_data_dir = os.getenv("DECISION_HUB_PUBLICATION_DATA_DIR")
+        if publication_data_dir is None:
+            publication_service = (
+                create_managed_publication_bundle_service(
+                    database=database, repository_root=Path(__file__).resolve().parents[2],
+                ) if research.worker.min_priority is None else None
+            )
+        else:
+            publication_service = (
+                create_managed_publication_bundle_service(
+                    database=database, repository_root=Path(__file__).resolve().parents[2],
+                    publication_data_root=Path(publication_data_dir),
+                ) if research.worker.min_priority is None else None
+            )
         def confirmed_report_snapshot_in_session(session: Session, run_id: str):
             assert publication_service is not None
             # Same caller snapshot; reject an external fence created during load.
