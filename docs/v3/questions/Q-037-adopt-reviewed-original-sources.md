@@ -50,3 +50,8 @@
 不覆盖 Main的lib/dist、profile/settings、installed-release pointer、已有artifacts或正式数据，不重启/停止旧服务，不运行模型/DB/完整Host。Main原工作副本很脏，禁止在Main宽暂存或提交；D已有代码提交保留，本卡和报告精确本地提交。新的正常build/retention候选要另定新Main/artifacts范围并确认真实prior来源，不借旧receipt当当前guard通过。
 
 本卡只接已验证源码，不能称新的normal receipt、实际部署、完整报告bundle、sameRun5s或长期交付成功；目标ACTIVE，无新增ACCEPTED。
+
+
+## 实施结果
+
+09:22:20Z实际采纳32文件：27旧文件相对树备份、5原缺席；31逐字复制，1由真实Main标准generator一次生成，exit0、32最终SHA与D一致、71Main输入指纹a925ff98…01ec64。source/helper两独立peer C0I0。此次未构建lib/dist或部署，Main缺失的bce测试原件未在本卡偷补；Q038已另定正常build-only及create-only补料范围。详见 [采纳报告](../reports/INCREMENTAL_REVIEWED_SOURCE_ADOPTION.md)。

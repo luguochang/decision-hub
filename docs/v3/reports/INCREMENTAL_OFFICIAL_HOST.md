@@ -47,3 +47,12 @@
 bc1024a PID23960/FILETIME134373050375605774，bc1024b PID16832/FILETIME134373054061062722；均由自身 Job 结束，子exit1、root_exit_observed/job_closed=true。外层 runner exit0只代表诊断收据完成，**不是 API ready**；各 source-before/after逐字相同。原件分别在两目录的 logs/hub-api-only.log、diagnostic-completion.json 与 logs/hub-api-only.cleanup.json。阶段scope为 `f1aa4d92…3147e`，有限行scope为 `718e1110…e1ffd`，原8文件/scope及旧失败日志保留。
 
 Q034 原页导出已完成局部验证并接 Main 本地源码，见[阅读导出报告](INCREMENTAL_PERPETUAL_READING_EXPORT.md)。Q035 显式数据目录亦已提交并精确接 Main 本地源码，见[实例数据报告](INCREMENTAL_PUBLICATION_INSTANCE_DATA.md)；这改变旧执行器 pin中的 API/Worker 两项，**旧 source-pins 不可直接重跑**。后续只基于具名当前源码建立新输入身份，保留历史包，不放开正式写入或增大时限。下一步先 source-only 检查 fact_routes 的导入依赖及顶层副作用，尚未找到根因，不连续追加盲目启动。原 sameRun5s、完整Host、真实长期指标及整体strict0仍未通过；目标ACTIVE。
+
+
+## 导入与正常启动前提更正
+
+在[新的直接导入原件](D:/DH-fact-im1024a/logs/fact-import.log)中，原guard/sterileenv、无sysprofile/trace/faulthandler，仅官方-Ximporttime导入真Main fact_routes，实际6.1658053s/child0，226个apps/packages origins均为Main，结束后重hash相同。未create_app/DB/API/Host。此前有全函数/稀疏行诊断的45s区间不能据此称fact模块卡死，也不能把嵌套import时间相加或作因果性能差。
+
+新的静态前置核查确认：clean env没有正常validated retention receipt pair，配置函数直接return而registry仍None；如果导入/迁移完成，发布factory将拒绝未注册Root。这是可证明的下一前置缺口，尚不能解释原45s或AV。真实49c locator/receipt及registry存在，但Main当前源与旧receipt已不同，不能直接拿它当当前guard通过；1790 raw sources已全部找到exact旧SHA材料，63499历史sources仍须原producer/guard真实核验。
+
+Q036已清目标类型诊断而旧债非零；Q037已把审过的原UI/native差量接回Main源并由标准generator得到与D候选同指纹。Q038范围已单独记录，按原build-only接续，未据准备工作宣称normal receipt、API/Host或最终交付。最新事实及接点见 [启动诊断报告](INCREMENTAL_BOOTSTRAP_DIAGNOSIS.md)。旧执行器/控制包的pin保历史，不原位刷成成功。
