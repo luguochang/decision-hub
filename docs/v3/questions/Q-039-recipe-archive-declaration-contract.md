@@ -21,3 +21,7 @@ Q038 唯一一次原 build-only 在 retention 阶段失败：`research_recipe_ar
 ## 验收边界
 
 测试通过只证明声明契约和 memo 回归；新构建必须以真实终态和 guard 输出判断，不能自造 receipt。正常 build-only 通过仍不是 API/Host、金融研究、sameRun5s、整体 strict0、真实 PAPER/14 天/四周验收。目标 ACTIVE。
+
+## 实际实施与后续终态
+
+69854fd两源修复已审、28PASS、精确接Main；类型检查旧suppression边界如实记录，Q040另补精确注解。Q039唯一新normal build 791.518s/exit1，retention/assessment真实passed、UI1/134默认4GiB OOM、Host0/no receipt，525/71/18/具名元数据前后同；见 INCREMENTAL_NORMAL_BUILD_AFTER_ARCHIVE_FIX.md。失败目录保留。旧D成功实际曾显式8GiB，不是默认4GiB通过；Q042另定有限工程资源配置，原业务守门不放松。

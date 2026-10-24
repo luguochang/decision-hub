@@ -105,3 +105,9 @@ Q035 Main API/Worker已改变，旧官方Host source-pins及旧sameRun控制包�
 19. 2026-10-24续接优先于点18的build意图：Q038实际唯一原build-only已终态FAILED，09:35:51→09:40:41Z、289.2326s/exit1，retention报research_recipe_archive_initial_declaration_invalid；UI/Host各attempt0、validated receipt null。525既有输出113753561B全部SHA未变，71输入/18旧source/具名pointer和producer未变，原失败目录保留。详见INCREMENTAL_NORMAL_BUILD.md及final-receipt63ff6a7c…695b17。Q039已自主定最小recipe+newtest范围，D未采用1641实验完整备份后已恢复真Main5ce baseline并提交fdbd252；不是实现完成。旧memo动态root fallback保持，归档parser只读，修复和必要回归/review后才能接Main并在全新validated-build一次正常构建。当前无活动build/API/Host。
 
 需求判断纠偏：01_REQUIREMENTS§5.4/T106/T207要求PC自包含JSON/HTML、快照脱DB可读；先前完整V5 audit-bundle方案属于额外设计，不能把每次下载全部后台source/SQL/session当强制验收。Q034阅读副本仍需真实浏览器脱库与合格路径实测。sameRun旧5秒FAIL仅合成manual helper前置、未到研究，保留失败与产品风险但不阻断独立官方Host功能验收；真实quote≤5秒新鲜度守门保留，不改旧断言、不冒性能或PAPER通过。原UI/profile/正式数据与长期真实验收边界保留，目标ACTIVE。
+
+20. 2026-10-24最新续接：Q039归档声明修复69854fd，真实parser2RED→28PASS2.77s/A C0I0，09:58:49Z接Main09c401+新test5b3a。其原normal build确已运行至10:12:57Z，791.518s/exit1：retention passed（175 registrations，registrye729…fbf80）、assessment passed，UI1/exit134约4GiB Node heap OOM、Host0、无validated receipt。525旧输出/71inputs/18旧源/具名producer包锁pointer均前后同，原失败目录保留。pnpm自动node_modules协调无完整before不能称零动作。详见INCREMENTAL_NORMAL_BUILD_AFTER_ARCHIVE_FIX.md及final03513dcb…8d742。
+
+Q040单行类型补全c8d2aeb/Root非作者C0I0，10:16:25Z备份后Main recipe现8d79a199…452487，不是09c401。实际Main recipe＋新test同fresh strict（无extends/抑制、五Unknown error）2files0/1.381s，源和cfg前后同；整体Main类型债/原5s性能/真实金融门未过。旧28运行回归仅09c401，8d79仅local annotation，AST及可执行code字段等（raw code位置元数据不等），没有重跑无行为变化的28；见INCREMENTAL_RECIPE_STRICT_TYPE.md。
+
+UI OOM真实前件已找到：旧D默认4GiB也曾OOM，成功的完整构建实际显式8192；Main/D配置与TS5.9.3/Vite6.4.3/约16MB生成类型一致。Q042三处卡138e2a54…952e8自主裁决仅构建子进程追加8GiB、保原全部检查/金融限额，启动前free≥10GiB；下一原build必须新resource-build/新8d79来源，不改写两个失败目录或盲上调。当前仅准备，不按意图称已运行或成功。Q041新Host源包prepared无source-pins/无真实normal receipt，未执行，待新构建/17产物实际对应及final review；原45s/quote5s/旧assert保留。原UI/profile/8051/正式库/两installed pointer未部署改变，真实长期目标ACTIVE。
