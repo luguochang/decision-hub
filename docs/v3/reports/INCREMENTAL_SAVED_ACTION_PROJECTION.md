@@ -87,3 +87,12 @@ ls01实际13:36:46.747702Z→13:42:25.151141Z，338.406秒/exit0，pytest1PASS33
 真正使用该DTO的原前端验证仍失败：ui-ls01缺jsx-dev私有alias，ui-ls02跨盘cwd引起vite-node路径错误，均未collect。全部实际Main imports经D cwd RED→E cwd GREEN1PASS9.000秒（只导入）后，ui-ls03真正进入decoder，发现后端command_receipt.response.branches[0].outbox_id为整数2，而前端第11行要求string。测试31ms失败/Node9.991秒/36pins前后同；[完整原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls03/failure-proof.json)SHA24919792b010dbbdaf769e29a67fdfc79be8e92eeedf7b042b0bc07c136bdf9c。此前26合成测试没覆盖实际wire整数，不能拿其GREEN冒真实合同通过。
 
 下一精确D范围仅perpetualSavedAction.ts解码器与对应新test，以实际整数先RED，再严格正安全整数，拒string/bool/零负/小数/超安全范围；保后端原wire/hash、auth/false flags及全部原assert逻辑。候选未接Main，当前normal936c/Main13 b86不变；采纳生产TS后须重新核构建来源并生成对应真实构建，不复用旧receipt冒新源。尚未有真实页面render、JSON/HTML按钮结果或浏览器脱库通过。
+
+
+## 整数修复已采纳，完整snapshot哈希语义继续纠正
+
+整数合同修复D提交e13615f，原相关旧assert逻辑保持，仅合成outbox_id改为真实2；原RED9.359秒→4文件69PASS13.301秒、同原局部strict0/7.826秒，Root非作者89ab0286…756b5。Root旧SHA/备份后仅接Main API c7189b86…8e086及test19866093…37bd25；[当前13源](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/outbox-type-followup/current-source-adoption.json)SHA298131b4e38da0d31fb2997bd9ef2fa36a66032645d364d027b7cfe41ff0c4ed，采纳5dc4b35b…ec53d，原0fbc/a55字节create-only补Mainbank，总24。normal936c为历史，不认证这次新source；未构建/部署。
+
+ui-ls04实际进入decoder、越过整数层，但checkHashes70把comparison.binding_hash当hash(comparison.bindings)而拒，1FAIL/Node8.870秒，36pins前后同。原后端action_comparison.py121/396明确定义为完整snapshot哈希，perpetual_publication.py469–472已保存该完整wire_inputs原件；a992中实际binding_hash与derivation.comparison_inputs_ref.hash相同，hash(bindings)本应不同。其它4seal和6ref hash逐原raw核对均正确，并非schema strip或数字canonical故障。
+
+下一最小D修复只改前端这条语义链接，并保derivation已签链/全部seal/ref/identity/time/falseflags；新增exact a992 golden与来源记录及完整纯decoder正回归，避免合成fixture自行reseal掩盖规范误读。尚未接Main，无真实render、按钮JSON/HTML或脱库浏览器结果。标准完整重建prepared cfdc尚未执行，先等最终实际UI闭合再重封匹配源码，避免用过时来源消耗构建。
