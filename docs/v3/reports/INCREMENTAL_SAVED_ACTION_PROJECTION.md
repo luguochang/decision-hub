@@ -107,3 +107,12 @@ ui-ls05已真正用同一a992 DTO调用物理Main完整decoder和原Boundary，1
 可本机打开[HTML阅读件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls05/reading.html)（1480367B/a38eec15…68fb8）及[JSON](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-actual-report-ui/ui-ls05/reading.json)（965704B/5aa3e3bf…4bcd7）。全部原wire逐值保真，额外artifact/payload是原helper既有parsed字段。测试为两次controlled GET和Blob捕获，不是真HTTP/鉴权/浏览器下载。应用内浏览器因URL安全策略拒本地file://，自动目检未完成；未用HTTP代理、其它浏览器或间接执行绕过，不能宣布浏览器验收通过。所有旧失败仍保留，报告/action金融与执行两组false flags不变。
 
 Main新前端需新完整标准构建，历史936c不认证它。旧reading-build因Root误用未部署candidate936c为Prior而4.133689s拒，实际installed49c才是运行基线。已仅修调用参数，不改产品guard；新runtime-baseline build于14:46:11.380640Z真实启动session97474/PID21472，尚RUNNING。旧567输出备份、24源码原件及原失败保留，无部署/正式数据变更。最终交付与长期真实门仍未达。
+
+
+## 当前完整构建已经通过，Host实际进展仍保留失败
+
+对应最终15源的新[完整构建证据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-runtime-baseline-normal-build/final-receipt.json) SHA314c3741…8ed522：1117.840781秒/exit0，原UI与Host各一次exit0。当前normal为Main runtime-baseline-build/product-validated-builds.json SHA9fa3ff2700e7f320b103554ea83fc956053921f674bd0c7b601926cc25391f2b；不再用历史936c证明新TS。原有ui-ls05同Run读取/JSON和HTML Blob测试通过及浏览器file://策略阻止目检的边界不变。
+
+实际官方Host nh05动态1933pins/同新normal执行，初始化/head、Hostready、受理、catalog及4execute200已发生；原外层worker.wait240截断第5步，349.5714秒/exit1，collect/assert没有到达。[失败证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/failure-proof.json)1a1c0183…8c2d9和[有序只读原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/session-readonly-review.json)a83b41bf…6ac4ac保留；4步结果不是完整Host/报告成功，也不能替换原a992同Run。
+
+按Q046，下一仅修私有观察窗口至原Task真实deadline，保所有业务判定和实际性能统计，未执行freshnh06。原UI、SDK和业务流程继续复用；最终报告发布、原页实际HTTP下载/目检、Worker/PAPER恢复与长期真实门仍分别待验，目标ACTIVE。
