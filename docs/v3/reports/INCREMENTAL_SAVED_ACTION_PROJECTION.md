@@ -67,3 +67,12 @@ lf01 的路径编码问题经实际 launcher 表达式探针2RED→2GREEN后另�
 es01已经越过Rollup及esbuild服务，在Vite默认localhost DNS被私有网络guard拒，85.359秒/exit1、无output/view。[原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-lawful-es01/failure-proof.json) SHA `be2174491d987748d4b7d2fa4ba238d02f57aff09a45c4c6726832e41d185d51`；140显式pins前后同。晚到5个CLI/chunk/manifest仅作实际观测/终态核，不冒启动前已冻结。
 
 下一私有业务config只明确127.0.0.1（保原native-v2 include），不放行DNS。完整真实Vitest CLI marker经历RED→1PASS/1.199s，证明启动、收集、单例执行和退出；它没有导业务/SQL，不能代替完整报告。Vite5对可选net use的原错误回调会使用既有fs.realpathSync fallback；工具仅精确两参数异步回调EACCES，原exec调用0、OS命令未启动，保denied事件optional_net_use_rejected/actual_process_started:false。不能写零拒绝、net use成功或放行通用exec；其它拒绝均失败，6非法形状保持拒绝。scope e6bfc5ae…005fed，B限定复核与C新业务来源准备中，实际完整同Run DTO仍待取得。
+
+
+## 实际原生业务通过，外层夹具失败及最小修复
+
+lo01（13:17:32.501867Z→13:21:55.557613Z）外层263.063秒/exit1、pytest259.47秒。内部原native-v2选中业务1PASS/27未选，draft→review→finalize完成，Node退出0并生成1643409B真实输出；但原Python helper读取PublicationBundleJobRecord时临时库缺research_publication_bundle_jobs，未生成完整view。[失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-lawful-lo01/failure-proof.json) SHA d6e511d0a029ef29673d3115c2397fa45897bc30c3d24ad83a42dae17ae1b45b。145前后同，Python denied=[]；Node可选net use仍被拒且未启动，不能冒零拒绝或整链PASS。
+
+RO证明同一临时SQLite有174表、没有Alembic head，模型在create_all后才被动态导入；正式0091迁移有表，未改生产Database/迁移。仅把新test中action helper的导入提前到collection，并加9行真实SQLite schema回归。独立新进程RED1FAIL5.19s/174表缺表→GREEN1PASS5.65s/178表含表；原16断言逐AST不变。两次socket.bind被拒与既有asyncio warning保留，无native/Node业务。D提交b53e217，scope e7511cf3…4d43，独立peer e88267a1…f603/C0I0。
+
+Root备份原3ca后只接Main新test bdad6e1c…4f81，8生产文件不变。[当前13source聚合](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/schema-registration-followup/current-source-adoption.json) SHA b86f36d676a9dffc78326b1491b1ca2f9ed42952b223a1815f92532317c13731，保parent58a与followup8fdc8b83…da90。实际Main同原strict配置3files0/1.543s，newtest Ruff0，原件752811c7…6187。normal936c sources不含该test，构建来源和产物未改。下一新145pins/fresh ls01尚待真实终态；前端实际DTO/导出与脱库浏览器仍待完整同Run view，不拼数据，不冒金融或整体strict资格。
