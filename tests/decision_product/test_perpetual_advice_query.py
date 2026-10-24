@@ -80,7 +80,6 @@ def persisted_publication(case, *, omit_comparison=False):
     """Real originals/repository writes from pure derive, without a Graph qualification claim."""
     import json
     from dataclasses import replace
-    from types import SimpleNamespace
 
     from packages.kernel.decision_hub_kernel.application.perpetual_action_publication import (
         _store_original,
@@ -99,20 +98,21 @@ def persisted_publication(case, *, omit_comparison=False):
         ActionRepository,
         make_command_receipt,
     )
-    from packages.kernel.decision_hub_kernel.persistence.db import ArtifactRecord, RunRecord
     from packages.kernel.decision_hub_kernel.persistence.original_preparation import begin_immediate
     from packages.kernel.decision_hub_kernel.ports.market_path import canonical_hash
     from tests.contracts.test_d2_candidate_contract import body_ref
     from tests.decision_product.test_perpetual_action_publication import lawful_packet_for
     from tests.decision_product.test_perpetual_publication import fixture
 
+    from packages.kernel.decision_hub_kernel.persistence.db import ArtifactRecord, RunRecord
+
     freeze(case)
     with case["db"].session() as session:
         admission, admission_ref = _read(session, case["run_id"], ADMISSION_ROLE)
-    values = admission["settings_revision"]["values"]
-    materials = {**admission, **values, "admission_ref": admission_ref}
-    materials.pop("schema_version")
-    packet = lawful_packet_for(SimpleNamespace(request_id="pure-advice-test"), materials)
+    from tests.decision_product.perpetual_advice_fixture import publication_materials
+
+    request, materials = publication_materials(case)
+    packet = lawful_packet_for(request, materials)
     synthesis = packet["synthesis"]
     template, _, costs = fixture(unknown=True)
     authorization = json.loads(template.authorization_json)
