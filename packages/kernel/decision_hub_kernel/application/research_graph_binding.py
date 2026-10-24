@@ -727,8 +727,8 @@ def _original_inventory(root: Path) -> tuple[str, ...]:
     # no file hashes, runtime bindings or mutable schema checks are cached.
     names: list[str] = []
     for relative, suffixes in (
-        ("packages", {".py"}),
-        ("contracts/schemas", {".json", ".yaml", ".yml"}),
+        ("packages", (".py",)),
+        ("contracts/schemas", (".json", ".yaml", ".yml")),
     ):
         directory = root / relative
         if not directory.exists():
@@ -738,11 +738,16 @@ def _original_inventory(root: Path) -> tuple[str, ...]:
             current, prefix = pending.pop()
             with os.scandir(current) as entries:
                 for entry in entries:
-                    name = prefix + "/" + entry.name
+                    entry_name = entry.name
                     if entry.is_dir(follow_symlinks=False):
-                        pending.append((entry.path, name))
-                    elif entry.is_file() and os.path.splitext(entry.name)[1] in suffixes:
-                        names.append(name)
+                        pending.append((entry.path, prefix + "/" + entry_name))
+                    elif entry.is_file():
+                        filename = entry.name
+                        if (
+                            filename.endswith(suffixes)
+                            and os.path.splitext(filename)[1] in suffixes
+                        ):
+                            names.append(prefix + "/" + entry_name)
     return tuple(sorted(names))
 
 
