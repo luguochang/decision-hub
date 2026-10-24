@@ -4,9 +4,17 @@ import hashlib
 import json
 from datetime import UTC, datetime
 from decimal import ROUND_HALF_EVEN, Context, Decimal, DecimalException, localcontext
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+)
 
 PAPER_CONTEXT = Context(prec=50, rounding=ROUND_HALF_EVEN)
 EMPTY_HASH = hashlib.sha256(b"").hexdigest()
@@ -95,6 +103,7 @@ class PaperModel(BaseModel):
         "event_time",
         "known_at",
         "as_of",
+        "ledger_recorded_at",
         check_fields=False,
     )
     @classmethod
@@ -115,7 +124,9 @@ class PaperModel(BaseModel):
         check_fields=False,
     )
     @classmethod
-    def nonempty_identity(cls, value: str) -> str:
+    def nonempty_identity(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         if not value.strip() or value != value.strip():
             raise ValueError("PAPER 标识不能为空或包含首尾空白。")
         return value
@@ -136,6 +147,14 @@ class PaperAccount(AccountIdentity):
     order_margin: NonnegativeText
     ledger_sequence: int = Field(ge=0)
     ledger_hash: Sha256
+    ledger_recorded_at: datetime | None = None
+
+    @model_serializer(mode="wrap")
+    def genesis_bytes(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
+        data = cast(dict[str, object], handler(self))
+        if self.ledger_recorded_at is None:
+            data.pop("ledger_recorded_at", None)
+        return data
 
 
 def creation_payload(account_id: str, command_id: str) -> dict[str, str]:

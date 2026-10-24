@@ -29,10 +29,10 @@ class PaperAccountStore:
             db.execute("BEGIN IMMEDIATE")
             return storage.create_account(db, account_id, command_id, self.clock)
 
-    def get_account(self, account_id: str) -> PaperAccount | None:
+    def get_account(self, account_id: str, *, as_of: datetime | None = None) -> PaperAccount | None:
         with closing(storage.connect(self.db_path)) as db, db:
             db.execute("BEGIN")
-            return storage.read_account(db, account_id)
+            return storage.read_account(db, account_id, as_of=as_of)
 
     def ledger(self, account_id: str) -> tuple[LedgerEntry, ...]:
         with closing(storage.connect(self.db_path)) as db, db:
@@ -51,7 +51,7 @@ class PaperAccountStore:
     ) -> tuple[PaperPosition, ...]:
         with closing(storage.connect(self.db_path)) as db, db:
             db.execute("BEGIN")
-            account = storage.read_account(db, account_id)
+            account = storage.read_account(db, account_id, as_of=as_of)
             if account is None:
                 raise storage.invalid(account_id, "account_not_found")
             boundary = None if as_of is None else utc(as_of)
@@ -82,7 +82,7 @@ class PaperAccountStore:
         boundary = utc(as_of)
         with closing(storage.connect(self.db_path)) as db, db:
             db.execute("BEGIN")
-            account = storage.read_account(db, account_id)
+            account = storage.read_account(db, account_id, as_of=boundary)
             if account is None:
                 raise storage.invalid(account_id, "account_not_found")
             positions = storage.read_positions(db, account, as_of=boundary, include_closed=False)

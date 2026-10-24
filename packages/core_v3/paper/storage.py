@@ -5,6 +5,7 @@ import sqlite3
 from collections.abc import Callable
 from contextlib import closing
 from datetime import datetime
+from decimal import localcontext
 from pathlib import Path
 from typing import cast
 
@@ -18,11 +19,14 @@ from packages.core_v3.paper.ledger import (
     verify_entries,
 )
 from packages.core_v3.paper.models import (
+    PAPER_CONTEXT,
     AccountIdentity,
     PaperAccount,
     canonical_bytes,
     creation_payload,
+    decimal_text,
     digest,
+    number,
     utc,
 )
 from packages.core_v3.paper.position import PaperPosition
@@ -31,6 +35,7 @@ from packages.core_v3.paper.schema import SCHEMA_STATEMENTS
 type AccountRow = tuple[str, str, str, str, str, str]
 type PositionRow = tuple[str, str, int, int, str, str, str]
 POSITION_IDENTITY_FIELDS = {
+    "schema_version",
     "account_id",
     "position_id",
     "symbol",
@@ -111,18 +116,36 @@ def read_ledger(db: sqlite3.Connection, identity: AccountIdentity) -> tuple[Ledg
 
 
 def account_state(identity: AccountIdentity, entries: tuple[LedgerEntry, ...]) -> PaperAccount:
+    with localcontext(PAPER_CONTEXT):
+        wallet = decimal_text(
+            sum((number(entry.cash_delta) for entry in entries), start=number("0"))
+        )
+        reserve = decimal_text(
+            sum((number(entry.reserve_delta or "0") for entry in entries), start=number("0"))
+        )
     return PaperAccount(
         **identity.model_dump(),
-        wallet_balance="10000",
-        order_margin="0",
+        wallet_balance=wallet,
+        order_margin=reserve,
         ledger_sequence=entries[-1].sequence,
         ledger_hash=entries[-1].entry_hash,
+        ledger_recorded_at=entries[-1].recorded_at if entries[-1].sequence else None,
     )
 
 
-def read_account(db: sqlite3.Connection, account_id: str) -> PaperAccount | None:
+def read_account(
+    db: sqlite3.Connection, account_id: str, *, as_of: datetime | None = None
+) -> PaperAccount | None:
     identity = read_identity(db, account_id)
-    return None if identity is None else account_state(identity, read_ledger(db, identity))
+    if identity is None:
+        return None
+    entries = read_ledger(db, identity)
+    if as_of is not None:
+        boundary = utc(as_of)
+        if boundary < identity.created_at:
+            raise invalid(account_id, "account_not_created_yet")
+        entries = tuple(entry for entry in entries if entry.recorded_at <= boundary)
+    return account_state(identity, entries)
 
 
 def create_account(
@@ -210,8 +233,11 @@ def read_positions(
     )
     current: dict[str, PaperPosition] = {}
     seen: dict[str, PaperPosition] = {}
+    complete_account = read_account(db, account.account_id)
+    if complete_account is None:
+        raise mismatch("position_account_missing")
     for row in rows:
-        state = _position(row, account)
+        state = _position(row, complete_account)
         prior = seen.get(state.position_id)
         if state.version != (1 if prior is None else prior.version + 1):
             raise mismatch("position_version_gap")
@@ -227,5 +253,7 @@ def read_positions(
                 raise mismatch("position_history_changed")
         seen[state.position_id] = state
         if as_of is None or state.recorded_at <= as_of:
+            if state.ledger_sequence > account.ledger_sequence:
+                raise mismatch("position_prefix_ledger_mismatch")
             current[state.position_id] = state
     return tuple(state for state in current.values() if include_closed or state.status == "open")

@@ -97,7 +97,12 @@ def _terms(
         if quote.symbol != state.symbol or quote.known_at > as_of:
             raise _invalid("mark_identity_or_time")
         quantity, price = number(state.quantity_base), number(quote.price)
-        pnl += (1 if state.side == "long" else -1) * quantity * (price - number(state.entry_price))
+        cost = (
+            quantity * number(state.entry_price)
+            if state.quote_cost_basis is None
+            else number(state.quote_cost_basis)
+        )
+        pnl += (1 if state.side == "long" else -1) * (quantity * price - cost)
         margin += number(state.initial_margin)
         notional += quantity * price
         used.append(quote)
@@ -114,6 +119,8 @@ def value_account(
     try:
         state = PaperAccount.model_validate(account.model_dump())
         as_of = utc(as_of)
+        if state.ledger_recorded_at is not None and state.ledger_recorded_at > as_of:
+            raise _invalid("account_cash_from_future")
         if as_of < state.created_at:
             raise CoreError(
                 ErrorCode.STAGE_TRANSITION_INVALID,

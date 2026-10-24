@@ -36,7 +36,7 @@ def test_migration_keeps_prior_rows_and_installs_the_three_paper_tables(tmp_path
             table: db.execute(f'SELECT * FROM "{table}" ORDER BY rowid').fetchall()
             for table in tables
         }
-    command.upgrade(config, "head")
+    command.upgrade(config, "v3_paper_accounts_013")
     with sqlite3.connect(path) as db:
         assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (
             "v3_paper_accounts_013",
