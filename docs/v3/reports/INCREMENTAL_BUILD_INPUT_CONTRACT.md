@@ -54,3 +54,9 @@ Root非作者独立核全部冻结source/原始证据SHA、模块AST（仅helper
 Q044真实候选及报告已精确提交2f5579e，Main codec已按13文件[采纳回执](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/receipt.json)变为180c726a…e68691；原b0b8codec逐字备份且作为prior49c原件create-only保全。Main产品服务未部署，Q042输出不是新Q043界面的构建认证。
 
 新正常构建仅prepare：prepared6c28b44a…a91527/run c0911e19…9d01fa，Root/C final peer340d33b4…d4b1fd，546输出备份/22旧源/71native/13来源均具名。尚未执行guard-build或取得有效normal receipt。下一lawful验证已暴露新test裸support导入的Main包收集失败；该test若修订，当前prepared13-source身份随之成为历史，必须封新来源prepared，不能改写6c原件或假称已构建。
+
+## 当前唯一正常构建实际启动
+
+旧prepared6c28/run c091按当时13来源保历史；test导入修正后另封当前聚合58a305并新建final evidence。最新run7e2a5d321d4a1010ce76a4619993b3f7d2f60e4e89e8a8eb66a3c388280bfbdb / prepareda7d79c0c49beb9361a2ee4173e303cdf64da550c3acc04fa462d263e69aaee06，after-import final peer c862404c…c9b334c。除精确新source/adoption/pin与新证据目录，原producer/13source/71native/22prior旧源/546backup/8GiB/10GiB门原样；旧准备包没有运行或改写。
+
+唯一实际新build已11:38:23.275123Z启动，session33973、pwsh PID3756/FILETIME134373155032768176；启动前free14603001856B≥10GiB，NODE_OPTIONS inherited absent、子值hash560d91cc…e0878c。输出只fresh Main/artifacts/incremental-delivery-20261024/guard-build。此节时点仍RUNNING，不冒normal receipt/Host/金融资格。A仅处理私有Windows命令表示的纯guard测试，不并发native/SQL/前端业务或修改Main源码。

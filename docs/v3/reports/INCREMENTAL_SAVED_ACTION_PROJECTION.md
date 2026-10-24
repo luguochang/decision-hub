@@ -38,3 +38,11 @@ Root独立核冻结来源与日志SHA、两个ref层/receipt/成本/历史读取
 真实物理Main新helper/test/support同fresh fullUnknown已实际3files0/1.609s（wall2.085s），三pin前后同；[收据](D:/DecisionHub-v3-development/temp/legacy-reuse/saved-action-projection/real-main-strict-final.json) SHAeaeee505c4aa997bc116315cfd5843b1a25c993b228079d5a46fe1a75f2ae536。最初跨盘include忽略导致0files的输出保留且不算通过。
 
 唯一新lawful attempt1127已实际exit4、收集错误0.09s：Main tests为package，裸support import失败，未启动native/SQL/Host/模型，132pins前后同，children/denied/views空。失败原件[33d7cd8f…f10c](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-backend-repair/first-lawful-attempt-summary.json)保留。Root裁决只修新test为仓库package-qualified导入，不给私有runner加sibling sys.path掩盖；待具名test-only采纳、真实Main strict与全新pins/WORK，不能复用旧132/0be冒新源认证。目前无完整同Run view或有效normal receipt。
+
+## 导入修复与下一真实验证边界
+
+新test仅两imports改为 `tests.decision_product.perpetual_saved_action_support`，SHA3ca8c0e1…2fc6a；非import/全部断言AST不变，D提交337bc1b。Root先保存旧7bf，再精确接Main一文件，[followup3fed5b](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/test-import-followup/receipt.json)及[当前13source聚合58a305](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/incremental-report-main-integration/test-import-followup/current-source-adoption.json)保父链，无生产修改。实际Main三文件strict仅Main package root已0/1.523s，28502d39…8915e；不使用siblingextraPath。
+
+下一短WORK li01收集已通过但整体1FAIL80.69s：Windows subprocess实际audit args为字符串/executableNone，旧私有Isolation在CreateProcess前拒绝，无Node/完整view；132pins同、404Mainorigin/foreign0、1私有SQLite、1denied。children记录只是planned，未有真实子执行；[原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-backend-repair/lawful-li01-terminal-summary.json)SHA3edbf010…858809。新私有命令行兼容仅纯17项通过，业务尚未再跑，不降低源/issuer/auth或原测试断言。
+
+Root将这个独立测试工具问题与正常构建依赖分开：原normal producer已11:38:23Z启动，新源码冻结、无并发业务；只有真实normal receipt/后续lawful与Host/离线浏览器结果才能继续扩大验收结论。目前没有完整同Run V5+action view，前端私有transport包只prepared，不能用别的Run拼数据。
