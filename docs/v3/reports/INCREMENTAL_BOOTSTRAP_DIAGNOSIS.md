@@ -42,3 +42,12 @@ Q038实际原build-only在retention失败：archive要求builder内唯一literal
 唯一新API-only q043api01增加importtime及10秒faulthandler，保45秒门/原guard/私有数据/Owned finally；Root在新副本先修PowerShell7 Junction.Target string的准备脚本兼容，旧包未改。实际observer于12:31:58.540282Z→12:32:50.622638Z/52.0818967s退出1，真实API在cleanup前0xC0000005；1931来源前后同/cleanup[]。[实际结果](D:/DH-host-q043api01/diagnostic-result.json)仍ready=false；importtime159056B，stack仅169B不完整pathlib filename。这个观察不能认定应用热点、死锁或采样导致崩溃；旧19.922s API-only AV也保留。
 
 不再重复同类C级采样。下一新Python线程栈观察仅准备，仍保全部权限/45s/清理；诊断不授予性能、Host、研究或金融资格。未改Main API/Worker代码、未延长预算或盲重跑Host。
+
+
+## Python栈定位与真实首次数据库初始化
+
+q043api02以Python线程栈替代不完整的C级采样，取得四个完整样本：10秒文件身份检查、20秒pypdf导入、30秒迁移0014、40秒迁移0035。API停前仍活、1931来源同、清理无错误；原45秒ready仍失败。[实际证据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/api-readiness-q043api02/diagnostic-proof.json) SHA `8d7f8dc58242db5e7d3d73f957f8951fd9df43e259787450657691db2f8e06aa`。不能从这些样本精分耗时或把全部窗口归因rglob/迁移，不实施该扫描优化。
+
+按[Q045](E:/project/study/codex/dsh/decision-hub/docs/v3/questions/Q-045-first-database-initialization.md)，新nh02先调用真实Main Database.initialize完成全部迁移、核实际head，随后原API仍自行检查head；新安装300秒与原API45秒分开记录，所有业务/权限/金融门不变。实际初始化72.391秒，expected/current均0103_perp_funding_reconcile、engine已dispose；随后API及MCP确实通过。整次109.562秒仍exit1：Node --import使用裸Windows路径报d:协议错误，guard与CLI未加载，未到Hostready/worker/admit。
+
+[nh02失败证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh02/failure-proof.json) SHA `b86af70d21b67d1bd36dbe27204f1f6866faac860265597e46605331cb1c01ce`；1928来源同、五Owned Jobs清理、errors=[]。下一仅私有guard路径as_uri文件URL修订、新小探针与新包，不改Main、不恢复旧半迁移库或延长原业务预算。原normal936c通过仍不授予实际Host/金融验收。
