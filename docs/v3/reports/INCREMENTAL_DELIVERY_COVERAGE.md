@@ -1,0 +1,133 @@
+# 原产品增量交付需求覆盖账本（审阅草稿）
+
+本草稿保留全部 **56 个任务 ID、Phase 0—8 共 9 个阶段**；按 Q-005，原逐行估时合计 308h，不是实际工时或交付承诺。当前路线以 Main `AGENTS.md` 的用户最新裁决为准：保留原 `apps/decision-desk` 界面、身份、设置、请求回执和业务流程，按实际缺陷增量修复；v3 与私有工作区成果保留为可选资产，不再据任务名要求整体替换原产品。
+
+这是一份覆盖草稿，**不修改任何任务状态，也不新增任何 ACCEPTED 判定**。本轮只读文本和已封运行收据，没有打开数据库、运行产品/测试、启动服务、联网或调用模型。
+
+## 阅读口径和当前缺口
+
+- 正式 v3 `STATUS.md` 实际展开了 27 个任务行：25 行含技术 `REVIEW`，T-000 与 T-303 仍在进行；任务状态栏没有 `ACCEPTED`。Main 的另一份 STATUS 仅有陈旧的 T-000—007 八行，不能用作当前原产品完成度。其余任务必须逐项保留，不能按这两份状态表的已展开行数缩小范围。
+- 表内“现有证据/资产”表示已阅读报告或既有只读审计所记录的资产，并非本轮重新执行或重新鉴真。`REVIEW`、私有提交、离线 GREEN、原实现存在、真实单例发布分别保留其边界；未知项写“待验证”，不推断未读代码不存在。
+- 原 native 候选已记录完整 strict 零诊断、51 文件/556 项通过；这是候选离线结果，不能代替实际 Host/Provider、同 Run 报告、真实 PAPER 或长期指标。
+- 最新已封 Q033 同 Run 实测：返回的是合成夹具 `filled`，原 `elapsed < 5` 门以 **6.0007603999983985s** 失败，pytest **1 failed / 73.69s**。65 个显式 pin 前后相同、453 个已报告仓库模块来源均为 Main；denied/child/plugin HTTP 为空，记录到 1 个 D 临时 SQLite 目标、5 个临时 loopback 事件。未进入后续研究/native/报告步骤。它不替代旧 5.626s 失败，也不能作实际金融性能或整链成功。
+- 四周评分、14 自然日、两类真实事件、至少 10 笔有退出和恢复的 PAPER 等门槛仍保留。正式研究批次的旧失败/正常 revise/未受理项与授时异常封存均不能删除、拼接或改名为合格。
+
+证据简称：**F**＝正式 v3 任务清单/状态及具名任务报告；**O**＝Main 增量报告和 AGENTS；**B**＝原后端只读审计；**P4/P5/P6**＝明确标记私有准备的报告；**R30**＝T-705 私有真实失败语义回放报告；**R033**＝最新 Q033 实测只读收据。准确路径见文末。
+
+## Phase 0：基线与基础设施（8 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-000 | 可恢复的源码/资料基线、分支与变更追溯 | F/Main T-000 保留八处旧存档读取受阻历史；后续 O 有逐源备份、精确提交与集成回执 | 完整旧存档及例外的最终清点、可恢复性、交接清单待验证；局部备份不等于完整存档完成 |
+| T-001 | 清楚的模块职责、API/Worker/PC 接缝 | F/T-001 技术 REVIEW；原 UI 和后端保留，B 已定位原入口、执行器、提交与报告接缝 | 原入口到报告的真实同 Run 纵向交付待验证；不以新骨架存在代替原产品可用 |
+| T-002 | 真实资料可按决策时点读取、来源可追溯 | F/T-002 技术 REVIEW；B 记原 FactStore/信息快照/原件 reader 已有时点约束 | 原产品各资料类型的时间边界、缺源/缺口、修订与恢复待验证；不得回填旧 known_at 或以新源补旧信息集 |
+| T-003 | 完整录制和严格离线回放，无在线兜底 | F/T-003 技术 REVIEW；原 Capture/Replay 及 R30 资产 | 原 Host 实际请求、未知 ACK、超时/取消与恢复录制闭包待验证；旧 capture 的响应表示不冒称原始传输字节 |
+| T-004 | 可复现的 lint/type/边界检查 | F/T-004 工具技术 REVIEW；O 有完整 native strict 和 UI 构建结果 | 当前实际交付后端及最终改动范围的检查待验证；Q031 仍有既存及新增/变形诊断，不声称全项目 strict 零错 |
+| T-005 | 合格定义、状态与失败/取消/退回语义一致 | F/T-005 技术 REVIEW；B 记原 Run/task/checkpoint 和审核循环 | 原同 Run 的终态、恰一次提交、真实审核通过及 PC 可读联合判定待验证；revise/失败不能改算合格 |
+| T-006 | 错误码、结构化安全日志可诊断 | F/T-006 的 13/CoreError 契约；O 保留配置失败、产品门失败和原始日志 | 原 API→Worker→Host→回执错误关联、凭据脱敏、unknown ACK 不误重试待验证；不强迫旧错误命名空间伪装新码 |
+| T-007 | 隔离、可重复的测试与真实/合成夹具分界 | F/T-007 技术 REVIEW；O/Q032 两个原夹具定向 2PASS，保留原断言 | 最终交付相关回归和来源装配待验证；原 14 项批次仍是 12PASS/2FAIL 历史，不能用定向结果改写整批 |
+
+## Phase 1：架构主干（6 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-101 | 研究主循环、DSH 上下文、断点续跑 | F/T-101 隔离 Host 技术 REVIEW；B 记原持久 checkpointer/execute/resume；O 有 591→592 完整重读修复与 native 回归 | 当前候选接实际官方 Host、live-root retained/admission、同请求重启恢复和 unknown ACK 恰一次待验证 |
+| T-102 | 事前冻结真实信息集，恢复不吸收晚到资料 | F/T-102 技术 REVIEW；B 记原 Run snapshot 与来源时点边界 | 原真实请求的 cutoff/冻结清单、晚到补写、跨 Run/owner 拒绝和恢复同集待验证 |
+| T-103 | 至少三条关键证据和一条反证，真实来源可追溯 | F/T-103 技术 REVIEW；原 native 材料目录/Provider proof 与封闭夹具可用 | 原产品实际检索到独审/报告全链引用、逐字原件、来源身份和未来资料拒绝待验证；无资料不能补假证据 |
+| T-104 | 不可变原件归档、去重、损坏显错 | F/T-104 技术 REVIEW；B 记原 RawBodyArchive 按 SHA 存读及 capture 元数据 | 原研究引用到全部原件可回读/校验、备份重开、损坏与缺件失败语义待验证；不改写历史原件 |
+| T-105 | 会话追加日志、前缀/序号/归属完整 | F/T-105 技术 REVIEW；原 session archive、Provider proof 和原上下文守门可复用 | 实际 Host 连续追加/compaction/恢复、历史改写/错会话拒绝与报告日志关联待验证 |
+| T-106 | 自包含研究快照，可脱库离线读取 | F/T-106 技术 REVIEW；原通用报告已有 confirmed snapshot；原永续 V5 有 source/artifact 及受校验读链 | **V5 自包含离线 bundle 是具体缺口**：现 reader 标 unsupported_perpetual_version，source 下载也先走 read；需保旧 DTO/身份/原文后验证 JSON/HTML 离线闭包，不泛化为全系统无导出 |
+
+## Phase 2：普通市场 4h（10 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-201 | 真实历史同类基率、方向频率与波动分位数 | F/T-201 技术 REVIEW，报告记录双资产真实冻结/复算；B 可复用旧来源接缝 | 原 4h 产品的样本范围、成熟结果、PIT/缺口/分位数和样本不足行为待验证；不把回溯资料称当时可知 |
+| T-202 | LLM 读真实基率作主观估计，概率合法 | F/T-202 单视角真实/离线技术证据；原 native 协议候选完整回归 | 原实际请求的基率提示、模型原答、三方向定义/加和、引用与费用边界待验证；主观估计不冒称校准概率 |
+| T-203 | 三个独立视角、稳定聚合和分歧披露 | F/T-203 三独立会话技术 REVIEW；原 native 多角色相关测试资产 | 原产品真实三视角的会话独立性、同一冻结输入、聚合/分歧和坏答拒绝待验证；不得共享结论凑一致 |
+| T-204 | 多空两侧入场/止损/止盈/触发失效，含费用/资金费 | F/T-204 及 v4 激活修订资产；B 记原合约/报价/执行链已存在 | 原方案真实费用政策、资金费投影、几何/时钟/选择理由、观望解除与实际入场重核待验证；无依据 EV/触价概率保 unknown，候选不等于下单许可 |
+| T-205 | 独立审核、合理退回、有限修订保留原答 | F/T-205 记录真实 revise；O 修复候选已有完整独审容量/负反馈回归 | 原实际独审与父材料/Run/会话绑定、退回暂停/补证/再审、批准不可强改待验证；正常 revise 保留且不计合格 |
+| T-206 | 真实审核批准后同 Run 持久发布，重开可读 | F/T-206 技术 REVIEW；B 记原 Graph/Kernel commit 与 saved-report reader | 原 PC 返回 run_id→native→Graph commit→saved report 同一 ID 的实际闭环待验证；R033 尚未走到这些步骤 |
+| T-207 | 快照生成安全 HTML，首屏有方向/概率/方案 | F/T-207 脱库 HTML 技术证据；原 UI/纯 renderer 可复用；通用报告已有导出 | 保原页面信息架构验证 V5 JSON+HTML 自包含导出、离线原件和安全链接；不删除 V5 现读链鉴真，不宣称已复现源码升级 409 |
+| T-208 | 原 PC 发起研究、请求回执、刷新/丢 ACK 恢复 | F/T-208 为新 PC 技术资产；O 原 UI 98 项/构建通过；B 已定位原认证 POST 和 receipt | **在原 UI** 实际保存设置/提交/刷新/恢复，同请求不重复受理/付费，身份/owner 和状态清楚待验证；不能以新前端替换算完成 |
+| T-209 | 原 PC 可读完整报告，来源/审核/未知明确 | F/T-209 新展示页技术证据；B 记原 saved-report API/DTO/页面 | 原真实 BTC/ETH 报告在原页可读、刷新/重启/历史兼容/导出待验证；来源未核、观望、未激活和未知成本不能伪装绿灯 |
+| T-210 | 双资产 4h 完整链，真实录制且连续三次成功 | F/T-210 记录隔离 v3 修复后三连及全部六例分母；O 原 native 556 项通过 | 原产品实际 PC→官方 Host→独审→同 Run 报告三连、失败保留、重启/导出待验证；R033 前置五秒门仍失败，不能借隔离 v3 结果过门 |
+
+## Phase 3：24h / 72h（3 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-301 | 24h 独立信息窗口、样本/目标与时钟一致 | F/T-301 记录双资产真实 24h 技术 REVIEW，4h 字节兼容 | 原 UI/原 runtime 24h 的真实同 Run、历史/当前资料、费用/审核/报告与旧 4h 兼容待验证；不把仅类型支持当端到端支持 |
+| T-302 | 72h 独立长窗口，周末/事件/流动性未知如实披露 | F/T-302 记录双资产真实 72h、两年采集及旧报告兼容；B 记旧全期限 PAPER 包仍为候选 | 原产品 72h 研究与可读报告、长窗不足/资金费多期、真实周末和事件未知披露待验证；研究支持不等于 PAPER 已全期限认证 |
+| T-303 | 六组各十例、固定配置合格率≥80%，P50≤20min/P95≤40min | F 明确保留旧 12 例与 v4 8/60 授时异常封存批次；统计/登记/审计工具保留 | 健康授时、事前登记的同配置完整新 60 例及原产品 PC/原件/重启验证待完成；失败/退回留分母、未受理保持 pending，不拼批、不重跑旧 ID 凑数 |
+
+## Phase 4：事件研究（7 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-401 | 经济数据共识真实接入，字段/单位/时期可核 | F 未展开正式事件验收；B 记录 BEA/PCE 来源包和来源受限事实，不等于共识已交付 | CPI/PCE/FOMC/就业等共识来源、授权/配置、原件/收取时点及无 Forecast 行为待验证；无源必须 unknown，不补中性值 |
+| T-402 | 真实事件日历、事前调度与到期身份 | B 记录官方日历包的有限测试/实际 ICS 观察；原事件 schema/界面资产可用 | 真实日历覆盖、UTC/修订/取消、提前 24—72h 冻结预案、幂等调度及恢复待验证；日历可读不等于 Actual/共识齐全 |
+| T-403 | Actual 落地、惊喜/情景判定、预案匹配和更新 | 既有事件协议/私有设计与测试资产可供复核；本次未取得原产品完整事件验收记录 | 真 pre-cutoff 预案、同事件/指标/单位/时期 Actual、修订/缺失/冲突、事后新 Run 待验证；公布后≤5min 事实公报与完整研究延迟分别计量 |
+| T-404 | CPI 因果链逐节点验证；覆盖需求中的事件模板族 | P4 仅 CPI 纯候选 A 部分，明确 research_only/watch/unactivated、无真实事件发布 | CPI→利率预期→美债→加密节点的真实事前/事后核对待验证；CPI/PCE/NFP/FOMC/GDP 模板覆盖不得漏，至少两族需真实完整事件链 |
+| T-405 | Polymarket 事件概率锚点、精确目标/时间映射 | B 记 T405 私有 41 项合成/Mock 资产，无实际成功响应或原产品集成 | 实际合法来源、事件/结算规则与目标同一性、流动性/时效/原件和 unavailable 行为待验证；事件 p 与普通方向概率不得混用 |
+| T-406 | Deribit ATM IV / 25-delta skew 可核原件 | F 仅需求条目；本次未取得该原产品输入和验收证据 | 实际期权合约/到期/报价/单位、选 ATM/25delta 方法、时效和缺源行为待验证；IV 不能冒充方向概率 |
+| T-407 | 基率/市场锚点/LLM 差异同屏且无信号明确 | 普通概率报告与展示资产可复用；实际市场差异端到端证据待验证 | 同目标/期限的可比较锚点及差异，差异<5pp 无信号、方向方案门和 unknown 展示待验证；缺锚点不伪填 0 或声称显著优势 |
+
+## Phase 5：监控与提醒（4 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-501 | 条件定义/版本/状态、追加检查记录、可追溯来源 | D/monitors 私有数据层保留；P5 明确未正式集成/迁移 | 原产品创建/修订/停用/到期、CAS/命令幂等、manual price 与报告条件来源、日志/触发绑定待验证；手工阈值不冒充已审核方案 |
+| T-502 | 真一分钟检查，触发一次，后继研究不阻塞循环 | 私有独立 worker/分钟原件/稳定后继 UUID 资产；不计自然时间验收 | 原系统实际独立循环、完整分钟 bar/receipt、连续穿越两观察、gap/stale unknown、崩溃恢复/停用竞态、enqueue ACK 对账待验证；后继研究合格率≥90%另计 |
+| T-503 | 邮件/Webhook/Telegram，安全和真实送达分级 | P5：35 路径私有提交，38 自有/5 外部专项；actual_channel_send_verified=false | 明确配置的实际渠道/收件目标验证、通知→后继研究链待完成；queued/armed/unknown/transport accepted/receiver confirmed 区分，未知 ACK 不自动重发、不保存明文凭据 |
+| T-504 | 原 PC 列出/新建/编辑/停用监控与通知事实 | 私有后台/API 及设计成果保留；PC-B 未接管原 UI；P5 无正式集成 | 沿原导航增量接线，身份/CAS/来源/SHA、unknown/到期/启停和后继研究、送达层级真实显示待验证；PC 不存渠道秘密，不把读取成功当送达 |
+
+## Phase 6：PAPER 成交（6 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-601 | 显式 PAPER 账户、10000USDT 初始余额、持仓可恢复 | B 记原 account/revision/CAS/事务与 PAPER UI 接缝已存在；私有 PAPER 资产可对照 | 原用户确认、同账户身份、余额/冻结/持仓/重开待验证；不新建第二默认账户或复制资金，合成账户不计实际成交 |
+| T-602 | 市价/限价/止损止盈执行，真实合约/行情约束与流水 | B 记原 repository.apply_fill、合约/报价 reader 和 scheduler；R033 有合成 filled 但五秒门失败 | 原报价 receipt/时效、tick/lot/ctVal、容量、手续费/保证金/CAS/幂等/未知 ACK 全链待验证；至少十笔实际 PAPER 不能由单测 filled 代替 |
+| T-603 | 已确认事件方案按真实情景触发 PAPER 执行 | 原事件/手动执行及私有候选资产可复用；P6 明确整段事件自动化未验收 | 真事件/已批准预案/账户确认/执行 claim、单向互斥、恰一次下单与恢复待验证；研究 selected_side、监控 hit 或未激活候选均不是权限 |
+| T-604 | 止损/止盈/失效/到期平仓，异常下仍可安全退出 | 原保护实现/测试在 B；P6 仅负现金 reduce 前置，另纯条件层为未授权 candidate | 实际持久保护循环、双触保守仲裁、价格 unknown 不挡到期、资金亏损退出、停机恢复与 quote 原件待验证；纯命中不冒成交/授权 |
+| T-605 | 费用/资金费/PnL 结算、账户持仓流水可对账 | B 记原仓库入场/退出费用和 PnL 写入；P6 不声称完整 funding/settlement | 真正入场→止损/止盈/到期退出→结算归档，多期资金费/负净值/重启/幂等对账待验证；未结算不伪补已实现 PnL |
+| T-606 | 原 PC 展示余额/持仓/订单/PnL 与确认操作 | 原 UI 保留，B 记 PAPER 页面/服务相关资产；本轮未验全生命周期页面 | 原页面真实账户、≥10笔成交及退出覆盖、历史/重启和拒绝/unknown 状态待验证；不得把合成流水填进用户账本 |
+
+## Phase 7：结果评分与学习（7 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-701 | Brier/log loss/方向准确率/PnL，预测与真值同目标 | F Phase7 未展开；本次没有取得原产品成熟真值评分验收记录，具体实现待验证 | 发布前冻结预测、到期真值/缺失/修订处理、可追溯评分与≥4周真实报表待完成；回放匹配率不是预测准确率 |
+| T-702 | 可靠性/校准曲线，样本数和未成熟明确 | 本次未核到原产品校准曲线验收；不推断代码不存在 | 使用实际成熟样本的分桶/频率/置信限制、空桶/小样本、稳定重算待验证；不得用合成分布冒四周质量 |
+| T-703 | 按资产/期限/事件族/市场 regime 分层 | 已保留六组合及事件族身份需求；实际分层统计验收待验证 | 同口径分母、失败/缺失/成熟性、各层样本与时间窗、四周趋势待验证；不能靠删难样本抬表现 |
+| T-704 | 校准器训练、版本/数据谱系，Brier 改善≥5% | F 只有计划条目；实际训练/独立评估与改进记录待验证 | 时序划分、无未来泄漏、外样本对照、版本/回滚/适用域与≥5%改善待证明；经验归因和人工批准后输入下一轮也需覆盖，不自动宣称学习生效 |
+| T-705 | ≥30真实失败历史录制的严格离线回放 | R30 私有登记30/30匹配、68项测试；29 request_correlated_unverified＋1实际四交换HTTP采集失败，原件不变 | 原产品集成/完整性及适用失败范围待验；旧内部 bug/PIT/原生 origin 未被这30例证明，不以语义回放凑预测评分或正式 Phase7 完成 |
+| T-706 | 原 PC 复盘中心显示评分/校准/分层 | 原工作台可保留；本次没有核实完整复盘页及真实评分展示 | 原导航上的预测/结果/证据/交易/因果节点对齐、可筛选历史/未知与四周指标待验证；无评分不能默认0或伪造曲线 |
+| T-707 | 汇总七天研究/评分/PAPER 的自动周报，可发送 | 本次未核到原产品真实周报验收；P5 有私有通知层可供选择复用 | 真七天资料、稳定周界/时区、缺失披露、重启不重复生成/发送、明确渠道送达事实待验证；周报不替代四周评分累计 |
+
+## Phase 8：最终交付（5 项）
+
+| ID | 业务要求 | 现有证据/资产 | 尚需原产品验收 |
+| --- | --- | --- | --- |
+| T-801 | 安装/配置/日常操作/限制的用户手册 | O 已有增量修复和证据报告，不等于面向用户的完整手册；现有手册内容待验证 | 对最终原 UI/实际入口、研究/事件/监控/PAPER/复盘/导出提供可执行说明，明确未知/未激活/失败恢复 |
+| T-802 | 部署/监控/备份恢复/排障运维手册 | O 有局部源码备份、端口、构建和隔离运行回执；不是完整运维验收 | 实际发布物/依赖/配置/权限/授时/资源/服务启停、数据备份及恢复演练、日志脱敏和故障回滚待验证；不以临时 launcher 当部署方案 |
+| T-803 | 100次性能测试及优化；研究P50≤15min/P95≤30min | O 保留观测归因、撤回实验与 R033 原5s门失败；不能相减估计通过 | 原程序时效门及真实端到端性能均需验证；固定配置/完整分母/计时口径，100次记录与P50/P95待完成，不将6s局部窗口混作研究延迟 |
+| T-804 | 六组合连续14自然日≥90%，全部长期硬门 | F/T303 未通过完整批次；O 明确目标ACTIVE，未给实际长期资格 | 自动＋手动六组合14日≥90%、条件后继≥90%、P50/P9515/30、历史报告/持仓重启正确；≥2真实事件族全链、≥10笔PAPER覆盖退出/恢复、≥4周评分均不可缩短/回填 |
+| T-805 | 全覆盖交接/代码审查、可复现验收与残余清单 | 本56项草稿、局部提交/peer/原件资产可作交接输入，不是最终签收 | 汇齐56ID/9phase证据、最终实际源码/产物/接口/手册/覆盖率、ruff+pyright strict零错与30真实失败回放门，明确未达项；所有合格研究原 PC 一键JSON＋HTML自包含导出，全部硬门通过才最终交付 |
+
+## 原报告导出的精确边界
+
+原通用 V1 `research_quality_routes.py` 已有 confirmed snapshot/download，不能写成“原系统没有导出”。根本轮 source-only 复核给出的永续 V5 静态事实是：`perpetual_saved_report.py.read` 经 admission identity、publication source 和概率 definitions 原件读链，返回 `bundle_export_status='unsupported_perpetual_version'`；`perpetual_saved_report_routes.py` 的 `/report/source` 下载也先 `query.read`，原 `test_perpetual_saved_report.py:143` 断言该 unsupported。这支持补齐 **V5 自包含离线 bundle** 的具体需求，不构成“源码一变化就必然409”或所有历史报告已坏的运行证明。本次不打开真实报告库，也不重造已存在的通用导出体系。
+
+## 来源与证据索引
+
+- F：[完整任务清单](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/TASK_MASTER_LIST.md)、[正式状态](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/STATUS.md)、[Q-005](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/questions/Q-005-roadmap-consistency.md)、[需求与自然时间门槛](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/01_REQUIREMENTS.md)。具名技术报告在同根 `docs/v3/reports/T-001.md` 至 `T-302.md` 对应任务；引用其存在和报告结论，不将任务 REVIEW 升级为原产品验收。
+- O：[Main AGENTS](E:/project/study/codex/dsh/decision-hub/AGENTS.md)、[旧 Main STATUS](E:/project/study/codex/dsh/decision-hub/docs/v3/STATUS.md)、[首个增量修复](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_REPAIR.md)、[类型修复](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_TYPE_REPAIR.md)、[构建候选](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_BUILD_CANDIDATE.md)、[native最终完整回归](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_NATIVE_FULL_REGRESSION.md)、[sameRun性能历史](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_SAME_RUN_PERFORMANCE.md)、[单RO聚合](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_MANUAL_READ_SNAPSHOT.md)、[Advice夹具](E:/project/study/codex/dsh/decision-hub/docs/v3/reports/INCREMENTAL_ADVICE_FIXTURE.md)。这些报告按各自时点读；R033 是本草稿采用的更新运行事实，不改写旧报告。
+- B：[原后端审计](D:/DecisionHub-v3-development/temp/legacy-reuse/backend-audit.md)、[现成同Run测试更正](D:/DecisionHub-v3-development/temp/legacy-reuse/backend-vertical-slice/README.md)。原后端审计是当时的 source-only 观察，不是当前重新执行或正式验收；其报告源码依赖的过宽推论以 O 和上文精确导出边界更正。
+- P4：[CPI私有准备报告](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/reports/T-404-private-preparation.json)。仅 A 部分纯候选，不假称整段事件实现。
+- P5：[通知私有准备报告](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/reports/T-503-private-preparation.json)。私有监控/通知资产位于 `D:/DecisionHub-v3-development/monitors`，本草稿不新增其正式集成或实际发送结论。
+- P6：[保护前置私有报告](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/reports/T-604-private-prerequisite.json)。范围仅负现金 reduce 前置，不冒充完整保护/结算/事件执行。
+- R30：[T-705私有报告](E:/project/study/codex/dsh/.worktrees/decision-hub-v3/docs/v3/reports/T-705.md)。真实30例匹配仅在其明确语义/来源范围内成立，不冒正式阶段过门。
+- R033：[Q033运行只读收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/manual-source-lease-repair/transport-runtime-review.json)，SHA `2cb8ed2c1dda882f1baaf1787482974e268dbedf853d584dee5f46b9e88c2e0c`；原件 `D:/DH-q033-same-run-20261024T0727/`，本轮只读日志/JSON，没有开库。
+
+本表只建立需求到证据/未验项的对应关系。后续若精确复用私有资产，仍按原产品身份和协议选择最小接缝；不能因为有一份独立实现就再建一整套替代界面、事实库或默认 Worker。
