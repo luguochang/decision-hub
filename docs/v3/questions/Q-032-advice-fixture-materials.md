@@ -7,3 +7,8 @@
 - 先保原两失败RED，再仅跑这两个受影响用例；available/expired/foreign/newRun不回退及缺comparison仍拒的原断言全部保留。受控新D工作目录/DB/日志/产物，真实Main依赖；不为此重跑整批14、原同Run或未变UI/native。D单测物理路径/装配边界须明报。
 - 本地提交、必要lint/类型和非作者review后才允许精确备份/旧SHA匹配接回Main这个测试fixture；原5秒业务源不因夹具修改被宣称通过。本问题不批准源码句柄租约的新实现；那需要先按实际结果收口最小scope。
 - 详细只读归因及8源pins：D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q031-advice-fixture-diagnosis/。
+
+
+## 局部完成
+
+基线d880eaa，修复4d9966e；2PASS79.77s、24原assert不变、helper strict0。旧Main6abcf16匹配和新helper absence/备份后仅两tests接回Main，未声称另跑Main用例或14全过。首次WORK setup及两attempt间Ruff修订均保实录；详见INCREMENTAL_ADVICE_FIXTURE.md。原5s仍失败；接续Q033，不重写旧63pin封包。

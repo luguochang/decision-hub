@@ -77,3 +77,8 @@ Main旧三SHA匹配、新helper不存在、8047/3097无监听后，逐字备份�
 ## 下一步
 
 Q-032仅修旧Advice夹具的真实Task/material catalog接线，保持原断言，不重跑整批14。原sameRun性能下一步先只读评估现有CallbackSourceLease在单一parent上的实际COMMIT生命周期与开销，禁止把TTL/stat或默认defer/seal当授权缓存，也不重跑本封包或抬5秒门。
+
+
+## Q032后续局部完成
+
+两个夹具失败已独立定向2PASS79.77s并本地提交4d9966e，仅测试接回Main；旧14项原失败结果不改写。当前整体5s结论仍FAIL5.6261252s，详见INCREMENTAL_ADVICE_FIXTURE.md及Q033最小后续scope。
