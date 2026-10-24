@@ -1918,9 +1918,27 @@ export class DecisionHubHostBridge {
         current()
         return await finish({ ...decision, messages: [...decision.messages, message] }, request)
       }
-      const context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
+      let context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
         controller.signal, link, expiresAt - Date.now(), undefined, undefined, { refresh: true })
-      current()
+      for (;;) {
+        current()
+        const live = agent.session?.events
+        const snapshot = providerCanonicalJson(context.events)
+        if (!live || providerCanonicalJson(live.slice(0, context.events.length)) !== snapshot) {
+          throw new HubClientError('research_provider_native_context_invalid', false)
+        }
+        if (providerCanonicalJson(live) === snapshot) break
+        // Child reports may append to the official inbox while proof IO awaits.
+        // Re-read the complete context under the original deadline; never treat
+        // a shortened or changed prefix as an authenticated newer snapshot.
+        const previous = context.events
+        context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
+          controller.signal, link, expiresAt - Date.now(), undefined, undefined, { refresh: true })
+        current()
+        if (providerCanonicalJson(context.events.slice(0, previous.length)) !== providerCanonicalJson(previous)) {
+          throw new HubClientError('research_provider_native_context_invalid', false)
+        }
+      }
       const message = makeRetainedRootContextMessage(context, this.config.pluginBuildHash)
       if (typeof agent.session?.deriveMessages === 'function'
         && canReuseRetainedRootContextMessage(context, message, agent.session.deriveMessages())) {
