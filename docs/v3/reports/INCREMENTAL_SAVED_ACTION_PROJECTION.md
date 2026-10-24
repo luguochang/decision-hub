@@ -46,3 +46,10 @@ Root独立核冻结来源与日志SHA、两个ref层/receipt/成本/历史读取
 下一短WORK li01收集已通过但整体1FAIL80.69s：Windows subprocess实际audit args为字符串/executableNone，旧私有Isolation在CreateProcess前拒绝，无Node/完整view；132pins同、404Mainorigin/foreign0、1私有SQLite、1denied。children记录只是planned，未有真实子执行；[原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-backend-repair/lawful-li01-terminal-summary.json)SHA3edbf010…858809。新私有命令行兼容仅纯17项通过，业务尚未再跑，不降低源/issuer/auth或原测试断言。
 
 Root将这个独立测试工具问题与正常构建依赖分开：原normal producer已11:38:23Z启动，新源码冻结、无并发业务；只有真实normal receipt/后续lawful与Host/离线浏览器结果才能继续扩大验收结论。目前没有完整同Run V5+action view，前端私有transport包只prepared，不能用别的Run拼数据。
+
+
+## 下一阶段的实际前件已经取得
+
+原normal producer已真实exit0（1091.6803226s），[Main normal receipt](E:/project/study/codex/dsh/decision-hub/artifacts/incremental-delivery-20261024/guard-build/product-validated-builds.json) SHA936c0aa8…65f7c，C终态[35496acb…ed92e9](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q044-normal-build-final/final-receipt.json)。当前13source聚合58a305仍逐SHA相同，原profile/服务未部署，构建通过不等同于完整同Run view或金融验收。
+
+私有Windows命令表示修订还经独立RO发现登记构造失败可能残留授权，故另封native-private-lifecycle副本，仅三登记移入原try/finally。原17项字节不变，修正后的纯RED为2failed19passed/0.12s、GREEN21passed/0.08s；scope da493a3c…7397d，独立[peer9ceb714f…be528](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/native-commandline-transport-review/lifecycle-final-readonly-review.json) C0/I0。中间替身闭包错误原件保留，未冒为产品结果。尚未启动该新包的实际Node/SQL；下一次必须重新冻结132真实来源/新8工具和fresh工作区，再做唯一lawful case，成功后才使用该Run真实DTO验证原UI和JSON/HTML。

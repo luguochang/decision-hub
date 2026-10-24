@@ -60,3 +60,12 @@ Q044真实候选及报告已精确提交2f5579e，Main codec已按13文件[采�
 旧prepared6c28/run c091按当时13来源保历史；test导入修正后另封当前聚合58a305并新建final evidence。最新run7e2a5d321d4a1010ce76a4619993b3f7d2f60e4e89e8a8eb66a3c388280bfbdb / prepareda7d79c0c49beb9361a2ee4173e303cdf64da550c3acc04fa462d263e69aaee06，after-import final peer c862404c…c9b334c。除精确新source/adoption/pin与新证据目录，原producer/13source/71native/22prior旧源/546backup/8GiB/10GiB门原样；旧准备包没有运行或改写。
 
 唯一实际新build已11:38:23.275123Z启动，session33973、pwsh PID3756/FILETIME134373155032768176；启动前free14603001856B≥10GiB，NODE_OPTIONS inherited absent、子值hash560d91cc…e0878c。输出只fresh Main/artifacts/incremental-delivery-20261024/guard-build。此节时点仍RUNNING，不冒normal receipt/Host/金融资格。A仅处理私有Windows命令表示的纯guard测试，不并发native/SQL/前端业务或修改Main源码。
+
+
+## 正常构建真实终态：通过，未部署
+
+唯一构建 session33973 已于2026-10-24T11:56:34.955537Z退出0，总1091.6803226s。原retention/assessment、UI与Host各一次均0；原producer的临时及最终receipt校验均完成，stdout真实返回VALIDATED_BUILD_RECEIPT。
+
+[真实normal receipt](E:/project/study/codex/dsh/decision-hub/artifacts/incremental-delivery-20261024/guard-build/product-validated-builds.json) 为245727B，SHA `936c0aa80206cb42e9e379c143f1a5fcd549c7a36716fc1c3ce65eb38f965f7c`；[完整终态实证](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q044-normal-build-final/final-receipt.json) SHA `35496acbcb4cb2eb8d6c49681e74dd75ccb3ecb27c1e62bd6f0822c2b3ed92e9`，stage passed/error null。13source/71native/22prior/recipe/producer/package/两installed pointers不变，546备份实物完整。未额外重跑build或guard。
+
+实际guard effective source_count60908/artifact_count48；raw1799sources和完整lib/dist565文件123874471B+2aux是不同范围。与546前件相比4名变、0缺、21新增；不可拿receipt48冒全产物数量。pnpm内部依赖协调无完整前件，仍不能声称零node_modules动作。正常receipt仍明确native_execution_qualified/eligible_for_deployment/whole_product=false；没有API/Host/Worker运行、正式DB迁移或付费模型提交。局部构建通过后继续真实同Run、官方Host和脱库报告验证，长期金融目标ACTIVE。
