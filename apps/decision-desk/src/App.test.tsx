@@ -16,7 +16,9 @@ vi.mock('./api/client', () => {
     runInspector: pending,
     health: pending,
     researchMemos: pending,
+    run: pending,
     researchRun: pending,
+    researchLinkedCommandReceipt: async () => null,
     evolutionOverview: pending,
     evolutionJobs: pending,
     operations: pending,
@@ -62,7 +64,8 @@ afterEach(() => {
 
 describe('Promotion Desk', () => {
   it.each(['progress', 'queued'])('opens the saved risk Run through #%s and preserves the home return path', async scene => {
-    const read = vi.spyOn(api, 'researchRun').mockRejectedValue(new Error('test offline'))
+    const read = vi.spyOn(api, 'run').mockRejectedValue(new Error('test offline'))
+    const detailRead = vi.spyOn(api, 'researchRun')
     window.history.replaceState(null, '', `#/${scene}?run=spot-running&back=%23%2Fhome`)
     container = document.createElement('div'); document.body.append(container)
     const root = createRoot(container), client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -70,11 +73,13 @@ describe('Promotion Desk', () => {
       await act(async () => root.render(<QueryClientProvider client={client}><App /></QueryClientProvider>))
       for (let n = 0; n < 50 && container.querySelector('h1')?.textContent !== '最新进度暂时无法确认'; n++) await act(async () => { await new Promise(resolve => setTimeout(resolve, 10)) })
       expect(read).toHaveBeenCalledWith('spot-running')
+      expect(read).toHaveBeenCalledTimes(1)
+      expect(detailRead).not.toHaveBeenCalled()
       expect(container.querySelector('h1')?.textContent).toBe('最新进度暂时无法确认')
       expect(container.querySelector('textarea')).toBeNull()
       expect(container.querySelector('a[href="#/home"]')).not.toBeNull()
       expect(window.location.hash).toContain('run=spot-running')
-    } finally { await act(async () => root.unmount()); client.clear(); read.mockRestore() }
+    } finally { await act(async () => root.unmount()); client.clear(); read.mockRestore(); detailRead.mockRestore() }
   })
   it('keeps the delivery navigation focused on the core Research workflow', () => {
     expect(nav.map((item) => item.label)).toEqual(['今日研究', '市场与事件', '研究', '资料', '管理与审计'])

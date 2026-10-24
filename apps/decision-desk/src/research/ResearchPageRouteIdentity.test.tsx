@@ -52,6 +52,7 @@ async function renderError(scene: string, error: string) {
   vi.spyOn(api, 'strategyCalibrations').mockResolvedValue([])
   vi.spyOn(api, 'researchRunScope').mockResolvedValue(null)
   vi.spyOn(api, 'researchReviewPlans').mockResolvedValue([])
+  vi.spyOn(api, 'researchLinkedCommandReceipt').mockResolvedValue(null)
   for (const method of ['researchRunComparison', 'researchObservability', 'researchValueEvaluation', 'researchForecastAudit'] as const) {
     vi.spyOn(api, method).mockRejectedValue(new Error('Optional diagnostic unavailable'))
   }
