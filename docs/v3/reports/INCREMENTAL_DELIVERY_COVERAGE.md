@@ -144,3 +144,14 @@
 - R033：[Q033运行只读收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/manual-source-lease-repair/transport-runtime-review.json)，SHA `2cb8ed2c1dda882f1baaf1787482974e268dbedf853d584dee5f46b9e88c2e0c`；原件 `D:/DH-q033-same-run-20261024T0727/`，本轮只读日志/JSON，没有开库。
 
 本表只建立需求到证据/未验项的对应关系。后续若精确复用私有资产，仍按原产品身份和协议选择最小接缝；不能因为有一份独立实现就再建一整套替代界面、事实库或默认 Worker。
+
+
+## nh06真实终态：Host完成，业务提交失败
+
+2026-10-25北京时间接续：fresh q043nh06唯一运行UTC2026-10-24T16:00:29.613102Z→16:10:00.882766Z，571.269687秒/exit1。原私有新库initialize70.531秒/head0103成功；同Run run_c5f94b84c83c431cb6df0385e0d43b84、session dsh_aa703d32ef76ecedb30714c68bf00d009d916cce7cbaf35c610e1ac5da324611已真实受理。只读冻结原件前置51.547秒，Task原截止16:32:50.908960Z；选定remaining1779.962642秒后未refresh。Worker实际观察460.641秒、admit至终态460.766秒、return1；未到Task截止，未触观察超时，Q046不作性能修复或本轮成功依据。
+
+原collect保存Host finish_reason=completed/last_seq82、Link state=completed/error_code=null/tool_calls_started8及原生最终输出，但产品Run status=failed/research_worker_failed/cause=ValidationError、artifact=null；原assert_scenario:1188确已进入并因run_status非completed失败。coverage sufficient/hardratio1.0/evidence9/tool_failure1不是业务成功。worker日志另有dsh_session_links readset_conflict，仅作待核线索，不未经同录制复现断言它就是根因。下一步用本轮原件精确定位首个异常并做离线RED/GREEN，禁止盲重跑Host、放宽业务assert或拼接ls01报告。
+
+[本轮失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh06/failure-proof.json) SHA 0efedd46a1456a4b5d87754a0d8973f984bab6be6d869192eafbb806c7067d37；1934来源前后相同，normal9fa/final314c保持；6个owned Jobs全部关闭、所属root退出已观测，cleanup errors=[]。这些不是全系统进程清查。nh06队列已释放，原件保全，不重试旧Run。
+
+原PC→永续研究→官方Host主接线源码已存在；V5保存报告不要求新Task或重搭前端。后续沿现成接口修最小实际缺口，generic Host录制不能冒BTC/ETH domain或金融资格。原PAPER writer单例profile仅获一次隔离诊断授权，原五秒assert/报价新鲜度不变；尚未有诊断终态，不计实际PAPER。原正式服务/DB/profile/installed pointers无部署更改，目标ACTIVE，14自然日/四周评分/两事件族/10笔真实PAPER/30例完整失败回放等最终门未达。
