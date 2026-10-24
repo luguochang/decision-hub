@@ -53,3 +53,10 @@ Root将这个独立测试工具问题与正常构建依赖分开：原normal pro
 原normal producer已真实exit0（1091.6803226s），[Main normal receipt](E:/project/study/codex/dsh/decision-hub/artifacts/incremental-delivery-20261024/guard-build/product-validated-builds.json) SHA936c0aa8…65f7c，C终态[35496acb…ed92e9](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q044-normal-build-final/final-receipt.json)。当前13source聚合58a305仍逐SHA相同，原profile/服务未部署，构建通过不等同于完整同Run view或金融验收。
 
 私有Windows命令表示修订还经独立RO发现登记构造失败可能残留授权，故另封native-private-lifecycle副本，仅三登记移入原try/finally。原17项字节不变，修正后的纯RED为2failed19passed/0.12s、GREEN21passed/0.08s；scope da493a3c…7397d，独立[peer9ceb714f…be528](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/native-commandline-transport-review/lifecycle-final-readonly-review.json) C0/I0。中间替身闭包错误原件保留，未冒为产品结果。尚未启动该新包的实际Node/SQL；下一次必须重新冻结132真实来源/新8工具和fresh工作区，再做唯一lawful case，成功后才使用该Run真实DTO验证原UI和JSON/HTML。
+
+
+## 后续真实原生尝试仍未生成可验收 view
+
+lf01 的路径编码问题经实际 launcher 表达式探针2RED→2GREEN后另封新132 pins，pr01已真实运行，整体84.022096s/exit1、pytest1FAIL80.77s。此时guard已安装，但配置加载先拒Rollup Windows header元数据spawnSync，再拒esbuild服务；Node两denied，Python denied=[]，132前后同，native output/view均0。[完整原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/saved-action-lawful-pr01/failure-proof-final.json) SHA `cda9e9ae6739c48fa25e7a163f4f990d809adc86f4723d93b8838c9505590704`。
+
+来源分析发现真实Vitest2.1.9依赖Vite5.4.21/esbuild0.21.5，旧工具却从插件目录解析Vite6/esbuild0.25。新私有最小真实configload已复现准确的Rollup脚本与service argv；正在仅修工具闭包选择及精确许可。还没有业务GREEN、完整同Run DTO或原UI真实导出结果，不能拼接其它Run或把guard启动当通过。当前源/normal receipt未改变，下一业务执行需新工具及实际闭包输入身份。
