@@ -51,3 +51,12 @@ q043api02以Python线程栈替代不完整的C级采样，取得四个完整样�
 按[Q045](E:/project/study/codex/dsh/decision-hub/docs/v3/questions/Q-045-first-database-initialization.md)，新nh02先调用真实Main Database.initialize完成全部迁移、核实际head，随后原API仍自行检查head；新安装300秒与原API45秒分开记录，所有业务/权限/金融门不变。实际初始化72.391秒，expected/current均0103_perp_funding_reconcile、engine已dispose；随后API及MCP确实通过。整次109.562秒仍exit1：Node --import使用裸Windows路径报d:协议错误，guard与CLI未加载，未到Hostready/worker/admit。
 
 [nh02失败证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh02/failure-proof.json) SHA `b86af70d21b67d1bd36dbe27204f1f6866faac860265597e46605331cb1c01ce`；1928来源同、五Owned Jobs清理、errors=[]。下一仅私有guard路径as_uri文件URL修订、新小探针与新包，不改Main、不恢复旧半迁移库或延长原业务预算。原normal936c通过仍不授予实际Host/金融验收。
+
+
+## 官方 CLI 已加载，私有 SDK junction 路径冲突
+
+nh03（13:27:11.872712Z→13:29:00.188239Z）108.313秒/exit1。实际新库安装70.875秒、actual/expected=0103_perp_funding_reconcile、engine disposed，原API45秒及MCP通过。仅fileURL新包scope f08d7342…9a58f使原Node guard和官方CLI真正加载；随后官方app-boot ensureSymlink:422在unlinkSync私有已有junction处触发controlled_host_external_operation_denied。1928来源前后同，五owned Jobs清理且summary errors=[]；[失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh03/failure-proof.json) SHA 532970ba404aa4de65cbbd45a6d7f19ea9f1c6ce9030050ccb03069a4a334f6d。Host未就绪、worker/admit未开始。
+
+[RO路径分析](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh03/guard-path-readonly-final.json) SHA 7d1a105487477a6764a421a70e498dca80a0e16e994092ad0075ec58f4efcda1：clone种子的@deepseek-ai/cordis指SDK/vendor/cordis，官方想用SDK/apps/cli/node_modules下alias；realpath相同但官方canonicalLinkPath不跟最后分量，故想替换D私有link。通用writable跟随final leaf落SDK才拒，不能称目标正文写入。原guard没有denied参数日志，具名路径是确定循环顺序、已heal首项和现有metadata推导，不冒直接参数观测。
+
+下一最小候选优先调整clone种子的已核lexical aliases，以同realpath/entry/manifest绑定官方目标；不修改SDK，不放宽通用unlink，不抬安装300/API45/Host20/worker240预算或原断言。新包/最小原SDK heal探针/限定peer和fresh nh04后才可再做一次真实Host。当前Main正常构建936c与已构建产物不变，profile/正式服务未部署。新test schema修复不在normal sources，已经独立采纳；不据此重建整个产品。
