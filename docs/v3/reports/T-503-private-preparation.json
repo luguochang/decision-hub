@@ -1,0 +1,16 @@
+{
+  "task": "T-503",
+  "state": "PRIVATE_PREPARATION",
+  "commit": "66bb6d2f508535638414728424431ffa3d0c143d",
+  "files": 35,
+  "scope_sha256": "200b06f031ce3138ccc8016c8ddb3b1e93f1519e6c2aec16df8d039b282ef9dc",
+  "owned_tests": "38 passed in 137.83s",
+  "independent_external": "5 passed in 37.98s; C0/I0",
+  "root_checks": "35 exact SHA, LF, AST<=400/60; Ruff/format/explicit pyright project0",
+  "actual_channel_send_verified": false,
+  "actual_three_notification_followup_chains_verified": false,
+  "formal_integration_or_migration": false,
+  "limits": "Transport or platform ACK is not delivery. Unknown never resent. No actual recipient/credential configured.",
+  "evidence": "D:\\DecisionHub-v3-development\\monitors\\temp\\t503\\root-private-commit-final.json",
+  "evidence_sha256": "8d66b9b3389af3c2900cd7f9582c8a26bf40d13bae223fe554c96818c887af55"
+}

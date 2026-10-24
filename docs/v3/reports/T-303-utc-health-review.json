@@ -1,0 +1,38 @@
+{
+  "state": "VERIFIED_CURRENT_ENVIRONMENT_UNHEALTHY_NO_RESEARCH_RESUME",
+  "scope_sha256": "7ee25dfa96b021599326d47b8b20dff70087fbc77e47d6f92feb7290a9797bf1",
+  "root_read_review": "three source modules reviewed; positive UTC jump review correction adopted before native use",
+  "pure_tests": "42 passed in 16.57s; root independent run, no native commands in test process",
+  "actual_measurement": "D:\\DecisionHub-v3-development\\evidence\\utc-health-observations\\94c1f30a-0e79-49fe-b2ba-66ac4d1f2314\\health.json",
+  "actual_measurement_sha256": "f416c33bfdcb8b1cedf47ed9718768d704ad02f3c001b86ce144e4e0703bd4c7",
+  "healthy": false,
+  "status": {
+    "locale": "zh",
+    "leap": 3,
+    "stratum": 0,
+    "source": "Local CMOS Clock",
+    "issues": [
+      "status_error_text",
+      "leap_not_synchronized",
+      "stratum_out_of_range",
+      "local_clock_source"
+    ]
+  },
+  "issues": [
+    "status_unhealthy",
+    "status_error_text",
+    "leap_not_synchronized",
+    "stratum_out_of_range",
+    "local_clock_source",
+    "stripchart_unhealthy",
+    "stripchart_format_unknown"
+  ],
+  "native_commands_executed_by_root": 2,
+  "native_mutating_commands": 0,
+  "paid_research_dispatches": 0,
+  "observation": "stripchart current attempt contains two 0x800705B4 errors and one +06.5172466s sample; three valid measurements unavailable; no historical offset inference",
+  "prior_admin_resync": "0x80070005 access denied; administrator action still required",
+  "formal_frozen_files_checked": 209,
+  "mismatches": [],
+  "cohort": "sealed_environment_clock_unverified; 8 accepted retained"
+}

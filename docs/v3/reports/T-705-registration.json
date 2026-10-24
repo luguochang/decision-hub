@@ -1,0 +1,19 @@
+{
+  "state": "PROSPECTIVELY_REGISTERED_NOT_YET_EVALUATED",
+  "evidence_root": "D:\\DecisionHub-v3-development\\evidence\\t705-failure-suite",
+  "registration": {
+    "path": "registration.json",
+    "sha256": "22d95be96f3533118396abe645e5fda4e1f196c61aee9e59a8b1f30c6dfcd307",
+    "byte_length": 5049
+  },
+  "trusted_catalog_sha256": "e5a54dafd5b458a4ffd7ef5bd25a3382ccc15d7a7a4c9e13b850786eb7992454",
+  "implementation_sha256": "aac87709874fb7964db7141495920ed19bacd1e2f32f5035529e0d84989edcef",
+  "scope_manifest_sha256": "2884115abb72f20966ba896b416bd2579cf56ccbe8455f2cce98516b8d83d943",
+  "independent_review": "D:\\DecisionHub-v3-development\\evidence\\t705-transport-review\\independent-review.json",
+  "independent_review_sha256": "61e7ebfd740a5630ed1e7d334842be810715e991716ba4534d22546b181508d7",
+  "scope": "29 request_correlated_unverified semantic failures + 1 actual v3 four-exchange HTTP collection failure; no native origin/PIT/old-internal-bug claim",
+  "order": "fixed material preparation order; all 30 retained; no expected-outcome edits after registration",
+  "candidate_inventory": 113,
+  "registered_operations": 30,
+  "actual_evaluated": 0
+}
