@@ -10,7 +10,7 @@ Q038 唯一一次原 build-only 在 retention 阶段失败：`research_recipe_ar
 
 - 生产仅 `packages/kernel/decision_hub_kernel/application/research_graph_recipe.py`。先保留 D 未采用的 Q030 实验原件，逐字恢复真实 Main 当前 5ce02ead…0f9d16 基线并单独提交；不是采纳 D 旧实验。
 - 新增 `tests/research/test_graph_recipe_archive_contract.py`，可只为运行此测试新增 D 私有执行器/静态配置及证据，不伪造模块来源。
-- 先用真实原归档器对实际物理候选源复现 RED，再恢复 builder 本地六入口 literal 声明并用于遍历；模块级 memo 根集合保持相同。必要时只加冷 builder 的一致性检查，防止两声明漂移。保留 memo 失效、readset、完整归档、权限、SQL/CAS、原超时与数量边界。
+- 先用真实原归档器对实际物理候选源复现 RED，再恢复 builder 本地六入口 literal 声明；正常遍历该声明，global 动态改变时保留原 cold builder 的实际根输入，不改变既有两项 root-rebind 和不合格 root fallback 契约。用源码回归验证静态 global 声明与归档 finite declaration 一致，不加破坏现有契约的运行时强制相等门。保留 memo 失效、readset、完整归档、权限、SQL/CAS、原超时与数量边界。
 - 原 `research_recipe_archive.py` 只读；不放宽其 AST/来源/容量校验，不修改旧断言。运行新回归和相关原 memo 26 项、必要局部静态及非作者 review；不重跑未改 UI98/native556 或无新性能理由的 sameRun。
 - GREEN/review 后，核 Main 旧 SHA、完整备份及 8047/3097 无监听，仅把已审 recipe 和新测试接回 Main 本地源码。原 profile、installed pointers、正式数据库不改。
 

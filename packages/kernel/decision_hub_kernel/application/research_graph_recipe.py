@@ -231,13 +231,17 @@ def _import_names(relative: str, payload: bytes, payload_hash: str) -> tuple[str
 
 
 def _build_graph_recipe_manifest_v2() -> GraphRecipeManifestV2:
-    """Capture repository import closure and schema bytes, never a today's Pack.
-
-    Relative imports, package reexports, and DTO/schema readers are traversed.
-    Unknown external runtime dependencies are not silently represented as repo
-    files; relevant validator/ORM package versions are separately frozen.
-    """
-    pending = [path for name in _GRAPH_RECIPE_ROOTS if (path := _module_file(name)) is not None]
+    """Capture repository imports and schema bytes, freezing external runtime versions."""
+    initial = (  # Read as a literal by the archive without executing the producer.
+        "packages.kernel.decision_hub_kernel.application.research_graph_binding",
+        "packages.kernel.decision_hub_kernel.application.research_graph_recipe",
+        "packages.kernel.decision_hub_kernel.application.research_graph_projection_v2",
+        "packages.kernel.decision_hub_kernel.decision.citation_membership_v2",
+        "packages.kernel.decision_hub_kernel.decision.action_comparison",
+        "packages.kernel.decision_hub_kernel.decision.perpetual_publication",
+    )
+    roots = initial if _GRAPH_RECIPE_ROOTS == initial else _GRAPH_RECIPE_ROOTS
+    pending = [path for name in roots if (path := _module_file(name)) is not None]
     seen: dict[str, GraphRecipeDependencyV2] = {}
     while pending:
         path = pending.pop()
