@@ -15,11 +15,13 @@ import type { HostContextPublic } from '../src/host/dsh-public.js'
 import { DecisionHubHostBridge, resolveHostConfig } from '../src/host/bridge.js'
 import { PLUGIN_BUILD_HASH } from '../src/generated-build-identity.js'
 import { createSynthesisToolDefinition } from '../src/synthesis-tool.js'
+import { LEGACY_SYNTHESIS_REF } from '../src/synthesis-protocol.js'
+import { deterministicIds, type SessionCorrelations } from '../src/host/session-correlation.js'
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex')
 const providerStagePublisher = Symbol.for('decision-hub.provider-stage-diagnostic.publisher.v1')
 const providerDispatchRunner = Symbol.for('decision-hub.provider-dispatch-context.runner.v1')
-const rootId = `dsh_${'a'.repeat(64)}`
+const rootId = deterministicIds('run-test', 'b'.repeat(64)).sessionId
 const link = { run_id: 'run-test', dsh_session_id: rootId, request_hash: 'b'.repeat(64), generation: 1, deadline_at: '2099-01-01T00:00:00Z' }
 const scope = { host_instance_id: '11111111-1111-1111-1111-111111111111', process_id: 1,
   started_at: '2026-10-08T00:00:00Z', hub_base_url: 'http://hub.test', workspace_id: 'workspace-test', workspace_cwd_hash: 'c'.repeat(64) }
@@ -61,7 +63,8 @@ async function collect(stream: AsyncIterable<unknown>) { const rows = []; for aw
 function guarded(c: ReturnType<typeof client>, next: () => AsyncIterable<unknown>, opts = options) {
   return guardedModelStream(opts, next, c, 'f'.repeat(64), undefined, undefined, async () => scope)
 }
-const context = { binding: { runId: link.run_id, sessionId: rootId, requestHash: link.request_hash, requestId: 'request-test', generation: 1 } } as SynthesisReviewContext
+const context = { binding: { runId: link.run_id, sessionId: rootId, requestHash: link.request_hash, requestId: deterministicIds(link.run_id, link.request_hash).requestId, generation: 1 },
+  request: { output_schema_ref: LEGACY_SYNTHESIS_REF, deadline_at: link.deadline_at } } as SynthesisReviewContext
 
 it('saves full actual public options before delegate and each complete block before yield', async () => {
   const c = client()
@@ -217,7 +220,7 @@ it('cancelled delegated work gets one independent bounded finish callback', asyn
   const rows = await collect(guarded(c, async function* () { abort.abort(); yield tool }, { ...options, signal: abort.signal }))
   expect(rows).not.toContain(tool)
   expect(c.recordProviderToolEmission).not.toHaveBeenCalled()
-  expect(c.recordProviderFinish.mock.calls[0]).toEqual([expect.objectContaining({ status: 'cancelled' }), undefined, 15_000])
+  expect(c.recordProviderFinish.mock.calls[0]).toEqual([expect.objectContaining({ status: 'cancelled' }), undefined, 60_000, undefined])
 })
 
 it('binds exact synthesis root/call/arguments and restores reader from durable exact route', async () => {
@@ -229,7 +232,7 @@ it('binds exact synthesis root/call/arguments and restores reader from durable e
   const dispose = registerProviderInputReader(root, c)
   const args = JSON.parse(tool.block.arguments)
   await expect(verifySynthesisProviderInput(root, context, rootId, tool.block.id, args, new AbortController().signal)).resolves.toMatchObject({ call_id: tool.block.id })
-  expect(c.providerToolEmission).toHaveBeenCalledWith(link.run_id, 1, rootId, tool.block.id, expect.any(AbortSignal))
+  expect(c.providerToolEmission).toHaveBeenCalledWith(link.run_id, 1, rootId, tool.block.id, expect.any(AbortSignal), context.request.deadline_at)
   await expect(verifySynthesisProviderInput(root, context, 'child', tool.block.id, args, new AbortController().signal)).rejects.toThrow('dsh_provider_synthesis_root_required')
   await expect(verifySynthesisProviderInput(root, context, rootId, tool.block.id, { candidate: 'different' }, new AbortController().signal)).rejects.toThrow('dsh_provider_emission_identity_mismatch')
   c.providerToolEmission.mockRejectedValue(new HubClientError('host_hub_http_409', false))
@@ -239,7 +242,7 @@ it('binds exact synthesis root/call/arguments and restores reader from durable e
   registerProviderInputReader(root, c)() // disposal supports actual Host restart
 })
 
-it('keeps authenticated Harness consumption independent of ordinary input/emission', async () => {
+it('keeps authenticated Harness consumption independent while recording ordinary input and finish proofs', async () => {
   const c = client(); const root = {}
   c.linkBySession.mockResolvedValue({ ...link, harness_required: true } as Awaited<ReturnType<HubClient['linkBySession']>>)
   const harness = vi.fn().mockResolvedValue(undefined)
@@ -247,7 +250,9 @@ it('keeps authenticated Harness consumption independent of ordinary input/emissi
   expect(await collect(guardedModelStream(options, next, c, 'f'.repeat(64), undefined, harness, async () => scope))).toEqual([terminal])
   expect(harness).toHaveBeenCalledOnce()
   expect(c.bindModel).not.toHaveBeenCalled()
-  expect(c.recordProviderInput).not.toHaveBeenCalled()
+  expect(c.recordProviderInput).toHaveBeenCalledOnce()
+  expect(c.recordProviderInput.mock.calls[0]![0]).toMatchObject({ root_session_id: rootId, execution_session_id: rootId })
+  expect(c.recordProviderFinish).toHaveBeenCalledOnce()
   const dispose = registerProviderInputReader(root, c)
   await expect(verifySynthesisProviderInput(root, context, rootId, tool.block.id, {}, new AbortController().signal)).resolves.toBeNull()
   expect(c.providerToolEmission).not.toHaveBeenCalled()
@@ -261,7 +266,7 @@ it('rejects lossless-JSON violations and oversize full inputs before delegation'
   }
   expect(providerCanonicalJson({ x: 1.0, y: -0, z: 1e-7, w: 1e-6 })).toBe('{"w":0.000001,"x":1,"y":0,"z":1e-7}')
   const c = client(); const next = vi.fn(async function* () { yield terminal })
-  const rows = await collect(guarded(c, next, { ...options, system: '字'.repeat(340_000) }))
+  const rows = await collect(guarded(c, next, { ...options, system: '字'.repeat(2_800_000) }))
   expect(rows).toMatchObject([{ reason: { failure: { code: 'DSH_PROVIDER_INPUT_OVERSIZE' } } }])
   expect(next).not.toHaveBeenCalled()
   expect(c.recordProviderInput).not.toHaveBeenCalled()
@@ -310,7 +315,7 @@ it('actual Hub callback paths use authenticated one-attempt PUT and exact emissi
   expect(headers.get('x-decision-hub-bridge-key')).toBe('synthetic-secret')
 })
 
-it('live Bridge installs the exact reader and records actual resolved workspace/process scope', async () => {
+it('live managed-child Bridge installs the reader, requires root recovery and records resolved workspace/process scope', async () => {
   const root = {}; const listeners = new Map<string, Function>()
   const inputs: ResearchProviderInputSubmit[] = []; const emitted: ResearchProviderToolEmissionSubmit[] = []
   const workspace = { id: 'actual-workspace-fixture', sessionIds: [rootId] }
@@ -318,11 +323,11 @@ it('live Bridge installs the exact reader and records actual resolved workspace/
   const view = { schema_version: 'dsh-run-session-link.v1', ...link, state: 'running',
     upstream_identity: { source_commit: '0a53fb55bea101816fa226bb964ae2bed71c343b', source_version: '0.1.2-alpha.2',
       package_versions: { '@deepseek-ai/dsh': '0.1.2-alpha.2' }, plugin_build_hash: PLUGIN_BUILD_HASH },
-    deadline_at: '2026-10-09T00:00:00Z', max_tool_calls: 12, tool_calls_started: 0, model_step_timeout_ms: 60_000,
+    deadline_at: new Date(Date.now() + 60_000).toISOString(), max_tool_calls: 12, tool_calls_started: 0, model_step_timeout_ms: 60_000,
     accepted_at: null, last_seen_at: null, terminal_at: null, last_seq: 0, error_code: null,
     trace_ref: null, result_ref: null, result_hash: null,
     created_at: scope.started_at, updated_at: scope.started_at }
-  dshRunSessionLinkViewSchema.parse(view)
+  const recovered = dshRunSessionLinkViewSchema.parse(view)
   const fetchImpl = vi.fn<typeof fetch>().mockImplementation(async (url, init) => {
     const path = new URL(String(url)).pathname
     if (path === '/health/ready') return Response.json({ ready: true })
@@ -335,19 +340,30 @@ it('live Bridge installs the exact reader and records actual resolved workspace/
     return Response.json(body) // model binding callback returns its exact original
   })
   const ctx = { root, webServer: { register: () => () => {} }, connection: { fetch: { register: () => async () => {} } },
+    agents: { get: (id: string) => id === 'provider-child' ? { id, session: { header: { parentSession: rootId } } } : undefined },
     sessionController: {}, workspaceRegistry: { resolveByPath }, on: (name: string, callback: Function) => {
       listeners.set(name, callback); return () => { listeners.delete(name) }
     }, logger: { info() {}, warn() {}, error() {} } } as unknown as HostContextPublic
   const bridge = new DecisionHubHostBridge(ctx, resolveHostConfig({ hubBaseUrl: 'http://hub.test', inboundKey: 'synthetic-only',
     callbackKey: 'synthetic-only', defaultWorkspaceCwd: process.cwd(), pluginBuildHash: PLUGIN_BUILD_HASH, fetchImpl }))
   const dispose = bridge.start()
-  const result = await collect(listeners.get('llm/stream')!(options, async function* () { yield tool; yield terminal }))
-  expect(result).toEqual([tool, terminal])
+  const blocked = vi.fn(async function* () { yield terminal })
+  expect(await collect(listeners.get('llm/stream')!(options, blocked))).toMatchObject([
+    { reason: { failure: { code: 'DSH_MODEL_DISPATCH_IDENTITY_MISMATCH' } } },
+  ])
+  expect(blocked).not.toHaveBeenCalled(); expect(inputs).toEqual([])
+  // This isolated hook fixture uses the real public recovery codec, not HTTP admission.
+  ;(bridge as unknown as { correlations: SessionCorrelations }).correlations.recover(recovered)
+  const childTool = { ...tool, block: { ...tool.block, name: 'todo_write', arguments: '{}' } }
+  const result = await collect(listeners.get('llm/stream')!({ ...options, sessionId: 'provider-child' }, async function* () { yield childTool; yield terminal }))
+  expect(result).toEqual([childTool, terminal])
   expect(inputs).toHaveLength(1)
+  expect(inputs[0]!).toMatchObject({ root_session_id: rootId, execution_session_id: 'provider-child', parent_session_id: rootId })
   expect(inputs[0]!.host_scope).toMatchObject({ process_id: process.pid, workspace_id: workspace.id, hub_base_url: 'http://hub.test' })
   expect(inputs[0]!.host_scope.workspace_cwd_hash).toMatch(/^[a-f0-9]{64}$/)
   expect(resolveByPath).toHaveBeenCalledWith(process.cwd())
-  await expect(verifySynthesisProviderInput(root, context, rootId, tool.block.id, JSON.parse(tool.block.arguments), new AbortController().signal)).resolves.toMatchObject({ call_id: tool.block.id })
+  await expect(verifySynthesisProviderInput(root, context, 'provider-child', tool.block.id, {}, new AbortController().signal)).rejects.toThrow('dsh_provider_synthesis_root_required')
+  await expect(verifySynthesisProviderInput(root, context, rootId, tool.block.id, {}, new AbortController().signal)).rejects.toThrow('dsh_provider_emission_identity_mismatch')
   dispose()
   await expect(verifySynthesisProviderInput(root, context, rootId, tool.block.id, {}, new AbortController().signal)).rejects.toThrow('dsh_provider_reader_unavailable')
   bridge.start()() // registry disposal allows a normal Host lifecycle restart
@@ -357,8 +373,10 @@ it('keeps compaction out of ordinary input proof and respects the remaining conf
   const c = client(); const next = vi.fn(async function* () { yield terminal })
   expect(await collect(guarded(c, next, { ...options, purpose: 'compaction' }))).toEqual([terminal])
   expect(c.recordProviderInput).not.toHaveBeenCalled()
-  const bounded = { ...c, modelBindingBudgetMs: () => 1_000 }
-  await collect(guardedModelStream(options, next, bounded, 'f'.repeat(64), undefined, undefined, async () => scope))
+  const originalDeadline = new Date(Date.now() + 500).toISOString()
+  await collect(guardedModelStream(options, next, c, 'f'.repeat(64), undefined, undefined, async () => scope,
+    undefined, undefined, () => originalDeadline))
+  expect(c.recordProviderInput.mock.calls[0]![3]).toBe(originalDeadline)
   const remaining = c.recordProviderInput.mock.calls[0]![2]
   expect(remaining).toBeGreaterThan(0)
   expect(remaining).toBeLessThan(1_000)
