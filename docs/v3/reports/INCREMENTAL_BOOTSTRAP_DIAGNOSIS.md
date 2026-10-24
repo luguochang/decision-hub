@@ -33,3 +33,12 @@ Q038实际原build-only在retention失败：archive要求builder内唯一literal
 上文“完整V5审计封包仍缺”是额外方案状态，不能作为01_REQUIREMENTS §5.4/T106/T207的强制推论。需求要求所有合格研究PC一键自包含JSON+HTML、快照脱DB可读；不等于每次下载必须全部后台Python/SQL/session。Q034已具阅读副本，但仍需实际脱库浏览器和真实合格报告路径验收，不能用方案复杂度代替验收。
 
 旧sameRun的5秒失败发生在合成manual helper前置（tests/decision_product/test_perpetual_manual_execution.py:241–254），未到研究POST；它不是需求的P50≤15分钟/P95≤30分钟。保持失败/风险记录及旧断言，独立官方Host功能验证继续。生产报价新鲜度≤5秒是另一真实业务守门，不改它，也不据此称PAPER/性能通过。
+
+
+## 正常构建后的原官方入口真实结果
+
+正常构建936c0aa8…65f7c通过后，q043nh01按新实际Main17候选和1927来源运行，12:16:30.946174Z→12:17:21.080424Z/50.1339501s/exit1：API在原45秒门未就绪，log0B，未到MCP/Host/Worker/admission。clone0、两Owned Job已关闭、cleanup errors=[]、1927来源前后同；[失败证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh01/failure-proof.json) SHA `c3cfddd89b01d9ede84483fd4fb04dd7b5a42ca16c17ed9c7acd035284ea79c4`。不由空日志或清理后exit1推定根因。
+
+唯一新API-only q043api01增加importtime及10秒faulthandler，保45秒门/原guard/私有数据/Owned finally；Root在新副本先修PowerShell7 Junction.Target string的准备脚本兼容，旧包未改。实际observer于12:31:58.540282Z→12:32:50.622638Z/52.0818967s退出1，真实API在cleanup前0xC0000005；1931来源前后同/cleanup[]。[实际结果](D:/DH-host-q043api01/diagnostic-result.json)仍ready=false；importtime159056B，stack仅169B不完整pathlib filename。这个观察不能认定应用热点、死锁或采样导致崩溃；旧19.922s API-only AV也保留。
+
+不再重复同类C级采样。下一新Python线程栈观察仅准备，仍保全部权限/45s/清理；诊断不授予性能、Host、研究或金融资格。未改Main API/Worker代码、未延长预算或盲重跑Host。
