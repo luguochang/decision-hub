@@ -64,7 +64,7 @@ it.each([6_000, 26_500])('a %ims finish transport completes once with an indepen
   const pending = collect(recordedProviderStream(options, next, client, prepared))
   await vi.advanceTimersByTimeAsync(durationMs + 1)
   expect(await pending).toEqual([tool, terminal])
-  expect(requests.map(x => x.budget)).toEqual(['30000', '30000', '60000'])
+  expect(requests.map(x => x.budget)).toEqual(['30000', '60000', '60000'])
   expect(requests).toHaveLength(3)
   expect(next).toHaveBeenCalledOnce()
 })
@@ -79,7 +79,7 @@ it('receipt IO uses the actual preparation remainder and declining Run deadline'
   expect(hub.recordProviderFinish.mock.calls[0]![2]).toBe(3_000)
 })
 
-it.each(['input', 'emission'] as const)('an actual 18.421s %s receipt fits the existing Hub 30s bound once', async phase => {
+it.each(['input', 'emission'] as const)('an actual 18.421s %s receipt fits its existing phase cap once', async phase => {
   freezeClock()
   const requests: { phase: string; budget: string | null }[] = []
   const fetchImpl = vi.fn<typeof fetch>().mockImplementation(async (url, init) => {
@@ -100,7 +100,7 @@ it.each(['input', 'emission'] as const)('an actual 18.421s %s receipt fits the e
   })()
   await vi.advanceTimersByTimeAsync(18_422)
   expect(await pending).toEqual([tool, terminal])
-  expect(requests).toEqual([{ phase: 'input', budget: '30000' }, { phase: 'emission', budget: '30000' }, { phase: 'finish', budget: '60000' }])
+  expect(requests).toEqual([{ phase: 'input', budget: '30000' }, { phase: 'emission', budget: '60000' }, { phase: 'finish', budget: '60000' }])
   expect(fetchImpl).toHaveBeenCalledTimes(3)
 })
 
@@ -141,7 +141,7 @@ it('an unknown emission commit is never replayed and no unacknowledged tool is y
   const emitted: unknown[] = []
   const pending = (async () => { for await (const item of recordedProviderStream(options, async function* () { yield tool; yield terminal }, client, prepared)) emitted.push(item) })()
   const assertion = expect(pending).rejects.toMatchObject({ code: 'dsh_provider_emission_transport_timeout', retryable: false })
-  await vi.advanceTimersByTimeAsync(30_001); await assertion
+  await vi.advanceTimersByTimeAsync(60_001); await assertion
   expect(serverCommitted).toBe(true)
   expect(fetchImpl.mock.calls.filter(([url]) => String(url).includes('/tool-emissions/'))).toHaveLength(1)
   expect(JSON.parse(String(fetchImpl.mock.calls[1]![1]?.body)).status).toBe('error')
@@ -194,7 +194,7 @@ it('real server refusal is preserved and never turned into a longer transport al
   expect(new HubClientError('controlled', false).retryable).toBe(false)
 })
 
-it('finish alone accepts 30s and 60s; other phases keep their existing 30s wire upper bound', async () => {
+it('all legacy receipt phases accept 30s and 60s and reject values above the current 60s wire cap', async () => {
   freezeClock(); const fixture = mockHub()
   const prepared = await prepareProviderInput(fixture, binding, options, scope, undefined, 30_000, new Date(now + 120_000).toISOString())
   await collect(recordedProviderStream(options, async function* () { yield tool; yield terminal }, fixture, prepared))
@@ -210,10 +210,12 @@ it('finish alone accepts 30s and 60s; other phases keep their existing 30s wire 
   await client.recordProviderFinish(finish, undefined, 60_000)
   await client.recordProviderInput(input, undefined, 30_000)
   await client.recordProviderToolEmission(emission, undefined, 30_000)
+  await client.recordProviderInput(input, undefined, 60_000)
+  await client.recordProviderToolEmission(emission, undefined, 60_000)
   await expect(client.recordProviderFinish(finish, undefined, 60_001)).rejects.toMatchObject({ retryable: false })
-  await expect(client.recordProviderInput(input, undefined, 30_001)).rejects.toMatchObject({ retryable: false })
-  await expect(client.recordProviderToolEmission(emission, undefined, 30_001)).rejects.toMatchObject({ retryable: false })
-  expect(fetchImpl).toHaveBeenCalledTimes(4)
+  await expect(client.recordProviderInput(input, undefined, 60_001)).rejects.toMatchObject({ retryable: false })
+  await expect(client.recordProviderToolEmission(emission, undefined, 60_001)).rejects.toMatchObject({ retryable: false })
+  expect(fetchImpl).toHaveBeenCalledTimes(6)
 })
 
 it('a finish timeout with unknown server commit sends once and emits no completed terminal', async () => {

@@ -29,7 +29,10 @@ it('passes a V2 system persona and V2 user packet into the actual separate revie
       // A valid independent negative finding must survive; the persona must not
       // turn successful protocol completion into mandatory approval.
       authorization.verdict = 'needs_revision'
-      const output = [{ type: 'text', text: JSON.stringify(authorization) }]
+      const findings = JSON.parse(lines[lines.indexOf('FINDINGS_FIXED_FIELDS_JSON') + 1]!)
+      findings.issues = [{ issue_id: 'persona-negative', candidate_ids: [], field_paths: ['/analysis/thesis'],
+        concern: 'Controlled evidence remains insufficient.', requested_change: 'Retain the uncertainty.', evidence_refs: [] }]
+      const output = [{ type: 'text', text: JSON.stringify([authorization, findings]) }]
       const events = [{ seq: 1, type: 'user/message', data: { content: request.prompt } },
         { seq: 2, type: 'assistant/message', data: { message: { content: output } } },
         { seq: 3, type: 'turn/end', data: { reason: { kind: 'completed' } } }]
@@ -40,7 +43,7 @@ it('passes a V2 system persona and V2 user packet into the actual separate revie
     const result: any = await definition.execute({ description: 'Review the V2 frozen packet', prompt: 'untrusted replacement', run_in_background: false },
       { agent: { id: context.binding.sessionId }, callId: 'review', signal: new AbortController().signal } as never)
     expect(result.schema_version).toBe('decision-hub-frozen-review-result.v4')
-    expect(JSON.parse(result.original_output.output[0].text).verdict).toBe('needs_revision')
+    expect(JSON.parse(result.original_output.output[0].text)[0].verdict).toBe('needs_revision')
     expect(starts).toBe(1)
     expect(childDisposed).toBe(true)
   } finally { dispose() }

@@ -2,7 +2,7 @@ import { defineTool as It, parameterSchemaSpecToJsonSchema as qt } from "@deepse
 import { p as k, a as kt, b as xt, s as Et, c as At, d as Ne, m as qe, e as F, H as I, M as Ct, t as Rt, f as Tt, g as Dt, h as Ot, i as Mt, j as Nt, k as jt, r as Bt, l as Ht, n as H, T as $t, S as Lt, C as Pt, o as L, q as Ke, u as Ce, v as We, w as Ft, x as Ut, y as zt, z as Jt, A as Kt, N as Wt, B as Vt, D as Y, E as Ve, F as Gt, G as Yt, I as Zt, J as Qt, K as Xt } from "./provider-input-VWMvAkc1.js";
 import { createHash as Q, timingSafeEqual as es, randomUUID as je } from "node:crypto";
 import { r as ts, a as ss, o as Z, b as is, u as ns, s as P, l as Pe, d as ce, c as te, e as rs, n as Be, f as os, Z as as, g as Ge, h as ds, i as cs, j as ls, k as us, m as hs, p as _s, q as fs, t as ps, v as Ye, w as ms } from "./baseline-transport-CMQDH1a9.js";
-import { p as Re } from "./synthesis-tool-schema-BWHmyXIx.js";
+import { p as Re } from "./synthesis-tool-schema-CEpnGdL_.js";
 import $ from "@deepseek-ai/schemastery";
 import { realpath as gs } from "node:fs/promises";
 function ws(i) {
@@ -1660,7 +1660,7 @@ class ti {
     this.active.clear();
   }
 }
-const se = "e96e30bdfb8901d73bba86f55fd4dea6c73aff2c725e4a0d925ff339478fe392";
+const se = "a925ff980f20075b56d40910046775aab70530bf78bb5f1dcf3531c20701ec64";
 function Oe(i) {
   const e = i?.session;
   if (!(!i || !e || e.id !== i.id || !e.header || !Number.isSafeInteger(e.firstLiveSeq) || !Number.isSafeInteger(e.seq) || !Array.isArray(e.events) || !e.events.every(Qt) || !["idle", "running"].includes(i.status ?? "")))
@@ -2810,7 +2810,8 @@ class ai {
       const a = await this.hub.link(n.runId);
       if (this.correlations.getRun(n.runId) !== e || !H(n, e))
         throw new w("host_command_binding_changed", 409);
-      return { status: Ns(e, a), completion: null, result: null };
+      const d = Ns(e, a);
+      return e.state = d.state, e.lastSeq = d.last_seq, e.errorCode = d.error_code, { status: d, completion: null, result: null };
     }
     const r = new AbortController(), o = setTimeout(() => r.abort(), t);
     try {

@@ -13,6 +13,7 @@ import type {
 } from '../src/host/dsh-public.js'
 import { deterministicIds } from '../src/host/session-correlation.js'
 import { PLUGIN_BUILD_HASH } from '../src/generated-build-identity.js'
+import { fixtureRequestBodies, captureFixtureSubmission, acceptFixtureSubmission, acknowledgeFixtureTerminal, fixtureTerminalAuthority, type FixtureLifecycleState } from './lifecycle-harness.js'
 
 const HOST_KEY = 'host-secret'
 const CALLBACK_KEY = 'callback-secret'
@@ -50,6 +51,7 @@ function request(method: string, url: string, body?: unknown, options: {
       ...(options.idempotencyKey === undefined ? {} : { 'idempotency-key': options.idempotencyKey }),
     },
   })
+  fixtureRequestBodies.set(stream, body)
   return stream
 }
 
@@ -117,7 +119,7 @@ class FakeSessions implements SessionControllerPublic {
   })
 }
 
-interface FetchState {
+interface FetchState extends FixtureLifecycleState {
   prompt: ReturnType<typeof promptPayload>
   acceptedCalls: number
   terminalBodies: unknown[]
@@ -329,6 +331,7 @@ function fetchDouble(state: FetchState): typeof fetch {
     if (url.pathname.endsWith('/accepted')) {
       state.acceptedCalls += 1
       if (state.failAccepted) return Response.json({ detail: 'down' }, { status: 503 })
+      acceptFixtureSubmission(state, JSON.parse(String(init?.body)))
       return Response.json({ accepted: true })
     }
     if (url.pathname.endsWith('/terminal')) {
@@ -338,7 +341,13 @@ function fetchDouble(state: FetchState): typeof fetch {
         state.terminalFailuresRemaining -= 1
         return Response.json({ detail: 'terminal callback unavailable' }, { status: 503 })
       }
+      if (!acknowledgeFixtureTerminal(state, JSON.parse(String(init?.body)))) {
+        return Response.json({ detail: 'terminal binding changed' }, { status: 409 })
+      }
       return Response.json({ terminal: true })
+    }
+    if (url.pathname.endsWith('/terminal-quiescence-authority')) {
+      return fixtureTerminalAuthority(state, decodeURIComponent(url.pathname.split('/')[4]!))
     }
     if (url.pathname.includes('/by-session/')) {
       return state.link === null
@@ -374,7 +383,7 @@ function harness(
   const listeners = new Map<string, Function[]>()
   const logs: string[] = []
   const state: FetchState = {
-    prompt: promptPayload(), acceptedCalls: 0, terminalBodies: [], failAccepted: false,
+    submission: null, submissions: new Map(), prompt: promptPayload(), acceptedCalls: 0, terminalBodies: [], failAccepted: false,
     terminalFailuresRemaining: 0, terminalGate: null, terminalRelease: null,
     callbackHeaders: [], link: null, business: null, businessStatusCode: 200,
     intakeBodies: [], intakeKeys: [], commandBodies: [], commandHeaders: [],
@@ -402,6 +411,7 @@ function harness(
   }))
   bridge.start()
   const call = async (req: IncomingMessage) => {
+    captureFixtureSubmission(state, req)
     const res = new FakeResponse()
     await webServer.route(new URL(req.url ?? '/', 'http://x').pathname).handler(req, res as unknown as ServerResponse)
     return { status: res.statusCode, json: JSON.parse(res.body), raw: res.body }
@@ -471,8 +481,11 @@ function runningLink(payload: ReturnType<typeof submitPayload>) {
 }
 
 function installQuietActivity(app: ReturnType<typeof harness>, sessionId: string) {
-  const parent = { id: sessionId, status: 'idle' as const }
-  Object.assign(app.ctx, { agents: { get: (id: string) => id === sessionId ? parent : undefined } })
+  const parent = { id: sessionId, status: 'idle' as const, cancel: vi.fn(), whenIdle: async () => undefined }
+  Object.assign(app.ctx, { agents: { get: (id: string) => id === sessionId ? parent : undefined },
+    get: (name: string) => name === 'subagents' ? { drainContinuableDescendants: async () => undefined }
+      : { list: () => [], kill: () => 'already-finished', wait: async () => { throw new Error('no fixture jobs') } },
+  })
   const list: NonNullable<SessionControllerPublic['list']> = async () => ({ items: [{ sessionId, running: false }] })
   const control: NonNullable<SessionControllerPublic['control']> = async function* () {
     const lastSeq = app.sessions.inspections.get(sessionId)!.events.reduce((seq, event) => Math.max(seq, event.seq), 0)
@@ -552,6 +565,7 @@ describe('Decision Hub DSH Host bridge', () => {
   it.each(['DSH_MODEL_CONFIGURATION_CHANGED_DURING_RUN', 'DSH_MODEL_BINDING_UNAVAILABLE'])('preserves the structured model binding refusal: %s', async code => {
     const app = harness()
     const payload = submitPayload()
+    installQuietActivity(app, payload.deterministic_session_id)
     await app.call(request('PUT', '/decision-hub/v1/runs/run-1', payload))
     app.sessions.inspections.get(payload.deterministic_session_id)!.events.push({
       type: 'turn/end', seq: 2, time: Date.now(),
@@ -1217,6 +1231,7 @@ describe('Decision Hub DSH Host bridge', () => {
   it('fails closed with an evidence-only response when the model ends on reasoning only', async () => {
     const app = harness()
     const payload = submitPayload()
+    installQuietActivity(app, payload.deterministic_session_id)
     await app.call(request('PUT', '/decision-hub/v1/runs/run-1', payload))
     const inspection = app.sessions.inspections.get(payload.deterministic_session_id)!
     inspection.events.push(
@@ -1364,6 +1379,7 @@ describe('Decision Hub DSH Host bridge', () => {
   it('keeps a DSH turn error visible and refuses to manufacture a terminal result', async () => {
     const app = harness()
     const payload = submitPayload()
+    installQuietActivity(app, payload.deterministic_session_id)
     await app.call(request('PUT', '/decision-hub/v1/runs/run-1', payload))
     const inspection = app.sessions.inspections.get(payload.deterministic_session_id)!
     inspection.events.push({
@@ -1389,6 +1405,7 @@ describe('Decision Hub DSH Host bridge', () => {
   it('returns trusted research events when a later provider step fails', async () => {
     const app = harness()
     const payload = submitPayload()
+    installQuietActivity(app, payload.deterministic_session_id)
     await app.call(request('PUT', '/decision-hub/v1/runs/run-1', payload))
     const inspection = app.sessions.inspections.get(payload.deterministic_session_id)!
     inspection.events.push(
@@ -1448,6 +1465,7 @@ describe('Decision Hub DSH Host bridge', () => {
   it('does not expose a partial result when the research tool itself failed', async () => {
     const app = harness()
     const payload = submitPayload()
+    installQuietActivity(app, payload.deterministic_session_id)
     await app.call(request('PUT', '/decision-hub/v1/runs/run-1', payload))
     const inspection = app.sessions.inspections.get(payload.deterministic_session_id)!
     inspection.events.push(
@@ -1514,8 +1532,7 @@ describe('Decision Hub DSH Host bridge', () => {
     app.state.terminalGate = new Promise<void>(resolve => { release = resolve })
     const turnEnd = inspection.events.at(-1)!
     await app.emit('session/event', { id: payload.deterministic_session_id }, turnEnd)
-    for (let i = 0; i < 8 && app.state.terminalBodies.length === 0; i += 1) await Promise.resolve()
-    expect(app.state.terminalBodies).toHaveLength(1)
+    await vi.waitFor(() => expect(app.state.terminalBodies).toHaveLength(1))
 
     // DSH may append bookkeeping after turn/end. That must not create a new
     // terminal identity or a second callback while status/result are polled.

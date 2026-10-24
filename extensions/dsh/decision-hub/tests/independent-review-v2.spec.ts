@@ -6,6 +6,7 @@ import { buildFrozenReviewerPrompt } from '../src/frozen-review-prompt.js'
 import { evaluateFinalReviewGate, normalizeSynthesisCandidate, type SynthesisReviewContext } from '../src/final-review-gate.js'
 import { deterministicIds } from '../src/host/session-correlation.js'
 import { createFrozenReviewerToolDefinition } from '../src/reviewer-tool.js'
+import { LEGACY_SYNTHESIS_REF } from '../src/synthesis-protocol.js'
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex')
 const canonical = (value: unknown): string => JSON.stringify(value, (_key, child) => child && !Array.isArray(child) && typeof child === 'object'
@@ -26,7 +27,8 @@ const wrapper = (value: unknown) => ({ schema_version: 'decision-hub-frozen-revi
   expected_target_claim: input.expected_target_claim, actual_prompt: input.prompt, actual_prompt_sha256: sha(input.prompt), child_session_id: 'child-control',
   original_output: { kind: 'foreground', runId: 'child-control', output: [{ type: 'text', text: JSON.stringify(value) }] } })
 function context(value: unknown = receipt): SynthesisReviewContext {
-  return { binding, admittedEvidence: [], request: { run_id: binding.runId, request_id: candidate.request_id,
+  return { binding, admittedEvidence: [], request: { run_id: binding.runId, request_id: candidate.request_id, output_schema_ref: LEGACY_SYNTHESIS_REF,
+    execution_mode: 'replay', pit_cutoff_at: '2026-10-08T10:00:00Z',
     allowed_capabilities: [], input_evidence: [{ evidence_id: 'ev-control' }], execution_budget: { max_subagents: 1 } } as never,
     events: [event(1, 'user/message', { source: { kind: 'user', rpcId: binding.requestId } }),
       event(2, 'tool/call', { callId: 'freeze', name: 'decision_hub_synthesis_submit', arguments: { candidate } }),

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { dshSessionSubmitSchema, type DshSessionSubmit } from '@decision-hub/contracts-ts'
 import type { HubClient } from '../src/host/hub-client.js'
-import type { SessionCorrelations } from '../src/host/session-correlation.js'
+import type { Correlation, SessionCorrelations } from '../src/host/session-correlation.js'
 import type { CancellationAgent, CancellationServices } from '../src/host/command-cancellation.js'
 import type { SessionControllerPublic } from '../src/host/dsh-public.js'
 import { PLUGIN_BUILD_HASH } from '../src/generated-build-identity.js'
@@ -39,7 +39,7 @@ function link(payload: ReturnType<typeof submitPayload>, terminalAt: string | nu
 function privateState(app: ReturnType<typeof harness>) {
   // Test-only access to the actual mutable registry/HTTP client, never a proof
   // substitute. Deferred link responses still use the original strict reader.
-  return app.bridge as unknown as { correlations: SessionCorrelations; hub: HubClient }
+  return app.bridge as unknown as { correlations: SessionCorrelations; hub: HubClient; cancellations: { requested(binding: Correlation): boolean } }
 }
 
 async function setup() {
@@ -145,7 +145,7 @@ describe('owner cancellation Host routing', () => {
     expect((await f.app.call(request('PUT', '/decision-hub/v1/runs/run-1', next))).status).toBe(409)
     gate.resolve()
     expect((await cancelling).json.state).toBe('cancelled')
-    expect(f.app.state.terminalBodies).toHaveLength(1)
+    await vi.waitFor(() => expect(f.app.state.terminalBodies).toHaveLength(1))
   })
 
   it('does not let a late original terminal response mark the next generation terminal', async () => {
@@ -177,7 +177,7 @@ describe('owner cancellation Host routing', () => {
     const value = await f.app.call(request('POST', '/decision-hub/v1/runs/run-1/cancel', { generation: 1, reason: 'owner' }))
     expect(value.status).toBe(202)
     expect(value.json.state).toBe('cancelled')
-    expect(f.app.state.terminalBodies).toHaveLength(1)
+    await vi.waitFor(() => expect(f.app.state.terminalBodies).toHaveLength(1))
     expect(f.app.state.terminalBodies[0]).toMatchObject({ terminal_status: 'cancelled', result_ref: null, result_hash: null })
     expect(JSON.stringify(f.app.sessions.inspections.get(f.parent.id)!.events)).toBe(original)
     expect(f.drain.mock.calls[0]?.[0]?.[0]).toBe(f.parent)
@@ -192,7 +192,7 @@ describe('owner cancellation Host routing', () => {
     expect(f.app.state.terminalBodies).toEqual([])
   })
 
-  it('rejects owner cancellation when the original terminal callback is already in flight', async () => {
+  it('joins the in-flight terminal callback without relabelling its acknowledged result', async () => {
     const f = await setup()
     const gate = deferred()
     f.app.state.terminalGate = gate.promise
@@ -202,11 +202,22 @@ describe('owner cancellation Host routing', () => {
     )
     const checking = f.app.call(request('GET', '/decision-hub/v1/runs/run-1'))
     await vi.waitFor(() => expect(f.app.state.terminalBodies).toHaveLength(1))
+    let cancelSettled = false
+    const cancelling = f.app.call(request('POST', '/decision-hub/v1/runs/run-1/cancel', { generation: 1, reason: 'owner' }))
+      .finally(() => { cancelSettled = true })
     try {
-      expect((await f.app.call(request('POST', '/decision-hub/v1/runs/run-1/cancel', { generation: 1, reason: 'owner' }))).status).toBe(409)
+      const state = privateState(f.app)
+      await vi.waitFor(() => expect(state.cancellations.requested(state.correlations.getRun('run-1')!)).toBe(true))
+      expect(cancelSettled).toBe(false)
       expect(f.drain).not.toHaveBeenCalled()
       expect(f.parent.cancel).not.toHaveBeenCalled()
+      expect(f.app.state.terminalBodies).toHaveLength(1)
     } finally { gate.resolve(); await checking }
+    expect(await cancelling).toMatchObject({ status: 202, json: { state: 'completed' } })
+    expect(f.app.state.terminalBodies).toHaveLength(1)
+    expect(f.app.state.terminalBodies[0]).toMatchObject({ terminal_status: 'completed', generation: 1 })
+    expect(f.drain).not.toHaveBeenCalled()
+    expect(f.parent.cancel).not.toHaveBeenCalled()
   })
 
   it('does not rewrite an acknowledged terminal and does not block its legal next generation', async () => {
@@ -218,7 +229,9 @@ describe('owner cancellation Host routing', () => {
       { seq: 3, type: 'turn/end', time: Date.now(), data: { reason: { kind: 'completed' } } },
     )
     expect((await f.app.call(request('POST', '/decision-hub/v1/runs/run-1/cancel', { generation: 1, reason: 'owner' }))).status).toBe(202)
-    expect(privateState(f.app).correlations.getRun('run-1')!.terminalAt).toBe(acknowledged)
+    expect(privateState(f.app).correlations.getRun('run-1')).toMatchObject({
+      state: 'completed', terminalAt: acknowledged, lastSeq: 0, errorCode: null,
+    })
     expect(f.drain).not.toHaveBeenCalled()
     expect(f.parent.cancel).not.toHaveBeenCalled()
     expect(f.app.state.terminalBodies).toEqual([])
@@ -226,6 +239,24 @@ describe('owner cancellation Host routing', () => {
     f.app.state.prompt = promptPayload('run-1', f.payload.request_hash, 2)
     f.app.state.link = link(next)
     expect((await f.app.call(request('PUT', '/decision-hub/v1/runs/run-1', next))).status).toBe(202)
+  })
+
+  it('rejects a mismatched acknowledged Link without poisoning the local terminal tuple', async () => {
+    const f = await setup()
+    const registry = privateState(f.app).correlations
+    const original = registry.getRun('run-1')!
+    const acknowledged = new Date().toISOString()
+    Object.assign(original, { terminalAt: acknowledged, state: 'running', lastSeq: 7, errorCode: 'dsh_turn_error' })
+    const before = structuredClone(original)
+    f.app.state.link = { ...link(f.payload, acknowledged), request_hash: 'b'.repeat(64),
+      state: 'failed', last_seq: 23, error_code: 'host_deadline_elapsed' }
+    const response = await f.app.call(request('GET', '/decision-hub/v1/runs/run-1'))
+    expect(response.status).toBeGreaterThanOrEqual(400)
+    expect(registry.getRun('run-1')).toBe(original)
+    expect(original).toEqual(before)
+    expect(f.app.state.terminalBodies).toEqual([])
+    expect(f.drain).not.toHaveBeenCalled()
+    expect(f.parent.cancel).not.toHaveBeenCalled()
   })
 
   it('does not restore an old cancelled business intent onto a changed generation', async () => {

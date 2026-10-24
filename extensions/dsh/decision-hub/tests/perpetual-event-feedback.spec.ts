@@ -3,6 +3,26 @@ import { describe, expect, it } from 'vitest'
 import { createSynthesisToolDefinition } from '../src/synthesis-tool.js'
 import { deterministicIds } from '../src/host/session-correlation.js'
 import { readQualifiedReviewerContext, registerSynthesisReviewContext } from '../src/final-review-gate.js'
+import { bodyHash } from '../src/perpetual-synthesis-protocol.js'
+
+type VisibleSchemaNode = {
+  $ref?: string; $defs?: Record<string, VisibleSchemaNode>; properties?: Record<string, VisibleSchemaNode>
+  oneOf?: VisibleSchemaNode[]; description?: string; const?: unknown; enum?: unknown[]
+}
+function visibleNode(root: VisibleSchemaNode, source: VisibleSchemaNode | undefined): VisibleSchemaNode {
+  if (!source) throw new Error('visible schema node missing')
+  let node = source
+  const seen = new Set<string>()
+  while (node.$ref) {
+    if (!node.$ref.startsWith('#/$defs/') || seen.has(node.$ref)) throw new Error('invalid visible local reference')
+    seen.add(node.$ref)
+    const { $ref, ...annotations } = node
+    const definition = root.$defs?.[$ref.slice('#/$defs/'.length)]
+    if (!definition) throw new Error('visible definition missing')
+    node = { ...definition, ...annotations }
+  }
+  return node
+}
 
 const fixture = () => {
   const { draft, options } = JSON.parse(readFileSync(new URL('fixtures/perpetual-preparation.json', import.meta.url), 'utf8'))
@@ -29,23 +49,42 @@ const fixture = () => {
 }
 
 describe('repairable ordinary-market event conditioning feedback', () => {
-  for (const mode of ['null', 'foreign'] as const) it(`rejects ${mode} with the exact field and required relation`, async () => {
+  it('rejects a foreign event with the exact field and required relation', async () => {
     const { draft, args, tool, exec } = fixture()
     const foreign = structuredClone(draft.assumptions.find((row: any) => row.role === 'event_definition'))
     foreign.assumption_id += '-foreign'
-    if (mode === 'foreign') draft.assumptions.push(foreign)
-    draft.event_probability.outcome_given_occurrence.conditioning_ref = mode === 'null' ? null : { local_id: foreign.assumption_id }
+    draft.assumptions.push(foreign)
+    draft.event_probability.outcome_given_occurrence.conditioning_ref = { local_id: foreign.assumption_id }
     const saved = structuredClone(args)
     await expect(tool.execute(args, exec('prepare'))).rejects.toMatchObject({ issues: [expect.objectContaining({
       code: 'custom', path: ['draft', 'event_probability', 'outcome_given_occurrence', 'conditioning_ref'],
       message: expect.stringContaining('must equal event_probability.event_definition_ref'),
     })] })
     expect(args).toEqual(saved)
-    const parameters = tool.parameters as any
-    const visible = parameters.$defs.draft_event_probability_v1.properties.outcome_given_occurrence.description
+    const parameters = tool.parameters as unknown as VisibleSchemaNode
+    let prepare = visibleNode(parameters, parameters.oneOf?.[1])
+    while (prepare.oneOf) prepare = visibleNode(parameters, prepare.oneOf[0])
+    const authoredDraft = visibleNode(parameters, prepare.properties?.draft)
+    const version = visibleNode(parameters, authoredDraft.properties?.schema_version)
+    expect(version.const ?? version.enum?.[0]).toBe(draft.schema_version)
+    const event = visibleNode(parameters, authoredDraft.properties?.event_probability)
+    const visible = visibleNode(parameters, event.properties?.outcome_given_occurrence).description
     expect(visible).toContain('conditioning_ref must equal event_probability.event_definition_ref')
     expect(visible).toContain('unavailable')
     expect(visible).toContain('market_event_conditioned=false')
+  })
+
+  it('derives only the missing own-event identity for an unavailable outcome and preserves the authored source', async () => {
+    const { draft, args, tool, exec } = fixture()
+    draft.event_probability.outcome_given_occurrence.conditioning_ref = null
+    const saved = structuredClone(args)
+    const prepared: any = await tool.execute(args, exec('prepare'))
+    expect(prepared.candidate.event_probability.outcome_given_occurrence.conditioning_ref).toEqual(prepared.candidate.event_probability.event_definition_ref)
+    expect(prepared.candidate.event_probability.outcome_given_occurrence.kind).toBe('unavailable')
+    expect(prepared.candidate.event_probability.outcome_given_occurrence.probabilities).toBeNull()
+    expect(prepared.candidate.market_distribution.event_scenario_ref).toBeNull()
+    expect(prepared.preparation.source_draft_hash).toBe(bodyHash(saved.draft))
+    expect(args).toEqual(saved)
   })
 
   it('prepares and qualifies the own-event reference while preserving ordinary null probabilities', async () => {

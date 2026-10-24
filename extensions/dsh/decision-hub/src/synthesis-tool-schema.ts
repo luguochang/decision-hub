@@ -127,6 +127,111 @@ export function decisionSynthesisToolParameters(legacy: ReturnType<typeof parame
 
 export { project as projectCanonicalToolValueSchema }
 
+function schemaObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+function schemaChildren(row: Record<string, unknown>, visit: (value: unknown) => unknown): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(row).map(([key, value]) => {
+    if ((key === 'properties' || key === '$defs') && schemaObject(value)) {
+      return [key, Object.fromEntries(Object.entries(value).map(([name, child]) => [name, visit(child)]))]
+    }
+    if (['items', 'additionalProperties', 'if', 'then', 'else', 'not'].includes(key)) {
+      return [key, Array.isArray(value) ? value.map(visit) : visit(value)]
+    }
+    if (['oneOf', 'anyOf', 'allOf'].includes(key) && Array.isArray(value)) return [key, value.map(visit)]
+    return [key, value]
+  }))
+}
+
+function expandSynthesisReferences(schema: Record<string, unknown>): Record<string, unknown> {
+  const definitions = schemaObject(schema.$defs) ? schema.$defs : {}
+  const expand = (value: unknown, active = new Set<string>()): unknown => {
+    if (!schemaObject(value)) return value
+    if (typeof value.$ref === 'string') {
+      const name = value.$ref.slice('#/$defs/'.length)
+      if (!value.$ref.startsWith('#/$defs/')
+        || !Object.hasOwn(definitions, name) || active.has(name)) throw new Error('synthesis_schema_local_ref_invalid')
+      const target = expand(definitions[name], new Set([...active, name]))
+      if (!schemaObject(target)) throw new Error('synthesis_schema_local_ref_invalid')
+      const { $ref: _reference, $defs: _directory, ...siblings } = value
+      const extra = schemaChildren(siblings, child => expand(child, active))
+      if (!Object.keys(extra).length) return target
+      return Object.keys(extra).some(key => Object.hasOwn(target, key)) ? { allOf: [target, extra] } : { ...target, ...extra }
+    }
+    const { $defs: _directory, ...fields } = value
+    return schemaChildren(fields, child => expand(child, active))
+  }
+  const result = expand(schema)
+  if (!schemaObject(result)) throw new Error('synthesis_schema_projection_decision_shape_invalid')
+  return result
+}
+
+function packSynthesisDefinitions(schema: Record<string, unknown>, definitions: Record<string, unknown>): Record<string, unknown> {
+  let live: Record<string, unknown> = {}
+  const mark = (value: unknown): unknown => {
+    if (!schemaObject(value)) return value
+    if (typeof value.$ref === 'string') {
+      const name = value.$ref.slice('#/$defs/'.length)
+      if (!Object.hasOwn(definitions, name)) throw new Error('synthesis_schema_local_ref_invalid')
+      if (!Object.hasOwn(live, name)) { live[name] = definitions[name]; mark(definitions[name]) }
+    } else schemaChildren(value, mark)
+    return value
+  }
+  mark(schema)
+  let body = schema
+  while (true) {
+    const counts = new Map<string, number>()
+    const count = (value: unknown): unknown => {
+      if (!schemaObject(value)) return value
+      if (typeof value.$ref === 'string') counts.set(value.$ref, (counts.get(value.$ref) ?? 0) + 1)
+      else schemaChildren(value, count)
+      return value
+    }
+    count(body); Object.values(live).forEach(count)
+    const once = new Set(Object.keys(live).filter(name => counts.get(`#/$defs/${name}`) === 1))
+    if (!once.size) break
+    const inline = (value: unknown): unknown => {
+      if (!schemaObject(value)) return value
+      if (typeof value.$ref === 'string' && once.has(value.$ref.slice('#/$defs/'.length))) {
+        return inline(live[value.$ref.slice('#/$defs/'.length)])
+      }
+      return schemaChildren(value, inline)
+    }
+    const next = inline(body)
+    if (!schemaObject(next)) throw new Error('synthesis_schema_projection_decision_shape_invalid')
+    body = next
+    live = Object.fromEntries(Object.entries(live).filter(([name]) => !once.has(name)).map(([name, value]) => [name, inline(value)]))
+  }
+  const names = new Map(Object.keys(live).sort().map((name, index) => [name, index.toString(16)]))
+  const rename = (value: unknown): unknown => {
+    if (!schemaObject(value)) return value
+    const row = schemaChildren(value, rename)
+    if (typeof row.$ref === 'string') row.$ref = `#/$defs/${names.get(row.$ref.slice('#/$defs/'.length))!}`
+    return row
+  }
+  const result = rename(body)
+  if (!schemaObject(result)) throw new Error('synthesis_schema_projection_decision_shape_invalid')
+  return { ...result, $defs: Object.fromEntries(Object.entries(live).map(([name, value]) => [names.get(name)!, rename(value)])) }
+}
+
+/** Share schema nodes, keeping property dictionaries and literal data opaque. */
+export function compactSharedSynthesisSchema(schema: Record<string, unknown>): Record<string, unknown> {
+  const definitions: Record<string, unknown> = {}
+  const visit = (value: unknown, reference = true): unknown => {
+    if (!schemaObject(value)) return value
+    const row = schemaChildren(value, child => visit(child)), serialized = JSON.stringify(row)
+    if (!reference || serialized.length < 50) return row
+    const key = createHash('sha256').update(serialized).digest('hex').slice(0, 20)
+    if (definitions[key] !== undefined && JSON.stringify(definitions[key]) !== serialized) throw new Error('synthesis_schema_intern_collision')
+    definitions[key] = row
+    return { $ref: `#/$defs/${key}` }
+  }
+  const result = visit(expandSynthesisReferences(schema), false)
+  if (!schemaObject(result)) throw new Error('synthesis_schema_projection_decision_shape_invalid')
+  return packSynthesisDefinitions(result, definitions)
+}
+
 export function perpetualSynthesisToolParameters(existing: ReturnType<typeof parameterSchemaSpecToJsonSchema>): ReturnType<typeof parameterSchemaSpecToJsonSchema> {
   const archived={...existing,properties:{...existing.properties,candidate:{oneOf:[existing.properties.candidate,perpetualNativeToolSchemas.candidate]},review_request:perpetualNativeToolSchemas.review_request}}
   const event = perpetualNativeToolSchemas.$defs.draft_event_probability_v1
@@ -135,7 +240,7 @@ export function perpetualSynthesisToolParameters(existing: ReturnType<typeof par
       description: 'outcome_given_occurrence.conditioning_ref must equal event_probability.event_definition_ref, including kind=unavailable with probabilities=null. Use the same local_id or exact existing reference. Unknown probabilities stay null. This separate event-distribution identity does not condition ordinary market direction: keep market_event_conditioned=false when appropriate.',
     },
   } } }
-  return {type:'object',oneOf:[archived,perpetualNativeToolSchemas.prepare,perpetualNativeToolSchemas.finalize],
+  return compactSharedSynthesisSchema({type:'object',oneOf:[archived,perpetualNativeToolSchemas.prepare,perpetualNativeToolSchemas.finalize],
     description:'Use the frozen request protocol. decision_v2: prepare one authored draft, independent foreground reviewer, then finalize by the returned prepared_call_id. Event plans use perpetual-synthesis-draft.v2 with primary_draft, typed event_plan_draft and event_plan_originals; the server derives their exact plan/comparison refs from the authenticated source call before review. Use local:event: identities only for declared local bodies; server economic refs remain exact. Never put financial plans in assumption text, hash model content or copy a generated packet. Existing full candidate forms are archived compatibility only.',
-    $defs:{...((existing as any).$defs??{}),...definitions}} as unknown as ReturnType<typeof parameterSchemaSpecToJsonSchema>
+    $defs:{...((existing as any).$defs??{}),...definitions}}) as unknown as ReturnType<typeof parameterSchemaSpecToJsonSchema>
 }

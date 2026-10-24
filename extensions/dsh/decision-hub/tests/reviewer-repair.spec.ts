@@ -6,6 +6,7 @@ import { createFrozenReviewerToolDefinition } from '../src/reviewer-tool.js'
 import { buildFrozenReviewerPrompt } from '../src/frozen-review-prompt.js'
 import { evaluateFinalReviewGate, normalizeSynthesisCandidate, protectedRootReviewBodies, validateFrozenReviewerOutput, type SynthesisReviewContext } from '../src/final-review-gate.js'
 import { deterministicIds } from '../src/host/session-correlation.js'
+import { LEGACY_SYNTHESIS_REF } from '../src/synthesis-protocol.js'
 
 const sha = (text: string) => createHash('sha256').update(text).digest('hex')
 const binding = { runId: 'run-repair-control', requestHash: 'a'.repeat(64), generation: 1, ...deterministicIds('run-repair-control', 'a'.repeat(64)) }
@@ -22,7 +23,7 @@ const prompt = buildFrozenReviewerPrompt(candidate, '{}', 'independent-review-re
 function context(wrapper?: unknown): SynthesisReviewContext {
   const events = [e(1,'user/message',{source:{kind:'user',rpcId:binding.requestId}}), e(2,'tool/call',{callId:'freeze',name:'decision_hub_synthesis_submit',arguments:{candidate}}), e(3,'tool/result',{callId:'freeze',name:'decision_hub_synthesis_submit',isError:true,content:[{type:'text',text:'Error: decision_hub_final_review_required'}]}), e(4,'tool/call',{callId:'review',name:'subagent_reviewer',arguments:{}})]
   if (wrapper) events.push(e(5,'tool/result',{callId:'review',name:'subagent_reviewer',result:wrapper}),e(6,'tool/call',{callId:'final',name:'decision_hub_synthesis_submit',arguments:{candidate}}))
-  return {binding,admittedEvidence:[],events,request:{run_id:binding.runId,request_id:candidate.request_id,input_evidence:[{evidence_id:'ev-control'}],execution_budget:{max_subagents:1}} as never}
+  return {binding,admittedEvidence:[],events,request:{run_id:binding.runId,request_id:candidate.request_id,output_schema_ref:LEGACY_SYNTHESIS_REF,execution_mode:'replay',pit_cutoff_at:'2026-10-08T18:00:00Z',input_evidence:[{evidence_id:'ev-control'}],execution_budget:{max_subagents:1}} as never}
 }
 function setup(second: unknown = valid, first: unknown = malformed, parent = binding.sessionId) {
   const events: ReturnType<typeof e>[] = []

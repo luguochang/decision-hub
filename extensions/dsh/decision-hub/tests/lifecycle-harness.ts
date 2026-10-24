@@ -1,4 +1,7 @@
 import { Readable } from 'node:stream'
+import { createHash } from 'node:crypto'
+import { dshSessionAcceptedSchema, dshSessionCompletionSchema, dshSessionSubmitSchema, dshRunSessionLinkViewSchema, type DshSessionSubmit } from '@decision-hub/contracts-ts'
+import { terminalAuthoritySchema } from '../src/host/terminal-quiescence.js'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DecisionHubHostBridge, resolveHostConfig } from '../src/host/bridge.js'
@@ -18,6 +21,70 @@ const HOST_KEY = 'host-secret'
 const CALLBACK_KEY = 'callback-secret'
 const SOURCE_COMMIT = '0a53fb55bea101816fa226bb964ae2bed71c343b'
 const SOURCE_VERSION = '0.1.2-alpha.2'
+
+// Synthetic Hub state follows the actual submitted DTO and acknowledged callback.
+// It never invents a successful production Link or bypasses the real DTO readers.
+export const fixtureRequestBodies = new WeakMap<IncomingMessage, unknown>()
+export interface FixtureLifecycleState {
+  link: Record<string, unknown> | null
+  submission: DshSessionSubmit | null
+  submissions: Map<string, DshSessionSubmit>
+}
+export function captureFixtureSubmission(state: FixtureLifecycleState, req: IncomingMessage): void {
+  if (req.method !== 'PUT' || !/^\/decision-hub\/v1\/runs\/[^/]+$/.test(req.url ?? '')) return
+  const parsed = dshSessionSubmitSchema.safeParse(fixtureRequestBodies.get(req))
+  if (parsed.success) {
+    const key = `${parsed.data.deterministic_session_id}:${parsed.data.generation}`
+    if (!state.submissions.has(key)) state.submissions.set(key, parsed.data)
+  }
+}
+export function acceptFixtureSubmission(state: FixtureLifecycleState, body: unknown): void {
+  const accepted = dshSessionAcceptedSchema.parse(body)
+  const submitted = state.submissions.get(`${accepted.dsh_session_id}:${accepted.generation}`)
+  if (!submitted || accepted.run_id !== submitted.run_id || accepted.generation !== submitted.generation
+    || accepted.dsh_session_id !== submitted.deterministic_session_id) throw new Error('fixture_acceptance_identity_mismatch')
+  state.submission = structuredClone(submitted)
+  const now = new Date().toISOString()
+  state.link = dshRunSessionLinkViewSchema.parse({
+    schema_version: 'dsh-run-session-link.v1', run_id: submitted.run_id,
+    dsh_session_id: submitted.deterministic_session_id, request_hash: submitted.request_hash,
+    state: 'running', generation: submitted.generation,
+    upstream_identity: { source_commit: SOURCE_COMMIT, source_version: SOURCE_VERSION,
+      package_versions: { '@deepseek-ai/dsh': SOURCE_VERSION }, plugin_build_hash: PLUGIN_BUILD_HASH },
+    deadline_at: submitted.deadline_at, max_tool_calls: submitted.max_tool_calls, tool_calls_started: 0,
+    model_step_timeout_ms: submitted.model_step_timeout_ms,
+    accepted_at: accepted.accepted_at, last_seen_at: null, terminal_at: null, last_seq: 0,
+    trace_ref: null, result_ref: null, result_hash: null, error_code: null, created_at: now, updated_at: now,
+  })
+}
+export function acknowledgeFixtureTerminal(state: FixtureLifecycleState, body: unknown): boolean {
+  const completion = dshSessionCompletionSchema.parse(body), link = state.link
+  if (!link || completion.run_id !== link.run_id || completion.dsh_session_id !== link.dsh_session_id
+    || completion.generation !== link.generation) return false
+  state.link = dshRunSessionLinkViewSchema.parse({ ...link, state: completion.terminal_status,
+    terminal_at: completion.completed_at, last_seq: completion.last_seq,
+    trace_ref: completion.trace_ref, result_ref: completion.result_ref, result_hash: completion.result_hash,
+    error_code: completion.error?.code ?? null, updated_at: new Date().toISOString(),
+  })
+  return true
+}
+export function fixtureTerminalAuthority(state: FixtureLifecycleState, runId: string): Response {
+  const link = state.link
+  if (!link || link.run_id !== runId) return Response.json({ detail: 'not found' }, { status: 404 })
+  const acknowledged = link.terminal_at !== null
+  const original = state.submission ?? link
+  return Response.json(terminalAuthoritySchema.parse({
+    schema_version: 'dsh-terminal-queue-authority.internal.v1',
+    purpose: acknowledged ? 'acknowledged_terminal' : 'before_failed_terminal',
+    run_id: link.run_id, dsh_session_id: link.dsh_session_id, generation: link.generation,
+    request_hash: link.request_hash, original_hash: createHash('sha256').update(JSON.stringify(original)).digest('hex'),
+    terminal_hash: acknowledged ? createHash('sha256').update(JSON.stringify(link)).digest('hex') : null,
+    hub_status: acknowledged ? link.state : 'running', native_state: link.state,
+    lease_owner: acknowledged ? null : 'synthetic-lifecycle-worker',
+    lease_expires_at: acknowledged ? null : link.deadline_at, terminal_at: link.terminal_at,
+    observed_at: new Date().toISOString(),
+  }))
+}
 
 class FakeResponse {
   statusCode = 0
@@ -50,6 +117,7 @@ function request(method: string, url: string, body?: unknown, options: {
       ...(options.idempotencyKey === undefined ? {} : { 'idempotency-key': options.idempotencyKey }),
     },
   })
+  fixtureRequestBodies.set(stream, body)
   return stream
 }
 
@@ -117,7 +185,7 @@ class FakeSessions implements SessionControllerPublic {
   })
 }
 
-interface FetchState {
+interface FetchState extends FixtureLifecycleState {
   prompt: ReturnType<typeof promptPayload>
   acceptedCalls: number
   terminalBodies: unknown[]
@@ -326,6 +394,7 @@ function fetchDouble(state: FetchState): typeof fetch {
     if (url.pathname.endsWith('/accepted')) {
       state.acceptedCalls += 1
       if (state.failAccepted) return Response.json({ detail: 'down' }, { status: 503 })
+      acceptFixtureSubmission(state, JSON.parse(String(init?.body)))
       return Response.json({ accepted: true })
     }
     if (url.pathname.endsWith('/terminal')) {
@@ -335,7 +404,13 @@ function fetchDouble(state: FetchState): typeof fetch {
         state.terminalFailuresRemaining -= 1
         return Response.json({ detail: 'terminal callback unavailable' }, { status: 503 })
       }
+      if (!acknowledgeFixtureTerminal(state, JSON.parse(String(init?.body)))) {
+        return Response.json({ detail: 'terminal binding changed' }, { status: 409 })
+      }
       return Response.json({ terminal: true })
+    }
+    if (url.pathname.endsWith('/terminal-quiescence-authority')) {
+      return fixtureTerminalAuthority(state, decodeURIComponent(url.pathname.split('/')[4]!))
     }
     if (url.pathname.includes('/by-session/')) {
       return state.link === null
@@ -371,7 +446,7 @@ function harness(
   const listeners = new Map<string, Function[]>()
   const logs: string[] = []
   const state: FetchState = {
-    prompt: promptPayload(), acceptedCalls: 0, terminalBodies: [], failAccepted: false,
+    submission: null, submissions: new Map(), prompt: promptPayload(), acceptedCalls: 0, terminalBodies: [], failAccepted: false,
     terminalFailuresRemaining: 0, terminalGate: null, terminalRelease: null,
     callbackHeaders: [], link: null, business: null, businessStatusCode: 200,
     intakeBodies: [], intakeKeys: [], commandBodies: [], commandHeaders: [],
@@ -399,6 +474,7 @@ function harness(
   }))
   bridge.start()
   const call = async (req: IncomingMessage) => {
+    captureFixtureSubmission(state, req)
     const res = new FakeResponse()
     await webServer.route(new URL(req.url ?? '/', 'http://x').pathname).handler(req, res as unknown as ServerResponse)
     return { status: res.statusCode, json: JSON.parse(res.body), raw: res.body }

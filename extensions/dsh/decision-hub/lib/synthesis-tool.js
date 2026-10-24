@@ -2,7 +2,7 @@ import { createHash as _ } from "node:crypto";
 import { F as f, G as m } from "./baseline-transport-CMQDH1a9.js";
 import { defineTool as w, parameterSchemaSpecToJsonSchema as y } from "@deepseek-ai/dsh-tools";
 import { a3 as p, a4 as b, d as h, a5 as g, a6 as S, a7 as v, a8 as I, a9 as q, O as P, aa as T, ab as A, ac as C, ad as E, V as j, ae as N, af as k } from "./provider-input-VWMvAkc1.js";
-import { s as z, a as O, d as F } from "./synthesis-tool-schema-BWHmyXIx.js";
+import { s as z, a as O, d as F } from "./synthesis-tool-schema-CEpnGdL_.js";
 const V = "decision-hub-synthesis-tool", U = ["tools"], H = "decision_hub_synthesis_submit", R = 1e6, D = {
   candidate: {
     ...z,

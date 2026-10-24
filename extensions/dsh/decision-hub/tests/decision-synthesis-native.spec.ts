@@ -9,6 +9,62 @@ import { DECISION_SYNTHESIS_REF, LEGACY_SYNTHESIS_REF, parseSynthesisCandidate }
 import { deterministicIds } from '../src/host/session-correlation.js'
 import { providerCanonicalJson, registerProviderInputReader, verifySynthesisProviderInput } from '../src/host/provider-input.js'
 import { createFrozenReviewerToolDefinition } from '../src/reviewer-tool.js'
+import { compactSharedSynthesisSchema } from '../src/synthesis-tool-schema.js'
+
+type VisibleSchema = { $ref?: string; oneOf: VisibleSchema[]; properties: Record<string, VisibleSchema>; $defs: Record<string, VisibleSchema> }
+
+it('preserves the full pre-compaction schema semantics and all three action forms', () => {
+  const schema = createSynthesisToolDefinition({ reviewContext: async () => fixture().context }).parameters as unknown as VisibleSchema
+  const expand = (value: unknown, active = new Set<string>()): unknown => {
+    if (Array.isArray(value)) return value.map(child => expand(child, active))
+    if (!value || typeof value !== 'object') return value
+    const row = Object.fromEntries(Object.entries(value))
+    if (typeof row.$ref === 'string') {
+      if (active.has(row.$ref)) throw new Error('cyclic schema reference')
+      const next = new Set(active); next.add(row.$ref)
+      const target = expand(schema.$defs[row.$ref.slice('#/$defs/'.length)], next) as Record<string, unknown>
+      const extra = Object.fromEntries(Object.entries(row).filter(([key]) => key !== '$ref' && key !== '$defs')
+        .map(([key, child]) => [key, expand(child, active)]))
+      const combined = Object.keys(extra).some(key => Object.hasOwn(target, key)) ? { allOf: [target, extra] } : { ...target, ...extra }
+      return Object.fromEntries(Object.entries(combined).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))
+    }
+    return Object.fromEntries(Object.entries(row).filter(([key]) => key !== '$defs')
+      .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key, child]) => [key, expand(child, active)]))
+  }
+  expect(schema.oneOf).toHaveLength(3)
+  expect(sha(JSON.stringify(expand(schema)))).toBe('90c98ccc72d3b57305178e495ccba2ace4f5845938335a4497558b82e367ba26')
+})
+
+it('shares repeated schema nodes without factoring property maps or literal enum/default data', () => {
+  const leaf = { type: 'string', description: 'Keep the complete original field description. '.repeat(12), enum: ['alpha', 'beta'] }
+  const literal = { type: 'literal data', oneOf: ['not a schema'], $defs: { preserved: true } }
+  const raw = { type: 'object', properties: { type: leaf, oneOf: leaf, $defs: leaf },
+    required: ['type', 'oneOf', '$defs'], additionalProperties: false, enum: [literal], default: literal }
+  const before = JSON.stringify(raw), compact = compactSharedSynthesisSchema(raw)
+  expect(JSON.stringify(raw)).toBe(before)
+  expect(compact.enum).toEqual(raw.enum); expect(compact.default).toEqual(raw.default)
+  const properties = compact.properties as Record<string, { $ref: string }>
+  expect(Object.keys(properties)).toEqual(['type', 'oneOf', '$defs'])
+  expect(new Set(Object.values(properties).map(value => value.$ref)).size).toBe(1)
+  expect(typeof properties.type!.$ref).toBe('string')
+  const definitions = compact.$defs as Record<string, unknown>
+  expect(definitions[properties.type!.$ref.slice('#/$defs/'.length)]).toEqual(leaf)
+})
+
+it('preserves reference sibling descriptions and simultaneous constraints', () => {
+  const description = 'A sibling annotation must remain visible alongside the referenced schema.'
+  const raw = { type: 'object', properties: { sample: { $ref: '#/$defs/text', minLength: 3, description } },
+    $defs: { text: { type: 'string', minLength: 2 } } }
+  const compact = compactSharedSynthesisSchema(raw)
+  const definitions = compact.$defs as Record<string, Record<string, unknown>>
+  const resolve = (row: Record<string, unknown>): Record<string, unknown> => typeof row.$ref === 'string'
+    ? resolve(definitions[row.$ref.slice('#/$defs/'.length)]!) : row
+  const sample = resolve((compact.properties as Record<string, Record<string, unknown>>).sample!)
+  expect((sample.allOf as Record<string, unknown>[]).map(resolve)).toEqual([
+    { type: 'string', minLength: 2 }, { minLength: 3, description },
+  ])
+  expect(JSON.stringify(compact)).toContain(description)
+})
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex')
 const at = '2026-10-13T00:00:00Z', later = '2026-10-13T00:10:00Z', until = '2026-10-14T00:00:00Z'
@@ -79,8 +135,10 @@ const exec = { agent: { id: binding.sessionId }, callId: 'final', signal: new Ab
 describe('versioned decision synthesis native Tool/review', () => {
   it('exposes both complete schemas with resolvable local refs and a bounded visible size', () => {
     const tool = createSynthesisToolDefinition({ reviewContext: async () => fixture().context })
-    const schema = tool.parameters as unknown as { properties: { candidate: { oneOf: unknown[] } }; $defs: Record<string, unknown> }
-    expect(schema.properties.candidate.oneOf).toHaveLength(2)
+    const schema = tool.parameters as unknown as VisibleSchema
+    const resolve = (row: VisibleSchema): VisibleSchema => row.$ref ? resolve(schema.$defs[row.$ref.slice('#/$defs/'.length)]!) : row
+    const archived = resolve(schema.oneOf[0]!), candidates = resolve(archived.properties.candidate!)
+    expect(resolve(candidates.oneOf[0]!).oneOf).toHaveLength(2)
     const walk = (value: unknown): void => {
       if (!value || typeof value !== 'object') return
       if (Array.isArray(value)) { value.forEach(walk); return }
@@ -213,7 +271,8 @@ describe('live failure repairs: visible condition contract and immutable review 
   function visibleFields() {
     const schema = createSynthesisToolDefinition({ reviewContext: async () => fixture().context }).parameters as unknown as Record<string, any>
     const resolve = (row: any): any => row.$ref ? resolve(schema.$defs[row.$ref.slice('#/$defs/'.length)]) : row
-    const value = resolve(schema.properties.candidate.oneOf[1])
+    const archived = resolve(schema.oneOf[0]), candidates = resolve(archived.properties.candidate)
+    const value = resolve(resolve(candidates.oneOf[0]).oneOf[1])
     const actions = resolve(resolve(value.properties.action_intents).items).oneOf.map(resolve)
     const mechanism = resolve(resolve(value.properties.mechanism_reviews).items)
     return { resolve, actions, mechanism }

@@ -1583,7 +1583,11 @@ export class DecisionHubHostBridge {
       if (this.correlations.getRun(binding.runId) !== correlation || !sameCommandBinding(binding, correlation)) {
         throw new HostRouteError('host_command_binding_changed', 409)
       }
-      return { status: projectAcknowledgedStatus(correlation, link), completion: null, result: null }
+      const status = projectAcknowledgedStatus(correlation, link)
+      correlation.state = status.state
+      correlation.lastSeq = status.last_seq
+      correlation.errorCode = status.error_code
+      return { status, completion: null, result: null }
     }
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), timeoutMs)
