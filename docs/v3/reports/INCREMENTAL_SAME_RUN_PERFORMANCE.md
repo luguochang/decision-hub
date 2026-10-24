@@ -5,7 +5,7 @@
 - 任务：Q-027原系统渐进交付的性能微切片，不冒认T-803或实际PAPER验收。
 - 执行者：Codex根智能体；独立实现和只读复核见具名收据。
 - 日期：2026-10-24，时间输出为本机记录，不作真实UTC健康认证。
-- 状态：原同Run仍未闭合。Q-029/Q-030组合无profile实测27.232045秒，原5秒门失败；两项性能切片已撤回Main集成，保留隔离提交和原件。Q-031一次真实RO业务聚合实施中。
+- 状态：Q031单RO聚合已受控接Main，原sameRun仍5.6261252秒失败5秒门；旧回归12PASS/2fixture FAIL，Q032有界修复已决定。详见INCREMENTAL_MANUAL_READ_SNAPSHOT.md。
 - 前一目标轮分类：PROGRESS。原plugin51文件/556项、完整102入口strict均通过并本地提交，随后现成同Run测试产生了改变下一动作的真实失败证据。
 
 ## 执行摘要
@@ -190,3 +190,8 @@ actual exit 1; source_pins_unchanged=true; denied=[]; children=[]; HTTP=[]
 Q-031已明确允许路径、金融/签发/时点和必要负例。当前Main manual/advice/paper三份原件已逐字保全到D，基线提交`73c544d`，不是实现：SHA分别`8fb0b14b…13717`、`875f78f3…b6fff`、`8e278bdc…805ec`。C实现一次真实RO聚合与session helpers，B只读审真issued parent/quote成员边界；不改原original_preparation和repository SQL/CAS/既有5秒断言，不跑真实模型或正式库。尤其禁止仅凭“任意真parent+裸book”签发，必须证明选中quote确由受限真实reader在同session读取并收集，再绑定其身份及hash。当前尚无Q031 GREEN或Main集成声明。
 
 最终决策保持原产品路线：保原界面，问题逐个复现、原代码修复和实测；文档作为需求/验收清单，不能把全部重写或55个状态当作可用交付。真实六组合/14天/四周/实际PAPER等目标仍未达，目标ACTIVE。下一步优先完成Q031真实负例与原5秒链，再接已经完成resolver staging的官方Host，而非继续堆叠局部路径优化。
+
+
+## Q031实际结果续接
+
+单RO六文件提交71225da并精确接Main；38单元GREEN/真实Main新helper strict0/六文件Ruff0不替代整链。原12定义展开14项为12PASS2fixture FAIL260.55s；唯一新63pin无profile sameRun仍5.626125200011302s失败原5s门（pytest1failed74.78s），63pin前后同、denied/child/HTTP空，未到研究/native/报告。Q031原件、非作者收据、19项新增/变形静态提示及当前Main四SHA详见INCREMENTAL_MANUAL_READ_SNAPSHOT.md。Q032仅修fixture真实Task/catalog；不盲重跑或降低门槛。
