@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "pack_id": "cpi_mom_v1",
+  "family": "CPI",
+  "version": 1,
+  "metric_ids": ["cpi_headline_mom", "cpi_core_mom"],
+  "statistical_bases": ["headline_mom", "core_mom"],
+  "seasonal_adjustment": "SA",
+  "unit": "percent",
+  "phase": "initial",
+  "known_at": null,
+  "primary_refs": [],
+  "partition": {
+    "metric_ids": ["cpi_headline_mom", "cpi_core_mom"],
+    "scenarios": [
+      {"scenario_id": "both_above", "atoms": [["above_consensus", "above_consensus"]]},
+      {"scenario_id": "both_below", "atoms": [["below_consensus", "below_consensus"]]},
+      {"scenario_id": "other", "atoms": [
+        ["above_consensus", "in_line_numeric"], ["above_consensus", "below_consensus"],
+        ["in_line_numeric", "above_consensus"], ["in_line_numeric", "in_line_numeric"],
+        ["in_line_numeric", "below_consensus"], ["below_consensus", "above_consensus"],
+        ["below_consensus", "in_line_numeric"]
+      ]}
+    ]
+  },
+  "template": {
+    "schema_version": 1,
+    "template_id": "cpi_transmission_hypothesis_v1",
+    "version": 1,
+    "known_at": null,
+    "primary_refs": [],
+    "causal_established": false,
+    "nodes": [
+      {"node_id": "inflation_surprise", "fields": ["cpi_headline_mom", "cpi_core_mom"], "unit": "percent", "difference_unit": "percentage_points", "hypothesis": "精确共识与实际值形成数值向量，不直接确定资产方向。"},
+      {"node_id": "policy_expectations", "fields": ["rate"], "unit": "percent", "difference_unit": "percentage_points", "hypothesis": "政策预期可能变化，需同口径合约与真实时点观察。"},
+      {"node_id": "treasury_yields", "fields": ["ust2y", "ust10y"], "unit": "percent", "difference_unit": "percentage_points", "hypothesis": "收益率变化及其它驱动须分别核对，不能用日频值冒充实时变化。"},
+      {"node_id": "risk_appetite", "fields": ["index_level"], "unit": "index_points", "difference_unit": "index_points", "value_domain": "positive", "hypothesis": "风险资产反应可能受共同冲击影响，相关性不等于因果识别。"},
+      {"node_id": "crypto_response", "fields": ["close"], "unit": "USDT_per_base_asset", "difference_unit": "USDT_per_base_asset", "value_domain": "positive", "hypothesis": "实际BTC或ETH变化必须绑定精确标的，不能反推上游机制已经成立。"}
+    ],
+    "edges": [
+      {"source": "inflation_surprise", "target": "policy_expectations", "mechanism": "通胀信息可能改变政策路径预期；该边尚待primary来源与条件核验。"},
+      {"source": "policy_expectations", "target": "treasury_yields", "mechanism": "政策预期与收益率可能关联；期限溢价与其它因素仍须核对。"},
+      {"source": "treasury_yields", "target": "risk_appetite", "mechanism": "贴现与风险偏好是待核传导假说，未设定系数或确定方向。"},
+      {"source": "risk_appetite", "target": "crypto_response", "mechanism": "加密资产还受自身资金与流动性影响，需保留反证。"}
+    ]
+  }
+}
