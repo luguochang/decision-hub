@@ -4,6 +4,7 @@ import { apiUrl } from '../api/client'
 import { classifySavedReportReadError, perpetualReportPath, primarySavedPerpetualSynthesis, readSavedPerpetualReport, type SavedPerpetualReport, type SavedReportReadErrorKind } from '../api/perpetualSavedReport'
 import { settingsApi } from '../api/decisionSettings'
 import { buildPerpetualReadingSnapshot, downloadPerpetualReading, renderPerpetualReadingHtml } from './perpetualReportExport'
+import { SavedPerpetualAction } from './PerpetualSavedAction'
 
 const sideNames = { flat: '空仓', long: '多头', short: '空头' }
 const actionNames = { open: '开仓', add: '加仓', reduce: '减仓', close: '平仓', conditional: '条件动作', no_change: '维持' }
@@ -138,7 +139,7 @@ function SavedReport({ value, canExport }: { value: SavedPerpetualReport; canExp
       <h5>概率定义原件与任务绑定</h5><pre>{JSON.stringify(value.probability_definitions, null, 2)}</pre>
     </details>
     <section aria-label="候选动作与比较"><h4>候选动作与条件盈利概率</h4>
-      <p>本报告未保存动作盈利比较或首选原件；条件盈利概率、单位预期净收益与首选方案保持未知。请到当前建议核对同一原任务的已保存比较。</p>
+      <SavedPerpetualAction value={value.action_publication} researchPublishedAt={value.published_at} />
       <details><summary>已保存的候选动作与适用分支（{candidates.length} 项，未排序）</summary>
         {eventMode && <><p>这些是相互替代的研究候选，不是同时执行的指令；仅按当前持仓、条件和独立比较核对。</p>{candidateProse.map((line, index) => <p key={index}>{line}</p>)}</>}
         {(['flat', 'long', 'short'] as const).map(branch => {

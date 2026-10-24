@@ -153,7 +153,7 @@ class PerpetualSavedReportQuery:
             identity = read_perpetual_admission_identity_in_session(session, run_id)
             if identity is None:
                 raise ValueError("perpetual_report_not_applicable")
-            admission, _ = identity
+            admission, admission_ref = identity
             if admission["owner_id"] != owner_id:
                 raise PermissionError("perpetual_report_owner_mismatch")
             run = session.get(RunRecord, run_id, populate_existing=True)
@@ -209,6 +209,15 @@ class PerpetualSavedReportQuery:
                     known_at=graph_final_ref.row.recorded_at,
                 ),
             )
+            from .perpetual_saved_action import read_saved_perpetual_action_in_session
+
+            action_publication = read_saved_perpetual_action_in_session(
+                session, run=run, admission=admission, admission_ref=admission_ref,
+                report_binding=binding,
+                report_synthesis=body["candidate"]["perpetual_synthesis"]["synthesis"],
+                report_review_request=body["candidate"]["perpetual_synthesis"]["review_request"],
+                report_published_at=as_utc(source.created_at), read_at=at,
+            )
             return dict(
                 schema_version="perpetual-saved-report.v1",
                 read_scope="full_saved_perpetual_original",
@@ -233,4 +242,5 @@ class PerpetualSavedReportQuery:
                 execution_authorized=False,
                 bundle_export_status="unsupported_perpetual_version",
                 probability_definitions=probability_definitions,
+                action_publication=action_publication.model_dump(mode="json"),
             )

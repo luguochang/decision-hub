@@ -101,7 +101,7 @@ it('reads saved probabilities and report identity without inventing an action co
     expect(scope.textContent).toContain('synthetic:given-defined-event-E')
     expect(host.querySelector('[aria-label="市场方向概率"]')?.textContent).toContain('上涨：43.5%')
     const actions = host.querySelector('[aria-label="候选动作与比较"]')!
-    expect(actions.textContent).toContain('本报告未保存动作盈利比较或首选原件')
+    expect(actions.textContent).toContain('此副本未附方案比较')
     expect(actions.textContent).toContain('条件盈利概率、单位预期净收益与首选方案保持未知')
     expect(actions.querySelector('table')).toBeNull()
     const candidates = actions.querySelector('details')!

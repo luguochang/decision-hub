@@ -10,6 +10,7 @@ import json
 from datetime import datetime
 from typing import Any
 
+from pydantic import JsonValue
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -29,7 +30,7 @@ from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 
     UtilityPolicyV2,
 )
 
-from ..persistence.action_repository import ActionRepository
+from ..persistence.action_repository import ActionRepository, StoredCommandReceipt
 from ..persistence.db import ArtifactRecord, RunRecord, RunRoleOutputRecord, as_utc, utcnow
 from ..ports.market_path import aware_utc, canonical_hash
 from .decision_settings import DecisionSettingsService
@@ -291,7 +292,10 @@ class PerpetualAdviceQuery:
         )
 
     @staticmethod
-    def _published(session, repo, run, admission, admission_ref, published, response, at):
+    def _published(
+        session, repo, run, admission, admission_ref, published, response, at,
+        *, frozen_only: bool = False,
+    ):
         result = published.response
         artifact = session.get(ArtifactRecord, run.artifact_id) if run.artifact_id else None
         if (
@@ -428,6 +432,8 @@ class PerpetualAdviceQuery:
             updated_at=_wire_time(published.accepted_at),
             **original_probabilities,
         )
+        if frozen_only:
+            return dict(response, derivation=derivation)
         from .perpetual_condition_monitor import condition_new_exposure_blocked_in_session
         if condition_new_exposure_blocked_in_session(
             session, owner_id=admission["owner_id"], plan_id=revision.plan_id,
@@ -460,8 +466,10 @@ class PerpetualAdviceQuery:
 
 
 def read_perpetual_published_originals_in_session(
-    session, *, run, admission, admission_ref, published, at
-):
+    session: Session, *, run: RunRecord, admission: dict[str, JsonValue],
+    admission_ref: dict[str, JsonValue], published: StoredCommandReceipt,
+    at: datetime, frozen_only: bool = False,
+) -> object:
     """Reuse the exact Advice publication reader without a current-settings lookup."""
     settings = admission["settings_revision"]
     response = {
@@ -479,4 +487,5 @@ def read_perpetual_published_originals_in_session(
         published,
         response,
         aware_utc(at),
+        frozen_only=frozen_only,
     )

@@ -3,6 +3,7 @@ import { actionReviewAuthorizationV2Schema, actionReviewAuthorizationV3Schema, a
 import { ApiRequestError, requestResponse } from './client'
 import { settingsApi } from './decisionSettings'
 import { canonicalDecisionBody as canonical, decisionBodyHash as hash } from './decisionOriginals'
+import { checkSavedPerpetualAction, savedActionSchema } from './perpetualSavedAction'
 
 const id = z.string().min(1), sha = z.string().regex(/^[a-f0-9]{64}$/), at = z.string().datetime({ offset: true })
 const observed = z.object({ output_id: id, role: id, schema_version: id, payload_hash: sha, recorded_at: at }).strict()
@@ -35,6 +36,7 @@ const viewSchema = z.object({ schema_version: z.literal('perpetual-saved-report.
   artifact_json: id, artifact_sha256: sha, published_at: at, read_at: at,
   financial_qualified: z.literal(false), execution_authorized: z.literal(false), bundle_export_status: z.literal('unsupported_perpetual_version'),
   probability_definitions: probabilityDefinitionsSchema,
+  action_publication: savedActionSchema.optional(),
 }).strict()
 export type SavedPerpetualReport = z.infer<typeof viewSchema> & { artifact: z.infer<typeof artifactSchema>; payload: z.infer<typeof payloadSchema> }
 export const primarySavedPerpetualSynthesis = (value: z.infer<typeof packetSchema>['synthesis']) =>
@@ -141,6 +143,7 @@ export async function readSavedPerpetualReport(run: string, signal?: AbortSignal
     || Date.parse(view.read_at) < Date.parse(view.published_at)) throw new Error('perpetual_report_original_mismatch')
   await checkProbabilityDefinitions(view, packet)
   await checkEventPacket(packet)
+  await checkSavedPerpetualAction(view.action_publication, { ...view, packet })
   const current = settingsApi.session()
   if (current && current.owner_id !== view.owner_id) throw new Error('perpetual_report_owner_changed')
   return { ...view, artifact, payload }

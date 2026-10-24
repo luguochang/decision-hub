@@ -21,3 +21,11 @@
 ## 执行边界
 
 Main的Q042构建正在运行，Main源码/产物/正式库/profile/pointers全部不写；新D候选完成测试、静态与非作者review后先本地提交。Root另行决定何时接Main、再取对应正常构建回执及真实Main/浏览器验收；当前8d79构建不能认证后来新源码。D是部分后端，不把单位用例/可信依赖替身当实际Main鉴真，更不得伪造来源路径；若源guard要求完整物理Main，隔离单位结果与将来真实Main集成结果必须分别报告，不能绕过后者。没有真实PAPER/付费模型/长期资格或项目完成声明。
+
+## 2026-10-24 执行中按证据收窄及微扩展
+
+- 允许新 `tests/decision_product/perpetual_saved_action_support.py` 仅拆现有 test arrange，使两个新文件各≤300行、新函数≤60；不增加金融宽松路径。
+- 原 public `read_perpetual_published_originals_in_session` 可补真实 Session/RunRecord/StoredCommandReceipt/datetime/JSON 入参和 object 返回签名。原默认 `frozen_only=False` 不新增运行门、不改变旧行为；新 helper 自行核验 object 边界。D 静态装配落 Main 旧 API 的4诊断保留，须真实 Main 整合源验证，禁止伪造 __file__、改写导入的静态快照或假 stub 凑零。
+- 原 UI legacy 缺字段与后端明确 unavailable 必须区别。旧 `PerpetualSavedReport.test.tsx:104` 的“本报告未保存动作盈利比较或首选原件”期望文案会把副本未附误称后台未发表，因此允许仅把这一条 expected literal 改为“此副本未附方案比较”。其余所有旧断言保持；金融未知、无 table、候选/导航/授权检查均不得删除或放宽。这是明确产品文案变更，不能通过保留矛盾句迎合旧测试。
+- 允许一次必要原 native lawful 同 Run 纵向测试的私有装配：仅原1个 Vitest case，复用已审 Node/config guard，固定 fixture/cache 输出重定向至全新 D-owned 目录；Main 代码、固定 artifacts、SDK、原服务和正式库只读。原 issuer/auth/sourceguard 不改，实际失败留原件；不得拼另一 Run 的 Artifact 补全 view。
+- 定向/strict/非作者核验后，由 Root 单独冻结准确 SHA、核旧 SHA/新文件 absence、备份并将本卡7生产源及必要具名 tests 与 Q044 codec 一并接回 Main 本地源码。prior49c 仍需的旧字节只 create-only 补入既有 original-sources；禁止覆盖旧原件。随后真实 Main strict/纵向读链、新 normal producer 与实际 verifier 各据实际结果判定，不因本节授权冒称已执行/部署/交付。
