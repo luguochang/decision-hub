@@ -71,3 +71,5 @@
 6. 当前最新局部结果见 `docs/v3/reports/INCREMENTAL_TYPE_REPAIR.md`：原UI98项与完整构建通过；18行DSH追加竞态补丁已提交；原native31条既存诊断经局部修订后，完整102入口strict零诊断，必要42项回归通过。局部GREEN不替代正式Host、真实研究或长期验收。
 7. 下一步先核对本地构建的实际contracts解析、原配置与构建身份，再闭合原界面同Run的研究到报告，随后局部处理报告历史源码依赖和原PAPER缺口。不向原Main代码/8047/3097/正式库直接覆盖未经核验的候选。真实UTC健康不足仅限制对应真实认证，其他离线交付工作继续。
 8. 真实BTC/ETH×三期限、连续14自然日合格率、两类真实事件、PAPER完整退出及恢复、四周实际评分等目标保留。不得用合成/私有测试、封存批次重跑、回填时间或降低阈值替代；未全部达到不得标记项目目标完成。
+
+9. 2026-10-24最新续接点：原plugin构建来源已修，原生已ack终态内存同步与完整schema压缩两处真实缺陷已提交 `6b3cadee0ed343c6f39d2c96d9f6764f21f821ff`（前构建来源提交fd1eef5）。完整schema63346B/原64000门；最终源完整strict零诊断。新候选在 `D:/DecisionHub-v3-development/evidence/legacy-plugin-candidate/39e4360b-bcdb-4dbf-a9ff-2bd848d5ea96/`，来源指纹a925ff98…01ec64；完整51文件已跑完548通过/8失败，无OOM，不能发布。当前只继续修 `provider-input.spec.ts` 七项与 `perpetual-review-capacity.spec.ts` 一项，具体证据/边界见 `docs/v3/reports/INCREMENTAL_NATIVE_FULL_REGRESSION.md`；不要从T-000重启或重复已通过的UI98项/构建审计。sameRun原有完整业务测试已找到，临时Main只读+D输出装配已准备并经静态审查，但pytest/业务闭环尚未执行。两个测试修订后的strict/full与该现成sameRun测试是接下来的工作，已证实的长期真实指标仍未满足。
