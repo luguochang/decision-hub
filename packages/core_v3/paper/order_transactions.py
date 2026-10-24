@@ -82,15 +82,12 @@ def _risk(
     fee = fee_for(quantity_base=quantity, price=price, rate=rate)
     with localcontext(PAPER_CONTEXT):
         reserved = decimal_text(number(margin) + number(fee))
-    insufficient = (
+    if reduced is not None:
+        # 严格减仓如实实现已有亏损；负净值不能把风险仓位锁住。
         available_after_exit(
             db, reduced, quantity, price, fee, marks[reduced.position_id], valuation
         )
-        < 0
-        if reduced is not None
-        else number(valuation.available) < number(reserved)
-    )
-    if insufficient:
+    elif number(valuation.available) < number(reserved):
         raise CoreError(
             ErrorCode.PAPER_INSUFFICIENT_EQUITY, "PAPER 可用权益不足，不缩量或提高杠杆。"
         )

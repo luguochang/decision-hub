@@ -55,12 +55,11 @@ def budgets(
         from packages.core_v3.paper.execution_reduction import owned_position
 
         position = owned_position(db, account, order, quantity)
-        insufficient = (
-            available_after_exit(
-                db, position, quantity, price, fee, known[position.position_id], valuation
-            )
-            < 0
+        # 不增加仓位或信用；允许把已有亏损和真实退出费用记为负钱包。
+        available_after_exit(
+            db, position, quantity, price, fee, known[position.position_id], valuation
         )
+        insufficient = False
     if insufficient:
         raise CoreError(
             ErrorCode.PAPER_INSUFFICIENT_EQUITY, "实际纸成交价所需权益不足，不缩量或提高杠杆。"
