@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
+  resolve: { alias: { '@decision-hub/contracts-ts': fileURLToPath(new URL('../../../packages/contracts_ts/src/index.ts', import.meta.url)) } },
   build: {
     lib: {
       entry: {

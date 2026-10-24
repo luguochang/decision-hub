@@ -1,10 +1,14 @@
 import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, it } from 'vitest'
 import { TaskOutputBudgets, PERPETUAL_OUTPUT_TOKEN_FLOOR } from '../src/host/task-output-budget.js'
 
 it('uses the official request waterfall before the persisted header and adapter call', async () => {
-  const sdk = createRequire(new URL('../../../../.cache/dsh-upstream/source/packages/core/agent-loop/package.json', import.meta.url))
+  const sdkRoot = process.env.DSH_UPSTREAM_SOURCE_ROOT
+  const sdk = createRequire(sdkRoot === undefined
+    ? new URL('../../../../.cache/dsh-upstream/source/packages/core/agent-loop/package.json', import.meta.url)
+    : resolve(sdkRoot, 'packages/core/agent-loop/package.json'))
   const load = (name: string) => import(/* @vite-ignore */ pathToFileURL(sdk.resolve(name)).href)
   const [{ Context }, llm, sessions, projections, prompt, tools, registry, loop] = await Promise.all([
     load('@deepseek-ai/cordis'), load('@deepseek-ai/dsh-llm'), load('@deepseek-ai/dsh-session'),
