@@ -102,3 +102,6 @@ runtime-baseline标准构建已实际PASS：14:46:11.380640Z→15:04:49.221471Z/
 原session只读45records证明4step已完成，第5步15:23:01.831开始；实际4tool error=null，总5evidence16facts。Task截止15:49:34.097134Z，modelstep600000ms，Run/Link仍running无结果；API至停止前仍推进。未证产品死锁/最终必能完成。[只读核验](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/session-readonly-review.json) SHAa83b41bffb6d8abea21171e92a5de7136dced45514ee7d64330d8a2b796ac4ac，Root另实际跨frame解码核b1cfba86…d754、45/219495一致。
 
 执行者依据用户已授权的证据裁决见Q046：240来自父验收脚本wait，非30m产品deadline或最终15/30统计阈值。下一新私有控制器按原accepted60就绪后读本Run已冻结Task的scope.deadline_at，固定原剩余<=1800s的monotonic观察端点；不改任何产品timeout、租约、模型步限、Task截止、原业务assert。前置与业务分别计时，保完整admit至终态实际耗时，超阈值如实失败/未知，长等本身不是修复。此刻freshnh06尚未执行，Worker恢复候选仅静态；没有合格Host/实际Provider/PAPER或长期资格。原完整App可由API同源serve既有dist，原run-product的固定正式目录/pointer写入仍不可用于隔离体验。目标ACTIVE。
+
+
+执行前细化覆盖上文accepted60：该回执actual nh05约59秒才出现，不应将其当只读提取Task截止的强前提。仅父observer在原240秒前置观察上限内每0.5秒mode=ro等同Run冻结Task/Method/Exec/Link齐备，暂缺以外全部异常立即失败；提取后仍固定真实Task原deadline与remaining<=1800单调端点。产品自身accepted权限和所有业务断言不改，无新增HTTP轮询/重试。详见Q046执行前细化；未实际运行。
