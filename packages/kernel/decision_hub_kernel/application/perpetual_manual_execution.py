@@ -6,8 +6,10 @@ import asyncio
 from copy import deepcopy
 from datetime import datetime, timedelta
 from decimal import Decimal, localcontext
+from typing import Any
 
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from ..persistence.action_execution_repository import canonical, seal
 from ..persistence.action_quote_sampling_records import QuoteSamplingHead
@@ -229,8 +231,11 @@ class PerpetualManualPaperService:
     def _existing(self, owner, command):
         return self.read_command(owner, command.request_id, self._digest(owner, command))
 
-    def _prepare(self, owner, command, *, accepted_intent=None):
-        at = aware_utc(self.clock())
+    def _prepare(
+        self, owner, command, *, accepted_intent=None,
+        session: Session | None = None, at: datetime | None = None,
+    ):
+        at = aware_utc(self.clock() if at is None else at)
         partition = command.partition
         event = isinstance(command, EventManualBinding)
         if (
@@ -238,17 +243,16 @@ class PerpetualManualPaperService:
             or partition.instrument_id not in MANUAL_INSTRUMENT_IDS
         ):
             raise ValueError("perp_manual_paper_swap_required")
-        view = (
-            None
-            if event
-            else PerpetualAdviceQuery(self.database, now=lambda: at).current(
-                owner,
-                **partition.model_dump(mode="json"),
-                expected_settings_ref=command.settings_revision.ref,
-                expected_settings_hash=command.settings_revision.hash,
-                expected_settings_state_version=command.settings_state_version,
-                horizon="4h",
-            )
+        query = PerpetualAdviceQuery(self.database, now=lambda: at)
+        parameters = dict(
+            **partition.model_dump(mode="json"),
+            expected_settings_ref=command.settings_revision.ref,
+            expected_settings_hash=command.settings_revision.hash,
+            expected_settings_state_version=command.settings_state_version, horizon="4h",
+        )
+        view = None if event else (
+            query.current(**dict(owner_id=owner, **parameters)) if session is None
+            else query.current_in_session(session, owner, at=at, **parameters)
         )
         if not event and view["status"] != "available":
             raise ValueError("perp_manual_current_advice_unavailable")
@@ -417,7 +421,7 @@ class PerpetualManualPaperService:
                 else 0,
             )
 
-        return prepare_originals(self.database, read)
+        return prepare_originals(self.database, read) if session is None else read(session)
 
     def _record(self, owner, command, operation):
         old = self._existing(owner, command)
@@ -571,7 +575,18 @@ class PerpetualManualPaperService:
                 raise ValueError("perp_manual_exit_trigger_missing")
         return command
 
-    def _observations(self, intent):
+    def _account_in_session(
+        self, session: Session, intent: ManualExecutionIntent
+    ) -> dict[str, Any]:
+        self._authority(session, intent)
+        protocol = self.protocols.read_in_session(session, intent.protocol_ref)
+        if not isinstance(protocol, PerpetualManualPaperProtocol):
+            raise ValueError("perp_manual_protocol_version_required")
+        ledger = PerpetualPaperRepository(session).current(intent.owner_id, intent.account_id)
+        episode = PerpetualExecutionAdapter(session).episode(intent.account_key)
+        return dict(ledger=ledger, episode=episode)
+
+    def _observations(self, intent, *, session: Session | None = None):
         from .perpetual_quote_sampling import PerpetualQuoteSamplingAdapter
 
         def read(session):
@@ -596,7 +611,7 @@ class PerpetualManualPaperService:
                     entry["cutoff"] = max(as_utc(x.recorded_at) for x in captures)
             return rows
 
-        return prepare_originals(self.database, read)
+        return prepare_originals(self.database, read) if session is None else read(session)
 
     def _quote(self, entry, instrument_ref):
         from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 import (
@@ -821,65 +836,17 @@ class PerpetualManualPaperService:
         terminal = self._terminal_entry(intent, command)
         if terminal is not None:
             return terminal
-        entry_auth = (
-            self._prepare(intent.owner_id, command, accepted_intent=intent)
-            if intent.phase == "entry"
-            else None
+        from .perpetual_manual_preparation import prepare_manual_execution
+        from .perpetual_paper import require_prepared_bundle, verify_prepared_bundle_after_writes
+
+        preparation = prepare_manual_execution(self, intent, command, now, checkpoint=checkpoint)
+        value = preparation.value.value
+        entry_auth, account_auth = value["entry_auth"], value["account_auth"]
+        observations, proof = value["observations"], value["proof"]
+        selected = (
+            (value["selected_entry"], preparation)
+            if value["selected_entry"] is not None else None
         )
-
-        def account_read(session):
-            self._authority(session, intent)
-            protocol = self.protocols.read_in_session(session, intent.protocol_ref)
-            if not isinstance(protocol, PerpetualManualPaperProtocol):
-                raise ValueError("perp_manual_protocol_version_required")
-            ledger = PerpetualPaperRepository(session).current(intent.owner_id, intent.account_id)
-            episode = PerpetualExecutionAdapter(session).episode(intent.account_key)
-            return dict(ledger=ledger, episode=episode)
-
-        account_auth = prepare_originals(self.database, account_read)
-        observations = self._observations(intent)
-        selected = None
-        proof = []
-        prepared_quotes = []
-        for entry in observations.value:
-            if checkpoint:
-                checkpoint()
-            if entry["body"]["event"] != "captured":
-                proof.append(dict(sampling_receipt=entry["ref"], decision=entry["body"]["event"]))
-                continue
-            if (
-                entry["cutoff"] > now
-                or aware_utc(datetime.fromisoformat(entry["body"]["recorded_at"])) > now
-            ):
-                raise ValueError("perp_manual_quote_not_yet_known")
-            prepared = self._quote(
-                entry, account_auth.value["ledger"]["instrument_refs"][instrument_id]
-            )
-            prepared_quotes.append(prepared)
-            book = prepared.value.book
-            if book.observed_local_lower <= intent.eligible_at:
-                proof.append(
-                    dict(sampling_receipt=entry["ref"], decision="not_strictly_after_eligible")
-                )
-                continue
-            if book.received_at - book.observed_local_lower > timedelta(seconds=5):
-                proof.append(dict(sampling_receipt=entry["ref"], decision="stale_on_receipt"))
-                continue
-            prior = account_auth.value["episode"]
-            if (
-                intent.phase != "entry"
-                and prior
-                and book.capacity_key == prior[0]["last_quote_capacity_key"]
-            ):
-                proof.append(
-                    dict(
-                        sampling_receipt=entry["ref"], decision="same_quote_capacity_as_prior_fill"
-                    )
-                )
-                continue
-            proof.append(dict(sampling_receipt=entry["ref"], decision="first_eligible"))
-            selected = (entry, prepared)
-            break
         if selected is None and now < intent.quote_deadline:
             return None
         with self.database.session() as session:
@@ -889,12 +856,7 @@ class PerpetualManualPaperService:
             if old is not None:
                 return old
             self._authority(session, intent)
-            account_auth.verify(session)
-            observations.verify(session)
-            if entry_auth:
-                entry_auth.verify(session)
-            for prepared in prepared_quotes:
-                prepared.verify(session)
+            quote = require_prepared_bundle(session, preparation).quote
             now = aware_utc(self.clock())
             reason = None
             planned_loss_assessment = None
@@ -906,14 +868,14 @@ class PerpetualManualPaperService:
             ):
                 reason = "perpetual_condition_invalidated_new_exposure"
             elif entry_auth is not None and now >= aware_utc(
-                datetime.fromisoformat(entry_auth.value["latest_entry_at"])
+                datetime.fromisoformat(entry_auth["latest_entry_at"])
             ):
                 reason = "entry_permission_elapsed"
             elif selected is None:
                 reason = "no_eligible_quote_before_deadline"
             else:
                 selected_entry, prepared = selected
-                book = prepared.value.book
+                book = quote.book
                 if (
                     book.observed_local_lower > intent.quote_deadline
                     or now > intent.quote_deadline
@@ -933,7 +895,7 @@ class PerpetualManualPaperService:
                 episode_id=None,
             )
             if not reason:
-                ledger = account_auth.value["ledger"]
+                ledger = account_auth["ledger"]
                 buy = (
                     (intent.target_side == "long")
                     if intent.phase == "entry"
@@ -943,7 +905,7 @@ class PerpetualManualPaperService:
                 with localcontext() as ctx:
                     ctx.prec = 100
                     price = execution_price_usdt(
-                        prepared.value.spec,
+                        quote.spec,
                         order_side=side,
                         bid=Decimal(book.bid),
                         ask=Decimal(book.ask),
@@ -951,9 +913,9 @@ class PerpetualManualPaperService:
                     )
                     if intent.phase == "entry":
                         qty = floor_contracts(
-                            prepared.value.spec,
+                            quote.spec,
                             Decimal(command.max_entry_notional_usdt)
-                            / linear_base_quantity(prepared.value.spec, Decimal(1))
+                            / linear_base_quantity(quote.spec, Decimal(1))
                             / price,
                         )
                         stop, take = (
@@ -978,7 +940,7 @@ class PerpetualManualPaperService:
                             populate_existing=True,
                         )
                         available_qty = paper_fill_contracts(
-                            prepared.value.spec,
+                            quote.spec,
                             requested_contracts=qty,
                             opposing_size_contracts=Decimal(
                                 book.ask_contracts if buy else book.bid_contracts
@@ -991,18 +953,18 @@ class PerpetualManualPaperService:
                             reason = "first_quote_capacity_exhausted"
                         elif (
                             intent.phase == "entry"
-                            and entry_auth.value["planned_loss_limit_usdt"] is not None
+                            and entry_auth["planned_loss_limit_usdt"] is not None
                         ):
                             # available_qty is the same lot/depth/capacity result
                             # apply_fill will use under this writer lock/CAS.
                             planned_loss_assessment = self._planned_stop_loss(
-                                prepared.value.spec,
+                                quote.spec,
                                 contracts=available_qty,
                                 entry_price=price,
                                 stop_price=Decimal(command.stop_price_usdt),
                                 target_side=intent.target_side,
-                                protocol=entry_auth.value["protocol"],
-                                limit=Decimal(entry_auth.value["planned_loss_limit_usdt"]),
+                                protocol=entry_auth["protocol"],
+                                limit=Decimal(entry_auth["planned_loss_limit_usdt"]),
                             )
                             if not planned_loss_assessment["within_limit"]:
                                 reason = "perp_manual_planned_loss_limit_exceeded"
@@ -1024,7 +986,7 @@ class PerpetualManualPaperService:
                         now=now,
                     )
                     event = updated["event"]
-                    previous = account_auth.value["episode"]
+                    previous = account_auth["episode"]
                     episode_id, head_version, old_body = self._episode_predecessor(previous, intent)
                     fill = dict(
                         schema_version="perpetual-manual-fill.v1",
@@ -1139,7 +1101,7 @@ class PerpetualManualPaperService:
                             now,
                         )
             if result["status"] == "no_fill" and intent.phase != "entry":
-                old_body = account_auth.value["episode"][0]
+                old_body = account_auth["episode"][0]
                 trigger = ActionRepository(session).get_command(
                     "system:perp-paper:v1", intent.trigger_ref.ref
                 )
@@ -1157,8 +1119,8 @@ class PerpetualManualPaperService:
                         selected[0]["body"]["generation"]
                         if selected
                         else (
-                            observations.value[-1]["body"]["generation"]
-                            if observations.value
+                            observations[-1]["body"]["generation"]
+                            if observations
                             else intent.sampling_generation
                         )
                     ),
@@ -1167,12 +1129,7 @@ class PerpetualManualPaperService:
                     intent, retained, now=now, expected_version=old_body["version"]
                 )
             adapter.append_result(intent, result, now)
-            account_auth.verify_after_writes(session)
-            observations.verify_after_writes(session)
-            if entry_auth:
-                entry_auth.verify_after_writes(session)
-            for prepared in prepared_quotes:
-                prepared.verify_after_writes(session)
+            verify_prepared_bundle_after_writes(session, preparation)
             return result
 
     def read_execution(self, owner_id, intent_id):

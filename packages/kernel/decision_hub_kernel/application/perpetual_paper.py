@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from decimal import ROUND_HALF_EVEN, Decimal, localcontext
 from time import monotonic_ns
+from typing import Any, overload
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -74,12 +75,29 @@ class PreparedPaperQuote:
 
 
 @dataclass(frozen=True)
+class PreparedQuoteBundle[T]:
+    value: T
+    quote: PreparedPaperQuote | None
+
+
+@dataclass(frozen=True)
 class CollectedPaperQuote:
     capture_id: str
     clock_measurement_id: str
 
 
 _ISSUED_QUOTES: dict[int, tuple[weakref.ReferenceType, str]] = {}
+@dataclass(frozen=True)
+class _BundleIssue:
+    reference: weakref.ReferenceType[PreparedOriginals[PreparedQuoteBundle[Any]]]
+    bundle: PreparedQuoteBundle[Any]
+    value: Any
+    value_hash: str
+    quote: PreparedPaperQuote | None
+    quote_hash: str | None
+
+
+_ISSUED_QUOTE_BUNDLES: dict[int, _BundleIssue] = {}
 
 
 def _quote_hash(value: PreparedPaperQuote) -> str:
@@ -94,13 +112,77 @@ def _quote_hash(value: PreparedPaperQuote) -> str:
     return canonical_hash([value.instrument_ref.model_dump(mode="json"), spec, book])
 
 
-def require_prepared_quote(session: Session, prepared: PreparedOriginals[PreparedPaperQuote]):
+def _bundle_value(value: Any) -> Any:
+    if isinstance(value, datetime):
+        return ["datetime", value.isoformat()]
+    if isinstance(value, Decimal):
+        return ["decimal", str(value)]
+    if type(value) in (str, int, float, bool, type(None)):
+        return [type(value).__name__, value]
+    if type(value) in (list, tuple):
+        return [type(value).__name__, [_bundle_value(item) for item in value]]
+    if type(value) is dict and all(type(key) is str for key in value):
+        return ["dict", {key: _bundle_value(item) for key, item in value.items()}]
+    raise ValueError("perp_paper_quote_bundle_value_unsupported")
+
+
+def _require_bundle_binding[T](
+    session: Session, prepared: PreparedOriginals[PreparedQuoteBundle[T]]
+) -> PreparedQuoteBundle[T]:
+    prepared._require_issued(session)
+    issued = _ISSUED_QUOTE_BUNDLES.get(id(prepared))
+    value = prepared.value
+    if (issued is None or issued.reference() is not prepared or value is not issued.bundle
+            or value.value is not issued.value
+            or canonical_hash(_bundle_value(value.value)) != issued.value_hash
+            or value.quote is not issued.quote
+            or (value.quote is not None and _quote_hash(value.quote) != issued.quote_hash)):
+        raise ValueError("perp_paper_quote_preparation_unissued_or_changed")
+    return value
+
+
+def require_prepared_bundle[T](
+    session: Session, prepared: PreparedOriginals[PreparedQuoteBundle[T]]
+) -> PreparedQuoteBundle[T]:
+    value = _require_bundle_binding(session, prepared)
+    prepared.verify(session)
+    return value
+
+
+def verify_prepared_bundle_after_writes[T](
+    session: Session, prepared: PreparedOriginals[PreparedQuoteBundle[T]]
+) -> None:
+    _require_bundle_binding(session, prepared)
+    prepared.verify_after_writes(session)
+
+
+@overload
+def require_prepared_quote(
+    session: Session, prepared: PreparedOriginals[PreparedPaperQuote]
+) -> PreparedPaperQuote: ...
+
+
+@overload
+def require_prepared_quote[T](
+    session: Session, prepared: PreparedOriginals[PreparedQuoteBundle[T]]
+) -> PreparedPaperQuote: ...
+
+
+def require_prepared_quote(
+    session: Session, prepared: PreparedOriginals[Any]
+) -> PreparedPaperQuote:
     prepared._require_issued(session)
     issued = _ISSUED_QUOTES.get(id(prepared))
-    if issued is None or issued[0]() is not prepared or _quote_hash(prepared.value) != issued[1]:
-        raise ValueError("perp_paper_quote_preparation_unissued_or_changed")
-    prepared.verify(session)
-    return prepared.value
+    if issued is not None and issued[0]() is prepared:
+        quote = prepared.value
+        if type(quote) is not PreparedPaperQuote or _quote_hash(quote) != issued[1]:
+            raise ValueError("perp_paper_quote_preparation_unissued_or_changed")
+        prepared.verify(session)
+    else:
+        quote = require_prepared_bundle(session, prepared).quote
+        if quote is None:
+            raise ValueError("perp_paper_quote_preparation_unissued_or_changed")
+    return quote
 
 
 def _project_entry(value: str | None) -> str | None:
@@ -394,53 +476,110 @@ class PerpetualPaperService:
         ref = DecisionSourceRefV1.model_validate(instrument_ref.model_dump(mode="json"))
 
         def originals(session):
-            contract = self.source.read_contract_in_session(session, ref)
-            if contract.state != "live":
-                raise ValueError("perp_paper_contract_not_live")
-            row = session.get(RawCaptureRecord, capture_id, populate_existing=True)
-            if row is None or row.body_ref is None:
-                raise ValueError("perp_paper_quote_capture_missing")
-            capture, raw = _capture(row), self.source.archive.read(row.body_ref)
-            clock = None
-            if clock_measurement_id is not None:
-
-                def original(identity):
-                    found = session.get(RawCaptureRecord, identity, populate_existing=True)
-                    if found is None or found.body_ref is None:
-                        raise ValueError("perp_clock_capture_missing")
-                    return _capture(found), self.source.archive.read(found.body_ref)
-
-                measurement, measured_raw = original(clock_measurement_id)
-                measured = decode_json(measured_raw)
-                captures = measured.get("captures")
-                if type(captures) is not list or len(captures) != 3:
-                    raise ValueError("perp_clock_measurement_shape")
-                before, before_raw = original(captures[0]["capture_id"])
-                after, after_raw = original(captures[2]["capture_id"])
-                clock = reconstruct_book_clock(
-                    quote=capture,
-                    quote_raw=raw,
-                    before=before,
-                    before_raw=before_raw,
-                    after=after,
-                    after_raw=after_raw,
-                    measurement=measurement,
-                    measurement_raw=measured_raw,
-                )
-            book = decode_book(
-                contract.inst_id,
-                capture,
-                raw,
-                cutoff=cutoff,
-                clock_receipt_json=clock,
+            return self._read_quote_in_session(
+                session, instrument_ref=ref, capture_id=capture_id, cutoff=cutoff,
+                clock_measurement_id=clock_measurement_id,
             )
-            return PreparedPaperQuote(ref, self._spec(contract), book)
 
         prepared = prepare_originals(self.database, originals)
         ident = id(prepared)
         _ISSUED_QUOTES[ident] = (
             weakref.ref(prepared, lambda _ref: _ISSUED_QUOTES.pop(ident, None)),
             _quote_hash(prepared.value),
+        )
+        return prepared
+
+    def _read_quote_in_session(
+        self, session: Session, *, instrument_ref: DecisionSourceRefV1, capture_id: str,
+        cutoff: datetime, clock_measurement_id: str | None = None,
+    ) -> PreparedPaperQuote:
+        ref = DecisionSourceRefV1.model_validate(instrument_ref.model_dump(mode="json"))
+        contract = self.source.read_contract_in_session(session, ref)
+        if contract.state != "live":
+            raise ValueError("perp_paper_contract_not_live")
+        row = session.get(RawCaptureRecord, capture_id, populate_existing=True)
+        if row is None or row.body_ref is None:
+            raise ValueError("perp_paper_quote_capture_missing")
+        capture, raw = _capture(row), self.source.archive.read(row.body_ref)
+        clock = None
+        if clock_measurement_id is not None:
+
+            def original(identity):
+                found = session.get(RawCaptureRecord, identity, populate_existing=True)
+                if found is None or found.body_ref is None:
+                    raise ValueError("perp_clock_capture_missing")
+                return _capture(found), self.source.archive.read(found.body_ref)
+
+            measurement, measured_raw = original(clock_measurement_id)
+            measured = decode_json(measured_raw)
+            captures = measured.get("captures")
+            if type(captures) is not list or len(captures) != 3:
+                raise ValueError("perp_clock_measurement_shape")
+            before, before_raw = original(captures[0]["capture_id"])
+            after, after_raw = original(captures[2]["capture_id"])
+            clock = reconstruct_book_clock(
+                quote=capture,
+                quote_raw=raw,
+                before=before,
+                before_raw=before_raw,
+                after=after,
+                after_raw=after_raw,
+                measurement=measurement,
+                measurement_raw=measured_raw,
+            )
+        book = decode_book(
+            contract.inst_id,
+            capture,
+            raw,
+            cutoff=cutoff,
+            clock_receipt_json=clock,
+        )
+        return PreparedPaperQuote(ref, self._spec(contract), book)
+
+    def prepare_quote_bundle[T](
+        self, operation: Callable[
+            [Session, Callable[..., PreparedPaperQuote]], tuple[T, PreparedPaperQuote | None]
+        ]
+    ) -> PreparedOriginals[PreparedQuoteBundle[T]]:
+        """Issue only a native member decoded within this one read transaction."""
+        collected: dict[int, tuple[PreparedPaperQuote, str]] = {}
+        value_binding: list[tuple[Any, str]] = []
+
+        def originals(session: Session) -> PreparedQuoteBundle[T]:
+            active = True
+
+            def reader(**arguments: Any) -> PreparedPaperQuote:
+                if not active:
+                    raise ValueError("perp_paper_quote_bundle_reader_closed")
+                quote = self._read_quote_in_session(session, **arguments)
+                collected[id(quote)] = quote, _quote_hash(quote)
+                return quote
+
+            try:
+                value, selected = operation(session, reader)
+            finally:
+                active = False
+            if selected is not None:
+                native = collected.get(id(selected))
+                if (native is None or native[0] is not selected
+                        or _quote_hash(selected) != native[1]):
+                    raise ValueError("perp_paper_quote_bundle_member_invalid")
+            value_binding.append((value, canonical_hash(_bundle_value(value))))
+            return PreparedQuoteBundle(value, selected)
+
+        prepared = prepare_originals(self.database, originals)
+        original_value, value_hash = value_binding[0]
+        if (prepared.value.value is not original_value
+                or canonical_hash(_bundle_value(prepared.value.value)) != value_hash):
+            raise ValueError("perp_paper_quote_bundle_value_changed")
+        selected = prepared.value.quote
+        if selected is not None and _quote_hash(selected) != collected[id(selected)][1]:
+            raise ValueError("perp_paper_quote_bundle_member_changed")
+        ident = id(prepared)
+        _ISSUED_QUOTE_BUNDLES[ident] = _BundleIssue(
+            weakref.ref(prepared, lambda _ref: _ISSUED_QUOTE_BUNDLES.pop(ident, None)),
+            prepared.value, original_value, value_hash,
+            selected, _quote_hash(selected) if selected is not None else None,
         )
         return prepared
 

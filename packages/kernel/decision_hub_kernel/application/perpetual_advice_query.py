@@ -7,8 +7,11 @@ The unique publisher's immutable command and Run-local originals select advice.
 from __future__ import annotations
 
 import json
+from datetime import datetime
+from typing import Any
 
 from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 import (
     AccountSnapshotV2,
@@ -70,6 +73,39 @@ def _original(session, run_id, reference, schema, model=None):
     return body
 
 
+def _advice_response(
+    owner_id: str, partition: DecisionSettingsPartitionV1, ref: DecisionSourceRefV1,
+    expected_settings_state_version: int, horizon: str, at: datetime,
+) -> dict[str, Any]:
+    return dict(
+        schema_version=SCHEMA if horizon == "4h" else "perpetual-advice-current.v2",
+        owner_id=owner_id,
+        partition=partition.model_dump(mode="json"),
+        settings_revision=ref.model_dump(mode="json"),
+        settings_state_version=expected_settings_state_version,
+        horizon=horizon,
+        status="not_started",
+        run_id=None,
+        report_id=None,
+        snapshot=None,
+        revision=None,
+        comparison=None,
+        frozen_forecast=None,
+        target=None,
+        cost_assumptions=None,
+        cost_assumptions_ref=None,
+        event_probability=None,
+        market_distribution=None,
+        candidate_probability=None,
+        event_scenario_plan=None,
+        context=dict(account_snapshot=None, position_context=None, utility_policy=None),
+        gaps=[],
+        updated_at=_wire_time(at),
+        qualification="research_trial",
+        execution="paper_only",
+    )
+
+
 class PerpetualAdviceQuery:
     def __init__(self, database, *, now=utcnow):
         self.database, self.now = database, now
@@ -87,6 +123,55 @@ class PerpetualAdviceQuery:
         expected_settings_state_version,
         horizon="4h",
     ):
+        partition, ref, at = self._query_inputs(
+            account_kind=account_kind, account_id=account_id, instrument_id=instrument_id,
+            profile_ref=profile_ref, expected_settings_ref=expected_settings_ref,
+            expected_settings_hash=expected_settings_hash,
+            expected_settings_state_version=expected_settings_state_version, horizon=horizon,
+        )
+        with self.database.session() as session:
+            return self._current_for_settings(
+                session, owner_id, partition, ref, expected_settings_state_version, horizon, at
+            )
+
+    def current_in_session(
+        self,
+        session: Session,
+        owner_id: str,
+        *,
+        account_kind: str,
+        account_id: str,
+        instrument_id: str,
+        profile_ref: str,
+        expected_settings_ref: str,
+        expected_settings_hash: str,
+        expected_settings_state_version: int,
+        horizon: str = "4h",
+        at: datetime | None = None,
+    ) -> dict[str, Any]:
+        partition, ref, at = self._query_inputs(
+            account_kind=account_kind, account_id=account_id, instrument_id=instrument_id,
+            profile_ref=profile_ref, expected_settings_ref=expected_settings_ref,
+            expected_settings_hash=expected_settings_hash,
+            expected_settings_state_version=expected_settings_state_version, horizon=horizon, at=at,
+        )
+        return self._current_for_settings(
+            session, owner_id, partition, ref, expected_settings_state_version, horizon, at
+        )
+
+    def _query_inputs(
+        self,
+        *,
+        account_kind: str,
+        account_id: str,
+        instrument_id: str,
+        profile_ref: str,
+        expected_settings_ref: str,
+        expected_settings_hash: str,
+        expected_settings_state_version: int,
+        horizon: str = "4h",
+        at: datetime | None = None,
+    ) -> tuple[DecisionSettingsPartitionV1, DecisionSourceRefV1, datetime]:
         partition = DecisionSettingsPartitionV1.model_validate(
             dict(
                 account_kind=account_kind,
@@ -102,119 +187,108 @@ class PerpetualAdviceQuery:
             or expected_settings_state_version < 1
         ):
             raise ValueError("perpetual_advice_query_invalid")
-        at = aware_utc(self.now())
-        response = dict(
-            schema_version=SCHEMA if horizon == "4h" else "perpetual-advice-current.v2",
-            owner_id=owner_id,
-            partition=partition.model_dump(mode="json"),
-            settings_revision=ref.model_dump(mode="json"),
-            settings_state_version=expected_settings_state_version,
-            horizon=horizon,
-            status="not_started",
-            run_id=None,
-            report_id=None,
-            snapshot=None,
-            revision=None,
-            comparison=None,
-            frozen_forecast=None,
-            target=None,
-            cost_assumptions=None,
-            cost_assumptions_ref=None,
-            event_probability=None,
-            market_distribution=None,
-            candidate_probability=None,
-            event_scenario_plan=None,
-            context=dict(account_snapshot=None, position_context=None, utility_policy=None),
-            gaps=[],
-            updated_at=_wire_time(at),
-            qualification="research_trial",
-            execution="paper_only",
-        )
-        with self.database.session() as session:
-            current = DecisionSettingsService.current_in_session(session, owner_id, partition)
-            if (
-                current is None
-                or current.revision.operation != "upsert"
-                or current.revision.values is None
-                or current.state_version != expected_settings_state_version
-                or (current.revision.revision_id, current.revision.payload_hash)
-                != (ref.ref, ref.hash)
-            ):
-                response.update(
-                    status="settings_changed", gaps=["saved_settings_revision_changed_or_missing"]
-                )
-                return response
-            saved = current.revision.model_dump(mode="json")
-            response["context"] = {key: saved["values"][key] for key in response["context"]}
-            response["updated_at"] = _wire_time(current.revision.created_at)
-            from .event_scenario_publication import (
-                read_latest_published_event_scenario_plan_in_session,
-            )
-            from .event_scenario_watch import event_scenario_advice_view_in_session
+        at = aware_utc(self.now() if at is None else at)
+        return partition, ref, at
 
-            retained_event = read_latest_published_event_scenario_plan_in_session(
-                session, owner_id=owner_id, settings_ref=ref.model_dump(mode="json"),
-                partition=partition.model_dump(mode="json"), horizon=horizon, at=at,
-            )
-            response["event_scenario_plan"] = event_scenario_advice_view_in_session(
-                session, bundle=retained_event, at=at
-            )
-            body = RunRoleOutputRecord.payload_json
-            filters = [
-                RunRoleOutputRecord.role == ADMISSION_ROLE,
-                func.json_extract(body, "$.context.horizon") == horizon,
-                func.json_extract(body, "$.owner_id") == owner_id,
-                func.json_extract(body, "$.settings_revision.revision_id") == ref.ref,
-                func.json_extract(body, "$.settings_revision.payload_hash") == ref.hash,
-                func.json_extract(body, "$.settings_state_version")
-                == expected_settings_state_version,
-            ]
-            filters.extend(
-                func.json_extract(body, "$.partition." + key) == value
-                for key, value in partition.model_dump(mode="json").items()
-            )
-            run = session.scalar(
-                select(RunRecord)
-                .join(RunRoleOutputRecord, RunRoleOutputRecord.run_id == RunRecord.run_id)
-                .where(*filters)
-                .order_by(RunRecord.created_at.desc(), RunRecord.run_id.desc())
-                .limit(1)
-            )
-            if run is None:
-                return response
-            admission, admission_ref = read_perpetual_admission_identity_in_session(
-                session, run.run_id
-            )
-            if (
-                admission["owner_id"] != owner_id
-                or admission["partition"] != response["partition"]
-                or admission["settings_revision"] != saved
-                or admission["settings_state_version"] != expected_settings_state_version
-                or admission["context"]["horizon"] != horizon
-            ):
-                _fail()
+    def _current_for_settings(
+        self, session: Session, owner_id: str, partition: DecisionSettingsPartitionV1,
+        ref: DecisionSourceRefV1, expected_settings_state_version: int, horizon: str, at: datetime,
+    ) -> dict[str, Any]:
+        response = _advice_response(
+            owner_id, partition, ref, expected_settings_state_version, horizon, at)
+        current = DecisionSettingsService.current_in_session(session, owner_id, partition)
+        if (
+            current is None
+            or current.revision.operation != "upsert"
+            or current.revision.values is None
+            or current.state_version != expected_settings_state_version
+            or (current.revision.revision_id, current.revision.payload_hash)
+            != (ref.ref, ref.hash)
+        ):
             response.update(
-                run_id=run.run_id,
-                report_id=run.artifact_id,
-                updated_at=_wire_time(as_utc(run.updated_at)),
+                status="settings_changed", gaps=["saved_settings_revision_changed_or_missing"]
             )
-            repo = ActionRepository(session)
-            command_id = "publish_" + canonical_hash([run.run_id, admission["opportunity_id"]])
-            published = repo.get_command(PUBLISHER, command_id)
-            if published is None:
-                if run.status in {"admitted", "running"}:
-                    status = "researching"
-                elif run.status in {"failed", "cancelled"}:
-                    status = "failed"
-                elif run.status in {"completed", "degraded"}:
-                    status = "awaiting_publication"
-                else:
-                    _fail()
-                response.update(status=status, gaps=["research_" + status])
-                return response
-            return self._published(
-                session, repo, run, admission, admission_ref, published, response, at
-            )
+            return response
+        saved = current.revision.model_dump(mode="json")
+        response["context"] = {key: saved["values"][key] for key in response["context"]}
+        response["updated_at"] = _wire_time(current.revision.created_at)
+        from .event_scenario_publication import (
+            read_latest_published_event_scenario_plan_in_session,
+        )
+        from .event_scenario_watch import event_scenario_advice_view_in_session
+        retained_event = read_latest_published_event_scenario_plan_in_session(
+            session, owner_id=owner_id, settings_ref=ref.model_dump(mode="json"),
+            partition=partition.model_dump(mode="json"), horizon=horizon, at=at,
+        )
+        response["event_scenario_plan"] = event_scenario_advice_view_in_session(
+            session, bundle=retained_event, at=at
+        )
+        body = RunRoleOutputRecord.payload_json
+        filters = [
+            RunRoleOutputRecord.role == ADMISSION_ROLE,
+            func.json_extract(body, "$.context.horizon") == horizon,
+            func.json_extract(body, "$.owner_id") == owner_id,
+            func.json_extract(body, "$.settings_revision.revision_id") == ref.ref,
+            func.json_extract(body, "$.settings_revision.payload_hash") == ref.hash,
+            func.json_extract(body, "$.settings_state_version")
+            == expected_settings_state_version,
+        ]
+        filters.extend(
+            func.json_extract(body, "$.partition." + key) == value
+            for key, value in partition.model_dump(mode="json").items()
+        )
+        run = session.scalar(
+            select(RunRecord)
+            .join(RunRoleOutputRecord, RunRoleOutputRecord.run_id == RunRecord.run_id)
+            .where(*filters)
+            .order_by(RunRecord.created_at.desc(), RunRecord.run_id.desc())
+            .limit(1)
+        )
+        if run is None:
+            return response
+        return self._current_run_in_session(
+            session, owner_id, partition, ref, expected_settings_state_version, horizon,
+            response, at, run, saved,
+        )
+
+    def _current_run_in_session(
+        self, session: Session, owner_id: str, partition: DecisionSettingsPartitionV1,
+        ref: DecisionSourceRefV1, expected_settings_state_version: int, horizon: str,
+        response: dict[str, Any], at: datetime, run: RunRecord, saved: dict[str, Any],
+    ) -> dict[str, Any]:
+        admission, admission_ref = read_perpetual_admission_identity_in_session(
+            session, run.run_id
+        )
+        if (
+            admission["owner_id"] != owner_id
+            or admission["partition"] != response["partition"]
+            or admission["settings_revision"] != saved
+            or admission["settings_state_version"] != expected_settings_state_version
+            or admission["context"]["horizon"] != horizon
+        ):
+            _fail()
+        response.update(
+            run_id=run.run_id,
+            report_id=run.artifact_id,
+            updated_at=_wire_time(as_utc(run.updated_at)),
+        )
+        repo = ActionRepository(session)
+        command_id = "publish_" + canonical_hash([run.run_id, admission["opportunity_id"]])
+        published = repo.get_command(PUBLISHER, command_id)
+        if published is None:
+            if run.status in {"admitted", "running"}:
+                status = "researching"
+            elif run.status in {"failed", "cancelled"}:
+                status = "failed"
+            elif run.status in {"completed", "degraded"}:
+                status = "awaiting_publication"
+            else:
+                _fail()
+            response.update(status=status, gaps=["research_" + status])
+            return response
+        return self._published(
+            session, repo, run, admission, admission_ref, published, response, at
+        )
 
     @staticmethod
     def _published(session, repo, run, admission, admission_ref, published, response, at):
