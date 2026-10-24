@@ -67,7 +67,7 @@ async function checkHashes(value: Available) {
   const { snapshot: s, revision: r, comparison: c, cost_assumptions: cost } = value
   await Promise.all([sealed(s, 'snapshot_hash'), sealed(r, 'payload_hash'),
     sealed(c, 'payload_hash'), sealed(value.command_receipt, 'receipt_hash')])
-  requireOriginal(c.binding_hash === await hash(c.bindings))
+  requireOriginal(c.binding_hash === value.derivation.comparison_inputs_ref.hash)
   const pairs = [[c, s.bindings.comparison], [value.target, s.bindings.final_target],
     [value.derivation, s.bindings.derivation], [cost, value.cost_assumptions_ref],
     [cost.base_cost_policy, cost.base_cost_ref], [r.selected_candidate, r.selected_candidate_ref]] as const

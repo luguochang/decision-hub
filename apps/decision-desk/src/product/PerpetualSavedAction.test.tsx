@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Controlled presentation wires, not actual Provider or publication evidence.
-import { webcrypto } from 'node:crypto'
+import { createHash, webcrypto } from 'node:crypto'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -12,6 +12,8 @@ import { decisionBodyHash as hash } from '../api/decisionOriginals'
 import { readSavedPerpetualReport } from '../api/perpetualSavedReport'
 import { buildPerpetualReadingSnapshot, renderPerpetualReadingHtml } from './perpetualReportExport'
 import { PerpetualSavedReportBoundary } from './PerpetualSavedReport'
+import nativeReportRaw from './fixtures/perpetualSavedAction.native-sql-report.json?raw'
+import nativeReportSource from './fixtures/perpetualSavedAction.native-sql-report.provenance.json'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: true })
@@ -36,6 +38,10 @@ async function page(wire: unknown) {
   }
   return { host, close: async () => { await act(async () => root.unmount()) } }
 }
+function comparisonInputs(comparison: typeof advice.comparison) {
+  return { fixture_basis: 'synthetic-comparison-inputs-not-producer', opportunity_id: comparison.opportunity_id,
+    comparison_as_of: comparison.as_of, bindings: comparison.bindings }
+}
 async function action() {
   const wire = report(), packet = JSON.parse(JSON.parse(wire.artifact_json).payload_json).perpetual_synthesis
   const primary = researchDecisionSynthesisV2Schema.parse(packet.synthesis), a = structuredClone(advice)
@@ -59,7 +65,7 @@ async function action() {
   c.market_distribution.instrument_ref = context.instrument_ref
   c.price_bridge.known_at = primary.as_of
   for (const probability of [c.market_distribution.direction_distribution, c.event_probability.occurrence_distribution, c.event_probability.outcome_given_occurrence]) probability.as_of = primary.as_of
-  c.binding_hash = await hash(c.bindings)
+  c.binding_hash = await hash(comparisonInputs(c))
   c.payload_hash = await hash(Object.fromEntries(Object.entries(c).filter(([key]) => key !== 'payload_hash')))
   Object.assign(s, { run_id: wire.run_id, context: primary.candidate_set.context, opportunity_id: primary.opportunity_id,
     known_at: at.replace('+00:00', 'Z'), decision_cutoff_at: primary.as_of, source_result_ref: packet.binding.mapped_ref.output_id,
@@ -78,7 +84,7 @@ async function action() {
     admission_ref: admission, task_binding_ref: admission, mapped_original: packet.binding.mapped_ref,
     provider_original: packet.binding.provider_emission_ref, transport_original: packet.binding.provider_emission_ref,
     producer_generation: 1, native_wire_originals_ref: admission, research_materials_ref: admission,
-    native_paths_ref: admission, bound_paths_ref: admission, comparison_inputs_ref: admission,
+    native_paths_ref: admission, bound_paths_ref: admission, comparison_inputs_ref: await reference('synthetic:comparison-inputs', comparisonInputs(c)),
     comparison_ref: s.bindings.comparison, final_target_ref: c.target_ref, anchor_receipt_ref: s.bindings.anchor_receipt,
     candidate_id_mapping: { open_long: 'open_long', open_short: 'open_short', no_change: 'no_change' },
     unavailable_candidates: [], changes: 'one_assigned_target_rebinding_and_typed_datetime_wire_projection_only',
@@ -106,6 +112,18 @@ async function commandReceipt(run: string, s: typeof advice.snapshot, r: typeof 
   return { ...receipt, receipt_hash: await hash(receipt) }
 }
 type Action = Awaited<ReturnType<typeof action>>
+it('decodes the exact complete authenticated native and private SQL report golden', async () => {
+  expect(createHash('sha256').update(nativeReportRaw).digest('hex')).toBe('a992e436cbe049a29e91867f3b94c10f7919c9ac8f2d76c0dc4346b0c177309f')
+  vi.spyOn(settingsApi, 'session').mockReturnValue(null)
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(nativeReportRaw))
+  const decoded = await readSavedPerpetualReport(nativeReportSource.run_id)
+  if (!decoded || decoded.action_publication?.status !== 'available') throw new Error('Expected original available report')
+  const { artifact: _artifact, payload: _payload, ...wire } = decoded
+  expect(wire).toEqual(JSON.parse(nativeReportRaw))
+  expect(decoded.financial_qualified).toBe(false)
+  expect(decoded.execution_authorized).toBe(false)
+})
+
 it('retains the original integer outbox identity from the actual receipt shape', async () => {
   const saved = await action() // The preserved a992e436 same-Run receipt has integer outbox_id 2.
   vi.spyOn(settingsApi, 'session').mockReturnValue(null)
@@ -130,12 +148,13 @@ it.each([['string', '2'], ['boolean', true], ['zero', 0], ['negative', -1],
   },
 )
 
-async function reseal(value: Action) {
+async function reseal(value: Action, bindInput = true) {
   const { snapshot: s, revision: r, comparison: c, derivation: d, command_receipt: receipt } = value
   c.target_ref.hash = await hash(value.target)
   r.target_spec_hash = c.target_ref.hash
-  c.binding_hash = await hash(c.bindings)
+  c.binding_hash = await hash(comparisonInputs(c))
   c.payload_hash = await hash(Object.fromEntries(Object.entries(c).filter(([key]) => key !== 'payload_hash')))
+  if (bindInput) d.comparison_inputs_ref.hash = c.binding_hash
   s.bindings.comparison = { ...s.bindings.comparison, hash: await hash(c) }
   d.comparison_ref = s.bindings.comparison
   s.bindings.derivation = { ...s.bindings.derivation, hash: await hash(d) }
@@ -146,6 +165,14 @@ async function reseal(value: Action) {
   receipt.response.branches[0].revision_hash = r.payload_hash
   receipt.receipt_hash = await hash(Object.fromEntries(Object.entries(receipt).filter(([key]) => key !== 'receipt_hash')))
 }
+it('rejects a foreign complete comparison input hash with every other seal consistent', async () => {
+  const saved = await action()
+  saved.derivation.comparison_inputs_ref.hash = 'c'.repeat(64)
+  await reseal(saved, false)
+  vi.spyOn(settingsApi, 'session').mockReturnValue(null)
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify({ ...report(), action_publication: saved })))
+  await expect(readSavedPerpetualReport(fixture.run_id)).rejects.toThrow()
+})
 const corruptions: [string, (value: Action) => void][] = [
   ['owner', value => { value.binding.owner_id = 'foreign-owner' }],
   ['Run', value => { value.binding.run_id = 'foreign-run' }],
