@@ -1,3 +1,5 @@
+import type { PlanActivation } from './reportActivationTypes'
+
 export type Probabilities = { up: number; down: number; neutral: number }
 export type ReportHorizon = '4h' | '24h' | '72h'
 export type LongWindowContext = {
@@ -15,7 +17,8 @@ export type Invalidation = { stop_operator: 'le' | 'ge'; stop_price: string; exp
 export type SidePlan = { side: 'long' | 'short'; entry_price: string; stop_price: string; target_price: string; geometry_valid: boolean; stop_scenario: Scenario | null; target_scenario: Scenario | null; trigger: Trigger | null; invalidation: Invalidation | null }
 export type ForecastView = { view_key: string; role: string; adjustment_reason: string; probabilities: Probabilities; evidence_source_ids: string[] }
 export type ReportPlan = {
-  schema_version: 1 | 2 | 3; reference_price: string; reference_at: string; reference_known_at: string; reference_source_id: string
+  schema_version: 1 | 2 | 3 | 4; reference_price: string; reference_at: string; reference_known_at: string; reference_source_id: string
+  activation?: PlanActivation
   selected_side: 'long' | 'short' | 'watch'; watch_reasons: string[]; release_conditions: string[]
   expected_value: null; stop_hit_probability: null; take_profit_hit_probability: null
   geometry_label: string; sizing_basis: string; price_status: string; scenario_clock: string
