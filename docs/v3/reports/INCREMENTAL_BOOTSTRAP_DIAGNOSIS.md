@@ -105,3 +105,8 @@ runtime-baseline标准构建已实际PASS：14:46:11.380640Z→15:04:49.221471Z/
 
 
 执行前细化覆盖上文accepted60：该回执actual nh05约59秒才出现，不应将其当只读提取Task截止的强前提。仅父observer在原240秒前置观察上限内每0.5秒mode=ro等同Run冻结Task/Method/Exec/Link齐备，暂缺以外全部异常立即失败；提取后仍固定真实Task原deadline与remaining<=1800单调端点。产品自身accepted权限和所有业务断言不改，无新增HTTP轮询/重试。详见Q046执行前细化；未实际运行。
+
+
+## 最新实际运行登记（北京时间2026-10-25）
+
+fresh q043nh06已UTC2026-10-24T16:00:29.613102Z启动，session57095/PID27436/FILETIME134373312297221821，D:/DH-host-q043nh06；当前仅RUNNING/新库初始化，无业务结论。采用Q046执行前细化的最终scope0dabe967…1676047、1934pins c427d1fd…4345cfe、helper e2d1aba5…3cb200b，独立peer981577f5…435bae/C0I0；Root实际旧冻结原件RO parser probe03387fd5…b28d通过，原DB不变、不执行旧Run。当前normal9fa/final314c/15a9/17stage保持；原产品时限、权限与业务assert不变，只父观察到真Task截止，完整计时不冒性能修复。旧nh05FAIL保留，不拼其它Run结果。只继续监测本轮，不重启/不并发其它业务；最终Host、Worker/PAPER恢复、原页浏览器及全部长期硬门仍待，目标ACTIVE。
