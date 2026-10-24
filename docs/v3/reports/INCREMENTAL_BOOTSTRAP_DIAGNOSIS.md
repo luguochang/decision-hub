@@ -60,3 +60,14 @@ nh03（13:27:11.872712Z→13:29:00.188239Z）108.313秒/exit1。实际新库安�
 [RO路径分析](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh03/guard-path-readonly-final.json) SHA 7d1a105487477a6764a421a70e498dca80a0e16e994092ad0075ec58f4efcda1：clone种子的@deepseek-ai/cordis指SDK/vendor/cordis，官方想用SDK/apps/cli/node_modules下alias；realpath相同但官方canonicalLinkPath不跟最后分量，故想替换D私有link。通用writable跟随final leaf落SDK才拒，不能称目标正文写入。原guard没有denied参数日志，具名路径是确定循环顺序、已heal首项和现有metadata推导，不冒直接参数观测。
 
 下一最小候选优先调整clone种子的已核lexical aliases，以同realpath/entry/manifest绑定官方目标；不修改SDK，不放宽通用unlink，不抬安装300/API45/Host20/worker240预算或原断言。新包/最小原SDK heal探针/限定peer和fresh nh04后才可再做一次真实Host。当前Main正常构建936c与已构建产物不变，profile/正式服务未部署。新test schema修复不在normal sources，已经独立采纳；不据此重建整个产品。
+
+
+## nh04真实Host受理后，研究scope接线失败
+
+nh04唯一运行13:45:38.498754Z→13:49:00.141447Z，201.641秒/exit1。新库原initialize71.437秒/head0103通过；原Hostready身份、SDK0a53…c343b、plugin a925、Run受理及owned Worker已实际发生。完整session8records最后turn-end error={message:research_catalog_http_503,code:UNKNOWN}，没有LLM step/token使用。MCP已有唯一catalog GET503；cancel不授权和GETresult409是后果，不能当根因。[终态proof](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh04/failure-proof.json)SHAe7648f886fb21419d68567abda7246eaff6ff4c79e392cecee93537521dcb427，[RO原因](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh04/cause-readonly.json)SHA9920c7631ce016e45c3dc234528e2a71e1ee769bb9516d123a701bedca8a616b。1928前后同、6owned Jobs清理无错误。
+
+冻结env only replay.research、无显式DECISION_HUB_RESEARCH_DURABLE_PROGRESS；原main.py477–483因此False，构建无scoped_query_catalog的thin gateway，query_catalog本身是dict。SDK对真实session请求触route281–284的scope_reader_unavailable503；body未录，精确branch属冻结env+源逻辑推导。现成显式值1会启原Durable gateway，可保持真实Run/Session冻结权限；不能删session参数、给thin假scope或冒研究成功。
+
+下一私有工具只接此既有开关，先核原Scenario Run是否满足真实Durable scope前提并做原route/真实SQLite正负例离线RED/GREEN。完成后才新scope/pins/freshnh05；当前未执行、不重复nh04。原normal936c/Main13 b86仍有效，前端真实整数合同候选暂仅D，不把未知变更套旧来源。
+
+PAPER另一条独立功能实证：一次匿名3GET均200/4captures，原bracket通过，原decoder按5秒最坏age5.542991秒正确拒绝；一次严格离线回放1casePASS2.115秒、21项输入SHA同，无新网络/SQL/child。原捕获FAILED保留，不能计订单、金融资格或全30例研究验收。
