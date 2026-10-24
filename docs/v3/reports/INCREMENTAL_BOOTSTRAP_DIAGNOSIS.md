@@ -91,3 +91,14 @@ PAPER另一条独立功能实证：一次匿名3GET均200/4captures，原bracket
 最终匹配当前15源的新包scope184c86da…c1dc/preparedb9282fcb…19b2e/controller00ba372a…1e55，独立peercb4020ba…7cd3/C0I0。全新runtime-baseline标准build14:46:11.380640Z已启动，session97474/PID21472/FILETIME134373267713829543，free14962855936B、原8GiB child/10GiBfree策略，27控制/71native/24bank/567backup。当前RUNNING而非PASS，不套用历史936c；安装300/API45/HostHTTP20/URL120/Worker240不变，未启动新Host。
 
 成功后仅以实际新normal receipt、当前15及17stage逐字绑定freshnh05；旧1928/936c/b86 manifest是历史，不能直接运行。Durable env1技术RED/GREEN保持，原权限/SDK/Run session不放宽。真正Worker进程恢复、PAPER入场至退出/结算/重启、全局UTC/PIT、14自然日/四周等实测仍待，目标ACTIVE。原profile、正式服务及正式库未部署更改。
+
+
+## 标准构建终态与240秒观察窗裁决（Q046）
+
+runtime-baseline标准构建已实际PASS：14:46:11.380640Z→15:04:49.221471Z/1117.840781秒/exit0，UI和Host各1次exit0。当前normal9fa3ff2700e7f320b103554ea83fc956053921f674bd0c7b601926cc25391f2b，正式final314c3741ac9b4237d06a81163c80e54e818fd9d5db5ba3aa69f48275dc8ed522。raw1801/effective60910/48receipt artifacts/586lib-dist+2aux分开计量；旧备份567和源码原件24保全，当前15/71native/27控制及installed pointers同，未部署。
+
+新q043nh05 15:17:12.733754Z→15:23:02.305319Z/349.5714秒/exit1，真实初装69.610秒/head0103，Host身份就绪、Run受理且catalog200+4execute200；外层原worker.wait240 TimeoutExpired，assert/collect未到。1933pins前后同，6owned Jobs完整清理/errors=[]。[失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/failure-proof.json) SHA1a1c01836276df7038dcafa7e82b645a162c095424ed5285544ffcae0838c2d9。
+
+原session只读45records证明4step已完成，第5步15:23:01.831开始；实际4tool error=null，总5evidence16facts。Task截止15:49:34.097134Z，modelstep600000ms，Run/Link仍running无结果；API至停止前仍推进。未证产品死锁/最终必能完成。[只读核验](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/session-readonly-review.json) SHAa83b41bffb6d8abea21171e92a5de7136dced45514ee7d64330d8a2b796ac4ac，Root另实际跨frame解码核b1cfba86…d754、45/219495一致。
+
+执行者依据用户已授权的证据裁决见Q046：240来自父验收脚本wait，非30m产品deadline或最终15/30统计阈值。下一新私有控制器按原accepted60就绪后读本Run已冻结Task的scope.deadline_at，固定原剩余<=1800s的monotonic观察端点；不改任何产品timeout、租约、模型步限、Task截止、原业务assert。前置与业务分别计时，保完整admit至终态实际耗时，超阈值如实失败/未知，长等本身不是修复。此刻freshnh06尚未执行，Worker恢复候选仅静态；没有合格Host/实际Provider/PAPER或长期资格。原完整App可由API同源serve既有dist，原run-product的固定正式目录/pointer写入仍不可用于隔离体验。目标ACTIVE。
