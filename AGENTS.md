@@ -183,3 +183,12 @@ PAPER公共time/book/time已真采一次，均HTTP200、4capture原件完整，b
 Host durable私有接线已真实技术RED503(scope_reader_unavailable)→GREEN原composition/真V3SQL/ASGI 200；unknown409/noauth401/tamperedLink409仍拒，1PASS32.85s/旧40warnings及1 socket.bind拒保留。scope530eb738…9639d；仅run一行env1，bab2cc90…372cb/其余5runtime同。A对actual nh04 D库mode=ro核36身份/hash全true，原Scenario已有完整V3 scope，不需换输入；这是RO与fixture技术200两项，不是实际nh05已跑。新normal前不冻结旧1928/不重跑nh04。
 
 现567产物/aux完整备份123890719B，manifest1091781a…a669，Main字节及mtime同。q043-outbox-normal-build目前只有PREPARED cfdc87df…8903（controller b416/10eb prepared），尚未启动，因实际UI又发现binding合同错误而主动等最终源码闭合；不要运行这份将过时的298-source prepared或据其声明新build通过。待B完整decoder/必要回归/peer→精确Main新聚合→同a992实际render/export和浏览器→重封最终完整build（原8GiB child/free10GiB/全producer/旧原件/backup守门）。长期门与whole backend类型债保留，目标ACTIVE。
+
+
+29. 2026-10-24最新接点：完整snapshot哈希合同修复已D提交b825eea，非作者07d95079…29e/C0I0；只将comparison.binding_hash核对原derivation.comparison_inputs_ref.hash，原其它seal/ref/身份/时间/false flags不变。实际a992 golden先RED后GREEN，4文件71PASS13.5779s、局部strict0/7.3676s；新增exact golden及lean provenance。Root精确备份接Main两TS及两新fixture，当前15源聚合comparison-binding-followup/current-source-adoption.json SHAa9f256a063f53bcb011d0e67ec633443a45700420b7561bfb6f281ff52e1cac3，采纳92341ef8…af25，原backend未变。
+
+实际ui-ls05已用该a992同Run完整原DTO/物理Main decoder和原Boundary通过1case，Node9.8581s/case455ms，38显式pins前后同、stderr空；原两按钮JSON/HTML Blob逐字等原helpers，离线HTML无外链/脚本且嵌入JSON一致。原件q043-actual-report-ui/ui-ls05/success-proof.json SHAdecb2435…a5a71；reading.html a38eec15…68fb8、reading.json 5aa3e3bf…4bcd7。reading保全部wire并含原helper既有parsed artifact/payload；这是controlled GET/Blob，不是HTTP鉴权/真实浏览器下载或金融资格。应用内浏览器URL安全策略拒本地file://，自动目检未完成，禁止改用HTTP代理/其它浏览器绕过；可由用户本机手动打开文件，不冒浏览器通过。
+
+Root旧reading-build唯一实际14:35:50.488924Z运行4.133689s/exit1，错把未部署936c candidate当Prior，保留failure-proof acaed01c…ca5d。实际installed pointer仍49c/2bc144fc…67e6；错参触原retention_maintenance_producer_changed，不是产品源码缺陷。B只读诊断d250aa2c…02c4a与成功guard-build原参数证明应仅用实际49c作Prior；原registry/source认证继续，不修改producer/allowlist/指针/旧receipt/失败原件。
+
+新runtime-baseline唯一完整标准build已14:46:11.380640Z启动，session97474/PID21472/FILETIME134373267713829543，free14962855936B>=10GiB、child只追加8GiB；新scope184c86da…c1dc、preparedb9282fcb…19b2e/controller00ba372a…1e55、独立peercb4020ba…7cd3。27控制含当前15/71native/24bank/567backup1091781a…a669，fresh runtime-baseline-build，原UI+Host两build与全部守门保持。此刻仅RUNNING，尚无新normal receipt，不能把936c认证新TS或启动旧1928 Host包。新normal成功后按实际新来源/17stage字节/15聚合动态冻结freshnh05，Durable既有env1及原预算保持。原UI/profile/正式数据未部署；14自然日/四周/PAPER/真实Worker恢复等门未达，目标ACTIVE。
