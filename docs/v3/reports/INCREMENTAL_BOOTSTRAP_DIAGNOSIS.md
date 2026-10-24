@@ -71,3 +71,12 @@ nh04唯一运行13:45:38.498754Z→13:49:00.141447Z，201.641秒/exit1。新库�
 下一私有工具只接此既有开关，先核原Scenario Run是否满足真实Durable scope前提并做原route/真实SQLite正负例离线RED/GREEN。完成后才新scope/pins/freshnh05；当前未执行、不重复nh04。原normal936c/Main13 b86仍有效，前端真实整数合同候选暂仅D，不把未知变更套旧来源。
 
 PAPER另一条独立功能实证：一次匿名3GET均200/4captures，原bracket通过，原decoder按5秒最坏age5.542991秒正确拒绝；一次严格离线回放1casePASS2.115秒、21项输入SHA同，无新网络/SQL/child。原捕获FAILED保留，不能计订单、金融资格或全30例研究验收。
+
+
+## Durable接线技术验证及构建等待边界
+
+仅新私有run显式DECISION_HUB_RESEARCH_DURABLE_PROGRESS=1，原字节aadc→bab2cc90…372cb，逆去一行全raw同、其余5runtime同。真实create_server+真实V3 SQLite+ASGI catalog从旧thin503(scope_reader_unavailable)→原Durable200，unknownsession409/noauth401/tamperedLink409仍拒；1PASS32.85秒，40旧async warnings及1 socket.bind拒保留。[技术scope](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/host-durable-route/source-scope.json)SHA530eb7380fbe660002ffbb93b3dfb6bf6d5e110a3bf627d52d9238b4c9f9639d。A另对实际nh04库mode=ro核36个V3身份/hash全真且DB SHA同，原Scenario无需换输入；RO实际前提与fixture技术200不是新完整Host成功。
+
+前端整数修复已Root精确接Main，当前13聚合298131b4…0c4ed，normal936c已仅历史。完整产物565+2aux=567文件/123890719B已独立保全，备份1091781a…a669，Main集合/字节/mtime不变。新正常producer q043-outbox-normal-build只prepared cfdc/尚未启动；ui-ls04又暴露binding_hash合同误读，故先等待D最小修复+完整真实UI，再重封最终来源，不执行过时prepared、不拼normalreceipt或套旧1928。
+
+下一仍是实际同Run读/导出与浏览器、最终完整normalbuild、新receipt绑定Durable工具freshnh05；原300安装/API45/Host HTTP20/原URL等候120/Worker240和原assert保持，SDK/权限/正式数据不改。尚无完整Host研究成功或真实PAPER/14天/四周资格。
