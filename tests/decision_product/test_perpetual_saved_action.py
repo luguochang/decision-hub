@@ -28,12 +28,24 @@ from tests.decision_product.perpetual_saved_action_support import unit_reader as
 
 PREFIX = "packages.kernel.decision_hub_kernel.application."
 OBJECT = TypeAdapter(dict[str, JsonValue])
+action = importlib.import_module("tests.decision_product.test_perpetual_action_publication")
 persisted_original: Callable[..., object] = importlib.import_module(
     "tests.decision_product.test_okx_perpetual_original"
 ).persisted_original
 binding_case: Callable[..., object] = importlib.import_module(
     "tests.decision_product.test_perpetual_research_binding"
 ).binding_case
+
+
+def test_original_fixture_includes_publication_bundle_schema(
+    persisted_original: tuple[Database, object, object, object],
+) -> None:
+    database, _, _, _ = persisted_original
+    with database.engine.connect() as connection:
+        names = connection.exec_driver_sql(
+            "SELECT name FROM sqlite_master WHERE type = 'table'"
+        ).scalars().all()
+    assert "research_publication_bundle_jobs" in names
 
 
 def test_report_wiring_keeps_unpublished_action_explicit(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -223,7 +235,6 @@ def test_lawful_native_report_projects_its_own_action(
     tmp_path: Path,
 ) -> None:
     """Existing authenticated synthetic native pipeline; no real Provider/Host."""
-    action = importlib.import_module("tests.decision_product.test_perpetual_action_publication")
     native = importlib.import_module("tests.decision_product.test_perpetual_native_graph")
 
     def authenticate(prepared: object) -> None:
