@@ -199,3 +199,6 @@ Root旧reading-build唯一实际14:35:50.488924Z运行4.133689s/exit1，错把�
 fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新核验相同17stage/当前plan50fd8f97…4c8ba执行。真实15:17:12.733754Z→15:23:02.305319Z/349.5714s/exit1，初装69.610s/head0103成功、actualHostready、同Run受理，catalog200+4execute200，最后worker.wait240超时；assert/collect未到，仍FAIL。1933同、6ownedroot全部Job关闭/退出观测、cleanup[]；proof1a1c0183…8c2d9，禁止据200或清理后exit认业务成功。
 
 独立RO与Root原compressed45frame核对：session45records/219495B/decoded b1cfba86…d754，4实际tool结果error=null/共5evidence16facts且4step/end，seq43于15:23:01.831开始step5，未有terminal/报告。原Run/Link running，Task截止15:49:34.097134Z、模型step600000ms；240是验收父进程观察窗，lease240另义，未证产品死锁。RO a83b41bf…6ac4ac，DB/session前后SHA同。执行者依用户自主判断授权已Q046裁决：仅新私有观察控制层先按原accepted60就绪，再读本Run真Task scope.deadline_at，以其剩余<=1800s固定monotonic观察；Task/模型/API/lease/业务assert/金融门一律不改、不refresh截止。完整记admit至终态耗时，长等不冒性能修复/15或30分钟通过。旧nh05FAIL和原件保留，新的fresh nh06尚未执行，恢复仅静态候选。原完整App API可同源提供原dist，但run-product固定正式目录/写pointer，不可直接当私有launcher；后续按现有授权做受控私有装配，无新增用户审批前置。目标ACTIVE，最终长期门未达。
+
+
+30续，执行前细化：Q046原accepted60只读就绪选择过窄，actual nh05 accepted约在Worker观察第59秒。观察Task截止不需要代替产品accepted权限；新私有observer改为原有240秒前置上限内每0.5秒mode=ro等同Run三冻结原件及Link，唯一暂缺状态才继续；hash/schema/身份/数据库/时钟异常或Worker提前退出立即失败。原件一齐即固定真实Task剩余<=1800的mono/UTC端点，无额外HTTP轮询。此项覆盖点30上文accepted60前置选择，不改产品accepted/业务assert/任何deadline或阈值，尚未执行。

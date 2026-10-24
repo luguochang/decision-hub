@@ -26,3 +26,10 @@
 - [正常构建final](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/q043-runtime-baseline-normal-build/final-receipt.json) SHA314c3741ac9b4237d06a81163c80e54e818fd9d5db5ba3aa69f48275dc8ed522。
 - [nh05失败](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/failure-proof.json) SHA1a1c01836276df7038dcafa7e82b645a162c095424ed5285544ffcae0838c2d9。
 - [独立RO](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh05/session-readonly-review.json) SHAa83b41bffb6d8abea21171e92a5de7136dced45514ee7d64330d8a2b796ac4ac；DB和原session前后SHA同，Root原compressed跨frame解码45条/219495B/SHA b1cfba86187d211876e6dbdea5bd27b8f5f2420610e3ef4b0e80048aea41d754一致。
+
+
+## 执行前细化：直接等冻结原件，不添加accepted60前置
+
+Root代码审查结合原nh05 Link.accepted_at=15:20:00.751与Worker观察约15:19:02起点，发现accepted已近59秒；机械沿用60秒会另加过窄前提及每0.1秒HTTP轮询。此处只读提取Task截止，不授予任何产品权限，因此本节覆盖上文第2项的accepted60选择。
+
+新私有observer仅在原240秒前置上限内每0.5秒mode=ro读同Run Task/Method/Exec/Link。仅精确“冻结原件尚缺”可继续，数据库、原hash/canonical/schema/identity/deadline异常、时钟回退或Worker已退出全部立即失败；不吞异常、不造默认值。原件齐备即使用其原deadline和提取时remaining<=1800固定mono端点，前后阶段及admit总耗时分别记录。产品accepted由原Worker/SDK继续执行，所有产品时限、模型预算、租约、金融门与原断言保持；这不是研究性能修复或原失败翻案。此细化在首次nh06执行前完成，无新增用户审批前置。
