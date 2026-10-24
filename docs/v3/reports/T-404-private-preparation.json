@@ -1,0 +1,18 @@
+{
+  "status": "PRIVATE_A_ONLY_NOT_FORMAL_ACCEPTANCE",
+  "private_commit": "4937d42e427611d5d5e0536806ab49df9362e221",
+  "scope_files": 13,
+  "root_verification": "D:\\DecisionHub-v3-development\\temp\\t404\\root-verification-93cfd938-0245-43a4-be5e-4fed406cf75a\\receipt.json",
+  "root_receipt_sha256": "aa4dbd7574c8a86a5deaa677591aee48499cc6bacbd8ef04be7b2bf1d4f1070a",
+  "fresh_owned": "53 passed in 0.23s",
+  "fresh_static": "12 Python strict/Ruff/format/40060/LF passed",
+  "peer": "D:/DecisionHub-v3-development/evidence/t404-runner-review/review.json",
+  "peer_result": "C0/I0; 8 passed in 0.14s",
+  "prior_affected": "194 passed in 102.36s BEFORE last mutable-input fix; not represented as current full rerun",
+  "limits": [
+    "CPI pack only; nine complete joint atoms; three real input distributions medoid policy, exact J/P, disagreement and shared sources",
+    "All pure candidates research_only/watch/unactivated; source/native/target unverified; causal false; no execution authorization",
+    "B1 native evidence/forecast/review in progress separately, B2/B3 not implemented",
+    "No actual source/model/event/research publication; no ordinary Plan4 actual byte compatibility on this Plan1-3 baseline; no actual event or phase credit"
+  ]
+}

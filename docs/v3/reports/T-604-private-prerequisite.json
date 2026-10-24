@@ -1,0 +1,26 @@
+{
+  "status": "PRIVATE_NEGATIVE_CASH_PREREQUISITE_ONLY",
+  "decision": "Q-026",
+  "private_commit": "05e5ba7656da116dc8c91a6886b8a1a7f65883a3",
+  "scope_files": 3,
+  "root_verification": "D:\\DecisionHub-v3-development\\evidence\\t604-gap\\root-verification-4e92ac55-4ca6-47b4-9ece-2c47205115f9\\receipt.json",
+  "root_receipt_sha256": "4ba9fb548d206567aace7a4fe5183c355d979533128cb1c9743632e1cea80667",
+  "red": "2 failed in 26.37s, strict owned reductions blocked by negative final available",
+  "green": "2 passed in 14.26s; final affected 22 passed in 57.71s",
+  "peer": "D:/DecisionHub-v3-development/evidence/t604-reduce-peer/independent-review.json",
+  "peer_result": "C0/I0; 2 passed in 16.14s",
+  "fresh_static": "3 Python strict/Ruff/format/40060/LF passed",
+  "result": {
+    "synthetic_wallet_equity": "-3515.75",
+    "other_reserved": "1.0005",
+    "available": "-3516.7505",
+    "closed_restart_and_idempotency": true,
+    "nonreduce_insufficient_funds_rejected": true
+  },
+  "limits": [
+    "Synthetic temporary stores, bars and native sessions; zero actual PAPER trade credit",
+    "No extra credit, insurance, liquidation price, quantity shrinking, fake close or nonreduce gate changes",
+    "13 preexisting Q021 changes remained unstaged and unchanged",
+    "Whole T604 persistent protection, T603 event automation and T605 funding/settlement remain unimplemented"
+  ]
+}
