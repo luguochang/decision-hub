@@ -1,4 +1,5 @@
 import type { Session } from '@deepseek-ai/dsh-session'
+import type {} from '@deepseek-ai/dsh-compaction/types'
 import type { Message } from '@deepseek-ai/dsh-llm'
 import type { z } from 'zod'
 import type { perpetualFrozenReviewResultSchema } from './final-review-gate.js'

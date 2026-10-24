@@ -7,7 +7,7 @@ import {
   eventAgendaSnapshotV1Schema,
   perpetualResearchCommandV3Schema,
   researchDecisionSynthesisV3Schema, actionReviewRequestV3Schema, actionReviewAuthorizationV3Schema,
-  eventScenarioActionPlanV1Schema,
+  eventScenarioActionPlanV1Schema, eventScenarioMarginalDistributionV1Schema,
   type ResearchDecisionSynthesisV3, type ActionReviewRequestV3, type ActionReviewAuthorizationV3,
 } from '@decision-hub/contracts-ts'
 import { unpackEventScenarioManifest } from './event-scenario-manifest.js'
@@ -64,7 +64,8 @@ export function validateIncludedEventPlan(value: unknown) {
       bundle.comparison.candidate_results.forEach((row, index) => bind(branch.reviewed_candidate_refs_by_position[position][index]!, row))
     }
   }
-  if (plan.marginal_distribution) for (const bundle of Object.values(plan.marginal_distribution.comparisons_by_position)) {
+  if (plan.marginal_distribution) for (const bundle of Object.values(
+    eventScenarioMarginalDistributionV1Schema.parse(plan.marginal_distribution).comparisons_by_position)) {
     bind(bundle.comparison_ref, bundle.comparison)
     const { payload_hash, ...comparisonBody } = bundle.comparison
     if (bundle.comparison.binding_hash !== bundle.inputs_ref.hash || payload_hash !== bodyHash(comparisonBody)) throw new Error('decision_hub_perpetual_included_body_hash_mismatch')

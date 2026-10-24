@@ -10,7 +10,7 @@ import { loadResearchQueryCatalog } from '../src/query-catalog.js'
 import { makeClaimedRootContextMessage, makeRetainedRootContextMessage, verifyRetainedRootContext } from '../src/host/retained-context.js'
 import { authenticatedFixture, catalog, researchArgs } from './research-managed-fixture.js'
 
-const sdkRoot = resolve(import.meta.dirname, '../../../../.cache/dsh-upstream/source')
+const sdkRoot = process.env.DSH_UPSTREAM_SOURCE_ROOT ?? resolve(import.meta.dirname, '../../../../.cache/dsh-upstream/source')
 const sdkRequire = createRequire(resolve(sdkRoot, 'packages/compaction/compaction-basic/package.json'))
 const sdk = async (name: string) => await import(/* @vite-ignore */ pathToFileURL(sdkRequire.resolve(name)).href)
 const [{ Context }, { default: AgentLoop }, { mountAgentLoopTestDependencies }, { default: SessionProjection },
@@ -48,6 +48,9 @@ async function realLoop(errorControl = false) {
   }
   let summaries = 0
   class ScriptedCompaction extends BasicCompactionEngine {
+    constructor(ctx: import('@deepseek-ai/cordis').Context, config: { auto: boolean }) {
+      super(ctx, config)
+    }
     async summarize() {
       await pause(45_000)
       summaries++

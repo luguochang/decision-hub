@@ -43,6 +43,9 @@
       "@deepseek-ai/dsh-session/surface": [
         ".cache/dsh-upstream/source/packages/core/session/lib/types/surface.d.ts"
       ],
+      "@deepseek-ai/dsh-compaction/types": [
+        ".cache/dsh-upstream/source/packages/compaction/compaction/lib/types/types.d.ts"
+      ],
       "@deepseek-ai/dsh-llm": [
         ".cache/dsh-upstream/source/packages/llm/llm/lib/types/index.d.ts"
       ],

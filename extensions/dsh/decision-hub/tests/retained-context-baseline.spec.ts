@@ -3,6 +3,7 @@ import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createHash } from 'node:crypto'
+import { MessageId } from '@deepseek-ai/dsh-llm'
 import { HubClient } from '../src/host/hub-client.js'
 import { consumeHarnessModel, type HostScope } from '../src/host/harness-execution.js'
 import { guardedModelStream } from '../src/host/model-dispatch.js'
@@ -97,10 +98,10 @@ async function fixture(stale: boolean) {
   const claimed = makeClaimedRootContextMessage(before, buildHash)
   const envelope = JSON.parse((claimed.content[1] as { text: string }).text)
   expect(envelope).toMatchObject({ schema_version: 'decision-hub-protected-context.v4', native_first_seq: 0, native_last_seq: 5 })
-  const prompt = { id: 'claimed-prompt-control', role: 'user' as const, source: { kind: 'user' as const, rpcId: binding.requestId },
+  const prompt = { id: MessageId('claimed-prompt-control'), role: 'user' as const, source: { kind: 'user' as const, rpcId: binding.requestId },
     content: [{ type: 'text' as const, text: 'Synthetic authenticated canonical Hub prompt.' }] }
   const events = [...prefix, event(6, 'step/start', {}), event(7, 'user/message', prompt),
-    event(8, 'agent/state', {}), event(9, 'agent/state', {}), event(10, 'user/message', claimed)]
+    event(8, 'agent/state', {}), event(9, 'agent/state', {}), event(10, 'user/message', { ...claimed })]
   const context: SynthesisReviewContext = { ...before, events }
   const dispatch = dshModelDispatchBindingSchema.parse({ schema_version: 'dsh-model-dispatch-binding.v1', run_id: runId,
     dsh_session_id: binding.sessionId, request_hash: requestHash, generation: 1, plugin_build_hash: buildHash,
