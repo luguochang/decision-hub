@@ -9,7 +9,14 @@ import { HubClient } from '../src/host/hub-client.js'
 import { createSynthesisToolDefinition } from '../src/synthesis-tool.js'
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex')
-const reviewOutput=(authorization:any)=>[{type:'text',text:JSON.stringify([authorization,{schema_version:'perpetual-review-findings.v1',review_request_ref:authorization.review_request_ref,summary:'Synthetic independent review: exact packet assessed.',issues:[]}])}]
+const reviewOutput=(authorization:any,prompt:string)=>{
+  const lines=prompt.split('\n'), findings=JSON.parse(lines[lines.indexOf('FINDINGS_FIXED_FIELDS_JSON')+1]!)
+  findings.summary='Synthetic independent review: exact packet assessed.'
+  // An explicit synthetic child answer is checked before the real proof is created.
+  const assessment=inputFixture().report_assessment
+  if(assessment!==undefined)findings.report_assessment=structuredClone(assessment)
+  return [{type:'text',text:JSON.stringify([authorization,findings])}]
+}
 
 const inputFixture = () => JSON.parse(readFileSync(process.env.D2_NATIVE_INPUT ?? new URL('../../../../artifacts/d2-native-v2/input-fixture.json', import.meta.url), 'utf8'))
 function packet(): any {
@@ -47,7 +54,7 @@ async function reviewedFixture(mode: 'valid' | 'wrong_child' | 'refusal' = 'vali
       actualPacket = JSON.parse(lines[lines.indexOf('BEGIN_PERPETUAL_REVIEW_PACKET_JSON') + 1])
       actualOriginals = reviewOriginalsFromPrompt(prompt)
       const authorization = JSON.parse(lines[lines.indexOf('AUTHORIZATION_FIXED_FIELDS_JSON') + 1]); authorization.verdict = 'approved'
-      const output = reviewOutput(authorization)
+      const output = reviewOutput(authorization, prompt)
       const events = [
         { seq: 1, type: 'user/message', data: { content: [{ type: 'text', text: prompt }] } },
         { seq: 2, type: 'assistant/message', data: { message: { content: output } } },
@@ -232,7 +239,7 @@ it('prepares one authored draft, reviews its actual result, and finalizes by han
       actualAssumptions=JSON.parse(lines[lines.indexOf('BEGIN_DECLARED_MODEL_ASSUMPTIONS_JSON')+1])
       expect(actualAssumptions).toEqual(authored.assumptions)
       const authorization=JSON.parse(lines[lines.indexOf('AUTHORIZATION_FIXED_FIELDS_JSON')+1]);authorization.verdict='approved'
-      const output=reviewOutput(authorization),events=[{seq:1,type:'user/message',data:{content:[{type:'text',text:prompt}]}},{seq:2,type:'assistant/message',data:{message:{content:output}}},{seq:3,type:'turn/end',data:{reason:{kind:'completed'}}}]
+      const output=reviewOutput(authorization,prompt),events=[{seq:1,type:'user/message',data:{content:[{type:'text',text:prompt}]}},{seq:2,type:'assistant/message',data:{message:{content:output}}},{seq:3,type:'turn/end',data:{reason:{kind:'completed'}}}]
       return{id:'independent-child',localAgent:{id:'independent-child',session:{header:{parentSession:context.binding.sessionId},events}},result:Promise.resolve({stopReason:'completed',output}),dispose:async()=>{childDisposed=true}}
     }})
   try{
@@ -269,7 +276,7 @@ it('revises a genuinely negative child packet and authorizes only the latest pre
     async start(_provider,options):Promise<any>{
       const id='revision-child-'+(++child),prompt=(options.prompt[0] as any).text,lines=prompt.split('\n')
       const authorization=JSON.parse(lines[lines.indexOf('AUTHORIZATION_FIXED_FIELDS_JSON')+1]);authorization.verdict=child===1?'needs_revision':'approved'
-      const findings={schema_version:'perpetual-review-findings.v1',review_request_ref:authorization.review_request_ref,summary:child===1?'Causal certainty needs correction.':'The revised conditional explanation addresses the concern.',issues:child===1?[{issue_id:'causal-certainty',candidate_ids:[],field_paths:['/analysis/thesis'],concern:'The claim needs explicit uncertainty and an opposing explanation.',requested_change:'Make the thesis conditional and explain the countermechanism.',evidence_refs:[]}]:[]}
+      const findings={...JSON.parse(lines[lines.indexOf('FINDINGS_FIXED_FIELDS_JSON')+1]!),summary:child===1?'Causal certainty needs correction.':'The revised conditional explanation addresses the concern.',issues:child===1?[{issue_id:'causal-certainty',candidate_ids:[],field_paths:['/analysis/thesis'],concern:'The claim needs explicit uncertainty and an opposing explanation.',requested_change:'Make the thesis conditional and explain the countermechanism.',evidence_refs:[]}]:[]}
       if(child===2){expect(prompt).toContain('BEGIN_PREVIOUS_NEGATIVE_REVIEW_JSON');expect(prompt).toContain('causal-certainty')}
       const output=[{type:'text',text:JSON.stringify([authorization,findings])}]
       const events=[{seq:1,type:'user/message',data:{content:[{type:'text',text:prompt}]}},{seq:2,type:'assistant/message',data:{message:{content:output}}},{seq:3,type:'turn/end',data:{reason:{kind:'completed'}}}]

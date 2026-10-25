@@ -716,6 +716,8 @@ export type { PerpetualSynthesisDraftV1, PerpetualPrepareArgumentsV1, PerpetualF
 
 export { perpetualReviewFindingsV1Schema } from './generated/r2'
 export type { PerpetualReviewFindingsV1 } from './generated/r2'
+export { perpetualReviewFindingsV2Schema } from './generated/r2'
+export type { PerpetualReviewFindingsV2 } from './generated/r2'
 
 export { eventAgendaEntryV1Schema, eventAgendaCoverageV1Schema, eventAgendaSnapshotV1Schema } from './generated/r2'
 export type { EventAgendaEntryV1, EventAgendaCoverageV1, EventAgendaSnapshotV1 } from './generated/r2'

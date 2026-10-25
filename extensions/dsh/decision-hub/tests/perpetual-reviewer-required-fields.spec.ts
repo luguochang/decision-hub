@@ -43,18 +43,18 @@ describe('canonical required issue fields in the actual reviewer prompt', () => 
       concern: 'Synthetic missing support.', requested_change: 'State uncertainty explicitly.', evidence_refs: [] }]
     const output = [{ type: 'text', text: JSON.stringify([fixed, findings]) }]
     expect(perpetualAuthorizationFromOutput(packet, output).verdict).toBe('needs_revision')
-    expect(perpetualFindingsFromOutput(packet, output, originals)).toEqual(findings)
+    expect(perpetualFindingsFromOutput(packet, output, originals, prompt)).toEqual(findings)
   })
 
   it('continues to reject missing or duplicate issue IDs instead of filling them in', () => {
-    const { packet, fixed, findings, originals } = fixture()
+    const { packet, fixed, findings, originals, prompt } = fixture()
     const issue = { candidate_ids: [], field_paths: ['/analysis/thesis'], concern: 'Synthetic concern.',
       requested_change: 'Make the claim conditional.', evidence_refs: [] }
     findings.issues = [issue]
     const output = () => [{ type: 'text', text: JSON.stringify([fixed, findings]) }]
-    expect(() => perpetualFindingsFromOutput(packet, output(), originals)).toThrow()
+    expect(() => perpetualFindingsFromOutput(packet, output(), originals, prompt)).toThrow()
     findings.issues = [{ ...issue, issue_id: 'finding_1' }, { ...issue, issue_id: 'finding_1' }]
-    expect(() => perpetualFindingsFromOutput(packet, output(), originals)).toThrow('findings_binding_invalid')
+    expect(() => perpetualFindingsFromOutput(packet, output(), originals, prompt)).toThrow('findings_binding_invalid')
     expect(findings.issues.map((row: any) => row.issue_id)).toEqual(['finding_1', 'finding_1'])
   })
 })

@@ -1175,7 +1175,7 @@ function perpetualReviewMatch(context: SynthesisReviewContext, call: SessionEven
       || selected.originals.some(row => !available.originals.some(actual => canonical(actual) === canonical(row)))) return null
     const authorization = validatePerpetualAuthorization(freeze.packet, outputs[0])
     if (Date.parse(authorization.reviewed_at) !== call.time) return null
-    const findings=lines.includes('FINDINGS_FIXED_FIELDS_JSON') ? perpetualFindingsFromOutput(freeze.packet,wrapper.original_output.output,selected):null
+    const findings=lines.includes('FINDINGS_FIXED_FIELDS_JSON') ? perpetualFindingsFromOutput(freeze.packet,wrapper.original_output.output,selected,wrapper.actual_prompt):null
     if(freeze.preparation){
       const replay=preparedPerpetualCall({...context,events:[],perpetualReviewOriginals:selected},callIdentity(freeze.call)!.arguments,freeze.call)
       if(canonical(replay.preparation)!==canonical(freeze.preparation) || canonical(replay.candidate)!==canonical(freeze.candidate))return null

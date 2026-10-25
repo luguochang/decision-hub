@@ -8679,6 +8679,173 @@
         "originals",
         "expanded_hash"
       ]
+    },
+    "perpetual_report_assessment_check_v1": {
+      "title": "PerpetualReportAssessmentCheckV1",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "incomplete",
+            "failed"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision_source_ref_v1"
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "evidence_refs"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "perpetual_review_findings_v2": {
+      "title": "PerpetualReviewFindingsV2",
+      "description": "Independent child content assessment on one exact frozen packet; not PC, restart, financial or execution authority.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "perpetual-review-findings.v2"
+        },
+        "review_request_ref": {
+          "$ref": "#/$defs/decision_source_ref_v1"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+              },
+              "candidate_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+                },
+                "maxItems": 32,
+                "uniqueItems": true
+              },
+              "field_paths": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^/"
+                },
+                "minItems": 1,
+                "maxItems": 32,
+                "uniqueItems": true
+              },
+              "concern": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+              },
+              "requested_change": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/decision_source_ref_v1"
+                },
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "issue_id",
+              "candidate_ids",
+              "field_paths",
+              "concern",
+              "requested_change",
+              "evidence_refs"
+            ]
+          },
+          "maxItems": 64
+        },
+        "report_assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "frozen_information": {
+              "$ref": "#/$defs/perpetual_report_assessment_check_v1"
+            },
+            "probability_completeness": {
+              "$ref": "#/$defs/perpetual_report_assessment_check_v1"
+            },
+            "evidence_balance": {
+              "$ref": "#/$defs/perpetual_report_assessment_check_v1"
+            },
+            "cost_protection_and_conditions": {
+              "$ref": "#/$defs/perpetual_report_assessment_check_v1"
+            }
+          },
+          "required": [
+            "frozen_information",
+            "probability_completeness",
+            "evidence_balance",
+            "cost_protection_and_conditions"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "review_request_ref",
+        "summary",
+        "issues",
+        "report_assessment"
+      ]
     }
   }
 }

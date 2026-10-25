@@ -2674,6 +2674,65 @@ class EventScenarioPreparationManifestV1(DecisionProductV2Contract):
     expanded_hash: Annotated[StrictStr, Field(pattern="^[a-f0-9]{64}$(?![\\s\\S])")]
 
 
+class PerpetualReportAssessmentCheckV1(DecisionProductV2Contract):
+    model_config = ConfigDict(
+        extra="forbid",
+        regex_engine="python-re",
+    )
+    status: Literal["passed", "incomplete", "failed"]
+    reason: Annotated[
+        StrictStr,
+        Field(max_length=4000, min_length=1, pattern="^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"),
+    ]
+    evidence_refs: Annotated[list[DecisionSourceRefV1], Field(max_length=128)]
+
+
+class Issue1(DecisionProductV2Contract):
+    model_config = ConfigDict(
+        extra="forbid",
+        regex_engine="python-re",
+    )
+    issue_id: Annotated[
+        StrictStr, Field(max_length=128, min_length=1, pattern="^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])")
+    ]
+    candidate_ids: Annotated[list[CandidateId], Field(max_length=32)]
+    field_paths: Annotated[list[FieldPath], Field(max_length=32, min_length=1)]
+    concern: Annotated[
+        StrictStr,
+        Field(max_length=4000, min_length=1, pattern="^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"),
+    ]
+    requested_change: Annotated[
+        StrictStr,
+        Field(max_length=4000, min_length=1, pattern="^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"),
+    ]
+    evidence_refs: Annotated[list[DecisionSourceRefV1], Field(max_length=128)]
+
+
+class ReportAssessment(DecisionProductV2Contract):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    frozen_information: PerpetualReportAssessmentCheckV1
+    probability_completeness: PerpetualReportAssessmentCheckV1
+    evidence_balance: PerpetualReportAssessmentCheckV1
+    cost_protection_and_conditions: PerpetualReportAssessmentCheckV1
+
+
+class PerpetualReviewFindingsV2(DecisionProductV2Contract):
+    model_config = ConfigDict(
+        extra="forbid",
+        regex_engine="python-re",
+    )
+    schema_version: Literal["perpetual-review-findings.v2"]
+    review_request_ref: DecisionSourceRefV1
+    summary: Annotated[
+        StrictStr,
+        Field(max_length=8000, min_length=1, pattern="^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"),
+    ]
+    issues: Annotated[list[Issue1], Field(max_length=64)]
+    report_assessment: ReportAssessment
+
+
 class DecisionMethodInputsV1(DecisionProductV2Contract):
     model_config = ConfigDict(
         extra="forbid",

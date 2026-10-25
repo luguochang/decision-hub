@@ -19,7 +19,7 @@ export class PerpetualReviewModelViews {
   remember(callId: string, wrapper: CompleteReview): void {
     const packet = JSON.parse(wrapper.review_request_json)
     const authorization = perpetualAuthorizationFromOutput(packet, wrapper.original_output.output)
-    const findings = perpetualFindingsFromOutput(packet, wrapper.original_output.output, reviewOriginalsFromPrompt(wrapper.actual_prompt))
+    const findings = perpetualFindingsFromOutput(packet, wrapper.original_output.output, reviewOriginalsFromPrompt(wrapper.actual_prompt), wrapper.actual_prompt)
     const receiptHash = textHash(JSON.stringify(wrapper))
     const text = JSON.stringify({ display_only: true, original_review_call_id: callId, prepared_call_id: wrapper.freeze_call_id,
       original_receipt_sha256: receiptHash, child_session_id: wrapper.child_session_id,

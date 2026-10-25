@@ -41,7 +41,7 @@ it('prepares the exact server-composed event comparisons beside the explicit ord
   const findings = JSON.parse(lines[lines.indexOf('FINDINGS_FIXED_FIELDS_JSON') + 1]!)
   const output = [{ type: 'text', text: JSON.stringify([auth, findings]) }]
   expect(perpetualAuthorizationFromOutput(result.review_request, output).verdict).toBe('approved')
-  expect(perpetualFindingsFromOutput(result.review_request, output, options.review_originals)).toEqual(findings)
+  expect(perpetualFindingsFromOutput(result.review_request, output, options.review_originals, prompt)).toEqual(findings)
   auth.event_plan_scope.valid_until = auth.primary_authorization.valid_until
   expect(() => perpetualAuthorizationFromOutput(result.review_request, [{ type: 'text', text: JSON.stringify([auth, findings]) }])).toThrow()
 })

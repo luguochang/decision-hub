@@ -7,6 +7,7 @@ import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from typing import Any, Literal
 
 from packages.contracts_py.decision_hub_contracts import ResearchSessionRequest
 from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 import (
@@ -440,9 +441,32 @@ def preparation_for_capture(notifications, *, expected_session_id, call_id, cata
     )
 
 
-def _findings(packet, authorization, output, catalog, *, required):
+def _findings_schema_from_prompt(
+    prompt: str,
+) -> Literal["perpetual-review-findings.v1", "perpetual-review-findings.v2"]:
+    lines = prompt.split("\n")
+    marker = "FINDINGS_FIXED_FIELDS_JSON"
+    if marker not in lines:
+        return "perpetual-review-findings.v1"
+    if lines.count(marker) != 1:
+        raise ValueError("review_findings_prompt_version_invalid")
+    index = lines.index(marker)
+    fixed = _json(lines[index + 1]) if index + 1 < len(lines) else None
+    version = fixed.get("schema_version") if isinstance(fixed, dict) else None
+    if version == "perpetual-review-findings.v1":
+        return "perpetual-review-findings.v1"
+    if version == "perpetual-review-findings.v2":
+        return "perpetual-review-findings.v2"
+    raise ValueError("review_findings_prompt_version_invalid")
+
+
+def _findings(
+    packet: dict[str, Any], authorization: Any, output: Any, catalog: dict[str, Any], *,
+    required: bool, expected_schema_version: str = "perpetual-review-findings.v1",
+) -> dict[str, Any] | None:
     from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 import (
         PerpetualReviewFindingsV1,
+        PerpetualReviewFindingsV2,
     )
 
     values = []
@@ -467,18 +491,23 @@ def _findings(packet, authorization, output, catalog, *, required):
             "action-review-authorization.v3"
             if packet.get("schema_version") == "action-review-request.v3"
             else "action-review-authorization.v2",
-            "perpetual-review-findings.v1",
+            expected_schema_version,
         ]
     ):
         raise ValueError("review_exact_findings_required")
-    parsed = PerpetualReviewFindingsV1.model_validate(values[1])
+    if expected_schema_version == "perpetual-review-findings.v1":
+        parsed = PerpetualReviewFindingsV1.model_validate(values[1])
+    elif expected_schema_version == "perpetual-review-findings.v2":
+        parsed = PerpetualReviewFindingsV2.model_validate(values[1])
+    else:
+        raise ValueError("review_findings_prompt_version_invalid")
     refs = {
         _canonical(ref)
         for row in catalog["originals"]
         for ref in (row["source_ref"], row["original_ref"])
         if ref
     }
-    primary = primary_perpetual_synthesis(packet["synthesis"])
+    primary: Any = primary_perpetual_synthesis(packet["synthesis"])
     ids = {row["candidate_id"] for row in primary["candidate_set"]["candidates"]}
     if packet.get("schema_version") == "action-review-request.v3":
         from packages.kernel.decision_hub_kernel.ports.event_scenario_manifest import (
@@ -523,6 +552,11 @@ def _findings(packet, authorization, output, catalog, *, required):
         )
     ):
         raise ValueError("review_findings_binding_invalid")
+    if isinstance(parsed, PerpetualReviewFindingsV2):
+        for check in parsed.report_assessment.model_dump(mode="json").values():
+            if (check["status"] == "passed" and not check["evidence_refs"]
+                    or any(_canonical(ref) not in refs for ref in check["evidence_refs"])):
+                raise ValueError("review_assessment_binding_invalid")
     return values[1]
 
 
@@ -604,6 +638,7 @@ def _preparation_history(
                 wrapper["original_output"]["output"],
                 catalog,
                 required="FINDINGS_FIXED_FIELDS_JSON" in lines,
+                expected_schema_version=_findings_schema_from_prompt(wrapper["actual_prompt"]),
             )
             marker = "BEGIN_PREVIOUS_NEGATIVE_REVIEW_JSON"
             if len(attempts) > 1:
@@ -866,6 +901,7 @@ def _review(
         output["output"],
         catalog,
         required="FINDINGS_FIXED_FIELDS_JSON" in lines,
+        expected_schema_version=_findings_schema_from_prompt(wrapper["actual_prompt"]),
     )
     at = notifications[start].payload["event"].get("time")
     if type(at) is not int or int(authorization.reviewed_at.timestamp() * 1000) != at:
