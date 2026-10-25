@@ -226,3 +226,8 @@ fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新
 原完整App私有历史读取包已准备，scope f4632515…8ee7d3，B只读peer352e51aa…64313/C0I0与PS parser0；仅将ls01旧库709d逐字复制到fresh D:/DH-original-report-r01，原Main migrations在副本一次运行，成功才以原API提供原dist并走原owner配对鉴权。300/45秒原门、失败不stamp/drop/DI/重试；不能在nh07活动时执行，不代理先前浏览器拒绝的reading.html。真实迁移/HTTP/报告/浏览器仍未验证。
 
 本次只读授时证据：06:15:23Z系统Local CMOS Clock/Leap3/stratum0；3次原NTP请求仅1有效+4.8534191秒、2超时，原严格parser不通过，不能当健康或固定偏移校正。06:17:33Z当前token未列出SeSystemtimePrivilege，W32Time Running；本轮未resync/提权/改系统。缺失权限需具备OS权限的操作者处理，功能工作继续，相关运行不能据此计真实长期认证。目标ACTIVE，所有最终验收门保持。
+
+
+37. 当前nh07真实终态覆盖点36的RUNNING：UTC06:26:19.4318531Z exit1/792.208539秒；Worker0/Host completed/9证据/0工具失败，Run f8b79d4d…35641已保存Artifact5cc89552…5f755，但business research_only、product degraded/errornull，原1188 completed/publish断言FAIL。1940来源同/6owned Jobs closed/errors[]，proof3db51ef8…6577a。实际bounded自动检查缺独审回执及方向校准，保守降级有源码依据；不强改状态/断言、不再generic盲重跑。按Q-047自主裁决沿原完整研究协议补真实review而非重搭产品。
+
+原App旧ls01副本r01已唯一FAIL（4.858秒，原migration0008 source_states表已存在，init engine disposed/Job closed），无API/pair/HTTP，旧原件709d不变；proofe3e6a4a4…bdcfc2。这是create_all无迁移头fixture来源不适合作正常安装库，不改产品migration/stamp/drop/DI。下一改nh07真实head103+本次实际报告库作RO一致性backup到fresh私有副本；原源有WAL，禁止只拷main/immutable漏WAL。A仅prepare新包，B仅读generic原报告/API/export路径，未启动下一API。原界面/正式服务/profile/data/pointers不变，真实长期所有门未达，目标ACTIVE。
