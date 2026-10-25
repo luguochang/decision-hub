@@ -8,7 +8,7 @@ import { deterministicIds } from '../src/host/session-correlation.js'
 import { PerpetualReviewModelViews } from '../src/reviewer-model-view.js'
 import { apply as applyReviewer } from '../src/reviewer-tool.js'
 
-async function reviewed(verdict: 'approved' | 'needs_revision' = 'approved', extraUser = false) {
+async function reviewed(verdict: 'approved' | 'needs_revision' | 'rejected' = 'approved', extraUser = false, reviewIssues?: unknown[]) {
   const { draft, options } = JSON.parse(readFileSync(new URL('fixtures/perpetual-preparation.json', import.meta.url), 'utf8'))
   const runId = options.review_originals.run_id, requestHash = options.review_originals.request_hash
   const binding = { runId, requestHash, generation: 1, ...deterministicIds(runId, requestHash, 1) }
@@ -32,7 +32,7 @@ async function reviewed(verdict: 'approved' | 'needs_revision' = 'approved', ext
       const prompt = (start.prompt[0] as any).text, lines = prompt.split('\n')
       const authorization = JSON.parse(lines[lines.indexOf('AUTHORIZATION_FIXED_FIELDS_JSON') + 1]); authorization.verdict = verdict
       const findings = JSON.parse(lines[lines.indexOf('FINDINGS_FIXED_FIELDS_JSON') + 1]); findings.summary = 'Synthetic independent review.'
-      if (verdict !== 'approved') findings.issues = [{ issue_id: 'finding_1', candidate_ids: [], field_paths: ['/analysis/thesis'], concern: 'Synthetic unsupported claim.', requested_change: 'State the uncertainty.', evidence_refs: [] }]
+      if (verdict !== 'approved') findings.issues = reviewIssues ?? [{ issue_id: 'finding_1', candidate_ids: [], field_paths: ['/analysis/thesis'], concern: 'Synthetic unsupported claim.', requested_change: 'State the uncertainty.', evidence_refs: [] }]
       const output = [{ type: 'text', text: JSON.stringify([authorization, findings]) }]
       // Official SDK assistant/chunk envelopes can exceed 1MB even with a
       // modest token-sized stream. These controlled chunks contain no live data.
@@ -68,6 +68,56 @@ it('checks paper ledger freshness semantics in the actual independent reviewer p
   expect(value.persona).toContain('historical readback')
   expect(value.persona).toContain('not exchange mark-to-market')
   expect((await value.finalize() as any).review_gate.status).toBe('matched')
+})
+
+it('requires frozen perpetual protection provenance and applicable expiry in the actual prepared child review', async () => {
+  const value = await reviewed('needs_revision')
+  const lines = value.wrapper.actual_prompt.split('\n')
+  const packet = JSON.parse(lines[lines.indexOf('BEGIN_PERPETUAL_REVIEW_PACKET_JSON') + 1])
+  expect(packet).toEqual(value.prepared.review_request)
+  expect(packet.synthesis.candidate_set.candidates.map((row: any) => row.candidate_id)).toEqual(['open_long', 'open_short', 'no_change'])
+  expect(value.persona).toContain('P_ref')
+  expect(value.persona).toContain('perpetual instrument and price type')
+  expect(value.persona).toContain('evidence reference, observation time and freshness')
+  expect(value.persona).toContain('tick')
+  expect(value.persona).toContain('exit_policy')
+  expect(value.persona).toContain('exit_ref')
+  expect(value.persona).toContain('basis_refs')
+  expect(value.persona).toContain('stop-loss, take-profit and time exit')
+  expect(value.persona).toContain('applicable domain')
+  expect(value.persona).toContain('entry deviates')
+  expect(value.persona).toContain('long SL=floor_tick(P_ref*(1-d_SL))')
+  expect(value.persona).toContain('long TP=ceil_tick(P_ref*(1+d_TP))')
+  expect(value.persona).toContain('short SL=ceil_tick(P_ref*(1+d_SL))')
+  expect(value.persona).toContain('short TP=floor_tick(P_ref*(1-d_TP))')
+  expect(value.persona).toContain('after rounding')
+  expect(value.persona).toContain('unknown rather than defaulting')
+  expect(value.persona).toContain('first-touch strategy EV')
+  await expect(value.finalize()).rejects.toThrow('review_not_approved')
+})
+
+it.each(['needs_revision', 'rejected'] as const)('preserves %s findings for missing protection and hold alternatives through finalization', async verdict => {
+  const issues = [{ issue_id: 'missing-protection-and-hold', candidate_ids: ['open_long', 'open_short', 'no_change'],
+    field_paths: ['/candidate_set/candidates', '/analysis/thesis'],
+    concern: 'Synthetic fixture has no frozen perpetual price/tick support, usable protection or explicit hold switch conditions.',
+    requested_change: 'Keep unknowns; disclose protective exits and when to continue hold, reconsider long/short or invalidate the judgment.', evidence_refs: [] }]
+  const value = await reviewed(verdict, false, issues)
+  expect(value.persona).toContain('continue hold')
+  expect(value.persona).toContain('consider long')
+  expect(value.persona).toContain('consider short')
+  expect(value.persona).toContain('invalidate the judgment')
+  expect(value.persona).toContain('confirmation/invalidation')
+  expect(value.persona).toContain('monitor-only')
+  expect(value.persona).toContain('ordinary open candidates')
+  expect(value.persona).toContain('condition_refs')
+  expect(value.persona).toContain('follow-up research, not automatic orders')
+  expect(value.persona).toContain('missing protective or hold conditions')
+  expect(value.persona).toContain('needs_revision or rejected')
+  const [authorization, findings] = JSON.parse(value.wrapper.original_output.output[0].text)
+  expect(authorization.verdict).toBe(verdict)
+  expect(findings.issues).toEqual(issues)
+  expect(value.prepared.candidate.candidate_set.candidates.find((row: any) => row.candidate_id === 'no_change').target_side).toBe('flat')
+  await expect(value.finalize()).rejects.toThrow('review_not_approved')
 })
 
 it('retains a complete >1MB native proof through the actual reviewer producer and both object/text V4 consumers', async () => {
