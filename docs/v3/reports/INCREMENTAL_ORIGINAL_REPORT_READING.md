@@ -220,3 +220,17 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 真正7b7d已由原producer生成481原字节归档，并通过原175注册完整后验与现成union得到176；首次driver在producer成功后因普通Windows长路径读失败exit1，纯continuation复核现有产物exit0，未重复producer。原物理7b7d视图Query新一致副本已exit0/1113条仅BEGIN/SELECT/changes0，17原字段及source/artifact UTF8字节全等、原源文件SHA同，只有read_at新时间排除。仍须真正新normal后验证当前Main/archive分支，不能用原视图成功冒充当前兼容。542份真实6dd输入及48原artifact齐备，standard normal准备以6dd completed prior+显式opt-in原auth链生成新收据，installed49c不变；旧982不认证新33源，当前尚未开始该新build。
 
 下一先完整normal及当前历史回读，再释放新真实研究。并行Phase7仅D原链增量：已定位原forecast/runtime/reader与PC硬4h、241分钟/6页限制及旧方法源码hash，保旧四software输入字节不变，新增显式v2跨期限truth/评分/read与原PC接线正在TDD；不得把纯32PASS、合成SQL或未来原件当四周实测。研究六条件/14自然日/事件/提醒后继/PAPER完整退出恢复/四周评分/30完整失败回放/最终strict和发布交接全保留，STATUS无新ACCEPTED，目标ACTIVE。详见INCREMENTAL_RESEARCH_COMPLETION_MAIN_INTEGRATION.md。
+
+
+## 当前唯一正常构建已启动，尚未终态
+
+覆盖点58的“新build尚未开始”：Root唯一完整normal已于UTC2026-10-25T20:37:22.7785193Z启动，exec47376，outer22160/FT134374342429091824、supervisor11764；inner原builder21100/FT134374342464127151。prepared8e7d232b…7d022，71controls/71native/61current adoption/542prior originals/588fresh当前产物备份已Root独立全SHA核，原10GiB内存与child8GiB门保留。UTC20:42:33.7318583Z再次轮询同handle仍RUNNING，两PID创建时间身份实核相同；没有终态或成功结论，禁止因无日志/观察超时重新启动。实际scope/started/root-live-observation在Ddev/evidence/legacy-sdk-review/research-completion-normal-build。后续必须继续47376，真实终态后才运行有限postflight.py并传实际47376；当前Main/archive旧07回读包另在准备，未执行。D新Phase7不采用Main；其首轮默认4GiB完整tsc已自然OOM/exit134，已保原日志，最终8GiB复核待本normal终态，不能冒通过。目标ACTIVE。
+
+
+## 2026-10-26 新normal终态及当前历史归档回读通过
+
+覆盖点59运行中状态：Root唯一normal47376已同Handle真实exit0，outer22160/FT134374342429091824，UTC20:37:22.7785193Z→20:59:32.1308297Z/1329.352451s；UI/Host各一次exit0，原assessment/retention与完整临时/最终guard通过，迁移/启停/pointer/model全0。真实新normal4511e6c6…4de4f，native d4b1c07c…e699；有限postflight exit0/errors[]，final-receipt57519b0c…a4fbd在Ddev/evidence/legacy-sdk-review/research-completion-normal-build。raw1807/effective61398/artifact48/dist-lib607是不同范围。installed仍49c，已完成6dd是显式合法prior；原standard producer已捕获真正7b7d并保175→176注册，未部署。
+
+当前Main/archive兼容已实际闭合：最初79199 guard0、原Query已返回，但私有观察器将合法Windows长路径前缀误判，exit1原件及Target SHM变化保留。Root审新纯路径TDD/完整冻结后，仅新增observer85993实际exit0；不重build/guard/copy。当前Main manifest51718c50…5ae0不同7b，Query前无旧reader/后真实加载7b，255物理file逐SHA=payload=index，17原字段及两个JSON UTF8字节全等，1142条仅BEGIN/SELECT、session changes[0,0]，Source三文件/Target DB-WAL/normal前后同，financial/execution仍false。证据D:/DH-report-current-archive01/evidence/query-result-r2.json SHA6c86fcb7…09211、observer-r2-terminal7e549c79…8570。旧07不升合格，不推广全部历史/独立灾备/PAPER恢复。ETH08包可绑定4511/d4及此proof，但须Root最终scope审读后唯一释放；当前还无新付费Run。
+
+后继维护链source-only已确认：当前H1 prior=6dd、installed49c，下一次不能再拿6dd重捕7b而漏真实51718。B仅D独立候选做bounded completed-chain完整逐跳鉴真，Main/66bad/新normal/Query证据均不改。Phase7仅D候选继续原链评分/PC，原native测试前三次分别为新harness类热装载、异步loop、strict JSON模式错误；第三次实际V6 native+Commit已完成，后续按原件新副本continuation继续，不冒原整测exit0或真实样本。所有业务/质量/自然时间硬门与全56任务范围保留，目标ACTIVE。详见INCREMENTAL_RESEARCH_COMPLETION_BUILD.md。
