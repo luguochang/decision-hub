@@ -54,3 +54,17 @@ API另有23:06:12结束的慢 Provider-input PUT409，持续51.223秒；不能�
 B 随后使用校验过的原 SDK `decodeStorageRecord`/`decodeSeqRanges`，将上述144个物理records展开为370个真实连续events，逐项seq==index（0—369），没有填洞。先前144是物理记录数，不是逻辑事件数量。原SDK `foldSurface`/`deriveEventMessage` 在seq351恢复15条surface，唯一protected marker为正式seq348。原件在 `D:/DecisionHub-v3-development/temp/legacy-reuse/eth4h-live-v6-retained-replay/surface-probe-result.json`；这不是重新调用Agent或模型。
 
 另一项纯TS探针实际调用当前Main的声明读取与marker复用窄门：seq350/351/361/362的真实恢复surface均通过；仅在marker正文加空格的负例全部拒绝。它排除了这些具体版本识别/marker身份问题，尚未证明完整 `verifyRetainedRootContext` 投影与子会话证明链，也没有修复业务或计入30例通过。首个Windows fileURL探针加载失败另保留。
+
+## outer 实际退出及源保全
+
+Root 于UTC23:25:19再次轮询同一93659，实际观察 outer exit0；原900秒报告窗口自然结束。5个精确owned jobs均已关闭、各root退出已观察、PID/creation FILETIME与登记一致，cleanup errors=[]。151个原输入pins再次逐字核验未变。`root-terminal-observation.json` SHA `88584fe1b5e8766273d1e342656cddb259e0abab37e912f784008cfa08423388`。这是当前尝试的清理，不是全系统进程清查，也不改变业务degraded/报告409。
+
+在这些Actor关闭之后，Root仅按字节把本实例两库的实际存在DB/WAL/SHM及四份SDK压缩日志复制到全新 `D:/DH-eth4h-replay-source01`。共8文件/23,540,781B，源前后与副本SHA逐项相等；源没有被SQLite打开，SQL0/源写0。`copy-receipt.json` SHA `e5cc76020c60621a71316f761fde948c824d29db1e6f1ce19d70960cf351fe0a`。这是后续RO回放所需的静止原件，不是完整可移植灾备，也不计业务回放通过。
+
+## 完整原校验的离线 RED
+
+C 使用原SDK恢复的实际surface/header、同一生产WeakSet认证的三个child source，以及另一只读事务取得的18条实际Evidence、原查询mapper `query_views.research.service._evidence_view` 的内存DTO，实际调用当前Main `verifyRetainedRootContext`。回放采用原失败事件时间，不改变OS时钟或原Task截止。没有用protected marker的证据列表制造expected。
+
+生产verifier明确在 `retained-context.ts:348` 的substantive canonical equality拒绝；introduction与之前身份/marker门已通过。原marker为14Evidence/31Facts，fresh投影为15/35，仅evidence_candidates与facts不同。共同14/31全等，没有删除；新增一条Evidence及四条Facts。该Evidence现存原accepted_at为UTC23:05:06.862092，真实child工具结果seq92/time23:05:06.885Z，均早于marker348 append23:05:07.854Z，但可能晚于此前的detail读快照。当前定位方向是跨异步读取集合不一致及再鉴真吸收新增，不归因于v6字节损坏，仍须串联具体原回执和读取时序，不反推历史可变quality。
+
+实际诊断结果 `D:/DecisionHub-v3-development/temp/legacy-reuse/eth4h-live-v6-retained-verify/verify-result.json`，SHA `e49491124d18f55bbee7db7b3f4ffbbff2978f69700a31e7d5ad4d989564e3ce`。Node exit0表示诊断脚本完成，内部业务verifier结果是FAIL；两次tsx辅助named-pipe连接被硬拒，原拒绝记录保留，没有外部HTTP/SQL/模型/Host。尚未修复、没有GREEN，不升级成完整30例回放通过。

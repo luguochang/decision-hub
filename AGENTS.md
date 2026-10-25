@@ -356,3 +356,14 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 当前Main/archive兼容已实际闭合：最初79199 guard0、原Query已返回，但私有观察器将合法Windows长路径前缀误判，exit1原件及Target SHM变化保留。Root审新纯路径TDD/完整冻结后，仅新增observer85993实际exit0；不重build/guard/copy。当前Main manifest51718c50…5ae0不同7b，Query前无旧reader/后真实加载7b，255物理file逐SHA=payload=index，17原字段及两个JSON UTF8字节全等，1142条仅BEGIN/SELECT、session changes[0,0]，Source三文件/Target DB-WAL/normal前后同，financial/execution仍false。证据D:/DH-report-current-archive01/evidence/query-result-r2.json SHA6c86fcb7…09211、observer-r2-terminal7e549c79…8570。旧07不升合格，不推广全部历史/独立灾备/PAPER恢复。ETH08包可绑定4511/d4及此proof，但须Root最终scope审读后唯一释放；当前还无新付费Run。
 
 后继维护链source-only已确认：当前H1 prior=6dd、installed49c，下一次不能再拿6dd重捕7b而漏真实51718。B仅D独立候选做bounded completed-chain完整逐跳鉴真，Main/66bad/新normal/Query证据均不改。Phase7仅D候选继续原链评分/PC，原native测试前三次分别为新harness类热装载、异步loop、strict JSON模式错误；第三次实际V6 native+Commit已完成，后续按原件新副本continuation继续，不冒原整测exit0或真实样本。所有业务/质量/自然时间硬门与全56任务范围保留，目标ACTIVE。详见INCREMENTAL_RESEARCH_COMPLETION_BUILD.md。
+
+
+61. 2026-10-26北京时间 ETH08 真实终态覆盖点60的“当前无新付费Run”：原Main4511/d4/51718唯一新ETH4h Run7093f1de…6b6b已真实运行，但业务degraded、native failed/research_provider_native_context_invalid，artifact c096622b…f32f是generic publication-source.v3，独审仅automated/bounded。Worker0/research_only及outer93659 exit0均不代表研究合格。Root同owner/同Run唯一报告GET实际409/perpetual_report_original_unavailable，无report.raw.json，未render/浏览器下载/重启读验。原first logical POST22:17:50保留，不以22:52:02恢复受理时间重置操作延迟。
+
+93659原900hold自然结束；Root UTC23:25:19同handle观察exit0，5精确OwnedJobs/root均已闭/errors[]，151pins相同；root-terminal-observation SHA88584fe1…23388。关闭后仅字节复制本实例两库实际DB/WAL/SHM与4SDK原件至新D:/DH-eth4h-replay-source01，8files/23540781B/源与副本SHA同，SQL0/源写0，copy-receipt e5cc7602…51fe0a；非可移植灾备或通过回放。原05/06/07和本次失败均保留，不重投或强改报告schema。
+
+本次完整原校验已取得离线RED：原SDK codec恢复370连续events；正式v6 marker与3child prefix/真实Provider proof窄门通过。独立18Evidence经原query mapper重建，真实Main verifyRetainedRootContext在retained-context.ts348 substantive equality拒绝：原14Evidence/31Facts、新15/35，共同项全等。新增一条及4Facts的原accepted/native工具结果均在marker append前约1秒，可晚于此前detail快照；正在核跨异步读取集合与冻结输入的边界，不以忽略字段、吸收晚到材料或放宽gate修复。verify-result e4949112…64e3ce是诊断脚本完成/业务FAIL，尚无GREEN，不计30例。详见INCREMENTAL_ETH4H_V6_LIVE_RESULT.md与D:/DH-eth4h-live08/artifacts/report-diagnosis01。
+
+独立D截止恢复微修已提交d32eb150，仅无admitted round/final的过期checkpoint前置拒绝，保原已admitted轮次/最终结果晚保存及3621347库存快路径。物理D mapped29PASS4.80s/库存10PASS；新3tests strict/Ruff0，整源旧债仍在。Main graph仍2844、Main9999候选独立保留，不能wholefile覆盖D/Main不同基线。Phase7 PC/backend及bounded retention仅D提交；下一Main采用必须先依法捕获实际51718 prior，不重拿6dd漏掉当前实现。
+
+目标ACTIVE，全56ID/9阶段和原T01—T08未全部验收；六组合14自然日、两真实事件族、条件送达与合格后继、10笔PAPER退出结算恢复、四周评分、30完整失败回放、最终strict/Ruff和发布交接全部门继续保留。NFP薄接入仅有计划，不冒已实现。
