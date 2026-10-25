@@ -201,3 +201,11 @@ actual05已从滞留running收尾：两一致副本先实测原Selection截止�
 actual06随后实际在原初始化后的历史准备遇ReadTimeout并于UTC15:55:37终态exit1，没有研究Run/模型；155输入同、四exact Jobs关闭。已有同窗口85日真实archive，因此选择只恢复原Job/RawCapture/五文件历史闭包，保源时间/ID，拒绝整库带入派生运行及待处理设置；新私有工具TDD中，未启动07。该工程资料前件不等于主线/预测质量过门，全部未达项保留。
 
 2026-10-26北京时间再次核对：原execution-contract的T01—T08仍全部in_progress，没有整体完成验收；不仅剩长期观察，还缺当前版本稳定研究/独审/原PC双导出、完整提醒后继、PAPER与恢复整链。固定历史corpus真实RED→10项GREEN，只恢复2原行/5原文件，原reader严格读回85日，原时间不变/冲突和PIT反例拒绝/两处源DB-WAL同；不计业务交付。新07scope40fdb559…784d34已冻结、Root独立163针同，WORK07仍不存在，尚未启动模型。详见原报告读取实证最新节；未升级任何总控或v3验收状态，不给无依据完成百分比。
+
+actual07于UTC16:31:52已由Root持同Handle唯一启动，原初始化及2行5文件历史恢复/85日原reader回读成功且没有历史重fetch。原API/acq/MCP/Host已就绪，真实Run run_3043def3338d461bb733a1c425fae7af于16:34:22受理；原截止17:34:22保持。原PC已正常认证并回读本轮模拟账户设置version1，显示研究进行中。UTC16:39仍活跃/未终态；尚无研究质量、独审、报告或双导出通过，不升级八个总控工作包/最终门。详情见原报告读取实证最新段。
+
+## 2026-10-26北京时间新增：当前版本BTC4h单例闭环已实测
+
+actual07已真实exit0，Root持同Handle观察至17:12:25Z，10exact Jobs清理errors[]/163pins同。Run run_3043def3338d461bb733a1c425fae7af由原Worker保存artifact，原native独审approved，action_publication available并选择维持空仓；原V5研究材料语义仍research_only/degraded、两资格标志false。Root原PC实际看见同Run正文与独审/发表，原JSON及HTML按钮真实下载完成，原Main decoder/组件/导出另对同200body验证通过。HTML内嵌JSON等实际JSON，0活动脚本/外部加载资源；未声称已打开离线浏览器或完整审计bundle。详见[原报告闭环实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)。
+
+这为T01、T07增加当前修复版本单个BTC4h的研究→独审→发表→原PC→双导出证据；此前“尚无当前完整单例”已被本次证据更新。它不升级为T01—T08整体完成、稳定六组合或金融合格。受理到artifact32分40.38秒，单样本不证明P50/P95；维持空仓使实际PAPER新增0。PAPER私有协议工具初版5个审查问题经真实RED/GREEN修复，Root33项离线PASS/peer C0I0M0，但实际UI确认、成交、退出结算与重启仍未验收。事件/后继/14自然日/四周评分/30完整失败回放/最终质量及发布交接等全部未达门保留，目标ACTIVE。Main生产源码、正式服务/profile/data/pointers无本轮部署改动，不重跑07。
