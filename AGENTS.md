@@ -336,3 +336,9 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 质量接缝已实际定位：V5固定material-only且reader硬校degraded，旧quality模型又是另一套路径/执行资格，不能只加bool统计或继续付费六组合就宣布合格。D计划INCREMENTAL_RESEARCH_COMPLETION_PLAN.md已本地提交8d0de17；TaskA显式typed findings.v2四项独审内容检查（actual_prompt版本选择、防降级、保留旧v1），TaskB新source.v6/完整报告提交状态与原阅读接缝正在隔离实施；金融gate/permission/financial/execution不扩权。Main新normal仅认证content/pooling，尚未认证这些未采用的候选。新completed也仍须实际PC/重启全部六项才计合格，旧07保持不计。没有新付费Run/cohort，保持旧05/06/07终态不重投。
 
 30例回放实源审计也已保存：Ddev/evidence/legacy-sdk-review/replay-delivery-audit/audit.json SHA dfede3fb…65056、audit.md SHA ffc31ec8…a175。385个直接原件齐全，29例119observations仅关联错误语义，另1例4次HTTP交互；未跑原Main内部业务/完整native/PIT，旧30/30不能代最终门。可复用原ReplayResearchRuntime/严格传输及05终态前双库恢复，但新完整回放driver尚未实现，最多先证明一个真实失败边界，不能重复计次数或伪造缺失输入。全56项/八个总控工作包及全部最终门继续保留，目标ACTIVE。
+
+57. 2026-10-26接续真实状态：原总控T01—T08及最终交付仍未完成，不是仅剩自然时间等待。正式STATUS的25项技术REVIEW不等同原产品25项已交付，ACCEPTED仍0；56ID/9阶段的全部业务范围保留。TaskA显式findings.v2已D提交327b6eb、非作者C0/I0/M0，TS97PASS/Python38PASS且保留1项已证旧Main失败deselect；旧Python strict76→70是零新增，不是整体strict0。TaskB新V6原native合成child两例均原提交/原reader成功，尚在最后类型/peer收口。Root原PC候选3files77PASS/12.82s与原UI tsc exit0/0诊断，6文件含两份原服务fixture逐字SHA相同，原组件/导出未改；scope4c5af4d2…373c。以上A/B/PC均未采用Main、未部署，无新真实业务/付费Run；不计六条件合格。
+
+已实测暴露历史归档缺口：当前Main+982原SavedReportQuery在新私有一致副本读取旧07失败research_graph_recipe_current_implementation_unavailable，34条BEGIN/SELECT/changes0、原restart01三文件SHA前后同。05/07所需manifest原字节同7b7d19e3…921e，现有51e00f40…a433是不同实现（420源中6份不同），不得替换。真正481份旧源已从480份匹配Main和1份确切profile备份鉴真保留；将经合法原producer补归档并原reader回读列为采用前必须修复项。此前旧版本同安装重启成功与当前版本失败分别保留，下载JSON完好不能替代当前在线兼容。原证据在Ddev/temp/research-completion-legacy-readback-01。
+
+新的05私有备份回放Root同Handle实际UTC19:16:47.6841239Z→19:19:22.9090941Z、155.2251399秒/exit1。虽然原Worker落failed/lease清空、源六文件SHA同且无业务外连，实际先被上述缺历史实现拒绝，未观测原deadline异常，因此replay-validation.passed=false，不算完成30例中的一例，不改预期、旧Task或原05。该FAIL及新归档修复并不暂停整个目标：继续隔离补正确归档、完整研究协议与原PC接线，六组合稳定性、事件/提醒后继、PAPER退出结算恢复、四周评分、完整失败回放、最终strict/发布交接仍须实际完成。目标ACTIVE。

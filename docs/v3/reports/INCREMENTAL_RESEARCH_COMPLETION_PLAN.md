@@ -38,7 +38,7 @@
 
 ## Task B：完整报告版本与原提交/阅读接缝
 
-**Files:** packages/kernel/decision_hub_kernel/application/perpetual_research_report.py、commit.py、perpetual_saved_report.py；必要独立小helper perpetual_report_delivery.py；原报告/提交测试与新的定向测试。原 financial/permission producer不扩权。
+**Files:** packages/kernel/decision_hub_kernel/application/perpetual_research_report.py、commit.py、perpetual_saved_report.py；必要独立小helper perpetual_report_delivery.py；原报告/提交测试与新的定向测试。原 PC 仅修改 apps/decision-desk/src/api/perpetualSavedReport.ts，新增同目录 perpetualReportDelivery.ts、perpetualSavedReportDelivery.test.ts、perpetualSavedReportDelivery.test-support.ts，以及 src/product/__fixtures__/saved-report-delivery-native-incomplete.json、saved-report-delivery-native-complete.json 两份原服务合成原生保存/回读原件。原页面组件、布局及导出生产实现不变；原 financial/permission producer不扩权。
 
 **Interfaces:** helper消费经过原native鉴真的synthesis/review/findings/catalog及冻结身份，输出版本化的完整性事实、原因、原件refs/hash及提交是否完整。结构校验包括真实known_at严格早于decision_at、匹配期限与完整概率、可追溯且去重的3关键证据+1反证；成本/保护/条件还必须有独审内容检查依据。缺证为incomplete，不能靠非空文字、exit_ref或approved补真。
 
@@ -55,4 +55,4 @@
 - [ ] 用实际原PC展示、实际下载及同报告重启后回读取证；绑定Run/source/artifact/hash，实际未执行的一律pending。
 - [ ] 六条件全部有原件且没有失败/有限/仅材料状态才计合格；completed单独不计。保留14自然日90%、P50/P95 15/30及全部最终目标。
 
-本计划不宣称上述功能已实现。当前31源normal仍在原流程构建；ETH历史恢复及六组合caller/observer是已核资料/协议前件，不是新研究验收。
+本计划按切片报告和原件判断实际状态，不以勾选替代验收。2026-10-26接续：31源normal已终态exit0，仅认证此前content/pooling来源；Task A已完成D候选提交327b6eb，Task B及原PC读取候选仍未采用Main。原PC定向77PASS、原UI tsc exit0，不是新真实业务或重启验收。另已实际确认Main+新normal缺7b7d历史实现，旧07原SavedReportQuery读取失败；须由合法归档producer补齐并真实回读，不能将旧版本schema分支保留冒充历史报告兼容通过。ETH历史恢复及六组合caller/observer仍是前件，不是新研究验收。
