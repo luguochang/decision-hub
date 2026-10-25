@@ -248,3 +248,7 @@ Provider实际单stream canary已PASS（8c9b858d…ff15b）：1request/1fetch/HT
 唯一actual01 session13855/outer9716/FILETIME134373894983848997，UTC08:11:38.3573326Z→08:12:49.7685154Z/71.4113561秒/exit1：原初始化69.313秒/head0103/engine disposed成功，owner脚本在WindowsPS5加载时被执行策略拒绝，主体未运行；API/MCP/Host/Worker/command/Run/Provider均未到。3exact Owned Jobs关闭/errors[]，118输入后验同，failure-proof62ad4e897e587ee05f660dce6ede0352680bad720c1fba126efc79ecfd06914b。旧包/WORK01不改不重跑。
 
 Root实测既往canary实际用Core7.6.5，sterile环境只读查询确认Core effective RemoteSigned、WinPS5 effective Restricted，均无Process policy环境或GroupPolicy；本轮不改policy/注册表/UAC、不加Bypass。只修私有启动器选错runtime，A在独立btc4h-live-powershell-runtime/fresh D:/DH-btc4h-live02准备同字节原owner helper RED/GREEN后再封新scope，尚未释放02业务。runtime只读凭据5abb76e4…046d9c。B另准备原V5 JSON/HTML读回工具，不发GET/SQL/模型、不伪质量。目标ACTIVE，所有最终金融/时间/独审/导出/质量门继续保留。
+
+41. Core修正已在实际02跨过原失败点：scope0f271f…14a5e3/17+110 pins；session71994/outer19500，同Handle UTC08:21:16.1843371Z→08:23:47.4447124Z/151.2605022秒/exit1。原initialize75.125秒/head0103、owner、API/acquisition ready与MCP socket均到，Host原20秒未返回200；无ready/command/Run/Worker。Host日志仅安全redacted URL，旧observer未存非200响应，不能断言实际503原因。7owned清理/errors[]，127pin同，prooff77678a0…76cf4b；02原包/WORK保留不再跑。
+
+C只读source明确发现新验证启动器漏了原ScenarioRuntime._register_workspace：mkdir(w)不等于Registry登记，原bridge对未登记必503 host_workspace_not_registered；这是假定前件缺失的确定代码问题，不冒actual02分支已捕获。按原authenticated root→workspace/create RPC补齐，原凭据/权限/Host20秒不放宽；同时限定补observer失败响应诊断。仅D私有helper准备/离线复现中，尚未释放03。Main产品/UI/normal/pointers/正式数据无变，完整研究/独审/JSON及HTML/长期指标仍未通过，目标ACTIVE。
