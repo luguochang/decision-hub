@@ -93,3 +93,13 @@ actual04采用scope `f1d37e92dd9a94f3c7c4fb0d30a0405d1ede0c11422aba708fd5c2a4152
 实际不兼容在私有childguard：它只接受canonical mode=ro，而原DshProjectionSessions以原quote公式生成mode=rw并拒绝创建缺失库。原creator在完整旧guard下的小SQLite复现确实抛PermissionError；仅给默认WORK/hub-data/db/decision_hub.sqlite3增加精确原producer RW URI分支后，真实Main物理session SELECT1/changes0通过。18项包含原RO/plainRW、14项越界或非规范拒绝及missing DB仍拒创建；两私有DB/WAL同、Jobs关闭。[GREEN原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-runtime-projection-uri/green-result.json) SHA `c5b8be8685a782b80ebe63c52fdf1bfbfa05a4ee459d40c8d56430523299571c`；guard SHA `d3829fe47704335e1cdeb005bca63d027c5e9a4c1dd7287224ab9b977616e864`。没有改产品session/50ms/Task权限或期限；技术fixture不冒研究验收。
 
 下一仅冻结新05包并独立核读后运行新私有Run，不重跑04或补造其材料。本记录时05尚未释放。normal6dd/a067、原UI、正式服务/profile/data/pointers保持；完整真实研究、独审、报告和JSON/HTML以及全部最终时间与金融门仍未达，目标ACTIVE。
+
+## actual05运行接续与手册候选（截至UTC10:07，未终态）
+
+新scope `370c58951a35dea9ca4d53aa0f2f53d374e37023c61f0f560f8a47b5660a1548` 由Root独立核21私有+125只读实物，唯一差异为精确RW guard与fresh WORK05等路径；产品与预算不变，非作者guard审查C0/I0。唯一actual05 UTC09:51:49.9079832Z启动，session43658/PID3728/FILETIME134373955099443919，supervisor15636持同Handle，A正在监测。不得在续接时再启动此包或重复创建Run。
+
+原initialize72.375秒/head0103，原Host/真实metadata/PAPER设置通过；Run `run_19001efca3fd49d5a62883d9770ebec6` 于09:54:18.439742Z真实queued。已跨过04失败点，原Task/Method/Exec/Link齐备，原Task deadline实际为10:54:18.439742Z。观察器09:55:33.200106Z一次冻结，remaining3525.239636秒，mono210661.843→214187.082636；不刷新/增加预算。当前只有MCP活动和运行状态，尚无Worker终态或报告成功。
+
+Root实际在IAB Tab12原settings页以原表单完成本机登录，页面回读同owner保存账户、BTC合约和原导航。未再次读取metadata、提交研究或更改设置。B已核本次held command/receipt SHA与旧原校验函数PASS，44源针相同；该结果仅证queued和同Run，live05-report-r01仍未创建/GET。待Worker0后在原300秒hold内读回同Run报告、原页面与JSON/HTML；失败则保留原件，不盲重跑。
+
+并行整理的[用户手册候选](E:/project/study/codex/dsh/decision-hub/docs/v3/USER_MANUAL.md)与[运维手册候选](E:/project/study/codex/dsh/decision-hub/docs/v3/OPS_MANUAL.md)已按原页面、启动器和备份源码核对，D本地提交 `dc24c4cd1db98371c8756b3ddb562c204052baf6`。只写文档，没有执行所列启停/备份/恢复命令，不计T-801/T-802最终验收。Main同字节采用，formal缺原launcher/backup源，未复制这些相对源码链接依赖的手册。全部真实长期/金融门与目标ACTIVE保留。
