@@ -42,3 +42,12 @@ CUA Tab11实际显示原导航、同Run正文、9证据和“这份历史研究�
 真实Provider连通性已另经一次原SDK直接stream通过：gpt-6.1-sol、合成pong提示、max50、1 request/1 fetch/HTTP200，Node5.4636875秒/exit0、Context disposed；无agent/tool/研究/DB/新Run。[单次连通实证](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/provider-canary-actual01/success-proof.json) SHA8c9b858d372b24ad6b9c3cab786aa7f81672c5fc7f73c0e42615331cd5aff15b。凭据只原loader到子进程环境，不复制store或输出key；原usage保留，不称账单封顶或金融/研究认证，不重复canary。
 
 下一步复用原PC的PAPER签名设置、command.v3、独立reviewer与finalize做单项BTC4h链路；不是重跑本generic受控案例。源码证据表明完整RuleReader未实现，但原单位研究明确使用server cost assumption并披露实际账户费率/未来funding未知，不以这些执行依赖先行阻断研究；真实PAPER规则仍必须另补。优先复用现有私有角色启动，不为验证修改产品launcher。当前该新链仅源码方案，尚未发真实市场或研究请求。normal6dd/a067/23f10c保持；原PAPER5秒、授时、独审/校准、六组合14自然日、四周评分及全部最终门保持，目标ACTIVE。
+
+
+## 原BTC4h首次live启动：运行时前件失败，未调用模型
+
+新私有原角色包scope208831cc51f336a1e7a4463530a4fcd4a324d9e56844160a26d0701f0023f7c8已由Root读审并核17+101输入。它沿原签名PAPER设置→command.v3→原Worker/官方CLI/真实独审，不复用nh07模拟材料。PAPER2500USDT是明确虚拟测试选择，不是原UI默认或真实资产，不提交订单；API协议验证不能计GUI提交验收。Root helper8纯测试、C deadline42纯测试及限定静态/非作者复核只是前件。
+
+实际唯一启动08:11:38.3573326Z至08:12:49.7685154Z，71.4113561秒/exit1，session13855/PID9716/同Handle。正常安装69.313秒/head0103/engine disposed通过；隔离启动器选择Windows PowerShell5，执行策略在owner脚本加载时拒绝，未执行其主体。API/MCP/Host/Worker/command/Run/Provider均未到。[失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual01/failure-proof.json) SHA62ad4e897e587ee05f660dce6ede0352680bad720c1fba126efc79ecfd06914b。3exact Jobs清理/errors[]，118输入前后同；不重跑或改写旧包/WORK01。
+
+Root核对既往成功canary的真实Core7.6.5，并在sterile环境只读查询两运行时：Core现有effective RemoteSigned，WindowsPS5现有effective Restricted；两者无Process policy环境值，无GroupPolicy设置。本轮未改策略/注册表/UAC，也未加Bypass。[运行时查询](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/powershell-runtime-review/review.json) SHA5abb76e4e2eddb246f098b92df3d63dce5b7134ec5c888c2dc61c4a441046d9c。下一仅独立私有包修正到已正常的原Core运行时，用原owner helper同字节小fixture验证后冻结新包/fresh WORK02；此记录时尚未启动02。Main产品/原UI/normal6dd/正式服务、profile、数据与pointers不变，完整研究/独审/报告/导出与全部长期门仍未通过，目标ACTIVE。
