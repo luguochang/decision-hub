@@ -197,3 +197,7 @@ actual05已从滞留running收尾：两一致副本先实测原Selection截止�
 05私有库缺历史Job的前件已补实证：从原archive恢复精确85日BTC daily查询，原adapter先RED；单一原DataJob producer真实Gate HTTP200后保存85条完整日线/3分区/1rawcapture/0gap，原同窗口读回9facts/1evidence。新采集known-time为UTC15:16:18，未回填旧Run；只支持这个具名dataset/窗口的数据前件，不代表六组合、全来源PIT或金融基率已验收。私有Node guard的原子落盘冲突也已原body RED→9项GREEN，尚待新FRED公开采集验证；原PC、Main产品和全部最终门不变，56项/八个总控工作包仍未整体收口。
 
 后续FRED原collector实际WRESBAL采集已HTTP200、20秒内保存成功DOM与receipt，exact Job清理完成；诊断入口首次CJS导入错误已单独保留，未归产品。直接collector尚无Hub received_at，原Python完整宏观解析/多事件/合格研究仍未证明。fresh06只准备新的独立历史前件阶段及原guard局部接线，未发新研究。详见原链实证，不能以这些资料和运行切片把T01—T08或全部56项标为完成。
+
+actual06随后实际在原初始化后的历史准备遇ReadTimeout并于UTC15:55:37终态exit1，没有研究Run/模型；155输入同、四exact Jobs关闭。已有同窗口85日真实archive，因此选择只恢复原Job/RawCapture/五文件历史闭包，保源时间/ID，拒绝整库带入派生运行及待处理设置；新私有工具TDD中，未启动07。该工程资料前件不等于主线/预测质量过门，全部未达项保留。
+
+2026-10-26北京时间再次核对：原execution-contract的T01—T08仍全部in_progress，没有整体完成验收；不仅剩长期观察，还缺当前版本稳定研究/独审/原PC双导出、完整提醒后继、PAPER与恢复整链。固定历史corpus真实RED→10项GREEN，只恢复2原行/5原文件，原reader严格读回85日，原时间不变/冲突和PIT反例拒绝/两处源DB-WAL同；不计业务交付。新07scope40fdb559…784d34已冻结、Root独立163针同，WORK07仍不存在，尚未启动模型。详见原报告读取实证最新节；未升级任何总控或v3验收状态，不给无依据完成百分比。
