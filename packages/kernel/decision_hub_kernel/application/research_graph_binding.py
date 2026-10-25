@@ -507,10 +507,16 @@ def prepare_graph_state_in_session(
     ):
         return False, state
     _permission(session, request.run_id, expected_lease_owner)
-    _recipe_selection(session, request.run_id)
+    if has_locator:
+        _recipe_selection(session, request.run_id)
     original = _original_request(session, request.run_id)
     if request != original:
         raise ValueError("research_graph_checkpoint_task_changed")
+    # Admitted rounds/finals retain their original late-persistence read path.
+    if not has_locator:
+        if utcnow() >= original.deadline_at:
+            raise PermissionError("context_selection_deadline_elapsed")
+        _recipe_selection(session, request.run_id)
     if state.get("graph_final_projection_ref"):
         frozen_final = read_graph_final_in_session(
             session,
