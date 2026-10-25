@@ -103,3 +103,11 @@ actual04采用scope `f1d37e92dd9a94f3c7c4fb0d30a0405d1ede0c11422aba708fd5c2a4152
 Root实际在IAB Tab12原settings页以原表单完成本机登录，页面回读同owner保存账户、BTC合约和原导航。未再次读取metadata、提交研究或更改设置。B已核本次held command/receipt SHA与旧原校验函数PASS，44源针相同；该结果仅证queued和同Run，live05-report-r01仍未创建/GET。待Worker0后在原300秒hold内读回同Run报告、原页面与JSON/HTML；失败则保留原件，不盲重跑。
 
 并行整理的[用户手册候选](E:/project/study/codex/dsh/decision-hub/docs/v3/USER_MANUAL.md)与[运维手册候选](E:/project/study/codex/dsh/decision-hub/docs/v3/OPS_MANUAL.md)已按原页面、启动器和备份源码核对，D本地提交 `dc24c4cd1db98371c8756b3ddb562c204052baf6`。只写文档，没有执行所列启停/备份/恢复命令，不计T-801/T-802最终验收。Main同字节采用，formal缺原launcher/backup源，未复制这些相对源码链接依赖的手册。全部真实长期/金融门与目标ACTIVE保留。
+
+## actual05当前进程已不存在、业务状态滞留（UTC14:44）
+
+本段覆盖上段“仍运行”，不是补造本次终态。Root实查旧exec43658已不存在，outer3728/supervisor15636均不在；限定审计确认八个owned身份也均不存在。原私有DB同Run仍running，updated停10:09:59、lease10:13:59，artifact/error/finished全NULL。DSH最后seen10:09:52/last_seq973、Task原截止10:54已过，没有trace/result ref；26条trace最后为10:08:35 acquiring_evidence/tool_completed，共12次工具启动。没有报告、可核退出码或原因证据，不能称活跃/成功或给终止归因。
+
+[只读整合证据](E:/project/study/codex/dsh/decision-hub/evidence/legacy-sdk-review/btc4h-live-actual05/current-state-readonly-20261025T1444060949644Z.json) SHA `1aa1c961232eace8dcedfabf677c9055e8ac0fc939227680d9542ad406b5437d`。DB/WAL前后同，changes0/rollback/close，SHM未宣同；observed_utc被PS写为+08，与原14:43:17Z同一时刻。工具级错误capability_deadline、acquisition_fred_browser_failed、historical_dataset_coverage_missing保留为线索，不当作Run最终cause。没有再GET、模型、新Run、业务写入或调整期限。
+
+下一查原过期租约回收、checkpoint/resume和截止拒派发的现成路径，先离线复现，再决定同Run合法收尾；不重跑05或人工改库。原总控八项及v3全部需求仍未交付，现状对照已补[覆盖账本](INCREMENTAL_DELIVERY_COVERAGE.md)。目标ACTIVE。
