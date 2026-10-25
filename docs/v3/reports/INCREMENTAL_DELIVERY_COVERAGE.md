@@ -163,3 +163,8 @@
 ## 2026-10-25 本次原产品新增实证（不改任务验收状态）
 
 两处兼容修复经完整normal构建通过；nh07实际官方Host completed、Worker0并保存同Run研究Artifact，但因缺独审/校准为research_only/degraded，原success断言FAIL。原API与原PC页面已实际显示该Run正文/9证据和限制；完整snapshot409使导出仍不可用，未取得T-106/T-206/T-207/T-209或真实金融验收。新copy仅RO三表为空，当前先捕获读边界异常，不重跑研究或伪造归档。详见[原报告读取实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)；56项/全部最终门保留。
+
+
+### 原报告读取的最新归因与验收边界
+
+上段409已定位为私有验证guard对规范只读SQLite URI的误拦截，限定修复经真实RED/GREEN与13拒绝负例，不改产品校验。原App uri01生命周期与原PC正文读取通过；实际snapshot404→legacy status200→quality200/unavailable，没有质量记录/导出按钮，未升级T-106/T-206/T-207/T-209。实际单Provider stream连通通过也不等于研究/独审通过。下一沿原签名PAPER command.v3的BTC4h入口准备，不改launcher或重新搭UI。完整RuleReader缺口与允许明确成本假设的单位研究区别对待，真实PAPER执行规则待验；56项/全部最终门与目标ACTIVE不变。完整凭据见[原报告最新实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)。

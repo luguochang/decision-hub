@@ -89,3 +89,6 @@ UTC2026-10-25T06:13:07.2234542Z启动唯一fresh nh07（session41720/PID12392/FI
 
 
 原App当前实际读取结果已记录于[INCREMENTAL_ORIGINAL_REPORT_READING.md](INCREMENTAL_ORIGINAL_REPORT_READING.md)：原API窗口正常结束、原UI正文可读；完整snapshot实际409、导出未通过，新copy三表均无本Run行。底层异常尚待同请求透明诊断；不改门或强制fallback，目标ACTIVE。
+
+
+最新读取实证覆盖上一段“异常尚待捕获”：私有SQLite URI guard误拦截已用真实RED/GREEN修正，产品代码未改；原App uri01生命周期正常结束、原页面同Run正文可读，snapshot404→status200 legacy_full_original→quality200 unavailable，仍无完整质量记录/导出。真实单Provider canary亦已PASS，仅连通性，不是研究成功。详见[原报告最新实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)；下一准备原PAPER command.v3的BTC4h完整独审链，全部最终验收门保留。
