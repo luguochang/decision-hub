@@ -25,6 +25,7 @@ from .research_graph_binding import parse_graph_final_ref
 from .research_publication_binding import observation_json
 
 SOURCE_SCHEMA = "research-publication-source.v5"
+SOURCE_SCHEMA_V6 = "research-publication-source.v6"
 SOURCE_ROLE = "research_publication_source"
 
 
@@ -169,7 +170,7 @@ class PerpetualSavedReportQuery:
                 source is None
                 or run.artifact_id is None
                 or run.finished_at is None
-                or source.schema_version != SOURCE_SCHEMA
+                or source.schema_version not in {SOURCE_SCHEMA, SOURCE_SCHEMA_V6}
             ):
                 raise ValueError("perpetual_report_not_saved")
             if as_utc(source.created_at) > at or as_utc(run.finished_at) > at:
