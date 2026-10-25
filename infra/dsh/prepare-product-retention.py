@@ -698,8 +698,39 @@ def _maintenance_reference(root, value, *, expected=None):
 
 
 def authenticate_unstarted_maintenance_prior(root, args, pointer_raw):
-    """Read-only single-hop evidence; never replace the runtime locator or issue authority."""
+    """Read-only prior evidence; never replace the runtime locator or issue authority."""
     completed = getattr(args, "completed_maintenance_prior", False) is True
+    if completed:
+        import maintenance_prior_chain as chain
+        _maintenance_require(
+            Path(str(chain.__file__)).resolve()
+            == Path(__file__).with_name("maintenance_prior_chain.py").resolve(),
+            "chain_helper_origin_invalid",
+        )
+        for name, expected in chain.CURRENT.items():
+            _maintenance_require(
+                digest(read(scoped(root, name))) == expected, "producer_changed"
+            )
+        sys.path.insert(0, str(root))
+        codec = importlib.import_module(
+            PROVENANCE_CODEC.removesuffix(".py").replace("/", ".")
+        )
+        producer = importlib.import_module(
+            ARCHIVE_PRODUCER.removesuffix(".py").replace("/", ".")
+        )
+        for module, name in ((codec, PROVENANCE_CODEC), (producer, ARCHIVE_PRODUCER)):
+            _maintenance_require(
+                type(module.__file__) is str
+                and digest(read(Path(module.__file__))) == chain.CURRENT[name],
+                "imported_producer_changed",
+            )
+        api = SimpleNamespace(
+            require=_maintenance_require, reference=_maintenance_reference,
+            read=read, scoped=scoped, digest=digest, canonical=canonical,
+            registry_rows=registry_rows, resolve=codec.resolve_product_receipt,
+            verify_registry=producer._registry_from_prior,
+        )
+        return chain.authenticate_completed_chain(root, args, pointer_raw, api)
     pointer = json.loads(pointer_raw)
     _maintenance_require(
         type(pointer) is dict and set(pointer) == {
@@ -888,6 +919,9 @@ def verify_unstarted_maintenance_prior(root, witness):
         return
     for relative, expected in witness:
         _maintenance_require(read(scoped(root, relative)) == expected, "evidence_changed_during_prepare")
+    verify_resources = getattr(witness, "verify_registry_resources", None)
+    if verify_resources is not None:
+        verify_resources()
 
 
 def relocate_preparation_receipt(
@@ -1164,6 +1198,7 @@ def prepare(args: argparse.Namespace) -> None:
             "single_hop": True, "pointer_writes": 0, "grants_start_or_execution": False,
             "evidence": [{"path": relative, "sha256": digest(original)}
                          for relative, original in maintenance_prior],
+            **getattr(maintenance_prior, "report_lineage", lambda: dict[str, Any]())(),
         },
         "passed": True,
         "preparation_only": not args.install_candidates,
