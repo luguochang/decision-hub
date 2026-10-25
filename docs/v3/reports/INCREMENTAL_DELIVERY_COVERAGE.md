@@ -158,3 +158,8 @@
 
 
 2026-10-25最新接续：当前原Host兼容修复报告INCREMENTAL_HOST_COMPATIBILITY_REPAIR.md覆盖nh06真实generated DTO错误的同录制RED/GREEN及物理Main4PASS，另Host v3分支6新＋84相关PASS、局部TSstrict0。23源码已精确采用，旧9fa不能认证新源，新normal准备中。Q033实际5s门仍FAIL、suffix无稳定收益拒采；资源无损压缩只恢复构建空间。56ID/9phase与所有实际金融/自然时间/最终质量门继续保留，不以这两处局部修复升级ACCEPTED或最终交付。
+
+
+## 2026-10-25 本次原产品新增实证（不改任务验收状态）
+
+两处兼容修复经完整normal构建通过；nh07实际官方Host completed、Worker0并保存同Run研究Artifact，但因缺独审/校准为research_only/degraded，原success断言FAIL。原API与原PC页面已实际显示该Run正文/9证据和限制；完整snapshot409使导出仍不可用，未取得T-106/T-206/T-207/T-209或真实金融验收。新copy仅RO三表为空，当前先捕获读边界异常，不重跑研究或伪造归档。详见[原报告读取实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)；56项/全部最终门保留。

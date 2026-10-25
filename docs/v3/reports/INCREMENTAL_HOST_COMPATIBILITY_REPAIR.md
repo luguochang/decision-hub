@@ -86,3 +86,6 @@ UTC2026-10-25T06:13:07.2234542Z启动唯一fresh nh07（session41720/PID12392/FI
 原App历史r01在原migration0008 source_states表已存在失败，4.8580173秒/exit1，原init3.61秒、engine disposed、owned Job关闭；无API/pair/HTTP，旧ls01 SHA709d同。create_all无迁移头fixture不作为真实安装库，失败原件e3e6a4a4…bdcfc2保留。改用nh07已真实正常迁移/head103且保存本次报告的私有库做RO一致性backup（源有WAL，不能只拷main/immutable漏WAL），新副本沿原API/原dist/原读取鉴权验证，不修假安装、不加代理。当前新包仅准备，未HTTP/浏览器通过。
 
 具体判断及授权边界见[Q-047](../questions/Q-047-research-gate-and-report-database-source.md)。当前产品与原UI源码未因本裁决改动，全部长期/金融门保留，目标ACTIVE。
+
+
+原App当前实际读取结果已记录于[INCREMENTAL_ORIGINAL_REPORT_READING.md](INCREMENTAL_ORIGINAL_REPORT_READING.md)：原API窗口正常结束、原UI正文可读；完整snapshot实际409、导出未通过，新copy三表均无本Run行。底层异常尚待同请求透明诊断；不改门或强制fallback，目标ACTIVE。
