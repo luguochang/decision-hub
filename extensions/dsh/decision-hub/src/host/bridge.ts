@@ -444,11 +444,6 @@ export class DecisionHubHostBridge {
           run_id: binding.runId, session_id: binding.sessionId, ...diagnostic })),
         signal: controller.signal, deadlineAt: new Date(expiresAt).toISOString() })
       current()
-      const detail = await bounded(() => this.hub.researchDetail(binding.runId, controller.signal, new Date(expiresAt).toISOString()))
-      current()
-      if (detail.run.run_id !== binding.runId) throw new Error('decision_hub_review_context_evidence_run_mismatch')
-      const admittedEvidence = structuredClone(detail.evidence)
-      freeze(admittedEvidence)
       const perpetual = synthesisProtocol(request.output_schema_ref) === 'decision_v2'
         ? await this.hub.perpetualResearchBinding(binding.runId, binding.requestHash, binding.generation, controller.signal, new Date(expiresAt).toISOString(), perpetualSnapshotSourceCallId(events,currentCallId)) : undefined
       current()
@@ -467,6 +462,11 @@ export class DecisionHubHostBridge {
         current()
         childContext = { childResearchSources, ...(delivered ? { deliveredPendingEvidence: delivered.pending } : {}) }
       }
+      const detail = await bounded(() => this.hub.researchDetail(binding.runId, controller.signal, new Date(expiresAt).toISOString()))
+      current()
+      if (detail.run.run_id !== binding.runId) throw new Error('decision_hub_review_context_evidence_run_mismatch')
+      const admittedEvidence = structuredClone(detail.evidence)
+      freeze(admittedEvidence)
       if (dispatchLink === undefined) {
         validateLink(await bounded(() => this.hub.linkBySession(binding.sessionId, controller.signal)))
         const business = await bounded(() => this.hub.businessStatus(binding.runId, controller.signal, new Date(expiresAt).toISOString()))
