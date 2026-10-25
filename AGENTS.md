@@ -231,3 +231,8 @@ fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新
 37. 当前nh07真实终态覆盖点36的RUNNING：UTC06:26:19.4318531Z exit1/792.208539秒；Worker0/Host completed/9证据/0工具失败，Run f8b79d4d…35641已保存Artifact5cc89552…5f755，但business research_only、product degraded/errornull，原1188 completed/publish断言FAIL。1940来源同/6owned Jobs closed/errors[]，proof3db51ef8…6577a。实际bounded自动检查缺独审回执及方向校准，保守降级有源码依据；不强改状态/断言、不再generic盲重跑。按Q-047自主裁决沿原完整研究协议补真实review而非重搭产品。
 
 原App旧ls01副本r01已唯一FAIL（4.858秒，原migration0008 source_states表已存在，init engine disposed/Job closed），无API/pair/HTTP，旧原件709d不变；proofe3e6a4a4…bdcfc2。这是create_all无迁移头fixture来源不适合作正常安装库，不改产品migration/stamp/drop/DI。下一改nh07真实head103+本次实际报告库作RO一致性backup到fresh私有副本；原源有WAL，禁止只拷main/immutable漏WAL。A仅prepare新包，B仅读generic原报告/API/export路径，未启动下一API。原界面/正式服务/profile/data/pointers不变，真实长期所有门未达，目标ACTIVE。
+
+
+38. 原App本次报告实际读验已结束：scope545a12db…ae04a，源nh07 WAL-aware RO backup→原Main initialize3.141秒/head103/engine disposed→原API45 ready。session84231/outer25408/FILETIME134373839544418944，06:39:14.4009848Z→06:54:47.8500464Z/933.4491936秒/exit0，原900hold自然结束、2owned Jobs closed，源DB/WAL后验同，terminalc17d9df4…e38c4。CUA Tab10原导航与本Run正文/9证据/仅研究/独审未完成/未授权交易实际可读，已关闭临时Tab；不是持续用户服务。完整snapshot GET409 verification_failed，未fallback/下载；新copy一次RO三表Job/Saved/Ack均空/changes0，不能认定pending或漏跑publication（research --once本来含一次tick）。详见docs/v3/reports/INCREMENTAL_ORIGINAL_REPORT_READING.md与browser7412ccd2…31a1/RO844e51ab…62dd。
+
+下一最短动作：捕获实际原factory/reader先行异常。A只prepare fresh diagnostic01原API包+私有childguard限定exception trace，不替换产品函数/Database/__file__，未来单GET/原300+45保持，尚未执行；B源链定位待交。C仅D单Provider canary两小文件/mock装配，尚无真实模型请求/Provider有效性证明，不能直接跑真实六组合。当前normal6dd/a067/23f10c不变、原UI/正式服务/data/profile/pointers未部署更改。整体目标ACTIVE，未达所有真实研究/金融/导出/恢复/自然时间最终门。
