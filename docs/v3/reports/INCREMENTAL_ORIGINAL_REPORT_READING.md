@@ -129,3 +129,17 @@ FRED另有确定的私有验证器冲突：原createArtifactOnce使用异步hard
 Root读审后唯一新fred02于UTC15:36:14.439866Z启动，15:36:20.439601Z终态，exec6.599秒/exit0，Node16464/FILETIME134374161744418769。物理Main acquireWithPlaywright、20秒/DOM/TLS/原route与已审私有link分支：launch/newPage/route/goto/content/close全部返回，WRESBAL主响应HTTP200/79156B，原DOM SHA `7649d5a75ee5156401133d07e69bc84a4565c0da30287a4b74227da9bee241b7`，原成功receipt文件SHA `6de729f6f8f0d2cc487b51e7424cae31462b9fe0a30f7e9b88779a1a8e0b5f13`。15输入前后同，日志失败0，exact Job关闭/root退出已观测，无Hub/SQL/模型/新Run。[采集结果](D:/DH-btc4h-fred02/artifacts/diagnostic-result.json) SHA `2fd98b94e2b2bf434c79dcc1b4c08248b605b2193c9403d48b37f91fe4dcc9c9`；[外层与清理原件索引](D:/DH-btc4h-fred02/artifacts/outer-result.json)。
 
 直接collector的received_at为null，原Python browser_fetcher还要求原server/Hub真实签收时间及sourceRegistry/DOM核验。未补造received_at，未把本次成功反填05原因或称完整宏观/金融验收。下一fresh06包正在准备，在保原initializer与所有期限的基础上先做历史资料准备，后续同包可用原acq API/Hub真实签收做无模型功能预检；本记录时06未创建/未派模型。全项目及原总控仍未交付，目标ACTIVE。
+
+## actual06在资料准备阶段终态失败，尚未派模型
+
+Root再次逐物核155输入、WORK06不存在及私有四端口空闲后唯一启动。exec96247/outer17716/FILETIME134374172483313557/supervisor21688，同Process.Handle：UTC15:54:08.2922616Z至15:55:37.2396091Z，88.9474773秒/exit1。原initialize66.937秒、head0103、engine disposed；历史准备唯一job `datajob_03c44ae2c74a47ba849ac223473c8c43`/attempt1失败。API/acquisition/MCP/Host、研究command/Run/模型均未启动；四Owned Jobs关闭/root退出已观测，cleanup errors[]，155输入后验相同。[实际终态](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual06/outer-terminal.json) SHA `b5b11f9233dfc6b2516a9fcf8e8ed728e582c0f3aeba5e70cc9e000f6b691a75`。
+
+限定RO核原Job/manifest/raw：status failed、0行/0分区，manifest固定gap readtimeout；唯一capture `raw_cb7d4803ebe3442e983192e861d6c940` 15:55:20.228945Z→15:55:36.623568Z/16.394623秒，没有status或body。原固定错误精确比对为ReadTimeout。两路径同原Gate loader、15秒timeout、proxy/NO_PROXY/guard授权；环境继承范围不同，但没有实际证据证明造成失败，不能推TLS/隧道/上游具体阶段。[只读证据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual06/history-failure-readonly.json) SHA `24288f6c9183b3e18fbacb5e50dd77023dc40e9a176652b3cdd78f7c4d150959`，DB/WAL同、changes0/rollback/close。未重取、改超时或重跑06。
+
+已有history01同窗口真实85日原件，因此下一采用数据闭包忠实恢复，消除重复公网取同历史的依赖。整库seed会带入派生旧Run、PAPER/settings待处理状态，且旧非历史body闭包不完整，已拒绝。私有小corpus只带已验真的原completed Job、原RawCapture全列/原ID/context/原时间，以及1manifest/3partition/1raw原字节；新库原reader仍须验证原件，禁止改known_at或把旧响应冒新fetch。该数据恢复经原ORM实现并明确记录来源，其他业务行和06失败不搬；实现/测试正在新D工具里，未启动07或模型。原系统与所有最终门保持，目标ACTIVE。
+
+## 固定历史闭包验证通过；07准备已冻结，尚未启动
+
+私有corpus工具真实RED后10项GREEN：[结果](D:/DH-history-corpus-test01/artifacts/green-result.json)。原reader/capture_scope严格读回85日/原raw receipt，原两行全列与源时间一致；五文件逐SHA相同，重复恢复零写，篡改、PK冲突、目标文件冲突和早于原recorded_at的PIT读取均拒绝。原06失败Job及其他表不变，两处源DB/WAL不变，HTTP/model0。这是资料恢复验证，不是新研究或完整PIT/金融验收。Root完整读审并独立验证工具11e4619b…f6b71、manifest1d656e76…f04fa5。
+
+fresh07包[scope](D:/DecisionHub-v3-development/temp/legacy-reuse/btc4h-live-corpus-prepared/scope-prepared.json) SHA `40fdb559109bc911ee4c39dbbf9690a569a29b851b064acfbed8256350784d34`，22私有+141只读共163针经Root独立逐件核字节/SHA相同。tsx loader为Main原pnpm链接，物理指向tsx@4.23.13。原initializer、signed63944、Host/deadline/guard023字节保持；限定差异为07实例路径及初始化后、Provider配置前的corpus-restore角色，无Provider/服务key、LLM0、端点空/公共网络0。恢复后原历史reader应直接复用，不再取同85日。WORK07仍不存在，私有39071—74空闲；尚无07服务/Run/模型或报告。不得把准备完成写为启动成功。05/06封存不重跑；后续只允许Root同Handle持续观测新07实际终态。全部最终门与原总控未完成边界保持。
