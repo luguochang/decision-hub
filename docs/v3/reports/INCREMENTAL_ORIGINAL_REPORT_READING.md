@@ -190,3 +190,15 @@ Root唯一ETH资料准备已同Handle终态exit0：UTC17:34:15.0430978Z→17:35:
 内容/无损上下文两处微切片已完成D本地提交80e98ce及75d5a97，并按旧SHA/逐字备份/正式端口无监听核验，仅4生产源和4测试精确采用Main；receipt在Ddev/evidence/legacy-sdk-review/research-context-main-integration/adoption-receipt.json，未修改正式服务/profile/DB/installed指针。旧normal6dd不能认证新源，新完整normal尚未执行。Main必要11文件整合回归首次因旧测试beforeAll所需evidence/retained-context-race目录不存在而失败、7项跳过；保留cache及native-race-diagnostic.log。创建既定证据目录后，测试与生产源零改动，Root同Handle观察11文件96PASS/26.88秒/exit0，完整日志native-combined-after-evidence-setup.log。不能把测试目录前件错误当成产品竞态复发，亦不隐去失败。
 
 Observer r2补齐既有context六项及Task三项身份联结，作者56PASS、非作者18定向负例PASS/C0I0M0；仍是离线六组合观察器候选，没有新的真实研究。ETH85日资料与显式六组合caller此前已验证；需要新normal、资料忠实恢复及真实内容验收后再进入六组合实际研究。状态取证及8采用文件逐SHA复核见research-context-main-integration/status-verification-20261026.json。以上不升级原八工作包/v3正式验收，不把单例32分40秒替代P50/P95，也不强迫空仓报告做PAPER成交。
+
+
+## 新normal已终态；完整研究协议进入隔离实现
+
+
+2026-10-26北京时间最新接续：Root唯一content-context正常构建已持同Handle终态exit0。exec50172/outer4920/FT134374271910761229、supervisor28912，UTC18:39:50.9514079Z→19:01:38.6740159Z/1307.7227517秒；原producer内层1304.736秒。UI/Host各一次且exit0，原assessment/retention/完整临时与最终来源校验通过；migrations/process-starts/stops/pointer-writes/model-submissions均0。原installed49c仍为Prior，未部署。新normal=Main/artifacts/incremental-delivery-20261026/content-context-build/product-validated-builds.json，SHA982db6a45689b123a5a8f6cfff61497983af18dbb991235dccfb4989e6603886；native指纹5d4473b86ee871ac57a3b79a4251fd47cb5da81641c8604bcffd6cfa818cc4ff。有限postflight exit0/errors[]，final-receipt SHA578391e1…f027在Ddev/evidence/legacy-sdk-review/content-context-normal-build。31采用文件、43控制、71 native输入、30原源码及588个当前preimage备份逐SHA复核；新4生产源明确存在新receipt并相等。raw source1801/effective60910/artifact48与实际dist+lib586文件是不同范围，不能相加。完整说明见INCREMENTAL_CONTENT_CONTEXT_BUILD.md；旧6dd/a067不再充新源依据，也不冒新normal为完整研究/金融/运行验收。
+
+ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，helper b3d8a32e…bd125/corpus201ef7c1…536d4。真实新私有目标保存12项PASS：原reader先coverage_missing，后85日/原receipt；原2行5file全列/原时间相同，重复0/0、篡改/PK/文件冲突/过早PIT/跨asset拒绝。原测试过程exit未保留，不补造或重跑；Root独立纯验证exit0及非作者C0I0M0有据，不开DB/不再恢复，source DB/WAL当前同保存值，原BTC封包不变。observer r2 Root独立56PASS7.40秒/exit0，5files+13readonly pins同，root-verification-r2.json已保存。它们仍不是新研究或PAPER。
+
+质量接缝已实际定位：V5固定material-only且reader硬校degraded，旧quality模型又是另一套路径/执行资格，不能只加bool统计或继续付费六组合就宣布合格。D计划INCREMENTAL_RESEARCH_COMPLETION_PLAN.md已本地提交8d0de17；TaskA显式typed findings.v2四项独审内容检查（actual_prompt版本选择、防降级、保留旧v1），TaskB新source.v6/完整报告提交状态与原阅读接缝正在隔离实施；金融gate/permission/financial/execution不扩权。Main新normal仅认证content/pooling，尚未认证这些未采用的候选。新completed也仍须实际PC/重启全部六项才计合格，旧07保持不计。没有新付费Run/cohort，保持旧05/06/07终态不重投。
+
+30例回放实源审计也已保存：Ddev/evidence/legacy-sdk-review/replay-delivery-audit/audit.json SHA dfede3fb…65056、audit.md SHA ffc31ec8…a175。385个直接原件齐全，29例119observations仅关联错误语义，另1例4次HTTP交互；未跑原Main内部业务/完整native/PIT，旧30/30不能代最终门。可复用原ReplayResearchRuntime/严格传输及05终态前双库恢复，但新完整回放driver尚未实现，最多先证明一个真实失败边界，不能重复计次数或伪造缺失输入。全56项/八个总控工作包及全部最终门继续保留，目标ACTIVE。
