@@ -219,3 +219,10 @@ fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新
 
 
 35. 最新完整normal已真实PASS，覆盖点34的RUNNING：producer16:56:09.705905Z→17:18:08.197906Z/1318.491944s/exit0，UI/Host各1/0/builds2；new6dd435853656710aa85748dad31def411c2ea94ba8e53c7cee407e2b02a02513（246189B），actualnative a067bcfad97769c525e3e4e4e8be37cd212fedebbecc7229481bdb963a4cbc41；final3d51c9ad…b4103e。35/23/71/26/588/两pointers有限后验同，raw1801/effective60910/48receipt/586libdist+2aux分开。未部署/未新Host/未金融；原9fa/a925与旧1934只历史。UTC2026-10-25 Root接续实际核Main newnormal及23源无漂移。C仅prepare freshnh07新17stage/currentmanifest，沿最终nh06观察/原Task预算和assert；A仅prepare隔离原App历史HTTP读取，不能改旧ls01库或拼旧结果成新Run。源23f10c保持，目标ACTIVE，所有真实金融/恢复/浏览器/自然时间与最终质量门未达。
+
+
+36. UTC2026-10-25当前真实运行：fresh q043nh07于06:13:07.2234542Z唯一启动，session41720/outer MainPython PID12392/FILETIME134373823872595484，work D:/DH-host-q043nh07。新normal6dd/actualnative a067/23源f10c/1940 finite pins7fc9/17stage绑定；Root peer f13aead3与B peer294340de均C0/I0。原initialize86.875秒，真实head0103_perp_funding_reconcile且engine disposed/exit0；API/MCP/Host过原ready，Run run_f8b79d4daec342b9b27745fc3fb35641已admit/Worker启动。真Task created06:16:08.933080Z、deadline06:46:08.933080Z；原只读就绪58.703秒，06:16:32.305505Z冻结remaining1776.627575秒，未刷新截止。当前只RUNNING，无终态或性能/金融通过；只监测同一session，原assert/Task/lease/模型步限保持，不重启或并行业务。
+
+原完整App私有历史读取包已准备，scope f4632515…8ee7d3，B只读peer352e51aa…64313/C0I0与PS parser0；仅将ls01旧库709d逐字复制到fresh D:/DH-original-report-r01，原Main migrations在副本一次运行，成功才以原API提供原dist并走原owner配对鉴权。300/45秒原门、失败不stamp/drop/DI/重试；不能在nh07活动时执行，不代理先前浏览器拒绝的reading.html。真实迁移/HTTP/报告/浏览器仍未验证。
+
+本次只读授时证据：06:15:23Z系统Local CMOS Clock/Leap3/stratum0；3次原NTP请求仅1有效+4.8534191秒、2超时，原严格parser不通过，不能当健康或固定偏移校正。06:17:33Z当前token未列出SeSystemtimePrivilege，W32Time Running；本轮未resync/提权/改系统。缺失权限需具备OS权限的操作者处理，功能工作继续，相关运行不能据此计真实长期认证。目标ACTIVE，所有最终验收门保持。
