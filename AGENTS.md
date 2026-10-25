@@ -216,3 +216,6 @@ fresh q043nh05确已用9fa/final314c动态1933pins（40410453…2b59）和重新
 
 
 34. 最新实际接点：新contract-compatibility完整标准build已唯一启动，UTC2026-10-24T16:56:06.7529919Z，session51214/outerMainPython18300/FILETIME134373345668856959；原producer子pwsh4800/FILETIME134373345697081867于16:56:09.705905Z实际RUNNING。scope97a19908…ad2ee46/prepared3c82f5e3…22eb6d/controller8a3c0496…6f75f9/Rootpeer9ef5895f…92cf019；实际启动free physical12766502912B>=10GiB，child8GiB和原所有校验保持。更正Root此前资源表述：10GiB原门是可用物理内存，不是磁盘；E13.52GiB是无损恢复后的实际空间余量，没有新增磁盘硬门。只继续同一真实进程/日志至终态，不重启、不重复source全扫描、不启动Host/业务。当前23源f10cf925…0daab2、原24＋独立2旧源、588输出备份绑定；未有新normal/指纹或业务成功。此前9fa/a925仅历史，不能套新代码；目标ACTIVE，全部未达长期/金融门保持。
+
+
+35. 最新完整normal已真实PASS，覆盖点34的RUNNING：producer16:56:09.705905Z→17:18:08.197906Z/1318.491944s/exit0，UI/Host各1/0/builds2；new6dd435853656710aa85748dad31def411c2ea94ba8e53c7cee407e2b02a02513（246189B），actualnative a067bcfad97769c525e3e4e4e8be37cd212fedebbecc7229481bdb963a4cbc41；final3d51c9ad…b4103e。35/23/71/26/588/两pointers有限后验同，raw1801/effective60910/48receipt/586libdist+2aux分开。未部署/未新Host/未金融；原9fa/a925与旧1934只历史。UTC2026-10-25 Root接续实际核Main newnormal及23源无漂移。C仅prepare freshnh07新17stage/currentmanifest，沿最终nh06观察/原Task预算和assert；A仅prepare隔离原App历史HTTP读取，不能改旧ls01库或拼旧结果成新Run。源23f10c保持，目标ACTIVE，所有真实金融/恢复/浏览器/自然时间与最终质量门未达。

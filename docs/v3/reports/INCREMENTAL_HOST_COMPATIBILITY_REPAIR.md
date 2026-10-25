@@ -55,3 +55,14 @@ E盘一度只余约1.2GB，存在后续构建空间不足风险。这里更正�
 UTC2026-10-24T16:56:06.7529919Z，session51214/outer MainPython PID18300/FILETIME134373345668856959；实际原producer子进程于16:56:09.705905Z启动，pwsh PID4800/FILETIME134373345697081867，状态RUNNING而非PASS。启动时free physical12766502912B>=10737418240B，8GiB Node child选项只传本次子进程。scope97a19908…ad2ee46/prepared3c82f5e3…22eb6d/controller8a3c0496…6f75f9；Root非作者9ef5895f…92cf019/C0I0。控制器除两处literal外raw等先前成功00ba，私有薄PS仅将old24＋new2作为真数组传原producer，原消歧按prior源码SHA精确匹配；生产脚本未改。此段覆盖上文“尚未启动”，之后只监测同session，不重启/不并发其它业务，不以当前启动记录称新normal或Host成功。
 
 D本地c98fa9e包含从旧D基点同步的Main mapper既有内容，不能把其较大Git diff称为本次Main新写逻辑；本次Main生产实际差异仅已保存4c514395→a4b77be3的严格DTO边界与f8d4c015→e106c3a6的Host两分支，完整preimage及精确逆差另存。Main没有执行Git操作，正式数据/profile/pointers未部署。
+
+
+## 新完整标准构建真实PASS，尚未部署
+
+当前已核终态：唯一contract-compatibility完整标准producer UTC2026-10-24T16:56:09.705905Z→17:18:08.197906Z，1318.491944秒/exit0；outer同handle1321.483549秒终态。原UI/Host各一次exit0、builds2，原assessment/retention及temporary/final guards均通过；chunk-size警告保留。新normal Main/artifacts/incremental-delivery-20261024/contract-compatibility-build/product-validated-builds.json SHA6dd435853656710aa85748dad31def411c2ea94ba8e53c7cee407e2b02a02513（246189B），实际native fingerprint a067bcfad97769c525e3e4e4e8be37cd212fedebbecc7229481bdb963a4cbc41，不能沿用a925。
+
+[实际final收据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/contract-compatibility-normal-build/final-receipt.json) SHA3d51c9ad0be84620ebd735d76cc0d6dc2a6043e74a0df46b5c080bc7a4b4103e；35controls/23adoption/71native/26原件/588备份与两installed pointers后验无漂移。raw sources1801、guard effective60910、receipt artifacts48与完整lib/dist586files128775456B＋2aux是不同口径；不相互替代。process starts/stops、migrations、pointerwrites、modelsubmissions均0，native_execution_qualified与whole_product_accepted仍false。构建通过不是部署、Host业务成功或金融验收。
+
+UTC2026-10-25接续已实际重新读取Main normal并核23当前采用源SHA，无漂移。下一仅以此新normal/fingerprint和真实新17stage字节封一次fresh q043nh07，原nh06失败/原件不改，不重跑旧Run/旧包，不拼ls01结果。原完整App历史读取入口另只准备隔离API与ls01旧私有库的无损副本；不改旧库/正式数据/凭据，不以该历史Run证明新研究或PAPER。原浏览器file://策略拒绝不绕过，完整App原路由读取不是静态HTML代理。
+
+目标ACTIVE。原PAPER五秒仍FAIL、真实金融domain/Worker恢复/浏览器实际下载和所有14自然日/四周/两事件族/十笔PAPER/30完整回放等最终门仍待，未改变56项覆盖要求。
