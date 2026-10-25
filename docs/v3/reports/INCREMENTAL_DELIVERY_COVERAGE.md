@@ -189,3 +189,11 @@
 actual05新证据：14:43 UTC限定RO查同Run run_19001efca3fd49d5a62883d9770ebec6，业务status仍running，但更新停10:09:59、lease到10:13:59；artifact/error/finished皆NULL。八个owned身份及outer/supervisor进程均不在，旧exec43658也已不存在。DSH最后seen10:09:52、Task截止10:54已过，只有acquiring_evidence阶段及12次工具启动，没有报告/终态/可核退出码。只能记“进程不存在、业务状态滞留、未完成”，不能继续记活跃，也不能从工具错误推定最终cause。DB/WAL查询前后同、changes0/rollback/close；未改库、重启或新研究。[整合只读证据](E:/project/study/codex/dsh/decision-hub/evidence/legacy-sdk-review/btc4h-live-actual05/current-state-readonly-20261025T1444060949644Z.json) SHA `1aa1c961232eace8dcedfabf677c9055e8ac0fc939227680d9542ad406b5437d`。其observed_utc文本经PS序列化为+08，代表与原14:43:17Z相同瞬时，不当作新的UTC采样。
 
 下一优先查原过期租约回收、checkpoint/resume及原deadline拒绝派发的接缝，先复现再依法收尾同Run；不人工SQL改成成功/失败、不续期、不重复提交。六组合14自然日、两类真实事件、条件后继、10笔含退出恢复PAPER、四周评分、30完整失败回放、最终性能/质量与交接均未达；目标保持ACTIVE。
+
+### 过期恢复与历史资料的新增实证（UTC15:16以后）
+
+actual05已从滞留running收尾：两一致副本先实测原Selection截止拒绝/原Worker终态，Root再核原进程/四SHA/Task并备份，通过原精确claim和Worker checkpoint恢复落failed/research_worker_failed，Run与Link终态UTC15:06:34.244982、lease清空。原Task/旧roles/Run集合不变，Host/outbound皆0，原deadline不刷新，备份quick_check通过。它关闭T02的这一例过期失联收尾，不能扩称在截止内恢复、Host重启、未知ACK和整条研究主线已通过，更不能算合格研究；最初进程消失原因未知。实际结果及诚实FAIL边界见[最新原链实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)。
+
+05私有库缺历史Job的前件已补实证：从原archive恢复精确85日BTC daily查询，原adapter先RED；单一原DataJob producer真实Gate HTTP200后保存85条完整日线/3分区/1rawcapture/0gap，原同窗口读回9facts/1evidence。新采集known-time为UTC15:16:18，未回填旧Run；只支持这个具名dataset/窗口的数据前件，不代表六组合、全来源PIT或金融基率已验收。私有Node guard的原子落盘冲突也已原body RED→9项GREEN，尚待新FRED公开采集验证；原PC、Main产品和全部最终门不变，56项/八个总控工作包仍未整体收口。
+
+后续FRED原collector实际WRESBAL采集已HTTP200、20秒内保存成功DOM与receipt，exact Job清理完成；诊断入口首次CJS导入错误已单独保留，未归产品。直接collector尚无Hub received_at，原Python完整宏观解析/多事件/合格研究仍未证明。fresh06只准备新的独立历史前件阶段及原guard局部接线，未发新研究。详见原链实证，不能以这些资料和运行切片把T01—T08或全部56项标为完成。
