@@ -4,6 +4,7 @@ import { ApiRequestError, requestResponse } from './client'
 import { settingsApi } from './decisionSettings'
 import { canonicalDecisionBody as canonical, decisionBodyHash as hash } from './decisionOriginals'
 import { checkSavedPerpetualAction, savedActionSchema } from './perpetualSavedAction'
+import { checkReportDelivery, deliveryBindingSchema, savedFindingsSchema } from './perpetualReportDelivery'
 
 const id = z.string().min(1), sha = z.string().regex(/^[a-f0-9]{64}$/), at = z.string().datetime({ offset: true })
 const observed = z.object({ output_id: id, role: id, schema_version: id, payload_hash: sha, recorded_at: at }).strict()
@@ -16,6 +17,12 @@ const packetSchema = z.union([
     authorization: actionReviewAuthorizationV2Schema.nullable() }).strict(),
   packetBase.extend({ synthesis: researchDecisionSynthesisV3Schema, review_request: actionReviewRequestV3Schema,
     authorization: actionReviewAuthorizationV3Schema.nullable() }).strict(),
+  packetBase.extend({ schema_version: z.literal('perpetual-research-report.v2'), binding: deliveryBindingSchema,
+    synthesis: researchDecisionSynthesisV2Schema, review_request: actionReviewRequestV2Schema,
+    authorization: actionReviewAuthorizationV2Schema.nullable(), review_findings: savedFindingsSchema.nullable() }).strict(),
+  packetBase.extend({ schema_version: z.literal('perpetual-research-report.v2'), binding: deliveryBindingSchema,
+    synthesis: researchDecisionSynthesisV3Schema, review_request: actionReviewRequestV3Schema,
+    authorization: actionReviewAuthorizationV3Schema.nullable(), review_findings: savedFindingsSchema.nullable() }).strict(),
 ])
 const payloadSchema = z.object({ facts: z.array(z.string()), inferences: z.array(z.string()), counter_thesis: z.string(), uncertainty: z.array(z.string()), transmission_chain: z.array(z.string()), citations: z.array(z.string()), perpetual_synthesis: packetSchema }).strict()
 const artifactSchema = z.object({ artifact_id: id, run_id: id, event_id: id, gate_status: z.literal('research_only'), headline: id, summary: z.string(), payload_json: id, created_at: at }).strict()
@@ -127,7 +134,7 @@ export async function readSavedPerpetualReport(run: string, signal?: AbortSignal
   if (session && view.owner_id !== session.owner_id) throw new Error('perpetual_report_owner_changed')
   if (view.run_id !== run || artifact.run_id !== run || artifact.artifact_id !== view.artifact_id || artifact.event_id !== view.event_id
     || primarySavedPerpetualSynthesis(packet.synthesis).candidate_set.context.owner_id !== view.owner_id
-    || source.schema_version !== 'research-publication-source.v5' || source.run_id !== run || source.event_id !== view.event_id || source.artifact_id !== view.artifact_id
+    || source.schema_version !== (packet.schema_version === 'perpetual-research-report.v2' ? 'research-publication-source.v6' : 'research-publication-source.v5') || source.run_id !== run || source.event_id !== view.event_id || source.artifact_id !== view.artifact_id
     || view.publication_ref.role !== 'research_publication_source' || view.publication_ref.schema_version !== source.schema_version
     || view.publication_ref.output_id !== 'publication_' + view.source_sha256.slice(0, 40) || view.publication_ref.payload_hash !== view.source_sha256
     || view.source_sha256 !== await textHash(view.source_json) || canonical(source) !== view.source_json
@@ -141,6 +148,7 @@ export async function readSavedPerpetualReport(run: string, signal?: AbortSignal
     || packet.binding.native_review_verdict !== (packet.authorization?.verdict ?? null)
     || Date.parse(view.published_at) !== Date.parse(artifact.created_at) || Date.parse(view.published_at) !== Date.parse(view.publication_ref.recorded_at)
     || Date.parse(view.read_at) < Date.parse(view.published_at)) throw new Error('perpetual_report_original_mismatch')
+  if (packet.schema_version === 'perpetual-research-report.v2') await checkReportDelivery(view, packet, source)
   await checkProbabilityDefinitions(view, packet)
   await checkEventPacket(packet)
   await checkSavedPerpetualAction(view.action_publication, { ...view, packet })
