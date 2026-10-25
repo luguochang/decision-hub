@@ -1,6 +1,6 @@
 # 原 Host 与冻结请求兼容修复
 
-状态：本地源码已精确采用，真实 Main 录制回归通过；新完整标准构建尚未启动，未部署，未取得新 Host 业务成功或金融资格。北京时间2026-10-25记录。
+状态：两处兼容修复及完整标准构建已通过，未部署；fresh nh07正在验证同Run真实链路，尚无本轮终态或金融资格。北京时间2026-10-25记录。
 
 ## 两个具体问题与修改
 
@@ -66,3 +66,12 @@ D本地c98fa9e包含从旧D基点同步的Main mapper既有内容，不能把其
 UTC2026-10-25接续已实际重新读取Main normal并核23当前采用源SHA，无漂移。下一仅以此新normal/fingerprint和真实新17stage字节封一次fresh q043nh07，原nh06失败/原件不改，不重跑旧Run/旧包，不拼ls01结果。原完整App历史读取入口另只准备隔离API与ls01旧私有库的无损副本；不改旧库/正式数据/凭据，不以该历史Run证明新研究或PAPER。原浏览器file://策略拒绝不绕过，完整App原路由读取不是静态HTML代理。
 
 目标ACTIVE。原PAPER五秒仍FAIL、真实金融domain/Worker恢复/浏览器实际下载和所有14自然日/四周/两事件族/十笔PAPER/30完整回放等最终门仍待，未改变56项覆盖要求。
+
+
+## nh07同Run真实链路正在执行
+
+UTC2026-10-25T06:13:07.2234542Z启动唯一fresh nh07（session41720/PID12392/FILETIME134373823872595484），使用上述新normal6dd、actualnative a067和23源f10c。1940 finite pins与17stage已独立核验。原initialize86.875秒、真实0103_perp_funding_reconcile/exit0/engine disposed，原API/MCP/Host ready；Run run_f8b79d4daec342b9b27745fc3fb35641已admit。真实Task created06:16:08.933080Z、deadline06:46:08.933080Z，观察器在06:16:32.305505Z固定remaining1776.627575秒，未刷新原截止。此时RUNNING，未有终态、报告或性能/金融成功；继续同一session，不重启/不并行业务。
+
+原App历史HTTP包已完成限定peer C0/I0（352e51aa370ed1986cef56f5193418b39a0050492e195ef44b7ff55f66664313），PS parser0，仅准备；C终态后才一次原迁移作用于字节核对的新副本、启动原API/原dist/原配对流程。旧ls01库不打开SQL、不改动；真实读取/浏览器导出仍待。
+
+当前授时3请求仅1有效+4.8534191秒/2超时，Local CMOS Clock/Leap3/stratum0，严格采集未通过；token无SeSystemtimePrivilege，W32Time Running。本轮未校时/提权/偏移补偿，需有权限操作者修全局授时。其他功能继续，长期认证不据局部功能结果冒称通过。
