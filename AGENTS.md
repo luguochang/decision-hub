@@ -258,3 +258,9 @@ C只读source明确发现新验证启动器漏了原ScenarioRuntime._register_wo
 唯一actual03 session16305/outer21260/FILETIME134373919593707040，UTC08:52:39.3455723Z→08:54:42.8787552Z/123.5333265秒/exit1。后续Root签名Client的首POST /v1/decision-settings/instruments/prepare本地503；无research-command/receipt/Run/Worker。7exact Jobs清理/errors[]、135pin同，proof54332e2f…e410af。只读fresh03 raw_captures唯一metadata记录为ConnectError/69.636ms，上游status与body皆null；DB+WAL同/query_only/changes0，收据b282853f…367665。原表无cause/message/errno，不能把它说成上游503或已证明代理错。
 
 下一不再盲跑整链：A新D-only原httpx+同Python guard/20秒/TLS/NO_PROXY仅一次公开OKX GET传输诊断，捕获安全exception链，不带模型keys/SQL/业务；已授权、尚待实际结果。B新Client非200诊断副本63944c3…ed32/4MockTransport GREEN，原6698及旧包/readback不改；新helper尚未集成或实请求。Main UI/产品normal/正式数据pointers无改，全部最终门与目标ACTIVE保留。详见原报告读取报告最新段。
+
+43. 单market传输诊断已唯一终态：scope74d4e161…f2b2829，同原03 Python guard/原httpx0.28.1/Proactor/20秒/TLS/NO_PROXY，许可www443必要子集（不是重建03全部环境）；不读模型key/标准proxy/registry/SQL，无业务。PID29488/FILETIME134373929964992444，单GET0.156秒失败链ConnectError→ConnectError→gaierror(errno11004)，上游status/body无；真实guard限定frame未见静态拒码，不冒完整socket审计，也不反填03原cause。工具exit0表示诊断正常结束、请求仍FAIL，OwnedJob关闭、10输入同；proof3b7253f0…c0bb94。
+
+下一C只读核原明确选中的公开HTTP代理/合法OS general proxy来源（不输出认证、不可盲用model-only代理、不改OS DNS），先离线验证API role映射HTTPS_PROXY仍保NO_PROXY/TLS/原20秒/精确端点，再定单项验证，不先重跑整链04。B安全HTTP观察63944已非作者C0/I0(c1f19257…22763)，仍未集成或真实请求。当前无活动业务或请求、无研究Run，全部最终门保留，目标ACTIVE；此轮为实际Host闭环+录制归因+单GET诊断的progress，非verified-wait或交付完成。
+
+44. C已必要非secret核原PUBLIC配置：data/dsh-live/.env无非空DECISION_HUB_PUBLIC_HTTP_PROXY；原launcher同源Windows静态general/HTTPS代理enabled，对www.okx.com不bypass，loopback port7892/无userinfo，无模型key/HTTP/DNS/SQL读取。Root采用此用户已选OS general代理作明确公开请求候选，A获授权仅新D离线真实httpx proxy-map验证www选proxy、127 API仍direct（NO_PROXY保留）后一次公开GET；原guard精确endpoint/TLS/20秒/OwnedJob，不能第二GET、不能整链04/改系统配置/冒研究金融成功。C给A原picker来源，不扩新门。该候选尚未实际连通证明；最新待接A scope/result，安全HTTP副本63944将用于后续包，不改旧03及readback。目标ACTIVE。

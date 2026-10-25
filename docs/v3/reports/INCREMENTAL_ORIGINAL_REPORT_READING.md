@@ -69,3 +69,13 @@ Host原日志只有脱敏的官方启动URL；本次旧观察器未保存HTTP失
 一次限定RO查询fresh03原录制：唯一BTC metadata请求耗69.636ms，error_code=ConnectError，上游status/body_hash/body_ref皆null，并未收到上游HTTP503。[只读归因](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual03/metadata-capture-readonly.json) SHA `b282853f97aff4493a1d227e7d9cdfa4a1b0fbc1b07db785da8c35e2dc367665`；query_only、短事务回滚/关闭、changes0，DB/WAL字节相同，不冒SHM全同。原捕获表没有更细cause/message/errno，原本地503 wirebody也未保存，故不能认定代理、TLS、DNS或guard根因。
 
 下一先做一次隔离、单公开GET的原HTTPX传输诊断，不重复数据库/Host/整链、不带模型key、不改TLS/20秒/原guard。私有API代理选择仍只是源码候选，未先改代理或扩大权限。新签名Client非200安全诊断副本已4MockTransport GREEN但尚未集成/实请求；旧6698/原8测试和report readback保持原样。本段尚无该单GET实际结果；全部研究、独审、完整报告/JSON/HTML及长期门仍未通过，目标ACTIVE。
+
+## 单次传输诊断：当前直接 DNS 失败
+
+没有再跑整条服务链。单次诊断使用原Main HTTPX 0.28.1/Proactor、同字节Python guard、原20秒/TLS及NO_PROXY，明确只许可该公开请求必要的www.okx.com:443，不声称重建03全部环境。单GET在0.156秒失败，异常链为ConnectError→ConnectError→gaierror(errno11004)，无上游HTTP响应。只追踪真实guard限定frame，未见其静态拒码，不能冒完整socket审计；03原录制仅ConnectError仍保留原边界，不回填成DNS。
+
+[单次诊断终态](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-market-transport-diagnostic/terminal-proof.json) SHA `3b7253f002e32f269a1c510cc36ede2e46a41e005b597bde40709b1fe3c0bb94`：Owned child29488/FILETIME134373929964992444，工具exit0/Job关闭，10具名输入前后同；exit0不等于请求成功。未读模型keys、未读registry/SQL、未API/Host/Run/模型或第二请求。
+
+下一先核原有公开代理选择，离线验证仅私有API的合法HTTPS_PROXY接线仍保NO_PROXY/TLS/时限/端点；不盲用模型专用代理、不改系统DNS。尚未选择或执行修复，没有新整链。安全非200观察副本63944另经非作者C0/I0，未集成或实请求。当前目标ACTIVE，最终验收状态不变。
+
+公开代理选择补充：C以原loader仅允许PUBLIC设置的读取和原launcher同源OS静态配置核实，PUBLIC env未配置；现有OS general/HTTPS代理已启用，对OKX不bypass，回环端口7892/无userinfo。已明确选它作为私有公开请求接线候选，先真实HTTPX离线proxy-map检查，再唯一单GET验证；不借模型专用配置，不改系统网络。此处尚无该候选实际结果，不能称连接已修复；A有一次单项验证授权，整链04未放行。
