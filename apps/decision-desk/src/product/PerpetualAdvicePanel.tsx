@@ -150,6 +150,18 @@ function ForecastResult({ advice }: { advice: PerpetualAdviceView }) {
         <p>原预测时点：{time(value.result.direction_estimate.as_of)}。</p>
         <p>实际分类：{outcomeNames[value.result.actual_category]}；到期实际收益率：{pct(value.result.actual_return_fraction)}（目标交易价一分钟收盘口径）。</p>
         <p>Brier 评分：{value.result.multiclass_brier ?? '未评分（见记录限制）'}。越低越好；单个样本不是胜率，也不能证明预测已校准。</p>
+        {value.schema_version === 'perpetual-forecast-result-view.v2' && <>
+          <p>Log loss 评分：{value.result.log_loss.status === 'finite' ? value.result.log_loss.value
+            : value.result.log_loss.status === 'infinite' ? '无穷（原预测给实际结果的概率为 0）'
+              : '未评分（方向概率未知）'}。越低越好。</p>
+          <h5>逐样本可靠性记录</h5>
+          {value.result.reliability_observations.length > 0
+            ? <ul>{value.result.reliability_observations.map(row => <li key={row.outcome_id}>
+              {outcomeNames[row.outcome_id]}：原预测概率 {row.probability}；实际发生：{row.observed === 1 ? '是' : '否'}。
+            </li>)}</ul> : <p>未形成可靠性记录（方向概率未知）。</p>}
+          <p>分层：{value.result.strata.asset} · {value.result.strata.horizon}；事件族：{value.result.strata.event_family ?? '未知'}；市场状态：{value.result.strata.market_regime ?? '未知'}。</p>
+          <p>这些是单个到期样本的预测与实际记录，不能证明预测已校准；累计成熟样本后才能评估可靠性。</p>
+        </>}
         <p>结果已知时间：{time(value.result.known_at)}；记录时间：{time(value.result.recorded_at)}。</p>
         {value.result.gaps.length > 0 && <p>该样本存在记录限制，原因见下方折叠原件。</p>}
         <small>研究试行 · 未通过金融资格核验 · 未作为交易结果。</small>
