@@ -146,3 +146,14 @@ UTC2026-10-25T06:13:07.2234542Z启动唯一fresh nh07（session41720/PID12392/FI
 原App历史HTTP包已完成限定peer C0/I0（352e51aa370ed1986cef56f5193418b39a0050492e195ef44b7ff55f66664313），PS parser0，仅准备；C终态后才一次原迁移作用于字节核对的新副本、启动原API/原dist/原配对流程。旧ls01库不打开SQL、不改动；真实读取/浏览器导出仍待。
 
 当前授时3请求仅1有效+4.8534191秒/2超时，Local CMOS Clock/Leap3/stratum0，严格采集未通过；token无SeSystemtimePrivilege，W32Time Running。本轮未校时/提权/偏移补偿，需有权限操作者修全局授时。其他功能继续，长期认证不据局部功能结果冒称通过。
+
+
+## nh07终态与下一原报告读取裁决
+
+最新原件覆盖上文RUNNING：nh07在UTC06:26:19.4318531Z终态exit1/792.208539秒；Worker exit0、Host completed/seq82、9证据/0工具失败，同Run实际保存artifact art_5cc89552320244c6b4df15366e85f755。business research_only/product degraded/errornull，原success的completed/publish断言1188仍失败，1940来源同/6owned Jobs清理errors=[]。[failure-proof](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/official-host-q043nh07/failure-proof.json) SHA3db51ef876cd0c861fe06f41c09a76ba80fe61c2f401781bdfa8064e0906577a。
+
+实际报告只有bounded自动检查、无独审回执，方向候选未校准。原可发表门明确保留这些要求；不将充分度1.0或Artifact当作合格，不改状态或放松断言，不再重复旧generic候选。nh06的model_type异常本轮未再阻止产物保存；这项事实不等于全部研究验收通过。
+
+原App历史r01在原migration0008 source_states表已存在失败，4.8580173秒/exit1，原init3.61秒、engine disposed、owned Job关闭；无API/pair/HTTP，旧ls01 SHA709d同。create_all无迁移头fixture不作为真实安装库，失败原件e3e6a4a4…bdcfc2保留。改用nh07已真实正常迁移/head103且保存本次报告的私有库做RO一致性backup（源有WAL，不能只拷main/immutable漏WAL），新副本沿原API/原dist/原读取鉴权验证，不修假安装、不加代理。当前新包仅准备，未HTTP/浏览器通过。
+
+具体判断及授权边界见[Q-047](../questions/Q-047-research-gate-and-report-database-source.md)。当前产品与原UI源码未因本裁决改动，全部长期/金融门保留，目标ACTIVE。
