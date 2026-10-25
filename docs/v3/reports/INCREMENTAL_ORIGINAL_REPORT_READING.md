@@ -1,6 +1,6 @@
 # 原界面读取本次研究报告：实际结果与当前缺口
 
-状态：原API生命周期、原页面正文已验证；完整快照/导出未通过。目标ACTIVE，未交付签收。UTC2026-10-25。
+状态：原API生命周期、原页面正文已验证；409已归因并修复私有guard，正常读取确认本Run质量记录缺失，完整导出未通过。目标ACTIVE，未交付签收。UTC2026-10-25。
 
 ## 实际运行与原件
 
@@ -27,3 +27,18 @@ CUA Tab10实际打开原同源 `http://127.0.0.1:18057/#/report?run=run_f8b79d4d
 原reader无Job/无fence通常返回None→404，而本次409可能在factory/更早读边界抛出。当前尚未捕获底层异常，不能先归缺bundle、profile或源码损坏。已安排最小独立诊断候选：仍原物理Main API，仅私有childguard追加限定文件的透明exception trace，未来单次重放同snapshot GET，原300/45及清理保持；不替换函数/Database/__file__、不改409、Job/状态或造bundle/ACK。该候选本记录时仅准备，未执行。
 
 真实Provider单stream canary另仅D私有实现/mock准备，未发真实模型请求。最终仍保独立复核/校准、六组合14自然日≥90%、P50/P95、两真实事件、十笔实际PAPER及恢复、四周评分、30完整真实失败回放、最终质量与手册等全部门。
+
+
+## 最新实证：409来自私有guard，正常读取确认质量记录缺失
+
+本段覆盖上文“尚未捕获异常/Provider尚未实际调用”的当前状态，原失败记录保留。diagnostic01全局trace增加启动开销，原45秒ready失败（exit1/59.6847454秒），未发snapshot GET；未将此失败当产品缺陷。diagnostic02改为原API ready后开启原线程透明trace，实际单GET重现409，捕获先行PermissionError/controlled_host_write_outside_attempt，从confirmed_snapshot→read_confirmed_report_snapshot→lifecycle._ro建RO连接时抛出。[实际异常凭据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/private-original-app-nh07-diagnostic02/terminal-proof.json) SHA7bb8e8b53113cc9ade1035abf5afc41ce8210930dc4ac51b460c64bc8e8fceb2。诊断只有截断20帧，不称完整底层stack。
+
+根因在隔离脚本：原guard将合法Path.as_uri()+?mode=ro当普通Windows文件路径解析，误判为外部写入。只在私有guard新增规范file URI只读分支，解码后仍执行原WORK内resolved-path检查；产品校验、读链与Main源码未改。真实小SQLite同probe旧guard RED→候选GREEN/0.281秒，query_only/changes0/DB哈希同，普通私有RW保持，13个越界/非规范URI实际connect均PermissionError；socket/file/process原分支不变。冻结scope fd314367…e60583，非作者peer C0/I0，凭据77792e7c…059e7e。
+
+随后唯一uri01原App读窗已完成：session55415/outer26944/FILETIME134373865139619910，UTC07:21:53.9150315Z→07:27:27.7404685Z/333.8255736秒/exit0，同Process.Handle；原initialize3.203秒/head0103、ready45与300秒人工读窗不变，2个exact Owned Jobs closed/root退出已观测。源nh07 DB3d308/WAL36cc前后同，8冻结工具同，SHM仅观察。没有新研究、Worker/Host/模型/产品代码或正式服务变更。[终态凭据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/private-original-app-nh07-uri01/terminal-proof.json) SHAff04aaed5dcd7dd8f7be583ea650e5ce863acac9c5c9ebe95385c2c11ef30112。
+
+CUA Tab11实际显示原导航、同Run正文、9证据和“这份历史研究没有发布新版质量记录，暂不能补认当前资格。”没有导出按钮，已关闭临时Tab。Root另3个精确GET/无重试：snapshot404/research_report_snapshot_not_available，status200/legacy_full_original，quality200/unavailable/research_quality_legacy_unavailable；原页面按原协议正常fallback，没有强改409或开启导出。[页面与HTTP实证](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/private-original-app-nh07-uri01-root-reading/observation.json) SHAf7c2cd33fb9298cf355dff5b77ddbf44196436102ffed0b5fd0b366cfdde2600。原正文可读已验证；完整质量报告与导出仍未通过，不能补造本Run质量记录或冒称历史兼容缺陷已全部修好。
+
+真实Provider连通性已另经一次原SDK直接stream通过：gpt-6.1-sol、合成pong提示、max50、1 request/1 fetch/HTTP200，Node5.4636875秒/exit0、Context disposed；无agent/tool/研究/DB/新Run。[单次连通实证](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/provider-canary-actual01/success-proof.json) SHA8c9b858d372b24ad6b9c3cab786aa7f81672c5fc7f73c0e42615331cd5aff15b。凭据只原loader到子进程环境，不复制store或输出key；原usage保留，不称账单封顶或金融/研究认证，不重复canary。
+
+下一步复用原PC的PAPER签名设置、command.v3、独立reviewer与finalize做单项BTC4h链路；不是重跑本generic受控案例。源码证据表明完整RuleReader未实现，但原单位研究明确使用server cost assumption并披露实际账户费率/未来funding未知，不以这些执行依赖先行阻断研究；真实PAPER规则仍必须另补。优先复用现有私有角色启动，不为验证修改产品launcher。当前该新链仅源码方案，尚未发真实市场或研究请求。normal6dd/a067/23f10c保持；原PAPER5秒、授时、独审/校准、六组合14自然日、四周评分及全部最终门保持，目标ACTIVE。
