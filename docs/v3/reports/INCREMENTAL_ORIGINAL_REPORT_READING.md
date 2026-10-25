@@ -111,3 +111,21 @@ Root实际在IAB Tab12原settings页以原表单完成本机登录，页面回�
 [只读整合证据](E:/project/study/codex/dsh/decision-hub/evidence/legacy-sdk-review/btc4h-live-actual05/current-state-readonly-20261025T1444060949644Z.json) SHA `1aa1c961232eace8dcedfabf677c9055e8ac0fc939227680d9542ad406b5437d`。DB/WAL前后同，changes0/rollback/close，SHM未宣同；observed_utc被PS写为+08，与原14:43:17Z同一时刻。工具级错误capability_deadline、acquisition_fred_browser_failed、historical_dataset_coverage_missing保留为线索，不当作Run最终cause。没有再GET、模型、新Run、业务写入或调整期限。
 
 下一查原过期租约回收、checkpoint/resume和截止拒派发的现成路径，先离线复现，再决定同Run合法收尾；不重跑05或人工改库。原总控八项及v3全部需求仍未交付，现状对照已补[覆盖账本](INCREMENTAL_DELIVERY_COVERAGE.md)。目标ACTIVE。
+
+## 原05已由原Worker落真实失败终态；资料前件开始实证补齐
+
+fresh recovery01/02以原两库及WAL一致副本，调用物理Main build_research_worker、原精确claim和checkpoint恢复；原Selection抛PermissionError/context_selection_deadline_elapsed，原Worker写failed/research_worker_failed。两次旧脚本整体FAIL保留：唯一socket事件是urllib3导入时被拒的本机IPv6探测bind，计数错误地要求所有bind为0；没有Host或外连，未为此改产品/开放bind。该固定码与当前schema对应原research_context_selection.py截止检查；未保存真实throw-stack，不冒称已录实际throw-frame。
+
+Root完整读审最小finalizer，核原八个owned及两supervisor不在、原四SHA与Task哈希；两库先backup到fresh D:/DH-btc4h-recovery-backup01。唯一exec6115已exit0，原Run及Link由原Worker落failed/research_worker_failed，finished/terminal UTC15:06:34.244982，lease清空、artifactNULL。原Task、旧role payload哈希及Run集合不变；Host0、outbound0、被拒bind1、越界写0。原截止10:54:18.439742Z保持，两备份quick_check均ok。[实际收尾结果](D:/DH-btc4h-live05/artifacts/expired-recovery-result.json) SHA `d893684f500d1ddfb6947b778f6362b2c19410bcccd941f5e6359b7c1a375166`。这是过期收尾通过，不是研究成功，也不证明最初进程消失原因；禁止再恢复或重跑05。
+
+取数缺口也从原件核实：05私有data_jobs=0；原主session压缩archive SHA `4c98ddb79b73a9ac1ba27a0c98e1c1d83e77e435d3af8e44c378aadf657134b3` 的seq834直接记录BTC daily窗口Aug01T00Z→Oct25T00Z。新history01副本以原adapter实测coverage_missing后，唯一原DataJobService.create→HistoricalDataJobRunner.run(queued_only=True)已完成，job `datajob_5b2a6c0ac4f2492c8ce366a0cd0ab1ad` /attempt1。Gate HTTP200原件8342B/SHA `270f120523268839a8ea35d9537cca0a3a5e977ada23a281b2be3dd014438aa7`；manifest/三partition/capture关联及SHA已核，31+30+24=85条日线、UTC Aug01–Oct24每日唯一、缺失/额外/gap皆0。原adapter同窗口实际回读9facts/1evidence。[数据Job结果](D:/DH-btc4h-history01/online-one.result.json)。采集和记录UTC15:16:18，保持新known-time，不回填05或冒PIT合格研究。未来fresh06在原初始化成功后、模型dispatch前独立准备资料并回读；本段未新Run/模型。
+
+FRED另有确定的私有验证器冲突：原createArtifactOnce使用异步hardlink原子落盘，旧Node guard全部拒绝link，失败receipt写异常又被吞。候选仅让原fs.promises.link在两端原私有真实路径校验后调用；原函数AST片段逐字提取，旧guard实际RED→候选9项GREEN，包括内容/hash、幂等不覆盖、两端越界及junction拒绝，linkSync仍拒。候选02325054…78029及原件在btc4h-acquisition-atomic-link；旧包/Main同，未反填05原因。下一新WRESBAL原collector20秒公开诊断仅准备，尚未发HTTP/browser。全部独审/报告双导出/金融/长期门仍未达，目标ACTIVE。
+
+## 原FRED采集器已实际保存成功DOM与收据
+
+首个fred01诊断在模块装配处失败：TypeError/chromium undefined，原collector和browser/public HTTP尚未调用。原因已核为诊断入口对CJS package require入口再dynamic import后错误解构，不是Main collector缺陷。Node14664/FILETIME134374158373948690，15:30:37.391148Z→37.902972Z/exit1，exact Job关闭、输入同，旧原件保留。新共享module-entry改用原包require('playwright').chromium；实际离线preflight 3.84秒/exit0，公共函数形状正确，collector/browser/HTTP皆0、15输入同/Job关闭，两个被拒tsx named-pipe事件未被放行。
+
+Root读审后唯一新fred02于UTC15:36:14.439866Z启动，15:36:20.439601Z终态，exec6.599秒/exit0，Node16464/FILETIME134374161744418769。物理Main acquireWithPlaywright、20秒/DOM/TLS/原route与已审私有link分支：launch/newPage/route/goto/content/close全部返回，WRESBAL主响应HTTP200/79156B，原DOM SHA `7649d5a75ee5156401133d07e69bc84a4565c0da30287a4b74227da9bee241b7`，原成功receipt文件SHA `6de729f6f8f0d2cc487b51e7424cae31462b9fe0a30f7e9b88779a1a8e0b5f13`。15输入前后同，日志失败0，exact Job关闭/root退出已观测，无Hub/SQL/模型/新Run。[采集结果](D:/DH-btc4h-fred02/artifacts/diagnostic-result.json) SHA `2fd98b94e2b2bf434c79dcc1b4c08248b605b2193c9403d48b37f91fe4dcc9c9`；[外层与清理原件索引](D:/DH-btc4h-fred02/artifacts/outer-result.json)。
+
+直接collector的received_at为null，原Python browser_fetcher还要求原server/Hub真实签收时间及sourceRegistry/DOM核验。未补造received_at，未把本次成功反填05原因或称完整宏观/金融验收。下一fresh06包正在准备，在保原initializer与所有期限的基础上先做历史资料准备，后续同包可用原acq API/Hub真实签收做无模型功能预检；本记录时06未创建/未派模型。全项目及原总控仍未交付，目标ACTIVE。
