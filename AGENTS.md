@@ -308,3 +308,22 @@ A唯一原鉴权GET200/full_saved_perpetual_original，787459B/body e5c0f39af71c
 PAPER私有工具paper-original-api-lifecycle初版18GREEN经非作者发现5个Important（恢复、串单、v2/protocol绑定、输入迟检、错误原件）。均已真实反例RED后修订；完整原models/AST/精确PC schema slice，Root独立33tests PASS31.242s、peer C0/I0/M0，verification-result SHAa11d945b…4666c。只新私有工具/内存MockTransport，没有真实PAPER/新模型/服务/07写；原Client63944同。当前入选维持空仓，不为凑10笔强造开仓或重投未知ACK。
 
 本轮证明当前原系统一个BTC4h研究→原独审→发表→原PC→JSON/HTML实下载功能切片，不是稳定六组合/金融合格/10笔PAPER/14自然日/四周/完整事件与最终交付。所有目标ACTIVE，Main产品源码/正式8047/3097/profile/data/pointers未部署改动。下一优先按真实运行时段定位32m40耗时，拓展其余组合与真实数据前件并安排原生结果成熟记录；复用已验证原链，不重跑07或退回T000。原candidate unknown_reasons中发现一条乱码常量，尚未独立定位，不改原件或据之声称编码已修。
+
+54. 2026-10-26北京时间继续实证：原06/07不再整包启动或付费重投。Root完整读审ETH独立数据包后唯一执行：exec99897/outer8132/FT134374232550804875/supervisor9456，同Handle，UTC17:34:15.0430978Z→17:35:30.2926568Z，75.2496688秒/exit0。原空库initialize70.359秒/head0103；唯一DataJob datajob_b01c5f5366a6464ab7e0758010d37129/原Gate ETH_USDT日线GET，HTTP200/8434B、raw371afa9947ce4aca9190045f7cabf894/body121ee597…fccc，captured/recorded17:35:29真实时间。严格原reader回读85日/3partition/1raw/complete/0gap、原receipt verified，27pins后验同，两个exactJobs清理。没有模型、API/Host/研究Run或正式库。Root第一次mode=ro的DB/WAL存在性比较未过，before哈希未保留，不据此推原因或声称第一次字节相同；两个job已关且WAL无非空内容后，用immutable只读独立核元数据changes0/DB-WAL同，证明c3a5bf16…0456在Ddev/evidence/legacy-sdk-review/eth-daily-history01。实际原件D:/DH-eth-daily-history01不回填known_at、不冒ETH研究成功。
+
+六组合独立caller在Ddev/temp/legacy-reuse/perpetual-signed-entry封存，scope ddc3ac0c…fb105/caller6b88b59a…bdc8，明确Selection(BTC/ETH,4h/24h/72h)贯穿账户/设置/原command及receipt。原Client/pair/mutate_once等12AST同63944，虚拟2500/manual标签保持；作者RED→28PASS，Root实际28PASS2.50s、非作者C0/I0/M0及3额外误绑负例拒绝，无HTTP/新Run。旧observer仍仅BTC4h，后续执行包须最小适配其4处asset/horizon绑定；实际预算仍3600秒/candidate5400，预测期不等于运行预算。
+
+原Requirements§4有六个实质条件，Master T303为六组合各10次≥80%/阶段20-40分钟，T804最终14自然日≥90%/15-30保留；未发现实际T303任务卡，沿Master需求与用户原系统渐进授权推进，不从T000重启或等待不必要确认。V5固定degraded材料层与已审核发表分开，不能仅凭approved/available记合格。07原件缺明确观望换选与保护内容，服务重启后阅读亦未本轮实测，因此仍不入合格分子。旧quality模型只支持publication-source.v4及30m/24h/72h并要求另一套path/execution qualified，不能给bool翻true硬套；未来沿既有验收入口按六项逐证据映射，未实现前不称合格统计已完成。
+
+内容修订已D隔离本地提交80e98ce85195fa66caeb9bb4e92313e12a0875ba（基线72eb40d）：仅profile/reviewer persona+两focused tests，Python28PASS/TS21PASS，新test静态0/TS两入口0，原profile既存10E501+12缺参类型同基线无新增，非作者C0/I0/M0。报告INCREMENTAL_RESEARCH_CONTENT_REPAIR.md及PLAN已三处同字节；Main两源仍6b687ed7/2825e4b7，未采用/构建/真实模型，不冒语义模型实际表现。原exit_policy/basis/entry_condition通道与hold保留，不把保护说明当首次触达EV。
+
+延迟原件只读元数据在actual07/timing-recorded-metadata.json，archive01ff6dfe…8ed23；8rootsteps、6compactions共380.517秒，step-start→message含队列/提示/模型等不是孤立Provider时延，不能互含加减归因。已从seq179精确提取backstop179.original.json：29facts/13evidence，9份同大attrs；Python参考无损共享244381B→74341B、全部facts字段/原payload_hash往返相同，但这不是实际TS实现/时延验收。现有shared helper仅v4用，A按INCREMENTAL_LOSSLESS_CONTEXT_PLAN在D retained-context/child-context做新写v6且旧v5保留，尚在TDD/未Main。C另只准备原API备份恢复后同Run阅读方案，不启动07整包/新研究/模型。所有最终门及目标ACTIVE。
+
+
+55. 最新用户状态询问与核验：2026-10-26北京时间即时复核（UTC18:36以后）：原总控T01—T08仍全部in_progress；v3正式STATUS展开27项，其中25项技术REVIEW、T-000/T-303进行中、任务ACCEPTED为0。总表实际56ID/9阶段，不把标称55项或局部测试换算成完成率。当前不是只剩自然时间等待；六组合稳定合格、两事件族、条件通知与后继、PAPER退出结算/恢复、评分消费、完整失败回放、最终质量/发布交接尚未验收。用户要求继续自主执行，目标保持ACTIVE，不从T000重启、不重新搭前端。
+
+新增实际重启阅读：Root唯一report-restart01已同Handle terminal exit0/64.960秒。原07两库只读一致备份到新私有实例，原API单独启动、LLM及业务worker关闭；同owner/同Run唯一报告GET200，read_at之外整个响应全等，source/artifact hash不变，原业务文件和DB/WAL及65输入后验同。原件D:/DH-report-restart01/artifacts/restart-result.json。它证明保留原绝对archive根的同安装API重启阅读；不是可移植独立灾备、全部报告或PAPER恢复，也不补足07缺保护和观望换选条件，07仍不入合格分子。
+
+内容/无损上下文两处微切片已完成D本地提交80e98ce及75d5a97，并按旧SHA/逐字备份/正式端口无监听核验，仅4生产源和4测试精确采用Main；receipt在Ddev/evidence/legacy-sdk-review/research-context-main-integration/adoption-receipt.json，未修改正式服务/profile/DB/installed指针。旧normal6dd不能认证新源，新完整normal尚未执行。Main必要11文件整合回归首次因旧测试beforeAll所需evidence/retained-context-race目录不存在而失败、7项跳过；保留cache及native-race-diagnostic.log。创建既定证据目录后，测试与生产源零改动，Root同Handle观察11文件96PASS/26.88秒/exit0，完整日志native-combined-after-evidence-setup.log。不能把测试目录前件错误当成产品竞态复发，亦不隐去失败。
+
+Observer r2补齐既有context六项及Task三项身份联结，作者56PASS、非作者18定向负例PASS/C0I0M0；仍是离线六组合观察器候选，没有新的真实研究。ETH85日资料与显式六组合caller此前已验证；需要新normal、资料忠实恢复及真实内容验收后再进入六组合实际研究。状态取证及8采用文件逐SHA复核见research-context-main-integration/status-verification-20261026.json。以上不升级原八工作包/v3正式验收，不把单例32分40秒替代P50/P95，也不强迫空仓报告做PAPER成交。

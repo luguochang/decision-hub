@@ -168,3 +168,25 @@ Root另在原IAB同Run页面实际读到正文、独审通过及发表时空仓�
 ## PAPER工具独立复审后离线准备
 
 新增私有工具[paper-original-api-lifecycle](D:/DecisionHub-v3-development/temp/legacy-reuse/paper-original-api-lifecycle)复用原Client及原typed/PC schema。初18GREEN经非作者发现5个Important，随后完整原模型/AST正例和真实反例RED后修复：原display→intent恢复、未知ACK只查不重投、execution串单联结、v2及protocol绑定、全部输入先检、业务错误原body/status关联保存且配对凭据排除。两个真实边界（旧同账户episode、合法结算推进ledger）按原source保留。Root独立unittest discover实际33PASS/31.242秒/exit0，非作者C0/I0/M0；[验证原件](D:/DecisionHub-v3-development/temp/legacy-reuse/paper-original-api-lifecycle/verification-result.json) SHAa11d945b…4666c。该工具未实际--execute/HTTP/PAPER或修改Main/07；不计10笔，不取代真实UI确认与原报价/退出/结算组件。
+
+## ETH真实资料、六组合caller与研究内容修订（尚非新研究验收）
+
+Root唯一ETH资料准备已同Handle终态exit0：UTC17:34:15.0430978Z→17:35:30.2926568Z，75.2496688秒，exec99897/outer8132/FT134374232550804875。原initializer70.359秒/head0103；job datajob_b01c5f5366a6464ab7e0758010d37129经原runner完成，HTTP200/8434B/body121ee597…fccc，真实recorded_at17:35:29。原adapter严格回读85日/3partition/1capture/0gap/原receipt verified，27pins同/两exact Jobs关闭，无模型/研究Run。[原读回结果](D:/DH-eth-daily-history01/artifacts/historical-preparation.json)。Root首次mode=ro的前后sidecar存在性比较未通过且未保留before哈希；不推断变更原因，不声明首次同字节。闭库且WAL无非空内容后的独立immutable RO核job/capture为changes0/DB-WAL相同：[当前只读证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/eth-daily-history01/source-readonly-proof.json)。已采时间不得回填，BTC archive不改名当ETH。
+
+[六组合caller](D:/DecisionHub-v3-development/temp/legacy-reuse/perpetual-signed-entry/README.md)仅原API参数化，Selection显式且所有asset/horizon/owner/hash/ref绑定保留；Root28PASS2.50秒、非作者C0I0M0。未HTTP或新Run；ETH协议fixtures不充行情。旧observer仍BTC4h限定，后续包装须单独核验；实际预算3600/5400不随预测期放大。
+
+原内容缺口已在D做[最小修订](INCREMENTAL_RESEARCH_CONTENT_REPAIR.md)，提交80e98ce：用原exit_policy/basis/analysis及monitor codec补保护/到期和hold换选说明，原独审保留具体负面结论；Python28PASS、TS21PASS、原相关静态边界与非作者C0I0M0有据。Main未采用，未再实际研究；这些离线提示/协议测试不证明真实模型必然发现遗漏，也不补造07内容、校准或资格。
+
+[实际SDK时段证据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual07/timing-recorded-metadata.json)显示6次compaction共380.517秒。step-start到message包含多阶段，未误作Provider独占时延；root first input usage141966、contextWindow262144。原seq179背书29facts/13evidence包含9份重复大attributes；[Python参考共享检验](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual07/pooling-reference-feasibility.json)244381B→74341B且全字段往返相等，不是TS实现或实际性能证明。现正按[无损上下文计划](INCREMENTAL_LOSSLESS_CONTEXT_PLAN.md)做隔离候选，原授权/预算/证据及旧wire保持。全部最终门不变。
+
+
+## 总控即时复核、同安装重启阅读及新源采用
+
+
+2026-10-26北京时间即时复核（UTC18:36以后）：原总控T01—T08仍全部in_progress；v3正式STATUS展开27项，其中25项技术REVIEW、T-000/T-303进行中、任务ACCEPTED为0。总表实际56ID/9阶段，不把标称55项或局部测试换算成完成率。当前不是只剩自然时间等待；六组合稳定合格、两事件族、条件通知与后继、PAPER退出结算/恢复、评分消费、完整失败回放、最终质量/发布交接尚未验收。用户要求继续自主执行，目标保持ACTIVE，不从T000重启、不重新搭前端。
+
+新增实际重启阅读：Root唯一report-restart01已同Handle terminal exit0/64.960秒。原07两库只读一致备份到新私有实例，原API单独启动、LLM及业务worker关闭；同owner/同Run唯一报告GET200，read_at之外整个响应全等，source/artifact hash不变，原业务文件和DB/WAL及65输入后验同。原件D:/DH-report-restart01/artifacts/restart-result.json。它证明保留原绝对archive根的同安装API重启阅读；不是可移植独立灾备、全部报告或PAPER恢复，也不补足07缺保护和观望换选条件，07仍不入合格分子。
+
+内容/无损上下文两处微切片已完成D本地提交80e98ce及75d5a97，并按旧SHA/逐字备份/正式端口无监听核验，仅4生产源和4测试精确采用Main；receipt在Ddev/evidence/legacy-sdk-review/research-context-main-integration/adoption-receipt.json，未修改正式服务/profile/DB/installed指针。旧normal6dd不能认证新源，新完整normal尚未执行。Main必要11文件整合回归首次因旧测试beforeAll所需evidence/retained-context-race目录不存在而失败、7项跳过；保留cache及native-race-diagnostic.log。创建既定证据目录后，测试与生产源零改动，Root同Handle观察11文件96PASS/26.88秒/exit0，完整日志native-combined-after-evidence-setup.log。不能把测试目录前件错误当成产品竞态复发，亦不隐去失败。
+
+Observer r2补齐既有context六项及Task三项身份联结，作者56PASS、非作者18定向负例PASS/C0I0M0；仍是离线六组合观察器候选，没有新的真实研究。ETH85日资料与显式六组合caller此前已验证；需要新normal、资料忠实恢复及真实内容验收后再进入六组合实际研究。状态取证及8采用文件逐SHA复核见research-context-main-integration/status-verification-20261026.json。以上不升级原八工作包/v3正式验收，不把单例32分40秒替代P50/P95，也不强迫空仓报告做PAPER成交。

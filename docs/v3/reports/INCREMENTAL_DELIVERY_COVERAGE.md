@@ -209,3 +209,21 @@ actual07于UTC16:31:52已由Root持同Handle唯一启动，原初始化及2行5�
 actual07已真实exit0，Root持同Handle观察至17:12:25Z，10exact Jobs清理errors[]/163pins同。Run run_3043def3338d461bb733a1c425fae7af由原Worker保存artifact，原native独审approved，action_publication available并选择维持空仓；原V5研究材料语义仍research_only/degraded、两资格标志false。Root原PC实际看见同Run正文与独审/发表，原JSON及HTML按钮真实下载完成，原Main decoder/组件/导出另对同200body验证通过。HTML内嵌JSON等实际JSON，0活动脚本/外部加载资源；未声称已打开离线浏览器或完整审计bundle。详见[原报告闭环实证](INCREMENTAL_ORIGINAL_REPORT_READING.md)。
 
 这为T01、T07增加当前修复版本单个BTC4h的研究→独审→发表→原PC→双导出证据；此前“尚无当前完整单例”已被本次证据更新。它不升级为T01—T08整体完成、稳定六组合或金融合格。受理到artifact32分40.38秒，单样本不证明P50/P95；维持空仓使实际PAPER新增0。PAPER私有协议工具初版5个审查问题经真实RED/GREEN修复，Root33项离线PASS/peer C0I0M0，但实际UI确认、成交、退出结算与重启仍未验收。事件/后继/14自然日/四周评分/30完整失败回放/最终质量及发布交接等全部未达门保留，目标ACTIVE。Main生产源码、正式服务/profile/data/pointers无本轮部署改动，不重跑07。
+
+### 后续推进：ETH前件、六组合原调用及§4内容缺口
+
+新增ETH日线真实原Job已HTTP200/85日/0gap/3partition/1receipt严格回读，Root同Handle终态exit0，源时间真实不回填；这是数据前件，尚无ETH研究。六组合显式原caller Root28项PASS及非作者C0I0M0，但旧observer/执行包尚未拓展，不称六组合通过。
+
+07尽管独审approved及发表available，原包仍缺§4.4明确保护与观望换选条件，重启阅读未实际验证；不直接加入研究合格分子。V5材料层degraded不能与旧quality path/execution判定硬混；最终六项实证及14日90%保持，阶段T303的80%/20-40不能代最终门。内容微切片D提交80e98ce，Python28/TS21及独审通过，Main未采用、真实模型未验证。原记录6次压缩380.517秒及重复大属性支持下一无损上下文修订，参考字节减少不充性能通过。详情见原报告读取实证及两份新微切片计划/报告。目标ACTIVE。
+
+
+## 2026-10-26 即时复核：仍未完成总控及最终交付
+
+
+2026-10-26北京时间即时复核（UTC18:36以后）：原总控T01—T08仍全部in_progress；v3正式STATUS展开27项，其中25项技术REVIEW、T-000/T-303进行中、任务ACCEPTED为0。总表实际56ID/9阶段，不把标称55项或局部测试换算成完成率。当前不是只剩自然时间等待；六组合稳定合格、两事件族、条件通知与后继、PAPER退出结算/恢复、评分消费、完整失败回放、最终质量/发布交接尚未验收。用户要求继续自主执行，目标保持ACTIVE，不从T000重启、不重新搭前端。
+
+新增实际重启阅读：Root唯一report-restart01已同Handle terminal exit0/64.960秒。原07两库只读一致备份到新私有实例，原API单独启动、LLM及业务worker关闭；同owner/同Run唯一报告GET200，read_at之外整个响应全等，source/artifact hash不变，原业务文件和DB/WAL及65输入后验同。原件D:/DH-report-restart01/artifacts/restart-result.json。它证明保留原绝对archive根的同安装API重启阅读；不是可移植独立灾备、全部报告或PAPER恢复，也不补足07缺保护和观望换选条件，07仍不入合格分子。
+
+内容/无损上下文两处微切片已完成D本地提交80e98ce及75d5a97，并按旧SHA/逐字备份/正式端口无监听核验，仅4生产源和4测试精确采用Main；receipt在Ddev/evidence/legacy-sdk-review/research-context-main-integration/adoption-receipt.json，未修改正式服务/profile/DB/installed指针。旧normal6dd不能认证新源，新完整normal尚未执行。Main必要11文件整合回归首次因旧测试beforeAll所需evidence/retained-context-race目录不存在而失败、7项跳过；保留cache及native-race-diagnostic.log。创建既定证据目录后，测试与生产源零改动，Root同Handle观察11文件96PASS/26.88秒/exit0，完整日志native-combined-after-evidence-setup.log。不能把测试目录前件错误当成产品竞态复发，亦不隐去失败。
+
+Observer r2补齐既有context六项及Task三项身份联结，作者56PASS、非作者18定向负例PASS/C0I0M0；仍是离线六组合观察器候选，没有新的真实研究。ETH85日资料与显式六组合caller此前已验证；需要新normal、资料忠实恢复及真实内容验收后再进入六组合实际研究。状态取证及8采用文件逐SHA复核见research-context-main-integration/status-verification-20261026.json。以上不升级原八工作包/v3正式验收，不把单例32分40秒替代P50/P95，也不强迫空仓报告做PAPER成交。
