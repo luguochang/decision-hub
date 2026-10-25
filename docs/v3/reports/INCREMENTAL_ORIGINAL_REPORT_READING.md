@@ -211,3 +211,12 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 已实测暴露历史归档缺口：当前Main+982原SavedReportQuery在新私有一致副本读取旧07失败research_graph_recipe_current_implementation_unavailable，34条BEGIN/SELECT/changes0、原restart01三文件SHA前后同。05/07所需manifest原字节同7b7d19e3…921e，现有51e00f40…a433是不同实现（420源中6份不同），不得替换。真正481份旧源已从480份匹配Main和1份确切profile备份鉴真保留；将经合法原producer补归档并原reader回读列为采用前必须修复项。此前旧版本同安装重启成功与当前版本失败分别保留，下载JSON完好不能替代当前在线兼容。原证据在Ddev/temp/research-completion-legacy-readback-01。
 
 新的05私有备份回放Root同Handle实际UTC19:16:47.6841239Z→19:19:22.9090941Z、155.2251399秒/exit1。虽然原Worker落failed/lease清空、源六文件SHA同且无业务外连，实际先被上述缺历史实现拒绝，未观测原deadline异常，因此replay-validation.passed=false，不算完成30例中的一例，不改预期、旧Task或原05。该FAIL及新归档修复并不暂停整个目标：继续隔离补正确归档、完整研究协议与原PC接线，六组合稳定性、事件/提醒后继、PAPER退出结算恢复、四周评分、完整失败回放、最终strict/发布交接仍须实际完成。目标ACTIVE。
+
+
+## 2026-10-26 四切片已采用Main并通过必要联合验证
+
+2026-10-26接续：四切片已非作者C0/I0/M0并D提交TaskA327b6eb、TaskB1caa6b3、原PCc9bbe15、归档66bad52；Root按19旧SHA与逐字备份/14新文件absence/正式端口空闲核验，精确采用Main33files，无Main Git、正式启动、DB/profile/installed pointer写或新模型。adoption-receipt SHAa704566f…ac3a在Ddev/evidence/legacy-sdk-review/research-completion-main-integration。真实Main联合验证三组终态exit0：Python70PASS25.25s、PC77PASS11.95s、native15files97PASS53.57s；33源后验同，main-focused-verification SHA cb30ce59…dc3。旧React act警告、最初repo根无Vitest的0test前件失败均保留，未安装依赖；这不是实际新研究或最终strict0。
+
+真正7b7d已由原producer生成481原字节归档，并通过原175注册完整后验与现成union得到176；首次driver在producer成功后因普通Windows长路径读失败exit1，纯continuation复核现有产物exit0，未重复producer。原物理7b7d视图Query新一致副本已exit0/1113条仅BEGIN/SELECT/changes0，17原字段及source/artifact UTF8字节全等、原源文件SHA同，只有read_at新时间排除。仍须真正新normal后验证当前Main/archive分支，不能用原视图成功冒充当前兼容。542份真实6dd输入及48原artifact齐备，standard normal准备以6dd completed prior+显式opt-in原auth链生成新收据，installed49c不变；旧982不认证新33源，当前尚未开始该新build。
+
+下一先完整normal及当前历史回读，再释放新真实研究。并行Phase7仅D原链增量：已定位原forecast/runtime/reader与PC硬4h、241分钟/6页限制及旧方法源码hash，保旧四software输入字节不变，新增显式v2跨期限truth/评分/read与原PC接线正在TDD；不得把纯32PASS、合成SQL或未来原件当四周实测。研究六条件/14自然日/事件/提醒后继/PAPER完整退出恢复/四周评分/30完整失败回放/最终strict和发布交接全保留，STATUS无新ACCEPTED，目标ACTIVE。详见INCREMENTAL_RESEARCH_COMPLETION_MAIN_INTEGRATION.md。
