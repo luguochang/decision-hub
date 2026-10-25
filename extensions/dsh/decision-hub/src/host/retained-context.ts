@@ -27,7 +27,8 @@ function defaultProtectedVersion(context: SynthesisReviewContext): ProtectedVers
     ? 'decision-hub-protected-context.v5' : context.serverBaseline ? 'decision-hub-protected-context.v4' : 'decision-hub-protected-context.v1'
 }
 function introduction(context: SynthesisReviewContext, version: ProtectedVersion = defaultProtectedVersion(context), preparingClaimedPrompt = false): string {
-  const factInstructions = version === 'decision-hub-protected-context.v4' ? sharedAttributesIntroduction : ''
+  const factInstructions = version === 'decision-hub-protected-context.v4'
+    || version === 'decision-hub-protected-context.v6' ? sharedAttributesIntroduction : ''
   // Before native append the authenticated claimed command has no prompt event
   // or current-generation completion yet. Full readback retains its guards.
   const completion = preparingClaimedPrompt ? null : protectedRootSynthesisContinuation(context, Date.now())
@@ -38,7 +39,7 @@ function introduction(context: SynthesisReviewContext, version: ProtectedVersion
       && error.requirement_id === 'crypto_spot_confirmation' && error.error_code === 'spot_research_original_stale')
     return (context.serverBaseline ? baselineIntroduction : ordinaryIntroduction)
       + (staleSpot ? spotStaleRecoveryIntroduction : '') + factInstructions
-      + (version === 'decision-hub-protected-context.v5' ? '\nChild research below retains its real child session and Provider attribution. It is delivered here as authenticated research evidence, not a root tool execution. pending_evidence_delivery names durable evidence not yet delivered as a complete authenticated native result; these IDs are not trusted evidence or coverage and cannot be cited until their original delivery is verified.' : '')
+      + (version === 'decision-hub-protected-context.v5' || version === 'decision-hub-protected-context.v6' ? '\nChild research below retains its real child session and Provider attribution. It is delivered here as authenticated research evidence, not a root tool execution. pending_evidence_delivery names durable evidence not yet delivered as a complete authenticated native result; these IDs are not trusted evidence or coverage and cannot be cited until their original delivery is verified.' : '')
   }
   const next = completion.state === 'resubmit_required'
     ? 'The single independent review is complete, but the required final native synthesis submission is still missing. Your next tool must be decision_hub_synthesis_submit with candidate equal to JSON.parse(candidate_json) below, unchanged. A narrative summary does not complete the product protocol. Do not fetch data, invoke another reviewer, or revise the frozen candidate. A due next_review_at does not authorize changing reviewed bytes; the normal submission gate checks actual expiry.'
@@ -60,16 +61,18 @@ function frozen<T>(value: T): T {
 
 type ProtectedVersion = 'decision-hub-protected-context.v1' | 'decision-hub-protected-context.v2'
   | 'decision-hub-protected-context.v3' | 'decision-hub-protected-context.v4' | 'decision-hub-protected-context.v5'
+  | 'decision-hub-protected-context.v6'
 function protectedVersion(value: unknown): ProtectedVersion {
   if (value !== 'decision-hub-protected-context.v1' && value !== 'decision-hub-protected-context.v2'
     && value !== 'decision-hub-protected-context.v3' && value !== 'decision-hub-protected-context.v4'
-    && value !== 'decision-hub-protected-context.v5') throw invalid()
+    && value !== 'decision-hub-protected-context.v5' && value !== 'decision-hub-protected-context.v6') throw invalid()
   return value
 }
 
 function projection(context: SynthesisReviewContext, pluginBuildHash: string, preparingClaimedPrompt = false,
-  version: ProtectedVersion = defaultProtectedVersion(context)) {
-  const childWire = version === 'decision-hub-protected-context.v5'
+  requestedVersion?: ProtectedVersion) {
+  let version = requestedVersion ?? defaultProtectedVersion(context)
+  const childWire = version === 'decision-hub-protected-context.v5' || version === 'decision-hub-protected-context.v6'
   if (childWire ? context.request.output_schema_ref !== 'decision_product_v2.schema.yaml#/$defs/research_decision_synthesis_v2'
     || context.serverBaseline !== undefined : (version === 'decision-hub-protected-context.v1') !== (context.serverBaseline === undefined)) throw invalid()
   // Historical versions never reinterpret child evidence as part of their old wire.
@@ -105,7 +108,15 @@ function projection(context: SynthesisReviewContext, pluginBuildHash: string, pr
     }
     reviews = preparingClaimedPrompt ? [] : protectedRootReviewBodies(projectedContext)
   } catch { throw invalid() }
-  const shared = version === 'decision-hub-protected-context.v4' ? projectFactAttributes(trusted.facts) : undefined
+  // Explicit historical v5 always retains its complete original wire. Only a
+  // new child projection with a real repeated-attributes pool upgrades to v6.
+  let shared = version === 'decision-hub-protected-context.v4' || version === 'decision-hub-protected-context.v6'
+    || (requestedVersion === undefined && childWire) ? projectFactAttributes(trusted.facts) : undefined
+  if (version === 'decision-hub-protected-context.v5' && shared) {
+    if (shared.shared_fact_attributes.length > 0) version = 'decision-hub-protected-context.v6'
+    else shared = undefined
+  }
+  if (version === 'decision-hub-protected-context.v6' && shared?.shared_fact_attributes.length === 0) throw invalid()
   const snapshotId = randomUUID()
   const envelope = {
     schema_version: version, snapshot_id: snapshotId,
@@ -293,12 +304,13 @@ export function verifyRetainedRootContext(
     && message.source.kind === 'plugin' && message.source.plugin === plugin)
   const actual = protectedMessages.at(-1)
   if (new Set(protectedMessages.map(message => message.id)).size !== protectedMessages.length) throw invalid()
-  // New writes use v4. Historical native v1/v2/v3 snapshots are checked with their
-  // original full wire, never reinterpreted as a newer model projection.
+  // Historical native snapshots are checked with their original wire, never
+  // reinterpreted as a newer model projection.
   const decoded = actual === undefined ? undefined : protectedOriginal(context, actual)
   if ((decoded?.schema_version === 'decision-hub-protected-context.v3'
     || decoded?.schema_version === 'decision-hub-protected-context.v4'
-    || decoded?.schema_version === 'decision-hub-protected-context.v5') && protectedMessages.length !== 1) throw invalid()
+    || decoded?.schema_version === 'decision-hub-protected-context.v5'
+    || decoded?.schema_version === 'decision-hub-protected-context.v6') && protectedMessages.length !== 1) throw invalid()
   const { envelope, trusted, reviews } = projection(context, dispatch.plugin_build_hash, false,
     decoded === undefined ? undefined : protectedVersion(decoded.schema_version))
   if (actual === undefined) {

@@ -118,7 +118,8 @@ export function declaredChildResearchDelivery(events: readonly SessionEventLike[
   if (!actual) return undefined
   let body: any
   try { body = JSON.parse(actual.content?.[1]?.text) } catch { return fail() }
-  if (body.schema_version !== 'decision-hub-protected-context.v5') return undefined
+  if (body.schema_version !== 'decision-hub-protected-context.v5'
+    && body.schema_version !== 'decision-hub-protected-context.v6') return undefined
   const originals = events.filter(event => event.type === 'user/message' && event.data.id === actual.id)
   if (originals.length !== 1 || nativeCensusCanonical(originals[0]!.data) !== nativeCensusCanonical(actual)
     || !Array.isArray(body.child_research_prefixes) || !Array.isArray(body.pending_evidence_delivery)) fail()
