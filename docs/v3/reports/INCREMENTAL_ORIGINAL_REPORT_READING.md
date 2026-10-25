@@ -79,3 +79,17 @@ Host原日志只有脱敏的官方启动URL；本次旧观察器未保存HTTP失
 下一先核原有公开代理选择，离线验证仅私有API的合法HTTPS_PROXY接线仍保NO_PROXY/TLS/时限/端点；不盲用模型专用代理、不改系统DNS。尚未选择或执行修复，没有新整链。安全非200观察副本63944另经非作者C0/I0，未集成或实请求。当前目标ACTIVE，最终验收状态不变。
 
 公开代理选择补充：C以原loader仅允许PUBLIC设置的读取和原launcher同源OS静态配置核实，PUBLIC env未配置；现有OS general/HTTPS代理已启用，对OKX不bypass，回环端口7892/无userinfo。已明确选它作为私有公开请求接线候选，先真实HTTPX离线proxy-map检查，再唯一单GET验证；不借模型专用配置，不改系统网络。此处尚无该候选实际结果，不能称连接已修复；A有一次单项验证授权，整链04未放行。
+
+## 公开连接通过；首个真实BTC4h Run失败于私有验证器
+
+原OS general代理经同源picker实际选中。原HTTPX离线映射确认公开HTTPS走该代理、回环仍direct；唯一OKX GET返回200/code0/BTC-USDT-SWAP，耗0.75秒。Owned child9920/FILETIME134373934458928795，exit0/Job关闭，14输入前后同。[单GET终态](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-market-proxy-diagnostic/terminal-proof.json) SHA `04f8b315e3f1617c360c7ba59c085b422daeebaf1f51e4e5935ff1c799d16475`。这项连通成功不计研究资格，不回填03未保存的cause。
+
+actual04采用scope `f1d37e92dd9a94f3c7c4fb0d30a0405d1ede0c11422aba708fd5c2a415214a66`，21私有+120只读输入。只在私有API/MCP接原选中公开代理；MCP另保原PUBLIC字段给原trust_env=False文档获取。集成63944安全HTTP错误诊断，NO_PROXY/TLS/Host和Task期限、端点权限均保留。没有产品或前端重写。
+
+唯一actual04 UTC09:27:52.2684537Z至09:31:49.8646257Z，237.5963373秒/exit1，session85143/PID27744/FILETIME134373940722941848，同Process.Handle。原初始化、owner、API/acquisition/MCP/Host及真实合约metadata通过；原签名PAPER设置与command.v3得到真实queued Run `run_a93e89b82c724893b3b4d9a6ee32f8a7`，随后Worker failed。8exact Jobs关闭/errors[]，141pins前后相同。[失败终态](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual04/failure-proof.json) SHA `1bf575b1985c0bfe66ceefc7b92580b12030f287831c71f2f06f2283d1114402`。没有报告GET、重新受理或金融合格声明；原04包与WORK保留。
+
+两次限定mode=ro/query_only事务只读该Run元数据和trace，rollback/close/changes0，DB及WAL前后同，SHM不宣称同。实际run_calls/run_steps/session_links皆0；失败在原_execute_entry的schema probe、Host提交之前。trace为orchestration/cancellation_projection_failed/retryable=true，39字符消息仅以相等判断确认为原“Research schema probe was not confirmed”。不是Task3600秒或ready240秒耗尽。[Run元数据](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual04/run-failure-readonly.json) SHA `51c333308c7a6dde1e22b697c1b8ddc856179fe0faa6db2346f4c2e8bca75e8f`；[trace归因](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual04/failure-trace-readonly.json) SHA `03af79d4b61db3e6acf4cd0486ad27f1ceef2c51b0882120534d77a768cf84e6`。原11项输出元数据已含必需Pack v2/Task v2/compiled-policy v1；原首轮允许尚无Method/Exec/Link，不能把research_method_binding_failed标签等同资产缺失。
+
+实际不兼容在私有childguard：它只接受canonical mode=ro，而原DshProjectionSessions以原quote公式生成mode=rw并拒绝创建缺失库。原creator在完整旧guard下的小SQLite复现确实抛PermissionError；仅给默认WORK/hub-data/db/decision_hub.sqlite3增加精确原producer RW URI分支后，真实Main物理session SELECT1/changes0通过。18项包含原RO/plainRW、14项越界或非规范拒绝及missing DB仍拒创建；两私有DB/WAL同、Jobs关闭。[GREEN原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-runtime-projection-uri/green-result.json) SHA `c5b8be8685a782b80ebe63c52fdf1bfbfa05a4ee459d40c8d56430523299571c`；guard SHA `d3829fe47704335e1cdeb005bca63d027c5e9a4c1dd7287224ab9b977616e864`。没有改产品session/50ms/Task权限或期限；技术fixture不冒研究验收。
+
+下一仅冻结新05包并独立核读后运行新私有Run，不重跑04或补造其材料。本记录时05尚未释放。normal6dd/a067、原UI、正式服务/profile/data/pointers保持；完整真实研究、独审、报告和JSON/HTML以及全部最终时间与金融门仍未达，目标ACTIVE。
