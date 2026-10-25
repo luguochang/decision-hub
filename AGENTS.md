@@ -252,3 +252,9 @@ Root实测既往canary实际用Core7.6.5，sterile环境只读查询确认Core e
 41. Core修正已在实际02跨过原失败点：scope0f271f…14a5e3/17+110 pins；session71994/outer19500，同Handle UTC08:21:16.1843371Z→08:23:47.4447124Z/151.2605022秒/exit1。原initialize75.125秒/head0103、owner、API/acquisition ready与MCP socket均到，Host原20秒未返回200；无ready/command/Run/Worker。Host日志仅安全redacted URL，旧observer未存非200响应，不能断言实际503原因。7owned清理/errors[]，127pin同，prooff77678a0…76cf4b；02原包/WORK保留不再跑。
 
 C只读source明确发现新验证启动器漏了原ScenarioRuntime._register_workspace：mkdir(w)不等于Registry登记，原bridge对未登记必503 host_workspace_not_registered；这是假定前件缺失的确定代码问题，不冒actual02分支已捕获。按原authenticated root→workspace/create RPC补齐，原凭据/权限/Host20秒不放宽；同时限定补observer失败响应诊断。仅D私有helper准备/离线复现中，尚未释放03。Main产品/UI/normal/pointers/正式数据无变，完整研究/独审/JSON及HTML/长期指标仍未通过，目标ACTIVE。
+
+42. 原工作区注册遗漏已在actual03真实跨过：新私有scopef234b45a…8a6cb5，20文件+115RO；官方303 root认证→单workspace/create，注册2.859秒，原Host start+20总截止，首次ready200/ready与身份a067全部匹配。C实际原Host两case2PASS/58按pattern未跑；B注册9Python+3Node纯检查及非作者C0/I0，不冒整链金融合格。
+
+唯一actual03 session16305/outer21260/FILETIME134373919593707040，UTC08:52:39.3455723Z→08:54:42.8787552Z/123.5333265秒/exit1。后续Root签名Client的首POST /v1/decision-settings/instruments/prepare本地503；无research-command/receipt/Run/Worker。7exact Jobs清理/errors[]、135pin同，proof54332e2f…e410af。只读fresh03 raw_captures唯一metadata记录为ConnectError/69.636ms，上游status与body皆null；DB+WAL同/query_only/changes0，收据b282853f…367665。原表无cause/message/errno，不能把它说成上游503或已证明代理错。
+
+下一不再盲跑整链：A新D-only原httpx+同Python guard/20秒/TLS/NO_PROXY仅一次公开OKX GET传输诊断，捕获安全exception链，不带模型keys/SQL/业务；已授权、尚待实际结果。B新Client非200诊断副本63944c3…ed32/4MockTransport GREEN，原6698及旧包/readback不改；新helper尚未集成或实请求。Main UI/产品normal/正式数据pointers无改，全部最终门与目标ACTIVE保留。详见原报告读取报告最新段。

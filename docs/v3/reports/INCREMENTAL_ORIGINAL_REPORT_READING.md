@@ -59,3 +59,13 @@ Root核对既往成功canary的真实Core7.6.5，并在sterile环境只读查询
 Host原日志只有脱敏的官方启动URL；本次旧观察器未保存HTTP失败status/body，因此实际失败分支仍未知。独立源码复核发现验证启动器省略原 `tools/dsh_native_acceptance.py::_register_workspace`，而原Host `resolveWorkspace` 只lookup，未登记时必503；创建工作目录不代替原workspace/create。源码审查收据 SHA `54d8cb7400be0d5c33eebdf324723f552858f75f5148e53ae3cbf160fb323444`，现有测试分支仅阅读、未执行，不能冒本次真实响应。
 
 接续仅在D私有工具补原工作区认证登记及安全失败诊断，不新增产品插件/界面、不写registry或重建cookie、不延长Host20秒。旧02包与WORK保全，不盲重跑。新helper尚在离线准备，未释放actual03；Main产品、normal和正式服务/数据不变，全部最终门仍保留，目标ACTIVE。
+
+## 第三次启动：工作区与 Host 通过，合约资料连接失败
+
+实际scope `f234b45abb55ed43c6333b4626b932ef26c006cb85e6e40571ecc8e73f8a6cb5` 经Root核20+115输入。原工作区登记经真实官方303认证、一次RPC完成（2.859秒）；Host同一20秒截止内首次GET返回200，ready/hub/version及a067构建身份匹配。原Host两fixture实际2PASS/58按pattern跳过，注册helper9Python+3Node纯检查和非作者复核只是对应前件。
+
+唯一actual03：08:52:39.3455723Z至08:54:42.8787552Z，123.5333265秒/exit1，session16305/PID21260/同Handle。Host ready后，首个 `/v1/decision-settings/instruments/prepare` 返回本地503；未到研究command/receipt/Run/Worker。[终态原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual03/failure-proof.json) SHA `54332e2f2cbc4399da425fbf9adfcbba41b85eb6e8f9e15bbb5e94aa18e410af`。135pins前后相同、7exact Jobs关闭/errors[]，原包与WORK保留不重跑。
+
+一次限定RO查询fresh03原录制：唯一BTC metadata请求耗69.636ms，error_code=ConnectError，上游status/body_hash/body_ref皆null，并未收到上游HTTP503。[只读归因](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual03/metadata-capture-readonly.json) SHA `b282853f97aff4493a1d227e7d9cdfa4a1b0fbc1b07db785da8c35e2dc367665`；query_only、短事务回滚/关闭、changes0，DB/WAL字节相同，不冒SHM全同。原捕获表没有更细cause/message/errno，原本地503 wirebody也未保存，故不能认定代理、TLS、DNS或guard根因。
+
+下一先做一次隔离、单公开GET的原HTTPX传输诊断，不重复数据库/Host/整链、不带模型key、不改TLS/20秒/原guard。私有API代理选择仍只是源码候选，未先改代理或扩大权限。新签名Client非200安全诊断副本已4MockTransport GREEN但尚未集成/实请求；旧6698/原8测试和report readback保持原样。本段尚无该单GET实际结果；全部研究、独审、完整报告/JSON/HTML及长期门仍未通过，目标ACTIVE。
