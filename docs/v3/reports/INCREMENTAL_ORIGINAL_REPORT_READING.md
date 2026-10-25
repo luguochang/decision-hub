@@ -143,3 +143,28 @@ Root再次逐物核155输入、WORK06不存在及私有四端口空闲后唯一�
 私有corpus工具真实RED后10项GREEN：[结果](D:/DH-history-corpus-test01/artifacts/green-result.json)。原reader/capture_scope严格读回85日/原raw receipt，原两行全列与源时间一致；五文件逐SHA相同，重复恢复零写，篡改、PK冲突、目标文件冲突和早于原recorded_at的PIT读取均拒绝。原06失败Job及其他表不变，两处源DB/WAL不变，HTTP/model0。这是资料恢复验证，不是新研究或完整PIT/金融验收。Root完整读审并独立验证工具11e4619b…f6b71、manifest1d656e76…f04fa5。
 
 fresh07包[scope](D:/DecisionHub-v3-development/temp/legacy-reuse/btc4h-live-corpus-prepared/scope-prepared.json) SHA `40fdb559109bc911ee4c39dbbf9690a569a29b851b064acfbed8256350784d34`，22私有+141只读共163针经Root独立逐件核字节/SHA相同。tsx loader为Main原pnpm链接，物理指向tsx@4.23.13。原initializer、signed63944、Host/deadline/guard023字节保持；限定差异为07实例路径及初始化后、Provider配置前的corpus-restore角色，无Provider/服务key、LLM0、端点空/公共网络0。恢复后原历史reader应直接复用，不再取同85日。WORK07仍不存在，私有39071—74空闲；尚无07服务/Run/模型或报告。不得把准备完成写为启动成功。05/06封存不重跑；后续只允许Root同Handle持续观测新07实际终态。全部最终门与原总控未完成边界保持。
+
+## actual07已实际受理（本节尚未终态）
+
+Root唯一启动UTC2026-10-25T16:31:52.4169791Z，exec28550/outer20636/FILETIME134374195124551385/supervisor29212、scope40fdb559…784d34，同Handle。初始化71.937秒/head0103通过，原历史corpus恢复2行5文件后，原reader85日/原receipt核验、producer_invoked=False，历史没有重复HTTP。原API/acq/MCP/Host就绪，原签名请求真实受理Run `run_3043def3338d461bb733a1c425fae7af`，admitted16:34:22.025381Z、原Task及runtime截止17:34:22.025381Z，观察预算选定后未续期。原command SHA780e3025…2fc5、receipt1a798cd2…d342均保存在07/artifacts。Root已在IAB原设置页正常认证，实际回读owner、2500USDT模拟账户及保存版本1，页面显示研究进行中，未另行研究或修改设置。截图[原设置页](D:/DH-btc4h-live07/artifacts/original-settings.png)。UTC16:39仍由Root持exec live handle；没有Worker终态、报告读取或新金融验收，不能写成功或重启。
+
+## actual07：原独审、发表、原PC与浏览器双导出已形成单例闭环
+
+Root持同Process.Handle至真实exit0：UTC16:31:52.4169791Z→17:12:25.9252458Z，2433.5083933秒；exec28550/outer20636/FT134374195124551385/supervisor29212。10个exact Jobs清理errors[]，163pins前后相同。Run `run_3043def3338d461bb733a1c425fae7af`、artifact `art_821212911a254059aa2ef72a61988d9d`；Run degraded、errorNULL、lease清空、finished17:07:02.409865，Link completed/lastseq6742/17工具。Root限定RO变化0、rollback/close、DB/WAL前后同。[终态及原业务证明](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual07/completion-proof.json) SHA `48b344e0b6ad2555bee8d52896f1cdbea33c24a77861704da32a0a8802382dcf`。原日志binding_readset_conflict warning未删除，本轮最终成功保留原件，未根据warning推定失败。
+
+当前永续V5 renderer固定research_only/research_complete=False，是原分层语义；本次source/payload的native_review_verdict=approved，原action_publication.status=available、accepted17:07:23.880548，选择no_change/flat。ACTION三个flag0不必然跳过永续publisher（原Worker fallback仍调用），冷启动无校准也不是新增全局拦截；独审与金融资格、实际执行分别保持原含义。金融/执行两个标志仍false，未经校准research_trial不冒金融合格。
+
+A用本次原command/receipt绑定，唯一鉴权GET返回200/full_saved_perpetual_original，787459B/body SHA `e5c0f39af71c7f61df0fac75584b9440eb4469a3ae4c06c1dbd6c4403d96ff17`，24.1864秒/44pins同。唯一同body受控原Main decoder/组件/Blob导出11.8143秒/exit0，原文、artifact、definitions、action_publication及各hash保留；该受控证据不冒真实浏览器下载。[受控render原件](D:/DecisionHub-v3-development/temp/legacy-reuse/btc4h-live-report-readback/attempts/live07-report-r01)。
+
+Root另在原IAB同Run页面实际读到正文、独审通过及发表时空仓选择，并点击原JSON/HTML两个按钮完成真实下载。原Downloads文件保留，字节副本：
+
+- [浏览器实际JSON](D:/DH-btc4h-live07/artifacts/browser-reading.json)：1457939B，SHA `ae9a27d54684013424b4995abf4390c3002083d9c127833136c284fd5cc96555`。
+- [浏览器实际HTML](D:/DH-btc4h-live07/artifacts/browser-reading.html)：2249748B，SHA `5853b89a3e896d8a0cc14c5d93146bcdd0fbf4b9c22bc5751b3841772c605734`。
+- [实际浏览器下载核对](D:/DH-btc4h-live07/artifacts/browser-download-result.json)：hidden pre内JSON等于JSON文件，0活动脚本/0外部加载资源，原CSP default-none。Root初检错误假定JSON放script，实际源码用hidden pre；已改核对方式，未改产品。未执行离线浏览器打开，不绕过旧file://阻止。
+- [原PC布局截图](D:/DH-btc4h-live07/artifacts/original-report-desktop.png)：1280×900实际原界面，临时视口已恢复。截图证明原页面，未重新搭UI。
+
+受理→artifact实测1960.384484秒（32分40.38秒）；原DB latency_ms1755262与outer2433.508秒各有不同范围，全部保留，不混算性能。单例未证明稳定性或P50/P95达标。原发表选择是维持空仓，因此本轮实际PAPER成交增加0，未为10笔目标改动作。完整六组合、事件、后继、10笔及退出恢复、四周评分、14自然日、30完整失败回放及最终质量/交接仍未验收。[单例边界摘要](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual07/functional-chain-summary.json)。原candidate unknown_reasons有一条乱码尚待独立定位，原件保留。
+
+## PAPER工具独立复审后离线准备
+
+新增私有工具[paper-original-api-lifecycle](D:/DecisionHub-v3-development/temp/legacy-reuse/paper-original-api-lifecycle)复用原Client及原typed/PC schema。初18GREEN经非作者发现5个Important，随后完整原模型/AST正例和真实反例RED后修复：原display→intent恢复、未知ACK只查不重投、execution串单联结、v2及protocol绑定、全部输入先检、业务错误原body/status关联保存且配对凭据排除。两个真实边界（旧同账户episode、合法结算推进ledger）按原source保留。Root独立unittest discover实际33PASS/31.242秒/exit0，非作者C0/I0/M0；[验证原件](D:/DecisionHub-v3-development/temp/legacy-reuse/paper-original-api-lifecycle/verification-result.json) SHAa11d945b…4666c。该工具未实际--execute/HTTP/PAPER或修改Main/07；不计10笔，不取代真实UI确认与原报价/退出/结算组件。
