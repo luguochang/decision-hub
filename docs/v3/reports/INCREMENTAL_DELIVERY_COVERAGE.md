@@ -271,3 +271,12 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 当前Main/archive兼容已实际闭合：最初79199 guard0、原Query已返回，但私有观察器将合法Windows长路径前缀误判，exit1原件及Target SHM变化保留。Root审新纯路径TDD/完整冻结后，仅新增observer85993实际exit0；不重build/guard/copy。当前Main manifest51718c50…5ae0不同7b，Query前无旧reader/后真实加载7b，255物理file逐SHA=payload=index，17原字段及两个JSON UTF8字节全等，1142条仅BEGIN/SELECT、session changes[0,0]，Source三文件/Target DB-WAL/normal前后同，financial/execution仍false。证据D:/DH-report-current-archive01/evidence/query-result-r2.json SHA6c86fcb7…09211、observer-r2-terminal7e549c79…8570。旧07不升合格，不推广全部历史/独立灾备/PAPER恢复。ETH08包可绑定4511/d4及此proof，但须Root最终scope审读后唯一释放；当前还无新付费Run。
 
 后继维护链source-only已确认：当前H1 prior=6dd、installed49c，下一次不能再拿6dd重捕7b而漏真实51718。B仅D独立候选做bounded completed-chain完整逐跳鉴真，Main/66bad/新normal/Query证据均不改。Phase7仅D候选继续原链评分/PC，原native测试前三次分别为新harness类热装载、异步loop、strict JSON模式错误；第三次实际V6 native+Commit已完成，后续按原件新副本continuation继续，不冒原整测exit0或真实样本。所有业务/质量/自然时间硬门与全56任务范围保留，目标ACTIVE。详见INCREMENTAL_RESEARCH_COMPLETION_BUILD.md。
+
+
+## 2026-10-26 ETH08 最新真实终态：业务未通过
+
+本节覆盖早先“无新付费Run/ETH尚在准备或运行”的时点。原Main4511/51718/d4的唯一新ETH4h Run7093…6b6b已结束：Worker0/outer93659实际exit0，但业务degraded、DSH failed/native_context_invalid；source实际v3，未形成可读V5/V6永续报告。Root唯一报告GET409，无组件导出、实际下载或重启读验通过。5精确OwnedJobs闭/errors[]、151pins同；两库及4SDK文件关闭后原字节保全在D:/DH-eth4h-replay-source01。
+
+原SDK370逻辑events、v6 marker与3child prefix窄门已纯回放；完整原生产verifier实际RED于substantive equality，14Evidence/31Facts与fresh15/35仅新增集合不同，正在核异步读取与冻结边界。诊断脚本exit0不等于业务校验PASS，不计30例、不重投。D截止恢复d32eb150另有mapped29PASS与库存10PASS，尚未采用Main，也不是本次native首错的修复。
+
+[本次完整结果](INCREMENTAL_ETH4H_V6_LIVE_RESULT.md)保留实际身份、终态、原件SHA和证据边界。原八工作包/全56任务、全部金融、自然时间、质量及交接门仍未完成，目标ACTIVE。
