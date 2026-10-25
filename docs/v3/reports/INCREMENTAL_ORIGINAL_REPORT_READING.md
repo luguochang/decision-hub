@@ -51,3 +51,11 @@ CUA Tab11实际显示原导航、同Run正文、9证据和“这份历史研究�
 实际唯一启动08:11:38.3573326Z至08:12:49.7685154Z，71.4113561秒/exit1，session13855/PID9716/同Handle。正常安装69.313秒/head0103/engine disposed通过；隔离启动器选择Windows PowerShell5，执行策略在owner脚本加载时拒绝，未执行其主体。API/MCP/Host/Worker/command/Run/Provider均未到。[失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual01/failure-proof.json) SHA62ad4e897e587ee05f660dce6ede0352680bad720c1fba126efc79ecfd06914b。3exact Jobs清理/errors[]，118输入前后同；不重跑或改写旧包/WORK01。
 
 Root核对既往成功canary的真实Core7.6.5，并在sterile环境只读查询两运行时：Core现有effective RemoteSigned，WindowsPS5现有effective Restricted；两者无Process policy环境值，无GroupPolicy设置。本轮未改策略/注册表/UAC，也未加Bypass。[运行时查询](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/powershell-runtime-review/review.json) SHA5abb76e4e2eddb246f098b92df3d63dce5b7134ec5c888c2dc61c4a441046d9c。下一仅独立私有包修正到已正常的原Core运行时，用原owner helper同字节小fixture验证后冻结新包/fresh WORK02；此记录时尚未启动02。Main产品/原UI/normal6dd/正式服务、profile、数据与pointers不变，完整研究/独审/报告/导出与全部长期门仍未通过，目标ACTIVE。
+
+## 第二次启动：原初始化通过，Host 未就绪
+
+新Core包scope `0f271f37f451b126af533c4175ab94fd820ee516b0d5a4c358a7d0927614a5e3` 的17私有和110只读输入经Root逐项核对。唯一actual02，session71994/outer19500/FILETIME134373900762148582，同Process.Handle：08:21:16.1843371Z至08:23:47.4447124Z，151.2605022秒/exit1。原initialize75.125秒/head0103、owner、API与采集服务ready、MCP socket通过；Host原20秒未得HTTP200，ready/command/Run/Worker未生成。7个owned Jobs关闭/errors[]、127输入后验相同。[第二次失败原件](D:/DecisionHub-v3-development/evidence/legacy-sdk-review/btc4h-live-actual02/failure-proof.json) SHA `f77678a0615bcf4f8850db151e06a912cdd7dfb223ab30c7d1b77adfa776cf4b`。
+
+Host原日志只有脱敏的官方启动URL；本次旧观察器未保存HTTP失败status/body，因此实际失败分支仍未知。独立源码复核发现验证启动器省略原 `tools/dsh_native_acceptance.py::_register_workspace`，而原Host `resolveWorkspace` 只lookup，未登记时必503；创建工作目录不代替原workspace/create。源码审查收据 SHA `54d8cb7400be0d5c33eebdf324723f552858f75f5148e53ae3cbf160fb323444`，现有测试分支仅阅读、未执行，不能冒本次真实响应。
+
+接续仅在D私有工具补原工作区认证登记及安全失败诊断，不新增产品插件/界面、不写registry或重建cookie、不延长Host20秒。旧02包与WORK保全，不盲重跑。新helper尚在离线准备，未释放actual03；Main产品、normal和正式服务/数据不变，全部最终门仍保留，目标ACTIVE。
