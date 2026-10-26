@@ -1,0 +1,172 @@
+{
+  "fixture_kind": "genuine_new_http_capture_not_historical_pit",
+  "requested_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-august-2026",
+  "final_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-august-2026",
+  "status_code": 200,
+  "started_at": "2026-10-26T00:30:41.493633+00:00",
+  "received_at": "2026-10-26T00:30:43.466797+00:00",
+  "recorded_at": "2026-10-26T00:30:43.468198+00:00",
+  "request_headers": {
+    "Accept-Encoding": "identity",
+    "User-Agent": "DecisionHub-source-format-review/1.0"
+  },
+  "response_headers": [
+    [
+      "Date",
+      "Mon, 26 Oct 2026 00:30:46 GMT"
+    ],
+    [
+      "Content-Type",
+      "text/html; charset=UTF-8"
+    ],
+    [
+      "Content-Length",
+      "52317"
+    ],
+    [
+      "Connection",
+      "keep-alive"
+    ],
+    [
+      "Expires",
+      "Sun, 19 Nov 1978 05:00:00 GMT"
+    ],
+    [
+      "Cache-Control",
+      "max-age=60, public"
+    ],
+    [
+      "Vary",
+      "Cookie,X-Consumer-ID"
+    ],
+    [
+      "X-Powered-By",
+      "Code and Coffee"
+    ],
+    [
+      "X-Drupal-Dynamic-Cache",
+      "MISS"
+    ],
+    [
+      "Content-language",
+      "en"
+    ],
+    [
+      "X-Content-Type-Options",
+      "nosniff"
+    ],
+    [
+      "X-Frame-Options",
+      "SAMEORIGIN"
+    ],
+    [
+      "X-Generator",
+      "CMS"
+    ],
+    [
+      "X-Consumer-ID",
+      "1731ed22-d600-4c04-96fa-525a467fad6a"
+    ],
+    [
+      "Content-Security-Policy",
+      "report-uri /report-csp-violation"
+    ],
+    [
+      "X-Content-Security-Policy",
+      "report-uri /report-csp-violation"
+    ],
+    [
+      "X-WebKit-CSP",
+      "report-uri /report-csp-violation"
+    ],
+    [
+      "X-XSS-Protection",
+      "1; mode=block"
+    ],
+    [
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains; preload"
+    ],
+    [
+      "X-Drupal-Cache",
+      "HIT"
+    ],
+    [
+      "Access-Control-Allow-Origin",
+      "*"
+    ],
+    [
+      "Last-Modified",
+      "Mon, 26 Oct 2026 00:00:49 GMT"
+    ],
+    [
+      "ETag",
+      "\"1792972849\""
+    ],
+    [
+      "X-Backend",
+      "backend_director"
+    ],
+    [
+      "X-TTL",
+      "60.000"
+    ],
+    [
+      "X-Varnish",
+      "135261111 135278055"
+    ],
+    [
+      "Age",
+      "57"
+    ],
+    [
+      "Via",
+      "1.1 varnish (Varnish/6.0)"
+    ],
+    [
+      "X-Hits",
+      "18"
+    ],
+    [
+      "X-TTL-Remaining",
+      "2.880"
+    ],
+    [
+      "X-Grace",
+      "10.000"
+    ],
+    [
+      "X-Keep",
+      "0.000"
+    ],
+    [
+      "X-Uncacheable",
+      "false"
+    ],
+    [
+      "X-Varnish-Server",
+      "serv730c"
+    ],
+    [
+      "X-Cache",
+      "CONFIG_NOCACHE"
+    ],
+    [
+      "X-Cache-Hits",
+      "18"
+    ],
+    [
+      "x-azure-ref",
+      "20261026T003045Z-1568896cb8fv2kdfhC1TYOn6fn00000008fg000000010wpp"
+    ],
+    [
+      "Accept-Ranges",
+      "bytes"
+    ]
+  ],
+  "byte_count": 52317,
+  "sha256": "f5899b8b0ceff2af6de0844b1e32fc605f430740cc761c8abbc3b24246debc00",
+  "body_path": "bea-pio-august-2026.original.html",
+  "body_representation": "response.content; Accept-Encoding identity; no transformation",
+  "historical_first_known": null
+}
