@@ -1,6 +1,6 @@
 # 原系统主线集成：评分、恢复与上下文读取顺序
 
-2026-10-26，北京时间。原界面和业务入口保留。51文件已采用；原完整normal及当前版本旧报告回读已通过，尚未部署。随后ETH09真实研究未完成交付：独审needs_revision因概率声明引用被错拒，正式报告GET409；正文展示修复与按检查目的区分引用域的修复尚在隔离收口。下文“构建正在执行”为启动时记录，最新结果见末节。
+2026-10-26，北京时间。原界面和入口保留。12源后继修复已采用Main，完整normal与旧07当前版本回读均实际通过，未部署。随后fresh10真实研究正在执行；概率与保护预案尚未完成本次真实报告验收。原09 needs_revision与失败保持，最新状态见末节。
 
 ## 实际采用
 
@@ -65,3 +65,13 @@ PCE纯官方原件解析另已D提交`d00d3cd6174d8d05e7f2da096415c8f353858948`�
 - 下一次正常构建可由原producer直接使用真实7b2 prior、Main/artifacts内真实变更源前像与CompletedMaintenancePrior，在同一次normal中保存当前3a33并保全部177旧注册；不要求另跑一次H1捕获。原件已按实际SHA保全至probability-review-repair-originals及D:/DH-probability-review-preimages01；尚未执行新producer或采用业务源。
 
 原总控T01—T08、全56任务/9阶段及全部长期/质量/部署交接门仍未完成。当前不重投09或新付费研究；先用本次真实旧对象修复反馈链并验证负面审核后可继续修改。
+
+## 后继12源修复：实际采用、构建与fresh10运行
+
+两候选finalscope(a5a67f…a778、284308…c25a)已Main精确采用12源（10旧/2新），实际回执Ddev/evidence/legacy-sdk-review/probability-review-main-integration/adoption-result.json；D提交f48e412另含通用PC19测试。物理Main的真实09两端parser保持needs_revision/1issue/cost incomplete、原续修单例通过。未改写历史为成功。
+
+原standard normal51019实际exit0：UTC05:41:10.7282998至06:30:20.8250765、2950.0969259秒；UI/Host各一轮，finite postflight0/errors[]。receipt b98640c1ecf7b187f4959de26ae46c844a85a1dc68c3f7ec1b453efe5c462537，native62dfb09ed9c557685d2a41d76ccc5062d743474019e55a373c949e06955aefe0，currentgraph936fcc7913d1263368e1449975bacb802813f121114ed7cb71d2b1bd7e78d03f；final-receipt SHA9a8ec5dd7bab15efd079b4b86e5f9e5d93d371ec85da13850ed60e348c7df3bd。原producer同次真实保留3a33、177至178，旧注册全保；未另H1捕获、未部署或切installed49c。
+
+当前Main旧07复验58870 actual0：17字段及source/artifact UTF8字节同，1274只读语句、Source三文件同，financial/execution仍false。query SHA0997ae206e00e2c95d27dae028538599360200ec54c1ca9ff3a8d20476ce7015，terminal5c236b9f66f0ed49b0789d613a608c7a968fbf6161039de8fe0652df52e73c59；证据D:/DH-report-probability-review01/evidence。
+
+fresh10是唯一新功能实测，76404/outer13524/FT134374707859726649于06:46:25.9455613Z启动。真实90日数据由2原行6文件恢复并严格回读，不搬旧Run/账户或回填known_at、不重复GET；Run run_32303478bf3340399bbdc66fb4a62030已06:49:20.588705Z受理，原Task截止07:49:20.588Z，一POST＋同command三GET确认。scope577244931f69e690ed44da6496b04242895d3f796005f3e51bfc0028d66c9871，Main代码/包保持冻结。当前无业务终态或成功报告结论；Root持有同Handle，后续仅实际worker0后同Run一次GET，200后才原组件render/双导出。不得把构建、旧报告读取或候选测试当新概率与保护预案合格。
