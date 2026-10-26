@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Controlled RSS transcription for private tests; not a genuine HTTP/PIT capture. -->
+<rss version="2.0"><channel><title>BEA controlled test feed</title><item>
+<guid>controlled-bea-pio-2026-08</guid><title>Personal Income and Outlays, August 2026</title>
+<link>https://www.bea.gov/news/2026/personal-income-and-outlays-august-2026</link>
+<pubDate>Wed, 30 Sep 2026 08:30:00 -0400</pubDate>
+</item></channel></rss>
