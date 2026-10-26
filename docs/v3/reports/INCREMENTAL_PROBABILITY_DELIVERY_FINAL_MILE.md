@@ -1,6 +1,6 @@
 # 事前概率报告最后一段修复记录
 
-本次原Main源码已修复并完成定向验证，构建仍在运行，尚未交付新的真实前端报告。没有修改原前端样式、正式服务指针或旧研究裁决；没有新增ACCEPTED。
+本次原Main源码已修复，定向验证及原normal构建均已通过，尚未交付新的真实前端报告。没有修改原前端样式、正式服务指针或旧研究裁决；没有新增ACCEPTED。
 
 ## 已定位的失败
 
@@ -26,7 +26,7 @@ prompt明确区分snapshot的可用时间边界与实际writer决策时间；明
 
 ## 当前构建
 
-Root唯一session22904，outer13040/creation_filetime134374928702892300，supervisor22144；开始2026-10-26T12:54:30.2465288Z。原builder24196/creation_filetime134374928732997524。当前RUNNING，未部署。
+Root唯一session22904，outer13040/creation_filetime134374928702892300，supervisor22144；开始2026-10-26T12:54:30.2465288Z。原builder24196/creation_filetime134374928732997524。同Handle于2026-10-26T14:04:07.0340598Z实际退出0，outer耗时4176.7876549秒。有限postflight退出0、errors[]，未部署。CURRENT normal为6909bc704fe28b724743e5eae5d3fe727ef1c17419faad4e0af9215cf532932e，native为7d921119e08f4684b4dbc267bbc23dd4236ea685e38742d702ea786cd5e71db3；原raw sources1831/effective63359/artifacts48/full lib-dist649。UI与Host各一次0，process/migration/pointer/model零动作。
 
 显式prior为6059af63013f78af55294847bcef09125946c0cacccb94ac1e2609cf0ed9978a；prepared4d9cc0360482a2d66a444b9d2e6ec846465fa623efa6a9895bff098bdc8d6629。原producer生成新的闭包及fingerprint，未提前预测或额外跑独立guard。133 controls、72 native inputs、5旧源码及651输出前像已固定；起始空闲内存15753134080字节，原build child8GiB设置保留。
 
