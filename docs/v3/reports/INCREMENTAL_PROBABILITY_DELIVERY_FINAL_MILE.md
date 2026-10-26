@@ -46,3 +46,15 @@ Root唯一session22904，outer13040/creation_filetime134374928702892300，superv
 关闭业务库证明Run failed/research_worker_failed、Artifact NULL、lease清空。没有报告GET、render、GUI报告验收、JSON/HTML导出或交易授权，查看和导出均NOT_DELIVERED。39原文件一次关闭一致副本位于D:/DH-eth4h-replay13-source01，原SQLite未打开；副本9 SELECT/零mutation，前后原DB/WAL/SHM同，副本SHM变化另列。
 
 证据：Ddev/evidence/legacy-sdk-review/eth4h-live-actual13/closed-investigation/closed-state.json（84cae955…cc65）；task-spot-requirement.original-projection.json（08f797ec…5ab6）；native-terminal.original-projection.json（42e069af…105d）；D:/DH-actual13-independent-acceptance/terminal-closed-addendum.json（48e8ece0…5271）。整体目标继续ACTIVE，所有自然时间与总控门未完成，不新增ACCEPTED。
+
+## 两处后续修复已采用，标准构建运行中
+
+两源已独立复核并精确采用物理Main：Graph增加完整admission之后的非重试失败收口，保留已鉴真原失败码和详情，禁止误入不支持的第二片；prompt要求从canonical evidence_requirements精确使用需求ID及允许路由，不猜别名，不改变缺口原importance。没有修改原前端或伪造负评报告。原两源码与真实6909 prior一致并已备份。
+
+实际Main正常导入后18项通过，包含5个新边界、5个原相关回归和8个prompt用例；pytest92.82秒、outer98.701962秒、exit0。两个生产模块真实__file__/SHA及前后文件都相同。首轮私有CLI参数在collection前失败4/0cases，原件保留；修正启动器后通过，业务断言未改。实际guard有1次被拒bind、无错源，不能声称零socket尝试。原生产类型/Ruff均零新增，不是整体strict0。
+
+Root唯一标准构建exec86365已于UTC2026-10-26T16:13:37.3753144Z启动，outer11540/FT134375048174195608、supervisor16292，原builder13124/FT134375048202279899。prepared SHA9badca4d0182b1ec73ad2d340ae1f838b8c94c7aaa36c0ebb67abe0ed062ddc7；新helper沿原producer，仅更新本轮两源绑定与prior6909。实际133controls、72native身份输入、2旧源码及651个当前输出前像已逐项核对；初始空闲21030764544字节。旧current31bf由同一次原retention保留，不额外执行独立guard/H1。
+
+当前仅RUNNING，尚无新normal终态或报告交付。必须继续86365同handle，原实际退出后才做一次有限postflight；不能因空日志重启。正式服务、installed49c和pointer未切换；下一actual14的包、工作目录和Run尚未创建。旧13原失败/负评保持，预测准确率和全部长期门仍未验证。
+
+证据：D:/DH-blocked-slice-integration01/adoption-result.json（53e3a82b…64ab0）、D:/DH-blocked-slice-main01/summary.json（bc8579e0…e4b51）、Ddev/evidence/legacy-sdk-review/blocked-slice-normal-build01。

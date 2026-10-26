@@ -1,0 +1,428 @@
+{
+  "status": "RO_CLOSED_COPY_TERMINAL_AND_TASK_PROJECTION",
+  "source_SQLite_opened": false,
+  "run": {
+    "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+    "event_id": "evt_19907dd67ec24b93ad4b404685616bb5",
+    "idempotency_key": "perpresearch_18684ded2765527810ee010a3d5d33434bf6a3c38a233ebcc3b3bd0e49cdaa71",
+    "snapshot_id": "snap_00bb2f657db07cff587f51ea52461b25",
+    "status": "failed",
+    "strategy_version": "research.v1",
+    "runtime_version": "dsh-web-0.1.2-alpha.2+7d921119e08f",
+    "created_at": "2026-10-26 14:25:42.740986",
+    "updated_at": "2026-10-26 15:10:15.667817",
+    "finished_at": "2026-10-26 15:10:15.667817",
+    "latency_ms": null,
+    "cost_usd": null,
+    "error_code": "research_worker_failed",
+    "artifact_id": null,
+    "decision_snapshot_id": null,
+    "lease_owner": null,
+    "lease_expires_at": null,
+    "available_at": null,
+    "parent_run_id": null,
+    "admission_origin": "manual",
+    "priority": 100,
+    "study_id": "study_28ac78154fe9b65fa4d3917b5086cf89e06b08b4"
+  },
+  "link": {
+    "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+    "dsh_session_id": "dsh_e73c877253c0dd02f26e73fc7d73c140d8eb99db7ff581531098b7f578cca28f",
+    "request_hash": "22f628432cf9a40867762ce57006474be2941b72844072898121289f6c8818a1",
+    "state": "completed",
+    "generation": 1,
+    "upstream_identity_json": "{\"package_versions\":{\"@deepseek-ai/dsh-api-session-controller\":\"0.1.2-alpha.2\",\"@deepseek-ai/dsh-host-webserver\":\"0.1.2-alpha.2\"},\"plugin_build_hash\":\"7d921119e08f4684b4dbc267bbc23dd4236ea685e38742d702ea786cd5e71db3\",\"source_commit\":\"0a53fb55bea101816fa226bb964ae2bed71c343b\",\"source_version\":\"0.1.2-alpha.2\"}",
+    "plugin_build_hash": "7d921119e08f4684b4dbc267bbc23dd4236ea685e38742d702ea786cd5e71db3",
+    "accepted_at": "2026-10-26 14:27:06.216000",
+    "last_seen_at": "2026-10-26 15:08:53.794000",
+    "terminal_at": "2026-10-26 15:08:53.791000",
+    "last_seq": 21310,
+    "trace_ref": "dsh://sessions/dsh_e73c877253c0dd02f26e73fc7d73c140d8eb99db7ff581531098b7f578cca28f?last_seq=21310",
+    "result_ref": "dsh-host://runs/run_419adf77e7f44b35b7fa8785cc75e37c/result",
+    "result_hash": "9a5e66c8a4e7f4c366c016c47824f7a7e0d40c817062844020a0c3bba4b1fdfa",
+    "error_code": null,
+    "created_at": "2026-10-26 14:26:52.738823",
+    "updated_at": "2026-10-26 15:09:04.160737",
+    "deadline_at": "2026-10-26 15:25:42.740986",
+    "max_tool_calls": 100,
+    "tool_calls_started": 12,
+    "model_step_timeout_ms": 600000
+  },
+  "artifacts": [],
+  "native_terminal": {
+    "authentication_source": "dsh_callback_secret",
+    "completion": {
+      "completed_at": "2026-10-26T15:08:53.791000Z",
+      "dsh_session_id": "dsh_e73c877253c0dd02f26e73fc7d73c140d8eb99db7ff581531098b7f578cca28f",
+      "error": null,
+      "generation": 1,
+      "last_seq": 21310,
+      "result_hash": "9a5e66c8a4e7f4c366c016c47824f7a7e0d40c817062844020a0c3bba4b1fdfa",
+      "result_ref": "dsh-host://runs/run_419adf77e7f44b35b7fa8785cc75e37c/result",
+      "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+      "schema_version": "dsh-session-completion.v1",
+      "terminal_status": "completed",
+      "trace_ref": "dsh://sessions/dsh_e73c877253c0dd02f26e73fc7d73c140d8eb99db7ff581531098b7f578cca28f?last_seq=21310"
+    },
+    "dsh_session_id": "dsh_e73c877253c0dd02f26e73fc7d73c140d8eb99db7ff581531098b7f578cca28f",
+    "event_id": "evt_19907dd67ec24b93ad4b404685616bb5",
+    "generation": 1,
+    "prompt_hash": "db1c736692be8f39da1fc46bacf736b49adfbef63ae2f6f042a31cb4dae88dd7",
+    "recorded_at": "2026-10-26T15:09:04.160737Z",
+    "request_hash": "22f628432cf9a40867762ce57006474be2941b72844072898121289f6c8818a1",
+    "request_id": "req_e73c877253c0dd02f26e73fc7d73c140d8eb99db7ff581531098b7f578cca28f",
+    "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+    "schema_version": "dsh-host-terminal-receipt.v1",
+    "upstream_identity_hash": "73bf0c33928263fa330606328175142761969899938222d79e04aebe33a16d55"
+  },
+  "checkpoint_errors": [
+    {
+      "checkpoint_id": "1f1d14f5-1f9c-6056-8002-a30c17a431c2",
+      "task_id": "56d7bd4b-2dfa-d87a-8a71-53fce24d21c4",
+      "channel": "__error__",
+      "type": "msgpack",
+      "value_bytes": 61,
+      "value_sha256": "3ef96124c68386f8d9eb88200a2db5b3dfc45b9d6244d6a5d1a93390056b3af2",
+      "decoded": "ValueError('research_perpetual_graph_first_slice_required')",
+      "decoder": "exact msgpack str8 length-checked UTF8"
+    }
+  ],
+  "trace": [
+    {
+      "sequence_no": 130,
+      "event_type": "session_stopped",
+      "occurred_at": "2026-10-26 15:10:15.671819",
+      "stage": "done",
+      "summary": "Research execution stopped without a committable result.",
+      "status": "failed",
+      "error_code": "research_worker_failed",
+      "error_provenance_json": "{\"capability_id\":null,\"cause_code\":\"ValueError\",\"deadline_ms\":null,\"error_code\":\"research_worker_failed\",\"origin\":\"orchestration\",\"provider_attempts\":[],\"retryable\":false,\"tool_call_id\":null}"
+    },
+    {
+      "sequence_no": 129,
+      "event_type": "replan",
+      "occurred_at": "2026-10-26 15:10:15.581725",
+      "stage": "planning",
+      "summary": "Plan revision 2: evidence_gap targets crypto_spot_confirmation.",
+      "status": "running",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 128,
+      "event_type": "coverage_assessed",
+      "occurred_at": "2026-10-26 15:10:15.580726",
+      "stage": "assessing_sufficiency",
+      "summary": "Round 2 began with hard coverage 50% and 4 open gaps.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 127,
+      "event_type": "round_completed",
+      "occurred_at": "2026-10-26 15:08:53.791000",
+      "stage": "assessing_sufficiency",
+      "summary": "evidence_gap requires a bounded plan revision for: crypto_spot_confirmation.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 126,
+      "event_type": "plan_created",
+      "occurred_at": "2026-10-26 14:27:09.210000",
+      "stage": "planning",
+      "summary": "Resolve the bounded evidence gaps for round 1.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 125,
+      "event_type": "session_stopped",
+      "occurred_at": "2026-10-26 15:08:53.791000",
+      "stage": "synthesis",
+      "summary": "Synthesis was rejected after the bounded repair; 10 trusted Evidence item(s) retained.",
+      "status": "degraded",
+      "error_code": "structured_output_invalid",
+      "error_provenance_json": "{\"capability_id\":null,\"cause_code\":\"perpetual_synthesis_capture_missing\",\"deadline_ms\":null,\"error_code\":\"structured_output_invalid\",\"origin\":\"orchestration\",\"provider_attempts\":[],\"retryable\":false,\"tool_call_id\":null}"
+    },
+    {
+      "sequence_no": 124,
+      "event_type": "round_completed",
+      "occurred_at": "2026-10-26 15:08:53.791000",
+      "stage": "synthesis",
+      "summary": "The DSH turn completed.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 123,
+      "event_type": "model_step_completed",
+      "occurred_at": "2026-10-26 15:08:53.791000",
+      "stage": "acquiring_evidence",
+      "summary": "The research manager completed a model step.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 122,
+      "event_type": "model_step_started",
+      "occurred_at": "2026-10-26 15:07:46.122000",
+      "stage": "planning",
+      "summary": "The research manager started a model step.",
+      "status": "running",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 121,
+      "event_type": "tool_completed",
+      "occurred_at": "2026-10-26 15:07:42.874000",
+      "stage": "acquiring_evidence",
+      "summary": "The subagent_reviewer call completed.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 120,
+      "event_type": "model_step_completed",
+      "occurred_at": "2026-10-26 15:07:42.829000",
+      "stage": "acquiring_evidence",
+      "summary": "The research manager completed a model step.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    },
+    {
+      "sequence_no": 119,
+      "event_type": "tool_completed",
+      "occurred_at": "2026-10-26 15:07:42.822000",
+      "stage": "acquiring_evidence",
+      "summary": "The subagent_reviewer call completed.",
+      "status": "succeeded",
+      "error_code": null,
+      "error_provenance_json": null
+    }
+  ],
+  "graph_projection": {
+    "current_round": 1,
+    "loop_should_continue": true,
+    "loop_blocks_completion": true,
+    "loop_reason_code": "evidence_gap",
+    "loop_target_requirement_ids": [
+      "crypto_spot_confirmation"
+    ],
+    "synthesis_failure_code": "structured_output_invalid"
+  },
+  "task_spot_projection": {
+    "path": "D:\\DecisionHub-v3-development\\evidence\\legacy-sdk-review\\eth4h-live-actual13\\closed-investigation\\task-spot-requirement.original-projection.json",
+    "bytes": 4067,
+    "sha256": "08f797ec9b39fda712819f75438e130b0319d765c7915559370da69d9f365ab6"
+  },
+  "original_rows": {
+    "research_task_request": {
+      "metadata": {
+        "output_id": "task_508d9cb3aaadd1c12be1ba43a8a9c6d8",
+        "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+        "role": "research_task_request",
+        "payload_hash": "96767275b861378e7e6240dfbad46c36eb5b4c3c758b45e393a153fdd63f7714",
+        "schema_version": "research-task-request.v2",
+        "created_at": "2026-10-26 14:26:31.769961"
+      },
+      "file": {
+        "path": "D:\\DecisionHub-v3-development\\evidence\\legacy-sdk-review\\eth4h-live-actual13\\closed-investigation\\research_task_request.original.json",
+        "bytes": 18195,
+        "sha256": "96767275b861378e7e6240dfbad46c36eb5b4c3c758b45e393a153fdd63f7714"
+      }
+    },
+    "dsh_execution_request:1": {
+      "metadata": {
+        "output_id": "execution_7015cb5d65f3fd86e96b7a66bbc2709e64d2dcb6c01e3c73fa521f682882bddb",
+        "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+        "role": "dsh_execution_request:1",
+        "payload_hash": "14f8b3db70e2ccfeb5d910730398d8844a13b71c486a0014edc8c41122742025",
+        "schema_version": "dsh-execution-request.v3",
+        "created_at": "2026-10-26 14:26:52.738823"
+      },
+      "file": {
+        "path": "D:\\DecisionHub-v3-development\\evidence\\legacy-sdk-review\\eth4h-live-actual13\\closed-investigation\\dsh_execution_request-1.original.json",
+        "bytes": 19626,
+        "sha256": "14f8b3db70e2ccfeb5d910730398d8844a13b71c486a0014edc8c41122742025"
+      }
+    },
+    "dsh_authenticated_terminal:1": {
+      "metadata": {
+        "output_id": "host_terminal_7015cb5d65f3fd86e96b7a66bbc2709e64d2dcb6c01e3c73fa521f682882bddb",
+        "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+        "role": "dsh_authenticated_terminal:1",
+        "payload_hash": "2a36f08d6be47add2d3a9989bdbb0a5b309b33ad649d853a57015b510def8113",
+        "schema_version": "dsh-host-terminal-receipt.v1",
+        "created_at": "2026-10-26 15:09:04.160737"
+      },
+      "file": {
+        "path": "D:\\DecisionHub-v3-development\\evidence\\legacy-sdk-review\\eth4h-live-actual13\\closed-investigation\\dsh_authenticated_terminal-1.original.json",
+        "bytes": 1264,
+        "sha256": "2a36f08d6be47add2d3a9989bdbb0a5b309b33ad649d853a57015b510def8113"
+      }
+    },
+    "research_graph_round:1": {
+      "metadata": {
+        "output_id": "research_graph_round_f28f7ddcae556b9b9cd3affd06920246fb137921d304173cdf5438f291d758e2",
+        "run_id": "run_419adf77e7f44b35b7fa8785cc75e37c",
+        "role": "research_graph_round:1",
+        "payload_hash": "faae718b76287c906f56b6d4509d0a357605bbb9d0eb58533187cd6c49487445",
+        "schema_version": "research-graph-round-admission.v2",
+        "created_at": "2026-10-26 15:09:53.874519"
+      },
+      "file": {
+        "path": "D:\\DecisionHub-v3-development\\evidence\\legacy-sdk-review\\eth4h-live-actual13\\closed-investigation\\research_graph_round-1.original.json",
+        "bytes": 842727,
+        "sha256": "faae718b76287c906f56b6d4509d0a357605bbb9d0eb58533187cd6c49487445"
+      }
+    }
+  },
+  "SQL": [
+    "SELECT * FROM runs WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c'",
+    "SELECT * FROM dsh_session_links WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c'",
+    "SELECT artifact_id,gate_status,created_at,length(payload_json) AS bytes FROM artifacts WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c'",
+    "SELECT * FROM run_role_outputs WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c' AND role='research_task_request'",
+    "SELECT * FROM run_role_outputs WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c' AND role='dsh_execution_request:1'",
+    "SELECT * FROM run_role_outputs WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c' AND role='dsh_authenticated_terminal:1'",
+    "SELECT * FROM run_role_outputs WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c' AND role='research_graph_round:1'",
+    "SELECT sequence_no,event_type,occurred_at,stage,summary,status,error_code,error_provenance_json FROM research_trace_events WHERE run_id='run_419adf77e7f44b35b7fa8785cc75e37c' ORDER BY sequence_no DESC LIMIT 12",
+    "PRAGMA query_only",
+    "SELECT checkpoint_id,task_id,channel,type,value FROM writes WHERE thread_id='run_419adf77e7f44b35b7fa8785cc75e37c' AND channel='__error__'"
+  ],
+  "SQL_mutations": 0,
+  "query_only": 1,
+  "source_before": {
+    "hub-data\\db\\decision_hub.sqlite3": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\db\\decision_hub.sqlite3",
+      "bytes": 36651008,
+      "sha256": "fe5fe4b71a6f0b56aaa3e23d1f051c6a3611d8e044bab49daa8a0761caf179c9"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\db\\decision_hub.sqlite3-wal",
+      "bytes": 19396992,
+      "sha256": "15dc005469b910b503aa4079dce95c53ba8f7b732effa28e86be1c0314a09da0"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\db\\decision_hub.sqlite3-shm",
+      "bytes": 65536,
+      "sha256": "9c5358db77a00a4c425fd6a0b333d26ff27870149e06e2451aa18a847abd58f4"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\checkpoints\\research_graph.sqlite3",
+      "bytes": 1716224,
+      "sha256": "28c00a250b58540d93a0c970779b3d862d23e8089f324118635d6cd60a760557"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\checkpoints\\research_graph.sqlite3-wal",
+      "absent": true
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\checkpoints\\research_graph.sqlite3-shm",
+      "absent": true
+    }
+  },
+  "source_after": {
+    "hub-data\\db\\decision_hub.sqlite3": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\db\\decision_hub.sqlite3",
+      "bytes": 36651008,
+      "sha256": "fe5fe4b71a6f0b56aaa3e23d1f051c6a3611d8e044bab49daa8a0761caf179c9"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\db\\decision_hub.sqlite3-wal",
+      "bytes": 19396992,
+      "sha256": "15dc005469b910b503aa4079dce95c53ba8f7b732effa28e86be1c0314a09da0"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\db\\decision_hub.sqlite3-shm",
+      "bytes": 65536,
+      "sha256": "9c5358db77a00a4c425fd6a0b333d26ff27870149e06e2451aa18a847abd58f4"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\checkpoints\\research_graph.sqlite3",
+      "bytes": 1716224,
+      "sha256": "28c00a250b58540d93a0c970779b3d862d23e8089f324118635d6cd60a760557"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\checkpoints\\research_graph.sqlite3-wal",
+      "absent": true
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-live13\\hub-data\\checkpoints\\research_graph.sqlite3-shm",
+      "absent": true
+    }
+  },
+  "copy_before": {
+    "hub-data\\db\\decision_hub.sqlite3": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\db\\decision_hub.sqlite3",
+      "bytes": 36651008,
+      "sha256": "fe5fe4b71a6f0b56aaa3e23d1f051c6a3611d8e044bab49daa8a0761caf179c9"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\db\\decision_hub.sqlite3-wal",
+      "bytes": 19396992,
+      "sha256": "15dc005469b910b503aa4079dce95c53ba8f7b732effa28e86be1c0314a09da0"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\db\\decision_hub.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "f9866651d355c1a8074e99e50e3729758bfa6eecf7c102af246005679d940405"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\checkpoints\\research_graph.sqlite3",
+      "bytes": 1716224,
+      "sha256": "28c00a250b58540d93a0c970779b3d862d23e8089f324118635d6cd60a760557"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\checkpoints\\research_graph.sqlite3-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\checkpoints\\research_graph.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    }
+  },
+  "copy_after": {
+    "hub-data\\db\\decision_hub.sqlite3": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\db\\decision_hub.sqlite3",
+      "bytes": 36651008,
+      "sha256": "fe5fe4b71a6f0b56aaa3e23d1f051c6a3611d8e044bab49daa8a0761caf179c9"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\db\\decision_hub.sqlite3-wal",
+      "bytes": 19396992,
+      "sha256": "15dc005469b910b503aa4079dce95c53ba8f7b732effa28e86be1c0314a09da0"
+    },
+    "hub-data\\db\\decision_hub.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\db\\decision_hub.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "f9866651d355c1a8074e99e50e3729758bfa6eecf7c102af246005679d940405"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\checkpoints\\research_graph.sqlite3",
+      "bytes": 1716224,
+      "sha256": "28c00a250b58540d93a0c970779b3d862d23e8089f324118635d6cd60a760557"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-wal": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\checkpoints\\research_graph.sqlite3-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hub-data\\checkpoints\\research_graph.sqlite3-shm": {
+      "path": "D:\\DH-eth4h-replay13-source01\\hub-data\\checkpoints\\research_graph.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    }
+  },
+  "HTTP_model_process": 0
+}

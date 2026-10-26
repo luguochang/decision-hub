@@ -34,6 +34,7 @@ from packages.kernel.decision_hub_kernel.application.research_evidence import (
 )
 from packages.kernel.decision_hub_kernel.application.research_graph_binding import (
     FrozenGraphFinal,
+    ResearchGraphRoundAdmissionV2,
     admit_observed_round_in_session,
     freeze_graph_final_in_session,
     graph_requires_native_binding_in_session,
@@ -596,6 +597,30 @@ def build_agentic_research_graph(
                     )
 
             frozen = await owned_work.run_thread(admit_round)
+            if (
+                synthesis_protocol(request.output_schema_ref) == "decision_v2"
+                and isinstance(frozen.receipt, ResearchGraphRoundAdmissionV2)
+                and frozen.receipt.schema_version == "research-graph-round-admission.v2"
+                and frozen.receipt.observation_kind == "mapped"
+                and frozen.receipt.selected_synthesis_observation_ref is None
+                and frozen.receipt.selected_mapping_generation is None
+            ):
+                admitted_result = ResearchSessionResult.model_validate(
+                    frozen.receipt.projected_state["latest_result"]
+                )
+                if admitted_result.status == "degraded":
+                    # A generic evidence-only fallback is not a committed
+                    # perpetual packet. That protocol permits one native slice;
+                    # neither a legacy second round nor legacy finalization can
+                    # publish it. Keep the authenticated failure and Evidence.
+                    raise AgentExecutionError(
+                        "research_perpetual_synthesis_uncommitted",
+                        f"{admitted_result.stop_reason.code}: "
+                        f"{admitted_result.stop_reason.detail}",
+                        retryable=False,
+                        origin="orchestration",
+                        cause_code=admitted_result.synthesis_failure_code,
+                    )
             await emit(
                 request,
                 event_type="round_completed",

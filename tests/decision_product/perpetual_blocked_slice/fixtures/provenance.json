@@ -1,0 +1,34 @@
+{
+  "kind": "exact_recorded_actual13_bounded_fixture_inputs_not_complete_auth_replay",
+  "source_candidate_scope": {
+    "path": "D:\\DH-perpetual-blocked-slice01\\scope-final.json",
+    "sha256": "5b0d3e39648d41eb47d5e812b204e97df4378558bbd4f3cf14e2cfcdf26db9de"
+  },
+  "fixtures": [
+    {
+      "name": "round.original.json",
+      "source": "D:\\DH-perpetual-blocked-slice01\\fixtures\\round.original.json",
+      "bytes": 842727,
+      "sha256": "faae718b76287c906f56b6d4509d0a357605bbb9d0eb58533187cd6c49487445",
+      "copy_sha256": "faae718b76287c906f56b6d4509d0a357605bbb9d0eb58533187cd6c49487445",
+      "credential_key_match_count": 0
+    },
+    {
+      "name": "task.original.json",
+      "source": "D:\\DH-perpetual-blocked-slice01\\fixtures\\task.original.json",
+      "bytes": 18195,
+      "sha256": "96767275b861378e7e6240dfbad46c36eb5b4c3c758b45e393a153fdd63f7714",
+      "copy_sha256": "96767275b861378e7e6240dfbad46c36eb5b4c3c758b45e393a153fdd63f7714",
+      "credential_key_match_count": 0
+    },
+    {
+      "name": "state-provenance.json",
+      "source": "D:\\DH-perpetual-blocked-slice01\\fixtures\\state-provenance.json",
+      "bytes": 19592,
+      "sha256": "84cae955faef771b52388abe4af6cbbe77c4794080cd6af9ddf715701920cc65",
+      "copy_sha256": "84cae955faef771b52388abe4af6cbbe77c4794080cd6af9ddf715701920cc65",
+      "credential_key_match_count": 0
+    }
+  ],
+  "credential_scan": "Object keys and embedded JSON strings; exact normalized credential names plus credential suffix pattern; no values printed. Original bytes retained."
+}
