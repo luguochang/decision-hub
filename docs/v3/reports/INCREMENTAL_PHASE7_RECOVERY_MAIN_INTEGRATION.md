@@ -1,6 +1,6 @@
 # 原系统主线集成：评分、恢复与上下文读取顺序
 
-2026-10-26，北京时间。原界面和业务入口保留。当前完成了51文件的本地源码采用及必要联合验证，原完整normal构建已启动，尚无构建终态、部署或新真实研究成功结论。
+2026-10-26，北京时间。原界面和业务入口保留。51文件已采用；原完整normal及当前版本旧报告回读已通过，尚未部署。随后ETH09真实研究未完成交付：独审needs_revision因概率声明引用被错拒，正式报告GET409；正文展示修复与按检查目的区分引用域的修复尚在隔离收口。下文“构建正在执行”为启动时记录，最新结果见末节。
 
 ## 实际采用
 
@@ -52,3 +52,16 @@ Root唯一session73226，outer27572/FILETIME134374506792401557、supervisor12232
 PCE纯官方原件解析另已D提交`d00d3cd6174d8d05e7f2da096415c8f353858948`，41PASS/两个新文件strict0/Ruff0/非作者C0I0M0；没有采用Main，不属于本51或本次构建。PCE Actual原入口接线正在D独立验证，不能算真实SourcePoll、首次发布/PIT认证或两类事件交付。
 
 旧ETH7093仍失败，原marker348仍按完整校验拒绝；新生产顺序的受控录制数据回归通过不改写旧失败，也不计30例完整回放或新真实研究成功。新normal通过后再核实际来源与适当历史读取、完整真实研究。全56任务/9阶段及T01—T08尚未整体验收；六组合14自然日90%、P50/P95、两真实事件族、条件送达及合格后继、10笔PAPER退出结算恢复、四周真实评分、30完整历史失败回放、最终strict/Ruff与发布交接均保留。新源局部strict0不能冒Main旧债已清零。目标ACTIVE。
+
+
+## 2026-10-26 北京时间接续：构建终态与ETH09实际失败
+
+- 原normal73226实际exit0，有限postflight通过；真实receipt `7b2bc2a530042dfd0a12861702fba45491f2deadb728aeaf3f4c47825a0d691a`、native `6fa2750ca0974ae5e7e22df308016b7efe3fbf2272eb0d6fee8a7eca80fcadb3`、当前graph `3a33ae5585b741e65d8885e1e07b72cbdb659b67fdb6f49b5a67e08577a64cf5`。当前Main旧07回读23511也actual0，17字段及source/artifact字节同。未部署或改installed pointer。
+- ETH09唯一新实例实际98569/7964，同Handle UTC02:26:09.0040025Z至03:24:38.1605296Z、3509.156752秒、outer0。原90日ETH数据Job真实completed/90连续日/4分区/1capture；一次POST，未知回执后仅同command4次GET确认。Run `run_9e9694224b41495784f43e8bc99677b9`，accepted02:29:04.730946Z，原Task截止03:29:04.730946Z未改。
+- Worker0/research_only不代表业务成功。唯一报告GET于03:13:52实际409/perpetual_report_original_unavailable；没有report.raw.json、render或下载。本轮9组exact-owned均已关闭，cleanup.errors=[]；原26文件一致副本在D:/DH-eth4h-replay09-source01，Source SQLite未打开。
+- 本轮首个后段断点不同于旧08：step8 prepare成功；独审原答为needs_revision/1issue/cost_protection_and_conditions incomplete，指出多空缺有依据的d_SL/d_TP与按tick舍入的保护价格。概率完整性check引用的probability_source声明与本packet方向分布source_ref、真实14声明中的派生ref完全一致，却被catalog-only检查拒绝。随后review重试、finalize均未成功；不得把旧失败或needs_revision改成approved。真实case：D:/DecisionHub-v3-development/temp/legacy-reuse/eth4h-live09-review-binding/reviewer-case.original.json，SHA `3fceb90229e66c4be6a84583bdb735d517feaf617870ded82cc2f70a2bf02d40`。
+- 已自主裁定修复方向：V1保持原语义；V2按检查目的区分真实资料与提案内容。冻结信息/证据平衡仍只认原资料catalog；概率完整性可引用同frozen prepare中按真实body、role和packet用途精确绑定的概率声明；保护条件可引用同prepare中精确候选的条件/退出/依据声明。这些只是被审内容，不获得市场事实、校准、成交或执行权限。Host、Python鉴真、服务端delivery与PC必须同步，真实cost incomplete和needs_revision保持。实际旧对象TS/Python原guard均已RED；候选尚未Main采用。
+- 原页面候选条件/退出正文的5源候选已24Python/62PC、新增4文件strict/Ruff零错、UI8GiB类型检查零错及非作者C0/I0/M0；仍是隔离候选，不冒真实09报告可用。与引用域修复合并收口，不再扩大PCE/PAPER等前置。
+- 下一次正常构建可由原producer直接使用真实7b2 prior、Main/artifacts内真实变更源前像与CompletedMaintenancePrior，在同一次normal中保存当前3a33并保全部177旧注册；不要求另跑一次H1捕获。原件已按实际SHA保全至probability-review-repair-originals及D:/DH-probability-review-preimages01；尚未执行新producer或采用业务源。
+
+原总控T01—T08、全56任务/9阶段及全部长期/质量/部署交接门仍未完成。当前不重投09或新付费研究；先用本次真实旧对象修复反馈链并验证负面审核后可继续修改。
