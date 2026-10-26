@@ -367,3 +367,12 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 独立D截止恢复微修已提交d32eb150，仅无admitted round/final的过期checkpoint前置拒绝，保原已admitted轮次/最终结果晚保存及3621347库存快路径。物理D mapped29PASS4.80s/库存10PASS；新3tests strict/Ruff0，整源旧债仍在。Main graph仍2844、Main9999候选独立保留，不能wholefile覆盖D/Main不同基线。Phase7 PC/backend及bounded retention仅D提交；下一Main采用必须先依法捕获实际51718 prior，不重拿6dd漏掉当前实现。
 
 目标ACTIVE，全56ID/9阶段和原T01—T08未全部验收；六组合14自然日、两真实事件族、条件送达与合格后继、10笔PAPER退出结算恢复、四周评分、30完整失败回放、最终strict/Ruff和发布交接全部门继续保留。NFP薄接入仅有计划，不冒已实现。
+
+
+62. 2026-10-26 Main实际采用与新normal运行：ETH08集合异步读取顺序已用原件定位，D ca1993只将已有detail读放在鉴真子前缀/Provider proof之后，保完整verifier；原bad marker348仍拒绝，不改写失败。Root原H1捕获66040实际exit0，result3e0df4f6…10a8，原176前后原验证/新1原验证/union177原176逐项保留，Root另核484源；仅隔离产物，未Main完整union读取。10source+48artifact逐SHA保留到合法Main/artifacts/incremental-delivery-20261026/phase7-h1-current-source-originals。按e0d91ed6准备、10旧/41新与前像、空闲正式端口及pointer同，Root精确采用51：Phase7 backend23/PC13/bounded5/deadline5/order5；Main bridge8fa8、binding9999，不以D带库存优化ae862整源覆盖。
+
+Main必要联合实际：Python原core69PASS+1deselected、Phase761PASS、deadline29PASS、bounded39PASS、mapper25PASS+1deselected；原PC同源/同30ms/同assert仅串行7files108PASS，最初107P1F及未保存DOM边界保留。原native173首次164P9F（私有guard误拦原测试loopback），修正只临时本进程端口后独立baseline9PASS；不称173单轮全绿/不重164。新完整synthetic V6→Commit→publisher→due→后续读取原Main1PASS282.54s，初内层Vite DNS失败保留，私有launcher仅精确argv加原配置Dwrapper。flow02 guard1次拒绝定位urllib3导入IPv6 probe，Main模块来源无foreign/51pins同；私有D SQL不冒零SQL，也不冒真实Provider/金融/四周效果。summary b03e4dc6…6f66保存8成功/4失败终态，详见INCREMENTAL_PHASE7_RECOVERY_MAIN_INTEGRATION.md。
+
+Root唯一新原standard normal已实际01:11:22.191368Z启动，session73226，outer27572/FT134374506792401557、supervisor12232、builder17800/FT134374506821932380；preparedada10466…2b86，120controls/71native/51采用/58原件/609前像，free15297990656B≥10GiB、child8GiB保留。prior明确真实H1 4511+CompletedMaintenancePrior，不重用6dd。输出Main/artifacts/incremental-delivery-20261026/phase7-recovery-build，evidence在Ddev/evidence/legacy-sdk-review/phase7-recovery-normal-build。当前RUNNING，不能当成功/部署；Root独占接续73226，禁止因无日志/观察超时重启，真实终态后才有限postflight。构建期间不额外修改Main业务源或构建产物；输出仅由原builder按批准范围写入。控制书不在build sources或120pin内。installed仍49c，正式库/profile/服务/pointer未切换，无新付费研究。
+
+PCE纯parser另D d00d3cd/41PASS/new2 strict0/Ruff0/C0I0M0，未Main采用；Actual原入口接线仍D范围验证，不冒真实SourcePoll/首次发布或两族完成。56ID/9阶段、T01—T08和全部业务/质量/自然时间门继续保留；本轮不新增ACCEPTED、不从T000重启、不重建前端，目标ACTIVE。

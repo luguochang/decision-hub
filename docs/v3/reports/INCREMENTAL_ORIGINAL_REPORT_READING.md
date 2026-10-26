@@ -241,3 +241,12 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 当前Main4511/51718、真实Run7093f1de…6b6b终态degraded/native failed。Root同owner和原command/receipt唯一GET在UTC23:10:17返回409/perpetual_report_original_unavailable；实际source.v3不满足现成V5/V6永续报告reader。响应原件在D:/DH-eth4h-live08/artifacts/report-readback/terminal-r01；没有report.raw.json，未执行render、实际浏览器下载或重启报告读验。不能用前述旧07成功代替本次读取，也不能用本次失败改写旧07已证实的阅读兼容。
 
 900hold自然结束、outer93659 exit0/5jobs闭/errors[]及151pins同另有88584fe1…23388证据，但业务仍未通过。离线原校验RED、原件与后续界限见[ETH08真实结果](INCREMENTAL_ETH4H_V6_LIVE_RESULT.md)。
+
+
+## 2026-10-26 主线51文件已实际采用，完整构建运行中
+
+此前Phase7/bounded/deadline/order“仅D未采用”的时点由本节更新：Root已精确采用51并完成必要Main联合验证，完整synthetic V6提交、发布、到期和后续读取1PASS；原PC108PASS保持原页面/原断言。原native首次164P9F及独立baseline9PASS分别保留，不能冒173单轮全绿；其他三个装配/等待失败的原件亦保留。当前仍无新的真实合格研究，ETH7093不升级。
+
+真正H1 51718捕获66040实际0，原176+新1/union177已在隔离产物验证，未称Main完整177读取。新normal session73226已实际01:11:22Z启动，prior4511/H1、原8GiB/10GiB资源与完整source/artifact检查保留；preparedada10466…2b86。只能接续原handle，不因无输出重启；现无构建终态/新normal/部署结论，installed49c未改。控制书不属于本次源/120controls，因此只同步本说明、不动业务源/输出。
+
+[本轮采用、真实摘要、失败与运行身份](INCREMENTAL_PHASE7_RECOVERY_MAIN_INTEGRATION.md)列出全部证据。PCE纯解析D提交及后续Actual候选不属于本次Main51，未取得真实事件闭环。全部56任务、原八工作包、14自然日90%、两族、提醒后继、PAPER退出恢复、四周评分、30完整失败回放、最终strict/Ruff和发布交接仍未完成；目标ACTIVE。
