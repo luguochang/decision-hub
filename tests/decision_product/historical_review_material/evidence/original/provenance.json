@@ -1,0 +1,31 @@
+{
+  "kind": "prior_physical_main_results_not_packaged_replay",
+  "files": [
+    {
+      "source": "D:\\DH-final-mile-main01\\history\\terminal.json",
+      "packaged": "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\evidence\\original\\terminal.json",
+      "sha256": "b09af8ec2c973ad006508409b3a0bc254c5044093b7962dd64abc19ee3a8b8d1",
+      "exact_original_bytes": true
+    },
+    {
+      "source": "D:\\DH-final-mile-main01\\history\\event-guard.json",
+      "packaged": "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\evidence\\original\\event-guard.json",
+      "sha256": "2147e257e983c4b81fc4515b6ac7fa948aaf17e85bc7890e395e0db2abd34dc6",
+      "exact_original_bytes": true
+    },
+    {
+      "source": "D:\\DH-final-mile-main01\\history\\host-tests.json",
+      "packaged": "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\evidence\\original\\host-tests.json",
+      "sha256": "3eada967339bd6154a42c82adf92d1360f729704316fb97a4093b7e88f8f117b",
+      "exact_original_bytes": true
+    }
+  ],
+  "readonly_proof_not_repeated": {
+    "path": "D:/DH-daily-review-material01/verification/ro-proof/result.json",
+    "sha256": "d50be6aca029f6e030819f4c91c8c88c81d008d4c601929b71895a95eb3322ea"
+  },
+  "main_summary": {
+    "path": "D:/DH-final-mile-main01/summary.json",
+    "sha256": "93117da4359da43884a89667fd6b5c263492591220dbb992e01969eebf4df5f8"
+  }
+}

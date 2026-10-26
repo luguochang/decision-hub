@@ -1,0 +1,173 @@
+{
+  "status": "D_ONLY_FROZEN_CANDIDATE_PENDING_NONAUTHOR_REVIEW",
+  "production_sources": [
+    {
+      "relative": "packages/kernel/decision_hub_kernel/application/research_perpetual_graph.py",
+      "candidate": "D:\\DH-perpetual-finalization01\\candidate\\packages\\kernel\\decision_hub_kernel\\application\\research_perpetual_graph.py",
+      "target": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\application\\research_perpetual_graph.py",
+      "before_sha256": "c87b3199eda71ff9f516b8c6a38efb82df8ac67ea6ce61d93f216e4546cdbb2b",
+      "sha256": "8847bdb49de98a52dd8ebb4fb45cdafa99818d5075972689c25185c8343171fb",
+      "bytes": 14701
+    },
+    {
+      "relative": "packages/orchestration/langgraph/graphs/agentic_research_graph.py",
+      "candidate": "D:\\DH-perpetual-finalization01\\candidate\\packages\\orchestration\\langgraph\\graphs\\agentic_research_graph.py",
+      "target": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\orchestration\\langgraph\\graphs\\agentic_research_graph.py",
+      "before_sha256": "eb2be2e2f794392653b82a0174eced009d20bb74c1a5c690a1c3171a201384fb",
+      "sha256": "52f1d9f2cc2ff18cc4f86da73492704cdec1fdced10ee0cbf0660169896b2c12",
+      "bytes": 67148
+    },
+    {
+      "relative": "packages/kernel/decision_hub_kernel/application/perpetual_finalization.py",
+      "candidate": "D:\\DH-perpetual-finalization01\\candidate\\packages\\kernel\\decision_hub_kernel\\application\\perpetual_finalization.py",
+      "target": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\application\\perpetual_finalization.py",
+      "before_sha256": null,
+      "sha256": "6c726bca2bad4284b9226ae1142374565d8a5fdc2f5fd231c10a2c5d23961db2",
+      "bytes": 5634
+    }
+  ],
+  "tests": [
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\conftest.py",
+      "sha256": "914dab7d501e7f0507c8e36fea7616d5d5631097d8ed4abc25e12a104942f0e1"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\test_finalization_fences.py",
+      "sha256": "9aa61c91ebe68fa6ca3e863c8efdf52ff5c345f7cef591a619a71ae322ff43ca"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\test_source_closure.py",
+      "sha256": "cacbe93941415fdc17484cfd78bbfeaa324cd289c3e62ecd7896c150c0bdc8e7"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\test_writer_boundary.py",
+      "sha256": "f15b385769643d602790a78859afd719b78821c917f2f9e3709e3f4190f50ea7"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "D:\\DH-perpetual-finalization01\\read-round-baseline-result.json",
+      "sha256": "cfeccc3b44ebbf5c794739c379f08cafd20d89122ff6207db357a518e86ced7d"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\read-round-baseline-terminal.json",
+      "sha256": "af3a5483097caad779582ac4b57aefe6aa53ff59c1e369ba0c2fcd41180007d8"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\writer-red.log",
+      "sha256": "e8968f19d8f5a739a6eb1fe07484bfe377fff7ae36002cd580d8ffc67df5155b"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\writer-red-terminal.json",
+      "sha256": "3e507a2f858619d007a10c29570ed25c7abb052346e215d54d14758359783952"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\writer-green.log",
+      "sha256": "bc00833a3ec1accd9a55bc1302083d9a1c79075b00efd0f3f14e2ba21c3c165e"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\writer-green02.log",
+      "sha256": "847b526041e0031cdc356653db208bfa88ac904bbfdd454ab18d0aa90673e6b2"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\fences01.log",
+      "sha256": "6053faa7b55b9eb95f1b2dc4c2bcf195925d8503a7fee8b236aae7772dd2284c"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\fences-red.log",
+      "sha256": "f307aa4c12793198bd918d61b21fab897dcd7067abe0c4a5ebb3d667e6a9e3b3"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\cancel-red.log",
+      "sha256": "a2e6a47520dd11317f8680bc3e7e1fe7dcf99c8d6ff47fb6b9a9bf00c64f8a3e"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\mutated-existing.log",
+      "sha256": "31c54ad2b1c98468f77ed0155f1f652fdcf3c61f91dce5c734178d85e47c5e2f"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\green-final.log",
+      "sha256": "fdf29366b99bd40d6683486adaf8546d00b7dbc1c1dc95069113096c7f0d8e46"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\green-final-terminal.json",
+      "sha256": "af3a5483097caad779582ac4b57aefe6aa53ff59c1e369ba0c2fcd41180007d8"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\loaded-sources-final.json",
+      "sha256": "653a640ec39bcbfa63c7ae5cf602c9acfb3ac4d8c2a0730ac7308a95dd75b18d"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\source-closure.log",
+      "sha256": "349d56b92f2bfa563ca1fd4b7b964c318527225c869dbc1069936054cba57876"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\type-comparison.json",
+      "sha256": "1bfbb8da31350a0960d7ee9f5b61643455f7e674b8244869322b291238974df4"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\source-semantics.json",
+      "sha256": "962381ea4276f8312d24dd38b0d6287c943eb844b210cdc3c3ea3638d073e2d8"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\pyright-baseline.json",
+      "sha256": "1d322d7a343f693cf53552c4d0c0dbe7f49663eb8c00b2c432c4157fa9ce1e7d"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\pyright-final.json",
+      "sha256": "c64674f727350753d41fe4f6d6cfaa23cb1a745e60448f8f9dfed670b2b6669c"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\ruff-final.log",
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\ruff-final-terminal.json",
+      "sha256": "af3a5483097caad779582ac4b57aefe6aa53ff59c1e369ba0c2fcd41180007d8"
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\changes-final.diff",
+      "sha256": "e66ec06e56f4a44e681765233c6b1cf489594bde6099624d448eb424967b1553"
+    }
+  ],
+  "historical_ro_baseline": {
+    "seconds": 50.902455499977805,
+    "SQL_reads": 406,
+    "SQL_mutations": 0,
+    "HTTP": 0,
+    "model": 0,
+    "process": 0,
+    "sys_setprofile": true,
+    "not_actual12_success_or_uninstrumented_latency": true
+  },
+  "physical_Main_validation": {
+    "execute_by_root_after_adoption_only": true,
+    "environment": {
+      "FINALIZATION_PHYSICAL_MAIN": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "FINALIZATION_PROVENANCE": "D:/DH-perpetual-finalization-main01/loaded-sources.json"
+    },
+    "command": [
+      "E:\\project\\study\\codex\\dsh\\decision-hub\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "pytest",
+      "D:\\DH-perpetual-finalization01\\tests",
+      "-q",
+      "-o",
+      "addopts=",
+      "--basetemp",
+      "D:/DH-perpetual-finalization-main01/tmp"
+    ],
+    "cwd": "D:\\DH-perpetual-finalization01"
+  },
+  "boundaries": [
+    "No original12 writes, no API/model/research run",
+    "No Main adoption/build or pointer change performed",
+    "Writer lock regression and fences use a synthetic proof and real private SQLite",
+    "One read-only historical phase is separate from these synthetic tests",
+    "Reduced replay and lock time does not guarantee end-to-end deadline"
+  ]
+}

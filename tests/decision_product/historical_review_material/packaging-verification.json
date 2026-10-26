@@ -1,0 +1,46 @@
+{
+  "kind": "static_assertion_parity_not_runtime_test",
+  "pairs": [
+    {
+      "original": "D:\\DH-daily-review-material01\\tests\\test_daily_review_material.py",
+      "packaged": "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\tests\\test_daily_review_material.py",
+      "test_names": [
+        "test_real_daily_source_requires_a_readable_material_beyond_the_4000_character_summary",
+        "test_legacy_summary_body_stays_exact_when_no_historical_material_is_supplied",
+        "test_real_source90_and_selected60_windows_original_hash_and_receipt_clocks_remain_distinct",
+        "test_changed_or_incomplete_originals_cannot_be_promoted_to_the_readable_material",
+        "test_an_information_snapshot_before_the_real_parent_receipt_cannot_carry_the_material",
+        "test_old_selected_body_is_not_upgraded_or_forced_to_read_new_originals",
+        "test_new_selected_body_reconstructs_exactly_and_missing_originals_cannot_downgrade_it",
+        "test_fresh_missing_originals_remains_the_legacy_summary_without_a_success_claim",
+        "test_readonly_content_lookup_creates_no_directories_and_rejects_path_references",
+        "test_material_and_catalog_fit_existing_bounds_once_without_repeating_it_per_fact",
+        "test_a_legitimate_multi_dataset_job_does_not_turn_its_partition_union_into_an_eth_rejection",
+        "test_fresh_multiple_history_views_skip_whole_excess_materials_within_the_existing_catalog_cap",
+        "test_v3_fresh_keeps_legacy_summary_before_optional_history_lookup"
+      ],
+      "original_sha256": "aba8b434891d00eaa8ccded1ff7dfaec460f2a2b87a1d3f00c57e1de97422b3f",
+      "packaged_sha256": "c20213c6858b8a7fcacf5b0c8a07f97f5753d6620118508f843788d80d3f6b40",
+      "test_names_equal": true,
+      "assert_ast_equal": true,
+      "parametrize_ast_equal": true,
+      "assert_count": 33
+    },
+    {
+      "original": "D:\\DH-daily-review-material01\\verification\\peer-event-guard.py",
+      "packaged": "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\harness\\event_byte_guard.py",
+      "test_names": [],
+      "original_sha256": "adcd758d3038b844e50c215069808035ee59544c46059c96193e751b60c1d900",
+      "packaged_sha256": "0295db4f69b58b094761ea3873a8c2b189dca978eba4375dc0994dde9277aa35",
+      "test_names_equal": true,
+      "assert_ast_equal": true,
+      "parametrize_ast_equal": true,
+      "assert_count": 2
+    }
+  ],
+  "parameterized_python_items": 20,
+  "host_cases": 2,
+  "event_guard_cases": 2,
+  "new_business_tests": 0,
+  "last_changes_after_regression": "Only top-level I001 import ordering; all test/assert ASTs unchanged."
+}

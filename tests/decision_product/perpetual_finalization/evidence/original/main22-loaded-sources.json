@@ -1,0 +1,36 @@
+{
+  "exitstatus": 0,
+  "physical_main": true,
+  "sources": [
+    {
+      "module": "packages.kernel.decision_hub_kernel.application.perpetual_finalization",
+      "file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\application\\perpetual_finalization.py",
+      "sha256": "6c726bca2bad4284b9226ae1142374565d8a5fdc2f5fd231c10a2c5d23961db2"
+    },
+    {
+      "module": "packages.kernel.decision_hub_kernel.application.research_perpetual_graph",
+      "file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\application\\research_perpetual_graph.py",
+      "sha256": "8847bdb49de98a52dd8ebb4fb45cdafa99818d5075972689c25185c8343171fb"
+    },
+    {
+      "module": "packages.orchestration.langgraph.graphs.agentic_research_graph",
+      "file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\orchestration\\langgraph\\graphs\\agentic_research_graph.py",
+      "sha256": "52f1d9f2cc2ff18cc4f86da73492704cdec1fdced10ee0cbf0660169896b2c12"
+    },
+    {
+      "module": "packages.kernel.decision_hub_kernel.application.research_graph_binding",
+      "file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\application\\research_graph_binding.py",
+      "sha256": "99996243ce7e3f5ba8effde963bc9b229c08b5f35380d223f2ebcc929a4bb565"
+    },
+    {
+      "module": "packages.kernel.decision_hub_kernel.persistence.original_preparation",
+      "file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\persistence\\original_preparation.py",
+      "sha256": "73b85f61cdf8d375f125116eb9a0077ea39bbcf558f34156a1a8c7adc143756b"
+    },
+    {
+      "module": "packages.kernel.decision_hub_kernel.persistence.callback_source_lease",
+      "file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\kernel\\decision_hub_kernel\\persistence\\callback_source_lease.py",
+      "sha256": "d366a3ad629337f4172805a8e5af44165a049ede98c462b1f9dee42b8f0cd58b"
+    }
+  ]
+}

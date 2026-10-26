@@ -1,0 +1,376 @@
+{
+  "status": "STATIC_PACKAGING_VERIFIED_PARENT_UNIFIED_RUNTIME_PRESERVED",
+  "verified_at_utc": "2026-10-26T13:51:10.629549+00:00",
+  "source_root": "E:\\project\\study\\codex\\dsh\\decision-hub",
+  "test_definitions": 12,
+  "static_parameterized_items": 22,
+  "test_name_list": [
+    "test_writer_boundary.py::test_route_only_defers_exact_perpetual_locator",
+    "test_writer_boundary.py::test_cancellation_reaches_owned_proof_before_any_write",
+    "test_writer_boundary.py::test_expensive_proof_does_not_hold_reserved_writer",
+    "test_finalization_fences.py::test_same_owner_heartbeat_renewal_is_not_changed_original",
+    "test_finalization_fences.py::test_fresh_writer_refuses_changed_inputs",
+    "test_finalization_fences.py::test_abort_checkpoint_after_preparation_prevents_writer",
+    "test_finalization_fences.py::test_foreign_issued_carrier_is_rejected",
+    "test_finalization_fences.py::test_deadline_crossing_at_final_fence_rolls_back",
+    "test_finalization_fences.py::test_checkpoint_tags_cannot_authorize_finalization",
+    "test_finalization_fences.py::test_mutated_callers_locator_never_replaces_authenticated_locator",
+    "test_source_closure.py::test_actual_helper_bytes_are_in_original_inventory_and_immutable_lease",
+    "test_source_closure.py::test_original_runtime_import_parser_reaches_new_helper"
+  ],
+  "new_tests": 0,
+  "all_assert_asts_equal": true,
+  "all_business_test_function_asts_equal": true,
+  "tests": [
+    {
+      "file": "test_writer_boundary.py",
+      "original_sha256": "f15b385769643d602790a78859afd719b78821c917f2f9e3709e3f4190f50ea7",
+      "packaged_sha256": "425e4cfd42f5f237b0ddace7cf1ee73336a658366062b8010d50a3deef76dd79",
+      "byte_equal": false,
+      "assert_ast_equal": true,
+      "assert_count": 6,
+      "business_function_asts_equal": true,
+      "tests": [
+        {
+          "name": "test_route_only_defers_exact_perpetual_locator",
+          "function_ast_equal": true,
+          "static_item_count": 2,
+          "parameterizations": [
+            {
+              "names": "schema",
+              "values": [
+                "research-perpetual-graph-round.v1",
+                "research-graph-round-admission.v3"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "test_cancellation_reaches_owned_proof_before_any_write",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        },
+        {
+          "name": "test_expensive_proof_does_not_hold_reserved_writer",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        }
+      ]
+    },
+    {
+      "file": "test_finalization_fences.py",
+      "original_sha256": "9aa61c91ebe68fa6ca3e863c8efdf52ff5c345f7cef591a619a71ae322ff43ca",
+      "packaged_sha256": "9aa61c91ebe68fa6ca3e863c8efdf52ff5c345f7cef591a619a71ae322ff43ca",
+      "byte_equal": true,
+      "assert_ast_equal": true,
+      "assert_count": 9,
+      "business_function_asts_equal": true,
+      "tests": [
+        {
+          "name": "test_same_owner_heartbeat_renewal_is_not_changed_original",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        },
+        {
+          "name": "test_fresh_writer_refuses_changed_inputs",
+          "function_ast_equal": true,
+          "static_item_count": 8,
+          "parameterizations": [
+            {
+              "names": "change,code",
+              "values": [
+                [
+                  "owner",
+                  "readset_changed"
+                ],
+                [
+                  "expiry",
+                  "writer_permission_lost"
+                ],
+                [
+                  "cancel",
+                  "readset_changed"
+                ],
+                [
+                  "generation",
+                  "readset_changed"
+                ],
+                [
+                  "payload",
+                  "readset_changed"
+                ],
+                [
+                  "phantom",
+                  "readset_changed"
+                ],
+                [
+                  "source",
+                  "source_changed"
+                ],
+                [
+                  "deadline",
+                  "deadline_elapsed"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "test_abort_checkpoint_after_preparation_prevents_writer",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        },
+        {
+          "name": "test_foreign_issued_carrier_is_rejected",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        },
+        {
+          "name": "test_deadline_crossing_at_final_fence_rolls_back",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        },
+        {
+          "name": "test_checkpoint_tags_cannot_authorize_finalization",
+          "function_ast_equal": true,
+          "static_item_count": 3,
+          "parameterizations": [
+            {
+              "names": "kind",
+              "values": [
+                "checkpoint",
+                "legacy",
+                "not_native"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "test_mutated_callers_locator_never_replaces_authenticated_locator",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        }
+      ]
+    },
+    {
+      "file": "test_source_closure.py",
+      "original_sha256": "cacbe93941415fdc17484cfd78bbfeaa324cd289c3e62ecd7896c150c0bdc8e7",
+      "packaged_sha256": "cacbe93941415fdc17484cfd78bbfeaa324cd289c3e62ecd7896c150c0bdc8e7",
+      "byte_equal": true,
+      "assert_ast_equal": true,
+      "assert_count": 8,
+      "business_function_asts_equal": true,
+      "tests": [
+        {
+          "name": "test_actual_helper_bytes_are_in_original_inventory_and_immutable_lease",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        },
+        {
+          "name": "test_original_runtime_import_parser_reaches_new_helper",
+          "function_ast_equal": true,
+          "static_item_count": 1,
+          "parameterizations": []
+        }
+      ]
+    }
+  ],
+  "original_tests_match_scope_final": [
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\conftest.py",
+      "sha256": "914dab7d501e7f0507c8e36fea7616d5d5631097d8ed4abc25e12a104942f0e1",
+      "matches_scope_final": true
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\test_finalization_fences.py",
+      "sha256": "9aa61c91ebe68fa6ca3e863c8efdf52ff5c345f7cef591a619a71ae322ff43ca",
+      "matches_scope_final": true
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\test_source_closure.py",
+      "sha256": "cacbe93941415fdc17484cfd78bbfeaa324cd289c3e62ecd7896c150c0bdc8e7",
+      "matches_scope_final": true
+    },
+    {
+      "path": "D:\\DH-perpetual-finalization01\\tests\\test_writer_boundary.py",
+      "sha256": "f15b385769643d602790a78859afd719b78821c917f2f9e3709e3f4190f50ea7",
+      "matches_scope_final": true
+    }
+  ],
+  "source_sha_checks": [
+    {
+      "relative": "packages/kernel/decision_hub_kernel/application/perpetual_finalization.py",
+      "sha256": "6c726bca2bad4284b9226ae1142374565d8a5fdc2f5fd231c10a2c5d23961db2",
+      "matches_original_Main22": true
+    },
+    {
+      "relative": "packages/kernel/decision_hub_kernel/application/research_perpetual_graph.py",
+      "sha256": "8847bdb49de98a52dd8ebb4fb45cdafa99818d5075972689c25185c8343171fb",
+      "matches_original_Main22": true
+    },
+    {
+      "relative": "packages/orchestration/langgraph/graphs/agentic_research_graph.py",
+      "sha256": "52f1d9f2cc2ff18cc4f86da73492704cdec1fdced10ee0cbf0660169896b2c12",
+      "matches_original_Main22": true
+    },
+    {
+      "relative": "packages/kernel/decision_hub_kernel/application/research_graph_binding.py",
+      "sha256": "99996243ce7e3f5ba8effde963bc9b229c08b5f35380d223f2ebcc929a4bb565",
+      "matches_original_Main22": true
+    },
+    {
+      "relative": "packages/kernel/decision_hub_kernel/persistence/original_preparation.py",
+      "sha256": "73b85f61cdf8d375f125116eb9a0077ea39bbcf558f34156a1a8c7adc143756b",
+      "matches_original_Main22": true
+    },
+    {
+      "relative": "packages/kernel/decision_hub_kernel/persistence/callback_source_lease.py",
+      "sha256": "d366a3ad629337f4172805a8e5af44165a049ede98c462b1f9dee42b8f0cd58b",
+      "matches_original_Main22": true
+    }
+  ],
+  "original_evidence": [
+    {
+      "file": "evidence/original/scope-final.json",
+      "source": "D:\\DH-perpetual-finalization01\\scope-final.json",
+      "sha256": "1d8313e0a78d063501f590f7e2117b04d8914a5fdbfe1bf5d3c5e77f0bb958e4",
+      "byte_equal": true
+    },
+    {
+      "file": "evidence/original/main22-terminal.json",
+      "source": "D:\\DH-perpetual-finalization-main01\\terminal.json",
+      "sha256": "51a8c5199cd00e6d4cc7025400172edb759a02e52f4eba117410544e12814043",
+      "byte_equal": true
+    },
+    {
+      "file": "evidence/original/main22-stdout.log",
+      "source": "D:\\DH-perpetual-finalization-main01\\stdout.log",
+      "sha256": "27c4403a1906a7ac480b56ca9e5a10a1ebcabe778ab9e13045a0b79fa930770a",
+      "byte_equal": true
+    },
+    {
+      "file": "evidence/original/main22-loaded-sources.json",
+      "source": "D:\\DH-perpetual-finalization-main01\\loaded-sources.json",
+      "sha256": "f2091fb7e692bca538aa38619c88180018dccaa807e3c89e0be41f79e998c7b1",
+      "byte_equal": true
+    }
+  ],
+  "static_source_dependency_inventory": {
+    "path": "D:\\DH-delivery-tests-package01\\finalization\\static-source-dependencies.json",
+    "sha256": "39c4c764bf2c18ef2f84a6bb043f121bdb8f9efdc0ab5c70736d19b9124c0e19",
+    "files": 471,
+    "incomplete_D_missing_files": 355
+  },
+  "fixture_files_copied": 0,
+  "original_data_files": 0,
+  "inline_fixtures": "Original synthetic owner/foreign/run/session/fixed UTC/{} bytes/SHA preserved by full test function AST equality; no account data copied",
+  "authorized_harness_updates": [
+    "top-level fences import ordering only",
+    "load_candidate Any annotation for importlib reflection, original assert unchanged"
+  ],
+  "ruff": {
+    "canonical_cwd": "E:\\project\\study\\codex\\dsh\\decision-hub",
+    "explicit_main_config": true,
+    "full_scope_ruff_zero": true,
+    "diagnostics": 0,
+    "private_cwd_result_not_canonical_due_to_first_party_classification": true,
+    "authorized_top_level_import_only_sort": true
+  },
+  "pyright_basic_four_files": {
+    "summary": {
+      "filesAnalyzed": 4,
+      "errorCount": 3,
+      "warningCount": 0,
+      "informationCount": 0,
+      "timeInSec": 1.849
+    },
+    "remaining_errors": "Existing fences1/source_closure2; no loader diagnostic; not strict zero"
+  },
+  "runtime_regression_by_packaging_agent": "NOT EXECUTED",
+  "parent_unified_runtime": [
+    {
+      "path": "D:\\DH-delivery-tests-package01\\regression\\pytest42-terminal.json",
+      "sha256": "06a0e681f403dda9dbea1ad9fafaabbc799469a09372db20ee6471360ea09c84",
+      "terminal": {
+        "name": "pytest42",
+        "command": [
+          "E:\\project\\study\\codex\\dsh\\decision-hub\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-X",
+          "utf8",
+          "-m",
+          "pytest",
+          "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\perpetual_finalization",
+          "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\tests\\test_daily_review_material.py",
+          "-c",
+          "E:\\project\\study\\codex\\dsh\\decision-hub\\pyproject.toml",
+          "--confcutdir",
+          "D:\\DecisionHub-legacy-incremental\\tests\\decision_product",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "D:\\DH-delivery-tests-package01\\regression\\pytest-temp",
+          "--junitxml",
+          "D:\\DH-delivery-tests-package01\\regression\\pytest42.xml"
+        ],
+        "cwd": "E:\\project\\study\\codex\\dsh\\decision-hub",
+        "started_at": "2026-10-26T13:46:54.703202+00:00",
+        "finished_at": "2026-10-26T13:47:29.215432+00:00",
+        "seconds": 34.51316600001883,
+        "exit_code": 0
+      }
+    },
+    {
+      "path": "D:\\DH-delivery-tests-package01\\regression\\event-guard-terminal.json",
+      "sha256": "ae0b659b52d74e01975629a1a9534d41847c207b9a71b913f7c6788b50ea64fb",
+      "terminal": {
+        "name": "event-guard",
+        "command": [
+          "E:\\project\\study\\codex\\dsh\\decision-hub\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-X",
+          "utf8",
+          "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\harness\\event_byte_guard.py"
+        ],
+        "cwd": "E:\\project\\study\\codex\\dsh\\decision-hub",
+        "started_at": "2026-10-26T13:47:29.216920+00:00",
+        "finished_at": "2026-10-26T13:47:32.903010+00:00",
+        "seconds": 3.686375399993267,
+        "exit_code": 0
+      }
+    },
+    {
+      "path": "D:\\DH-delivery-tests-package01\\regression\\host2-terminal.json",
+      "sha256": "ac4e5ffa78f7cdc1ab6e3d8006252ea39251ef0934285d2d8026153f9a9576cc",
+      "terminal": {
+        "name": "host2",
+        "command": [
+          "node",
+          "--max-old-space-size=8192",
+          "E:\\project\\study\\codex\\dsh\\decision-hub\\extensions\\dsh\\decision-hub\\node_modules\\vitest\\vitest.mjs",
+          "run",
+          "--config",
+          "D:\\DecisionHub-legacy-incremental\\tests\\decision_product\\historical_review_material\\vitest.config.ts",
+          "--reporter=json",
+          "--outputFile=D:\\DH-delivery-tests-package01\\regression\\historical_review_material\\host.json"
+        ],
+        "cwd": "E:\\project\\study\\codex\\dsh\\decision-hub",
+        "started_at": "2026-10-26T13:47:32.904017+00:00",
+        "finished_at": "2026-10-26T13:47:45.870685+00:00",
+        "seconds": 12.966347899986431,
+        "exit_code": 0
+      }
+    }
+  ],
+  "post_runtime_import_sort": "Only authorized top-level imports changed after parent unique42; business/assert AST equality rechecked without business rerun",
+  "preserved_original_Main22_result": "22 passed in 9.39s; original evidence remains a separate historical execution"
+}
