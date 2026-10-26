@@ -280,3 +280,12 @@ ETH忠实历史包已冻结在Ddev/temp/legacy-reuse/eth4h-historical-corpus，h
 原SDK370逻辑events、v6 marker与3child prefix窄门已纯回放；完整原生产verifier实际RED于substantive equality，14Evidence/31Facts与fresh15/35仅新增集合不同，正在核异步读取与冻结边界。诊断脚本exit0不等于业务校验PASS，不计30例、不重投。D截止恢复d32eb150另有mapped29PASS与库存10PASS，尚未采用Main，也不是本次native首错的修复。
 
 [本次完整结果](INCREMENTAL_ETH4H_V6_LIVE_RESULT.md)保留实际身份、终态、原件SHA和证据边界。原八工作包/全56任务、全部金融、自然时间、质量及交接门仍未完成，目标ACTIVE。
+
+
+## 2026-10-26 主线51文件已实际采用，完整构建运行中
+
+此前Phase7/bounded/deadline/order“仅D未采用”的时点由本节更新：Root已精确采用51并完成必要Main联合验证，完整synthetic V6提交、发布、到期和后续读取1PASS；原PC108PASS保持原页面/原断言。原native首次164P9F及独立baseline9PASS分别保留，不能冒173单轮全绿；其他三个装配/等待失败的原件亦保留。当前仍无新的真实合格研究，ETH7093不升级。
+
+真正H1 51718捕获66040实际0，原176+新1/union177已在隔离产物验证，未称Main完整177读取。新normal session73226已实际01:11:22Z启动，prior4511/H1、原8GiB/10GiB资源与完整source/artifact检查保留；preparedada10466…2b86。只能接续原handle，不因无输出重启；现无构建终态/新normal/部署结论，installed49c未改。控制书不属于本次源/120controls，因此只同步本说明、不动业务源/输出。
+
+[本轮采用、真实摘要、失败与运行身份](INCREMENTAL_PHASE7_RECOVERY_MAIN_INTEGRATION.md)列出全部证据。PCE纯解析D提交及后续Actual候选不属于本次Main51，未取得真实事件闭环。全部56任务、原八工作包、14自然日90%、两族、提醒后继、PAPER退出恢复、四周评分、30完整失败回放、最终strict/Ruff和发布交接仍未完成；目标ACTIVE。
