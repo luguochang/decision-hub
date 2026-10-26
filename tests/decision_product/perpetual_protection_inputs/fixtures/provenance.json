@@ -1,0 +1,21 @@
+{
+  "historical_report_sha256": "e5c0f39af71c7f61df0fac75584b9440eb4469a3ae4c06c1dbd6c4403d96ff17",
+  "catalog_body_hashes": {
+    "close_window": "146728e4732afac6266e4543b96e88bd30aed214ba087ddfa106725fb60e777f",
+    "instrument_contract": "84f071bd8f0b0506398599308e54e67e1a36f795df79c26bed70e47659cf61b6"
+  },
+  "synthetic_sources": [
+    {
+      "repository_relative": "tests/runtime/test_dsh_research_runtime.py",
+      "sha256": "8beea1b2a994661e171e90bba3c7a25399656307f6afbc80afed97d6e4a61fd9"
+    },
+    {
+      "repository_relative": "tests/decision_product/test_okx_perpetual_original.py",
+      "sha256": "083bdbe6da9caeb7c28a6b6c68408bf23ae9911c91d7f6f7ec8aa24800391d15"
+    },
+    {
+      "repository_relative": "extensions/dsh/decision-hub/tests/fixtures/perpetual-preparation.json",
+      "sha256": "e21bf5a70d4a70147fc91e8abc4ee68b2dca7713a243a3d5691cecb8b1e78cbc"
+    }
+  ]
+}

@@ -89,6 +89,16 @@ def _root_material_view(materials):
                 field=field,
             ),
         )
+    if "close_window" in rendered:
+        from packages.kernel.decision_hub_kernel.ports.perpetual_protection_reference import (
+            derive_close_protection_reference,
+        )
+
+        rendered["close_protection_reference"] = dict(
+            display_only=True,
+            original_lookup=rendered["close_window"]["original_lookup"],
+            statistics=derive_close_protection_reference(materials["close_window"]),
+        )
     return rendered
 
 
@@ -276,6 +286,37 @@ def build_perpetual_prompt(request, canonical_request, untrusted_data, materials
                 "not first-touch protected-strategy EV; no first-touch/partial-fill/funding "
                 "path has been recomputed by writing a protection statement. Preserve actual "
                 "fees, future funding, slippage/fill and execution feasibility gaps."
+            ),
+            (
+                "Resolve close_protection_reference as display_only derived statistics, "
+                "using its exact close_window original_lookup/catalog body; cite that "
+                "original, never a new display-view fact/ref. Find instrument_contract.tick_sz "
+                "through its "
+                "authenticated instrument_contract original. The close summary preserves "
+                "1441 confirmed same-SWAP trade 1m closes, last-close/as_of time, sigma24, "
+                "and 1h/4h/24h close-only ranges with counts, indices and explicit formulas. "
+                "A close-derived volatility or range may justify subjective distances when "
+                "you explain the chosen d_SL/d_TP and their actual source/window; it is not ATR, "
+                "a default distance, a calibrated probability or first-touch EV. This basis "
+                "never turns a historical close into a current trade price. For a current "
+                "trade P_ref, explicitly request perp_trade_price if the admitted query "
+                "catalog offers that field; use its exact SWAP identity, trade price type, "
+                "capture original and provider/receipt times. Cite only an actually admitted "
+                "Evidence/catalog source_ref or original_ref for P_ref. The "
+                "inner raw capture ref is traceability only; the complete receipt remains in "
+                "Fact.attributes.perpetual_original_trace_json, not a new admissible fact/ref. "
+                "Never invent a citation. The old ticker/spot_price route remains spot, "
+                "and mark_price is a distinct mark; neither becomes trade. "
+                "Where existing budgets and cutoff allow, collect the needed trade snapshot "
+                "after slow evidence. The trusted Gateway owns actual observation/receipt "
+                "times; never change request as_of, known_at or cutoff. The snapshot was "
+                "observed at collection, not necessarily current at later model review or "
+                "execution. Freeze its actual times for independent review. Execution P_exec "
+                "still needs the original 5s book freshness and entry-deviation/risk recheck. "
+                "Even a trade observation is not a fresh executable book/fill. Preserve "
+                "every existing explicit 600s condition and execution-time quote limit. "
+                "Do not invent a 600s expiry for the whole research horizon. Missing "
+                "trade input, tick or justified distances remains explicitly unknown."
             ),
             (
                 "Keep no_change/hold as a genuine candidate, including when protection inputs "

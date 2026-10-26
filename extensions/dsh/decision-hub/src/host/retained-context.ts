@@ -175,7 +175,7 @@ export function makeClaimedRootContextMessage(context: SynthesisReviewContext, p
     content: [{ type: 'text', text: introduction(context, protectedVersion(envelope.schema_version), true) }, { type: 'text', text: body }] })
 }
 
-function protectedOriginal(context: SynthesisReviewContext, actual: import('@deepseek-ai/dsh-llm').Message): Record<string, unknown> {
+export function protectedOriginal(context: SynthesisReviewContext, actual: import('@deepseek-ai/dsh-llm').Message): Record<string, unknown> {
   if (actual.content.length !== 2 || actual.content[1]?.type !== 'text') throw invalid()
   let decoded: Record<string, unknown>
   try {

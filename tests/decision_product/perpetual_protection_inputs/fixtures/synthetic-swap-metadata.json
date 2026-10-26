@@ -1,0 +1,21 @@
+{
+  "classification": "synthetic exchange-format unit fixture copied from metadata_row; not received HTTP bytes",
+  "row": {
+    "instType": "SWAP",
+    "instId": "BTC-USDT-SWAP",
+    "ctType": "linear",
+    "instFamily": "BTC-USDT",
+    "uly": "BTC-USDT",
+    "baseCcy": "",
+    "quoteCcy": "",
+    "settleCcy": "USDT",
+    "ctVal": "0.01",
+    "ctMult": "1",
+    "ctValCcy": "BTC",
+    "lotSz": "0.01",
+    "minSz": "0.01",
+    "tickSz": "0.1",
+    "state": "live",
+    "listTime": "1573557408000"
+  }
+}

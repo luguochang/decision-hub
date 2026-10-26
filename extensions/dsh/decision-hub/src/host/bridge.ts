@@ -36,6 +36,7 @@ import { guardedModelStream } from './model-dispatch.js'
 import { ModelInvocationWatchdogs } from './model-invocation-watchdog.js'
 import { makeSelectedSkillMessage, replaceHistoricalSelectedSkillMessage, selectedSkillMessageIndex } from './selected-skill-delivery.js'
 import { makeRetainedRootContextMessage, makeClaimedRootContextMessage, canReuseRetainedRootContextMessage, replaceRetainedRootContextMessage, type RetainedDispatchLink } from './retained-context.js'
+import { retireClaimedRootContextPredecessor } from './retained-context-handoff.js'
 import { providerCanonicalJson } from './provider-input.js'
 import type { PreStepDecisionPublic } from './dsh-public.js'
 import { consumeHarnessModel } from './harness-execution.js'
@@ -1897,9 +1898,18 @@ export class DecisionHubHostBridge {
           throw new HubClientError('research_provider_native_context_invalid', false)
         }
         if (binding.generation > 1) {
-          const context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
+          let context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
             controller.signal, link, expiresAt - Date.now(), { requestId: binding.requestId }, undefined, { refresh: true })
           current()
+          if (retireClaimedRootContextPredecessor(context, this.config.pluginBuildHash, agent.session!, this.ctx.get?.('tokenMeter'))) {
+            current()
+            context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
+              controller.signal, link, expiresAt - Date.now(), { requestId: binding.requestId }, undefined, { refresh: true })
+            current()
+            if (providerCanonicalJson(context.events) !== providerCanonicalJson(agent.session!.events)) {
+              throw new HubClientError('research_provider_native_context_invalid', false)
+            }
+          }
           const message = makeClaimedRootContextMessage(context, this.config.pluginBuildHash)
           current()
           return await finish({ ...decision, messages: [...decision.messages, message] }, context.request)

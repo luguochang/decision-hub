@@ -66,7 +66,7 @@ PCE纯官方原件解析另已D提交`d00d3cd6174d8d05e7f2da096415c8f353858948`�
 
 原总控T01—T08、全56任务/9阶段及全部长期/质量/部署交接门仍未完成。当前不重投09或新付费研究；先用本次真实旧对象修复反馈链并验证负面审核后可继续修改。
 
-## 后继12源修复：实际采用、构建与fresh10运行
+## 后继12源修复：实际采用、构建与fresh10实际失败
 
 两候选finalscope(a5a67f…a778、284308…c25a)已Main精确采用12源（10旧/2新），实际回执Ddev/evidence/legacy-sdk-review/probability-review-main-integration/adoption-result.json；D提交f48e412另含通用PC19测试。物理Main的真实09两端parser保持needs_revision/1issue/cost incomplete、原续修单例通过。未改写历史为成功。
 
@@ -74,4 +74,16 @@ PCE纯官方原件解析另已D提交`d00d3cd6174d8d05e7f2da096415c8f353858948`�
 
 当前Main旧07复验58870 actual0：17字段及source/artifact UTF8字节同，1274只读语句、Source三文件同，financial/execution仍false。query SHA0997ae206e00e2c95d27dae028538599360200ec54c1ca9ff3a8d20476ce7015，terminal5c236b9f66f0ed49b0789d613a608c7a968fbf6161039de8fe0652df52e73c59；证据D:/DH-report-probability-review01/evidence。
 
-fresh10是唯一新功能实测，76404/outer13524/FT134374707859726649于06:46:25.9455613Z启动。真实90日数据由2原行6文件恢复并严格回读，不搬旧Run/账户或回填known_at、不重复GET；Run run_32303478bf3340399bbdc66fb4a62030已06:49:20.588705Z受理，原Task截止07:49:20.588Z，一POST＋同command三GET确认。scope577244931f69e690ed44da6496b04242895d3f796005f3e51bfc0028d66c9871，Main代码/包保持冻结。当前无业务终态或成功报告结论；Root持有同Handle，后续仅实际worker0后同Run一次GET，200后才原组件render/双导出。不得把构建、旧报告读取或候选测试当新概率与保护预案合格。
+fresh10已自然终态：76404/outer13524/FT134374707859726649，同Handle UTC06:46:25.9455613至07:56:11.8615139Z，4185.9160949秒、outer0。真实90日数据由2原行6文件恢复并严格回读，不搬旧Run/账户或回填known_at、不重复GET；Run run_32303478bf3340399bbdc66fb4a62030于06:49:20.588705Z受理，原Task截止07:49:20.588Z，一POST＋同command三GET确认。真实两轮独审均needs_revision；负评后changed prepare和第二审通路已走通，但第二审cost failed/2issues：匹配SWAP成交P_ref、明确有依据的距离/数值舍入保护及风险检查仍缺；提案自写spot600s停用条件已触发。末端07:38:02另出现native_context_invalid，尚未认定原因，不沿用旧08结论。唯一报告GET于07:43:24.838Z返回409/perpetual_report_original_unavailable，未render或导出。Root实际终态凭据12689762a50d28d1d0ee8bc007c3335476b142549ebc368c3c37cc0396347f30；10owned Jobs全部关闭且不运行，39原文件闭源一致副本D:/DH-eth4h-replay10-source01，proof ed8b1c265efe28fe99ac48e1c572884dfb7da46b1caa2174772997ba7375349a。SourceSQLite未打开；私有copy首guard误把已退出内核对象视为运行，firstFAIL保留，r02只修该判断。
+
+当前只在D补原研究工具缺失的显式SWAP trade price与已鉴真close数据的波动依据，并在一致副本复现新context首错；旧SPOT ticker语义、mark/trade区分、原5秒执行检查、600秒已有声明、负面review与所有金融权限均保留。未新建前端、未再POST或启动11；离线修复及必要合并验证通过后才安排后继实跑。尚不能称事前操作预测概率可交付，所有总控与长期验收门仍未完成。
+
+
+## 事前概率输入与会话换代：8源Main采用及唯一正常构建
+2026-10-26 事前概率输入与原会话换代修复已实际Main采用8生产源（5旧/3新），仅原后端与Host，无新前端。依据复合scope7b0c1352…7458和两个候选finalscope c15bf77a…c164/ab1fb746…79f6，原子采用回执02d2508e…49df；原Main5前像逐SHA保存于Main/artifacts/incremental-delivery-20261026/probability-inputs-repair-originals，匹配真实b986 prior。B5源新增显式SWAP trade字段、保旧SPOT八字段默认与mark独立，真实原collector/strict decoder→RawCapture/parsed原链复用；稳定Evidence去重与完整独立Fact trace并存，原生raw ref不冒catalog引用。close波动/区间仅原catalog核对后的display_only派生view，旧binding/catalog正文逐字保留，不挑默认d_SL/d_TP/不造ATR或first-touch概率。C3源以实际10原件在旧313长度门复现gen2两protected；仅官方prune/replace将已鉴真前代control退役成无权限历史说明，原events保留，新完整snapshot仍由SDK在真实step/prompt后append并重读真实prefix。原verifier逐字不改，合法0marker压缩/恢复兼容，截止/预算不续期。
+
+B25离线及新7文件strict/Ruff0、旧三源Ruff24→24新增0；C原相关116PASS、新23PASS、8GiB focused types实际0。两方独立peer C0/I0/M0，c7314295…9510/0029366a…5497；Root独立源码review6978236c…96f1。采用后物理Main真实5Python import/25PASS（D:/DH-pi-main01/summary.json f9c28a3e…83ab）、3TS import/23PASS（D:/DH-probability-inputs-main01/native-main-terminal.json），8源前后同。不是新真实ETH研究、durableSQL验收或全Main最终strict/Ruff清零；旧10两负评/报告409保留。
+
+Root唯一原standard normal已实际09:05:25.3440193Z启动：session82814，outer16636/FT134374791253882512、supervisor28996，builder25344/FT134374791288010977。prepared593a3c7e…cf36，128controls/72native（含新handoff源）/5旧原件/651产物前像，free18036383744B≥10GiB、child8GiB。真实prior为b986且CompletedMaintenancePrior/实际OriginalSourceRoots明示，计划由原producer同次保留旧current936，结果仍待终态；未另H1捕获或新独立fullguard。输出probability-inputs-repair-build，证据Ddev/evidence/legacy-sdk-review/probability-inputs-normal-build；当前RUNNING，无新normal成功或部署结论。必须接续同一82814，禁止重开、变Main业务源/包/产物，真实终态后有限postflight。installed49c/pointer b057不变，无正式服务/数据/profile切换。
+
+fresh11仅D pending包/NO_ACTION：Ddev/temp/legacy-reuse/eth4h-live11-v6-prepared，WORK11未创建，无HTTP/SQL/model/Run；身份必须等本次actual normal终态后绑定，不能用旧b986冒新身份，不预设native仍17产物。所有原14天/六组合/两个真实事件族/通知与后继/10笔PAPER结算恢复/四周评分/30完整回放/最终strict与部署交接门、全56任务9阶段及原T01—T08均未全部验收，不新增ACCEPTED。
