@@ -33,3 +33,16 @@ Root唯一session22904，outer13040/creation_filetime134374928702892300，superv
 真实研究报告仍须在新normal成功后，逐项确认保存、原PC组件展示与自包含JSON/HTML导出；本记录不把定向测试称为预测校准或实际操作资格。
 
 证据：D:/DecisionHub-v3-development/evidence/legacy-sdk-review/probability-final-mile-main-integration/adoption-result.json（e3e1d5e7…3275）；D:/DH-final-mile-main01/summary.json（93117da4…f5f8）；D:/DecisionHub-v3-development/evidence/legacy-sdk-review/probability-final-mile-normal-build。
+## 实际13：仍未交付，直接失败链已查实
+
+原新normal上的唯一ETH4h研究实际失败，不能把前述源码/构建通过称为功能可用。Run为run_419adf77e7f44b35b7fa8785cc75e37c，一次POST受理；原deadline未改。Root同Handle实际14:22:58.7512605Z至15:10:17.6356724Z，2838.8845472秒/exit1。10个Owned Jobs均关闭，未保留失效预览。
+
+两次真实独审均needs_revision。冻结信息、概率完整性、证据平衡连续passed；成本与条件从failed变incomplete，首次遗漏的hold/转向/作废条件已自行修正，最终仅余当前双源spot硬要求。审核器实际收到完整历史视图，90源行、86所选完成日线、4分区及8928B原capture；原时间/原hash不变。概率仍是主观未校准权重，不是已验证的市场准确率、成交概率或收益承诺。
+
+现货调用失败的直接原因是模型填了未获该Task授权的crypto_spot，provider_attempts为空；实际冻结ID为crypto_spot_confirmation，preferred market.crypto_derivatives，hard/600s/两独立source、group、venue。完整canonical需求原本已传给模型，不能归因为数据库丢需求或交易所接口失败。永续prompt早返回跳过了普通研究原有的调用指引。最小提示修复正在隔离验证；工具schema enum需要新增可信catalog投影，未顺手扩大实现范围。
+
+原native终态completed/error=null，最后答复blocked/needs_revision/finalized=false，明确没有调用finalize。映射记录perpetual_synthesis_capture_missing；Graph继续evidence_gap及第二轮重规划后，进入只允许首片的永续入口。关闭checkpoint唯一61B原错误为ValueError(research_perpetual_graph_first_slice_required)。这是已查实的流程异常；heartbeat storage busy只是另一事件，不是已证直接原因。修复必须保留真实负评、原预算和截止，不可直接删first-slice校验或伪造综合提交。
+
+关闭业务库证明Run failed/research_worker_failed、Artifact NULL、lease清空。没有报告GET、render、GUI报告验收、JSON/HTML导出或交易授权，查看和导出均NOT_DELIVERED。39原文件一次关闭一致副本位于D:/DH-eth4h-replay13-source01，原SQLite未打开；副本9 SELECT/零mutation，前后原DB/WAL/SHM同，副本SHM变化另列。
+
+证据：Ddev/evidence/legacy-sdk-review/eth4h-live-actual13/closed-investigation/closed-state.json（84cae955…cc65）；task-spot-requirement.original-projection.json（08f797ec…5ab6）；native-terminal.original-projection.json（42e069af…105d）；D:/DH-actual13-independent-acceptance/terminal-closed-addendum.json（48e8ece0…5271）。整体目标继续ACTIVE，所有自然时间与总控门未完成，不新增ACCEPTED。
