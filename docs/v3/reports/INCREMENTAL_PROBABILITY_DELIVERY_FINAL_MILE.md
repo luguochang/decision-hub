@@ -58,3 +58,11 @@ Root唯一标准构建exec86365已于UTC2026-10-26T16:13:37.3753144Z启动，out
 当前仅RUNNING，尚无新normal终态或报告交付。必须继续86365同handle，原实际退出后才做一次有限postflight；不能因空日志重启。正式服务、installed49c和pointer未切换；下一actual14的包、工作目录和Run尚未创建。旧13原失败/负评保持，预测准确率和全部长期门仍未验证。
 
 证据：D:/DH-blocked-slice-integration01/adoption-result.json（53e3a82b…64ab0）、D:/DH-blocked-slice-main01/summary.json（bc8579e0…e4b51）、Ddev/evidence/legacy-sdk-review/blocked-slice-normal-build01。
+
+## 新标准构建已通过，实际14待释放
+
+同一normal86365已于UTC17:21:34.7630621Z真实退出0，4077.3878767秒；有限postflight实际退出0、errors为空。新normal SHA3ea7e378670646e72f0326de13be8619c0be89de83791607104804a9a8350eb8（250319B），native实际7d921119…1db3；raw sources1831、effective63847、artifacts48、full lib/dist649。原retention实际180→181并保留31bf；没有重复独立guard/H1。旧86365已闭，不再轮询或重启。
+
+两源及公共回归已本地提交f6286d3961397965eeb84130991966e7b393371b，精确11文件/blob验证相同；Main无Git操作、无推送。公共5项在无强制OUT环境变量时通过，Ruff0，原业务断言与3份fixture保持，独立复核C0/I0/M0。性能索引优化仍为D候选，尚未采用或实测提速。
+
+实际14只先完成未绑定离线模板及静态复核；最终normal/native/SDK/源清单绑定、真实运行、canonical报告、原前端及JSON/HTML仍待验收。正式服务与installed49c未切换。全项目与长期验收目标继续进行，没有新增ACCEPTED。构建证据Ddev/evidence/legacy-sdk-review/blocked-slice-normal-build01/final-receipt.json，SHA d1031bda…db4b。
