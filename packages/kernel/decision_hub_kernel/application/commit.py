@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
@@ -111,6 +111,24 @@ class _PreparedPublication:
     kernel_values: FrozenProbabilityValues | None
     policy_inputs: _PreparedCommitPolicy | None
     perpetual_binding: dict[str, object] | None = None
+    perpetual_assumptions_json: str | None = None
+
+
+def _perpetual_content_at_decision(
+    operation: Callable[..., Any],
+    candidate: dict[str, Any],
+    binding: dict[str, Any],
+    *,
+    decision_at: datetime,
+    assumptions_json: str | None,
+) -> Any:
+    """Old retained namespaces must receive the exact old call without a new keyword."""
+    if assumptions_json is None:
+        return operation(candidate, binding, decision_at=decision_at)
+    return operation(
+        candidate, binding, decision_at=decision_at,
+        assessment_assumptions_json=assumptions_json,
+    )
 
 
 class CommitDecisionService:
@@ -230,7 +248,8 @@ class CommitDecisionService:
                     raise ValueError("perpetual_report_caller_projection_mismatch")
                 return _PreparedPublication(original, declared, None, (), content.candidate, content.gate,
                     content.gate, [], run_input_evidence_ids_in_session(session, run_id), None,
-                    boundary, None, None, content.binding)
+                    boundary, None, None, content.binding,
+                    getattr(content, "assessment_assumptions_json", None))
             review_binding = verify_graph_review_in_session(
                 session,
                 run_id=run_id,
@@ -390,8 +409,10 @@ class CommitDecisionService:
                 if perpetual_binding is not None:
                     from .perpetual_research_report import content_at_decision
 
-                    content = content_at_decision(
-                        canonical_candidate, perpetual_binding, decision_at=now
+                    content = _perpetual_content_at_decision(
+                        content_at_decision, canonical_candidate, perpetual_binding,
+                        decision_at=now,
+                        assumptions_json=getattr(plan, "perpetual_assumptions_json", None),
                     )
                     canonical_candidate, canonical_gate = content.candidate, content.gate
                     final_gate, perpetual_binding = content.gate, content.binding

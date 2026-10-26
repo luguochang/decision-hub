@@ -66,6 +66,24 @@ function SavedEventScenarios({ rows, summaries }: { rows: string[]; summaries: s
   </section>
 }
 
+function CandidateDefinitionText({ report, role, references, title }: {
+  report: SavedPerpetualReport; role: 'entry_condition' | 'exit_policy' | 'basis'
+  references: { ref: string; hash: string }[]; title: string
+}) {
+  return <section aria-label={title}><h6>{title}</h6>
+    {references.length === 0 ? <p>{role === 'entry_condition' ? '尚未保存额外入场条件正文。' : '原报告未保存此项正文，适用内容保持未知。'}</p>
+      : references.map(reference => {
+        const row = report.candidate_definitions?.definitions.find(item => item.role === role
+          && item.definition_ref.ref === reference.ref && item.definition_ref.hash === reference.hash)
+        if (!row) return <p key={reference.ref}>引用正文未知：原报告未附可读取的对应原件。</p>
+        const original: unknown = JSON.parse(row.body_json)
+        const statement = original && typeof original === 'object' && 'statement' in original && typeof original.statement === 'string'
+          ? original.statement : row.body_json
+        return <p key={reference.ref} style={{ whiteSpace: 'pre-wrap' }}>{statement}</p>
+      })}
+  </section>
+}
+
 function ReadingExport({ value, section, canExport }: {
   value: SavedPerpetualReport; section: RefObject<HTMLElement | null>; canExport: () => boolean
 }) {
@@ -141,12 +159,18 @@ function SavedReport({ value, canExport }: { value: SavedPerpetualReport; canExp
     <section aria-label="候选动作与比较"><h4>候选动作与条件盈利概率</h4>
       <SavedPerpetualAction value={value.action_publication} researchPublishedAt={value.published_at} />
       <details><summary>已保存的候选动作与适用分支（{candidates.length} 项，未排序）</summary>
+        {!value.candidate_definitions && <p>原报告未附候选条件正文，引用内容保持未知。</p>}
+        <p>本笔保护方案的盈利概率未单独计算；原比较仍采用原报告保存的路径与成交假设。</p>
         {eventMode && <><p>这些是相互替代的研究候选，不是同时执行的指令；仅按当前持仓、条件和独立比较核对。</p>{candidateProse.map((line, index) => <p key={index}>{line}</p>)}</>}
         {(['flat', 'long', 'short'] as const).map(branch => {
           const rows = candidates.filter(candidate => candidate.position_branch === branch)
           return rows.length > 0 && <section key={branch}><h5>{branch === 'flat' ? '空仓时' : `已有${sideNames[branch]}仓位时`}</h5>
             <ul>{rows.map(candidate => <li key={candidate.candidate_id}>{actionNames[candidate.action]}，目标{sideNames[candidate.target_side]}。
-              {candidate.condition_refs.length > 0 && <span>附有额外条件，请在“核对原报告范围与条件”中核对。</span>}</li>)}</ul>
+              {candidate.condition_refs.length > 0 && <span>附有额外条件，请在“核对原报告范围与条件”中核对。</span>}
+              <CandidateDefinitionText report={value} role="entry_condition" references={candidate.condition_refs} title="入场与确认条件原文" />
+              <CandidateDefinitionText report={value} role="exit_policy" references={candidate.exit_ref ? [candidate.exit_ref] : []} title="保护与退出原文" />
+              <CandidateDefinitionText report={value} role="basis" references={candidate.basis_refs} title="适用、持仓与失效依据原文" />
+            </li>)}</ul>
           </section>
         })}
       </details>

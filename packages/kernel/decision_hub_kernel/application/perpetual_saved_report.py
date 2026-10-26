@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime
+from typing import Any
 
 from sqlalchemy import select
 
@@ -127,6 +129,48 @@ def _probability_definitions_view(*, owner_id: str, run_id: str, source: dict, c
     )
 
 
+def _report_definition_views(
+    reader: Any, session: Any, *, owner_id: str, run_id: str, source: dict[str, Any],
+    known_at: datetime,
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """Keep a registered historical reader on its original API and source closure."""
+    binding = source["perpetual_binding"]
+    read_combined = getattr(reader, "read_perpetual_report_definitions_in_session", None)
+    if read_combined is None:
+        cached = reader.read_perpetual_probability_definitions_in_session(
+            session, mapped_ref=binding["mapped_ref"],
+            provider_emission_ref=binding["provider_emission_ref"], known_at=known_at,
+        )
+        candidate_cache = None
+    else:
+        caches = read_combined(
+            session, mapped_ref=binding["mapped_ref"],
+            provider_emission_ref=binding["provider_emission_ref"], known_at=known_at,
+        )
+        cached, candidate_cache = caches["probability_definitions"], caches["candidate_definitions"]
+    probability = _probability_definitions_view(
+        owner_id=owner_id, run_id=run_id, source=source, cached=cached,
+    )
+    if candidate_cache is None:
+        try:
+            from .perpetual_candidate_definitions import legacy_candidate_definitions
+        except ModuleNotFoundError as error:
+            if error.name != f"{__package__}.perpetual_candidate_definitions":
+                raise
+        else:
+            candidate_cache = legacy_candidate_definitions(
+                reader, session, source=source, cached=cached,
+            )
+    candidates = None
+    if candidate_cache is not None:
+        from .perpetual_candidate_definitions import candidate_definitions_view
+
+        candidates = candidate_definitions_view(
+            owner_id=owner_id, run_id=run_id, source=source, cached=candidate_cache,
+        )
+    return probability, candidates
+
+
 class PerpetualSavedReportQuery:
     def __init__(self, database, *, now=utcnow):
         self.database, self.now = database, now
@@ -195,20 +239,11 @@ class PerpetualSavedReportQuery:
             artifact = session.get(ArtifactRecord, artifact_id, populate_existing=True)
             raw_artifact = observation_json(_artifact_body(artifact))
             binding = body["perpetual_binding"]
-            from .perpetual_research_reader import (
-                read_perpetual_probability_definitions_in_session,
-            )
+            from . import perpetual_research_reader
 
-            probability_definitions = _probability_definitions_view(
-                owner_id=owner_id,
-                run_id=run_id,
-                source=body,
-                cached=read_perpetual_probability_definitions_in_session(
-                    session,
-                    mapped_ref=binding["mapped_ref"],
-                    provider_emission_ref=binding["provider_emission_ref"],
-                    known_at=graph_final_ref.row.recorded_at,
-                ),
+            probability_definitions, candidate_definitions = _report_definition_views(
+                perpetual_research_reader, session, owner_id=owner_id, run_id=run_id,
+                source=body, known_at=graph_final_ref.row.recorded_at,
             )
             from .perpetual_saved_action import read_saved_perpetual_action_in_session
 
@@ -243,5 +278,7 @@ class PerpetualSavedReportQuery:
                 execution_authorized=False,
                 bundle_export_status="unsupported_perpetual_version",
                 probability_definitions=probability_definitions,
+                **({"candidate_definitions": candidate_definitions}
+                   if candidate_definitions is not None else {}),
                 action_publication=action_publication.model_dump(mode="json"),
             )

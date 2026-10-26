@@ -47,6 +47,20 @@ def findings_from_authenticated_wrapper(
     return matches[0]
 
 
+def assumptions_from_authenticated_wrapper(native: Any) -> str | None:
+    """Only after original native replay matched this wrapper to the frozen prepare."""
+    from packages.kernel.decision_hub_kernel.ports.perpetual_assessment_refs import (
+        model_assumptions_from_review_prompt,
+    )
+
+    from .perpetual_review_envelope import read_frozen_review_envelope_v4
+
+    wrapper = read_frozen_review_envelope_v4(native.review_wrapper_json)
+    if "BEGIN_DECLARED_MODEL_ASSUMPTIONS_JSON" not in wrapper["actual_prompt"].split("\n"):
+        return None
+    return observation_json(model_assumptions_from_review_prompt(wrapper["actual_prompt"]))
+
+
 def _instant(value: Any) -> datetime:
     if not isinstance(value, str):
         raise ValueError("perpetual_report_information_time_missing")
@@ -124,6 +138,7 @@ def assess_report_delivery(
     catalog: dict[str, Any],
     binding: dict[str, Any],
     decision_at: datetime,
+    assessment_assumptions_json: str | None = None,
 ) -> dict[str, Any]:
     """Derive immutable content facts from already authenticated originals only.
 
@@ -183,13 +198,26 @@ def assess_report_delivery(
         parsed = PerpetualReviewFindingsV2.model_validate(findings).model_dump(mode="json")
         if review is None or parsed["review_request_ref"] != review["review_request_ref"]:
             raise ValueError("perpetual_report_findings_review_binding_mismatch")
+        from packages.kernel.decision_hub_kernel.ports.perpetual_assessment_refs import (
+            proposal_assessment_refs,
+        )
+
+        assumptions: list[dict[str, Any]] = (
+            [] if assessment_assumptions_json is None else strict_json(assessment_assumptions_json)
+        )
+        if (assessment_assumptions_json is not None
+                and observation_json(assumptions) != assessment_assumptions_json):
+            raise ValueError("perpetual_report_assessment_assumptions_changed")
+        proposals = proposal_assessment_refs(synthesis, assumptions)
         for name in CHECKS:
             check = parsed["report_assessment"][name]
-            if any(observation_json(ref) not in available for ref in check["evidence_refs"]):
+            if any(observation_json(ref) not in available
+                   and observation_json(ref) not in proposals.get(name, set())
+                   for ref in check["evidence_refs"]):
                 raise ValueError("perpetual_report_findings_original_unavailable")
             for reference in check["evidence_refs"]:
-                row = available[observation_json(reference)]
-                if row["source_kind"] in {"frozen_input", "run_evidence"}:
+                row = available.get(observation_json(reference))
+                if row is not None and row["source_kind"] in {"frozen_input", "run_evidence"}:
                     source_times, missing = _source_times(row)
                     times.extend(source_times)
                     if missing:

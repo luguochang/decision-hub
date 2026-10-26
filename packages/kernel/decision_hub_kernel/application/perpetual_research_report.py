@@ -59,6 +59,7 @@ class PerpetualReportContent:
     candidate: dict
     gate: GateResult
     binding: dict
+    assessment_assumptions_json: str | None = None
 
 
 def prepare_content(
@@ -162,9 +163,11 @@ def prepare_content(
         financial_qualification="unqualified",
     )
     findings = None
+    assessment_assumptions_json = None
     if source_schema == SCHEMA_V6:
         from .perpetual_report_delivery import (
             assess_report_delivery,
+            assumptions_from_authenticated_wrapper,
             findings_from_authenticated_wrapper,
         )
 
@@ -174,11 +177,13 @@ def prepare_content(
             if not isinstance(native.review_wrapper_json, str):
                 raise ValueError("perpetual_native_review_original_missing")
             wrapper_hash = hashlib.sha256(native.review_wrapper_json.encode()).hexdigest()
+            assessment_assumptions_json = assumptions_from_authenticated_wrapper(native)
         binding["native_review_wrapper_sha256"] = wrapper_hash
         delivery = assess_report_delivery(
             synthesis=synthesis, review_request=arguments["review_request"], review=review,
             findings=findings, catalog=catalog, binding=binding,
             decision_at=decision_at or original.receipt.recorded_at,
+            assessment_assumptions_json=assessment_assumptions_json,
         )
         binding.update(schema_version="perpetual-report-binding.v2", report_delivery=delivery)
     elif source_schema != SCHEMA:
@@ -190,12 +195,14 @@ def prepare_content(
         catalog=catalog,
         binding=binding,
         findings=findings,
+        assessment_assumptions_json=assessment_assumptions_json,
     )
 
 
 def render_perpetual_report_content(
     *, synthesis, review_request, review, catalog, binding,
     findings: dict[str, Any] | None = None,
+    assessment_assumptions_json: str | None = None,
 ):
     """Pure shared presentation only; caller must authenticate all source originals.
 
@@ -378,11 +385,12 @@ def render_perpetual_report_content(
             )
         ],
     )
-    return PerpetualReportContent(candidate, gate, binding)
+    return PerpetualReportContent(candidate, gate, binding, assessment_assumptions_json)
 
 
 def content_at_decision(
     candidate: dict[str, Any], binding: dict[str, Any], *, decision_at: datetime,
+    assessment_assumptions_json: str | None = None,
 ) -> PerpetualReportContent:
     """Recompute from the same guarded originals at the existing writer's clock."""
     from .perpetual_report_delivery import assess_report_delivery
@@ -396,6 +404,7 @@ def content_at_decision(
         synthesis=packet["synthesis"], review_request=packet["review_request"],
         review=packet["authorization"], findings=packet["review_findings"],
         catalog=packet["review_originals"], binding=original_binding, decision_at=decision_at,
+        assessment_assumptions_json=assessment_assumptions_json,
     )
     refreshed = {
         **original_binding, "schema_version": "perpetual-report-binding.v2",
@@ -405,6 +414,7 @@ def content_at_decision(
         synthesis=packet["synthesis"], review_request=packet["review_request"],
         review=packet["authorization"], findings=packet["review_findings"],
         catalog=packet["review_originals"], binding=refreshed,
+        assessment_assumptions_json=assessment_assumptions_json,
     )
 
 

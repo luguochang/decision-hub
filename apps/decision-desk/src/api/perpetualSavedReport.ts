@@ -31,6 +31,11 @@ const definitionSchema = z.object({ role: z.enum(['event_definition', 'occurrenc
   definition_ref: decisionSourceRefV1Schema, definition: decisionModelAssumptionV1Schema }).strict()
 const prepareEmission = observed.extend({ schema_version: z.literal('research-provider-tool-emission.v1'),
   output_id: z.string().regex(/^model_emit_[a-f0-9]{40}$/), role: z.string().regex(/^model_emit:[a-f0-9]{40}$/) }).strict()
+const candidateDefinitionSchema = z.object({ role: z.enum(['entry_condition', 'exit_policy', 'basis']),
+  definition_ref: decisionSourceRefV1Schema, kind: z.enum(['declared_assumption', 'review_original']), body_json: id }).strict()
+const candidateDefinitionsSchema = z.object({ schema_version: z.literal('perpetual-candidate-definitions.v1'),
+  binding: definitionBinding.extend({ prepare_emission_ref: prepareEmission.nullable() }).strict(),
+  definitions: z.array(candidateDefinitionSchema) }).strict()
 const probabilityDefinitionsSchema = z.discriminatedUnion('status', [
   z.object({ schema_version: z.literal('perpetual-probability-definitions.v1'), status: z.literal('available'),
     binding: definitionBinding.extend({ prepare_emission_ref: prepareEmission }).strict(),
@@ -43,6 +48,7 @@ const viewSchema = z.object({ schema_version: z.literal('perpetual-saved-report.
   artifact_json: id, artifact_sha256: sha, published_at: at, read_at: at,
   financial_qualified: z.literal(false), execution_authorized: z.literal(false), bundle_export_status: z.literal('unsupported_perpetual_version'),
   probability_definitions: probabilityDefinitionsSchema,
+  candidate_definitions: candidateDefinitionsSchema.optional(),
   action_publication: savedActionSchema.optional(),
 }).strict()
 export type SavedPerpetualReport = z.infer<typeof viewSchema> & { artifact: z.infer<typeof artifactSchema>; payload: z.infer<typeof payloadSchema> }
@@ -84,6 +90,39 @@ async function checkProbabilityDefinitions(view: z.infer<typeof viewSchema>, pac
     const row = definitions.definitions[index], digest = await hash(row.definition)
     if (row.role !== roles[index] || row.definition.role !== roles[index] || !same(row.definition_ref, references[index])
       || row.definition_ref.hash !== digest || row.definition_ref.ref !== `decision_model_assumption_${digest}`) throw new Error('perpetual_report_definition_original_mismatch')
+  }
+}
+async function checkCandidateDefinitions(view: z.infer<typeof viewSchema>, packet: z.infer<typeof packetSchema>) {
+  const definitions = view.candidate_definitions
+  if (!definitions) return // Historical responses remain readable, without invented definitions.
+  const binding = definitions.binding, same = (left: unknown, right: unknown) => canonical(left) === canonical(right)
+  if (binding.owner_id !== view.owner_id || binding.run_id !== view.run_id
+    || !same(binding.mapped_ref, packet.binding.mapped_ref) || !same(binding.provider_emission_ref, packet.binding.provider_emission_ref)
+    || !same(binding.synthesis_ref, packet.binding.synthesis_ref)) throw new Error('perpetual_report_candidate_definition_identity_mismatch')
+  const prepare = binding.prepare_emission_ref
+  if (prepare && (prepare.role !== `model_emit:${prepare.output_id.slice('model_emit_'.length)}`
+    || Date.parse(prepare.recorded_at) > Date.parse(binding.provider_emission_ref.recorded_at))) throw new Error('perpetual_report_candidate_definition_prepare_mismatch')
+  const expected = new Set<string>(), seen = new Set<string>()
+  for (const candidate of primarySavedPerpetualSynthesis(packet.synthesis).candidate_set.candidates) {
+    for (const [role, references] of [['entry_condition', candidate.condition_refs], ['exit_policy', candidate.exit_ref ? [candidate.exit_ref] : []], ['basis', candidate.basis_refs]] as const) {
+      for (const reference of references) expected.add(canonical([role, reference]))
+    }
+  }
+  for (const row of definitions.definitions) {
+    const key = canonical([row.role, row.definition_ref]), body: unknown = JSON.parse(row.body_json)
+    if (!expected.has(key) || seen.has(key) || canonical(body) !== row.body_json) throw new Error('perpetual_report_candidate_definition_reference_mismatch')
+    seen.add(key)
+    if (row.kind === 'declared_assumption') {
+      const parsed = decisionModelAssumptionV1Schema.parse(body), digest = await hash(parsed)
+      if (!prepare || parsed.role !== row.role || row.definition_ref.hash !== digest
+        || row.definition_ref.ref !== `decision_model_assumption_${digest}`) throw new Error('perpetual_report_candidate_definition_original_mismatch')
+    } else {
+      const direct = packet.review_originals.originals.filter(original => same(original.source_ref, row.definition_ref))
+      const originals = direct.length ? direct : packet.review_originals.originals.filter(original => same(original.original_ref, row.definition_ref))
+      if (new Set(originals.map(original => original.body_json)).size !== 1 || originals[0]?.body_json !== row.body_json) {
+        throw new Error('perpetual_report_candidate_definition_original_mismatch')
+      }
+    }
   }
 }
 async function checkEventPacket(packet: z.infer<typeof packetSchema>) {
@@ -150,6 +189,7 @@ export async function readSavedPerpetualReport(run: string, signal?: AbortSignal
     || Date.parse(view.read_at) < Date.parse(view.published_at)) throw new Error('perpetual_report_original_mismatch')
   if (packet.schema_version === 'perpetual-research-report.v2') await checkReportDelivery(view, packet, source)
   await checkProbabilityDefinitions(view, packet)
+  await checkCandidateDefinitions(view, packet)
   await checkEventPacket(packet)
   await checkSavedPerpetualAction(view.action_publication, { ...view, packet })
   const current = settingsApi.session()

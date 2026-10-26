@@ -22,6 +22,9 @@ export const savedFindingsSchema = z.union([perpetualReviewFindingsV1Schema, per
 type Packet = { binding: z.infer<typeof deliveryBindingSchema>; synthesis: unknown; review_request: unknown;
   authorization: { verdict: string; review_request_ref: z.infer<typeof decisionSourceRefV1Schema> } | null;
   review_findings: z.infer<typeof savedFindingsSchema> | null; review_originals: z.infer<typeof decisionReviewOriginalsV1Schema> }
+type AssessmentRef = z.infer<typeof decisionSourceRefV1Schema>
+type PrimaryAssessmentRefs = { market_distribution: { direction_distribution: { source_ref: AssessmentRef } };
+  candidate_set: { candidates: { condition_refs: AssessmentRef[]; exit_ref: AssessmentRef; basis_refs: AssessmentRef[] }[] } }
 
 export async function checkReportDelivery(view: { run_id: string; published_at: string }, packet: Packet,
   source: { report_delivery: unknown; candidate: { research_complete: unknown } }) {
@@ -52,8 +55,17 @@ export async function checkReportDelivery(view: { run_id: string; published_at: 
   if (findings !== null && (packet.authorization === null
     || !same(findings.review_request_ref, packet.authorization.review_request_ref))) reject()
   if (findings?.schema_version === 'perpetual-review-findings.v2') {
-    for (const check of Object.values(findings.report_assessment)) {
-      if (check.evidence_refs.some(ref => !available.has(canonical(ref)))) reject()
+    // The original reader has authenticated this packet; only exact uses of
+    // its primary declarations supplement the catalog, never evidence counts.
+    const synthesis = packet.synthesis as PrimaryAssessmentRefs & { schema_version: string; primary_v2?: PrimaryAssessmentRefs }
+    const primary = synthesis.schema_version === 'research-decision-synthesis.v3' ? synthesis.primary_v2 : synthesis
+    const direction = primary?.market_distribution.direction_distribution.source_ref
+    const protection = primary?.candidate_set.candidates.flatMap(candidate =>
+      [...candidate.condition_refs, candidate.exit_ref, ...candidate.basis_refs]) ?? []
+    for (const [name, check] of Object.entries(findings.report_assessment)) {
+      if (check.evidence_refs.some(ref => !available.has(canonical(ref))
+        && !(name === 'probability_completeness' && same(ref, direction))
+        && !(name === 'cost_protection_and_conditions' && protection.some(bound => same(ref, bound))))) reject()
     }
   }
   if (!complete) return

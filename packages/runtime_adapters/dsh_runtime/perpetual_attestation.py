@@ -463,6 +463,7 @@ def _findings_schema_from_prompt(
 def _findings(
     packet: dict[str, Any], authorization: Any, output: Any, catalog: dict[str, Any], *,
     required: bool, expected_schema_version: str = "perpetual-review-findings.v1",
+    assumptions: Sequence[dict[str, Any]] = (),
 ) -> dict[str, Any] | None:
     from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 import (
         PerpetualReviewFindingsV1,
@@ -553,9 +554,16 @@ def _findings(
     ):
         raise ValueError("review_findings_binding_invalid")
     if isinstance(parsed, PerpetualReviewFindingsV2):
-        for check in parsed.report_assessment.model_dump(mode="json").values():
+        from packages.kernel.decision_hub_kernel.ports.perpetual_assessment_refs import (
+            proposal_assessment_refs,
+        )
+
+        proposals = proposal_assessment_refs(packet["synthesis"], assumptions)
+        for name, check in parsed.report_assessment.model_dump(mode="json").items():
             if (check["status"] == "passed" and not check["evidence_refs"]
-                    or any(_canonical(ref) not in refs for ref in check["evidence_refs"])):
+                    or any(_canonical(ref) not in refs
+                           and _canonical(ref) not in proposals.get(name, set())
+                           for ref in check["evidence_refs"])):
                 raise ValueError("review_assessment_binding_invalid")
     return values[1]
 
@@ -639,6 +647,7 @@ def _preparation_history(
                 catalog,
                 required="FINDINGS_FIXED_FIELDS_JSON" in lines,
                 expected_schema_version=_findings_schema_from_prompt(wrapper["actual_prompt"]),
+                assumptions=active["preparation"]["assumptions"],
             )
             marker = "BEGIN_PREVIOUS_NEGATIVE_REVIEW_JSON"
             if len(attempts) > 1:
@@ -830,6 +839,7 @@ def _review(
     validate_analysis_originals(synthesis_raw, catalog)
     if catalog["run_id"] != binding["runId"] or catalog["request_hash"] != binding["requestHash"]:
         raise ValueError("review_original_scope")
+    assessment_assumptions: Sequence[dict[str, Any]] = ()
     if prepared:
         witness, _ = _prepared_packet(
             notifications, pairs, freeze_id, synthesis_raw, packet_raw, binding, catalog,
@@ -845,6 +855,7 @@ def _review(
             or lines[position + 3] != "MODEL_ASSUMPTIONS_SHA256=" + _hash(witness["assumptions"])
         ):
             raise ValueError("review_assumptions_changed")
+        assessment_assumptions = witness["assumptions"]
     child = _json(wrapper["child_events_json"])
     if (
         not isinstance(child, list)
@@ -902,6 +913,7 @@ def _review(
         catalog,
         required="FINDINGS_FIXED_FIELDS_JSON" in lines,
         expected_schema_version=_findings_schema_from_prompt(wrapper["actual_prompt"]),
+        assumptions=assessment_assumptions,
     )
     at = notifications[start].payload["event"].get("time")
     if type(at) is not int or int(authorization.reviewed_at.timestamp() * 1000) != at:
