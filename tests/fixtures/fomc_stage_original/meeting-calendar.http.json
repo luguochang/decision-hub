@@ -1,0 +1,68 @@
+{
+  "schema": "public-official-http-original.v1",
+  "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "final_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "http_status": 200,
+  "started_at": "2026-10-26T01:26:06.750020+00:00",
+  "received_at": "2026-10-26T01:26:10.566143+00:00",
+  "elapsed_seconds": 3.815967999980785,
+  "headers": [
+    [
+      "date",
+      "Mon, 26 Oct 2026 01:26:11 GMT"
+    ],
+    [
+      "content-type",
+      "text/html"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "connection",
+      "keep-alive"
+    ],
+    [
+      "cf-ray",
+      "a505abe2ff00af87-NRT"
+    ],
+    [
+      "cf-cache-status",
+      "HIT"
+    ],
+    [
+      "accept-ranges",
+      "bytes"
+    ],
+    [
+      "last-modified",
+      "Wed, 07 Oct 2026 18:00:37 GMT"
+    ],
+    [
+      "server",
+      "cloudflare"
+    ],
+    [
+      "strict-transport-security",
+      "max-age=31536000; includeSubDomains; preload"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "set-cookie",
+      "__cf_bm=38TbDnzYBCYSMuRJrJsb7jB6NGRfC4_Z6gqHJxpR3_A-1792977971.682272-1.0.1.1-lMdEZu_eOOmcrlcbZtllpE3QPRuwo6FU8WefWIMb31m9DlT5EZ1baRjBR8bgyPO.e1abAbkl7Ad5D3P3N_VOl5HWpyP3jxchtUF5iijVCxXAmAJ_EgGKq5HXIqlb.h.f; HttpOnly; SameSite=None; Secure; Path=/; Domain=federalreserve.gov; Expires=Mon, 26 Oct 2026 01:56:11 GMT"
+    ]
+  ],
+  "wire_encoding": "identity",
+  "wire_sha256": "0e911e6fc012eed7364e3aefc62fbf8f63c14ec38b523330d3117e2814ee06ab",
+  "body_sha256": "0e911e6fc012eed7364e3aefc62fbf8f63c14ec38b523330d3117e2814ee06ab",
+  "wire_bytes": 167856,
+  "body_bytes": 167856,
+  "TLS_verified": true,
+  "proxy": "general7892",
+  "known_at_basis": "actual_new_received_at_not_page_Date_or_Last_Modified",
+  "redirect_followed": false
+}

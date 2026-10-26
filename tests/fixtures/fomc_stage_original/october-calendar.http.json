@@ -1,0 +1,64 @@
+{
+  "schema": "public-official-http-original.v1",
+  "url": "https://www.federalreserve.gov/newsevents/2026-october.htm",
+  "final_url": "https://www.federalreserve.gov/newsevents/2026-october.htm",
+  "http_status": 200,
+  "started_at": "2026-10-26T01:26:10.927257+00:00",
+  "received_at": "2026-10-26T01:26:11.444096+00:00",
+  "elapsed_seconds": 0.5171924000023864,
+  "headers": [
+    [
+      "date",
+      "Mon, 26 Oct 2026 01:26:14 GMT"
+    ],
+    [
+      "content-type",
+      "text/html"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "connection",
+      "keep-alive"
+    ],
+    [
+      "cf-ray",
+      "a505abf51cb6af87-NRT"
+    ],
+    [
+      "cf-cache-status",
+      "HIT"
+    ],
+    [
+      "accept-ranges",
+      "bytes"
+    ],
+    [
+      "last-modified",
+      "Wed, 14 Oct 2026 18:55:11 GMT"
+    ],
+    [
+      "server",
+      "cloudflare"
+    ],
+    [
+      "strict-transport-security",
+      "max-age=31536000; includeSubDomains; preload"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ]
+  ],
+  "wire_encoding": "identity",
+  "wire_sha256": "cd77b493588632a42fee1d4f9aace7a9b6430e43d2ae76cce8880e9857e4e316",
+  "body_sha256": "cd77b493588632a42fee1d4f9aace7a9b6430e43d2ae76cce8880e9857e4e316",
+  "wire_bytes": 108863,
+  "body_bytes": 108863,
+  "TLS_verified": true,
+  "proxy": "general7892",
+  "known_at_basis": "actual_new_received_at_not_page_Date_or_Last_Modified",
+  "redirect_followed": false
+}

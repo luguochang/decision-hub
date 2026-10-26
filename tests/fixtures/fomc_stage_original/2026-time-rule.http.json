@@ -1,0 +1,72 @@
+{
+  "schema": "public-official-http-original.v1",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm",
+  "final_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm",
+  "http_status": 200,
+  "started_at": "2026-10-26T01:27:58.911374+00:00",
+  "received_at": "2026-10-26T01:27:59.448039+00:00",
+  "elapsed_seconds": 0.5366032999590971,
+  "headers": [
+    [
+      "date",
+      "Mon, 26 Oct 2026 01:28:02 GMT"
+    ],
+    [
+      "content-type",
+      "text/html"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "connection",
+      "keep-alive"
+    ],
+    [
+      "set-cookie",
+      "__cf_bm=5c.XiOamwi7gHYYDaFziJ8F9UaT5X_Zi.xJ7L66QzHI-1792978082.7634122-1.0.1.1-DDXlkEIgVRHAuqq0IP_kSJ0Ke7j4qsUk._4SKx9IdGZ1ifsDpT6p026Mj3ittFIvkWiBKuqktryVJCGpBgJTOaSg25r.N0ZgyE64LVpGLJ1if5mxJBiGFdr5Cw1gUcCN; HttpOnly; SameSite=None; Secure; Path=/; Domain=federalreserve.gov; Expires=Mon, 26 Oct 2026 01:58:02 GMT"
+    ],
+    [
+      "set-cookie",
+      "_cfuvid=Vw_48sFfuAC7j5zmmYiBlTxz3wB7RpWjaQw0FVwdBMA-1792978082.7634122-1.0.1.1-zGt9WPtSg1QMobcHMcTS_T2e6UQ2baZhQcSsfLoCXu0; HttpOnly; SameSite=None; Secure; Path=/; Domain=federalreserve.gov"
+    ],
+    [
+      "cf-ray",
+      "a505ae994d31dfe5-NRT"
+    ],
+    [
+      "cf-cache-status",
+      "REVALIDATED"
+    ],
+    [
+      "accept-ranges",
+      "bytes"
+    ],
+    [
+      "last-modified",
+      "Thu, 26 Feb 2026 22:25:46 GMT"
+    ],
+    [
+      "server",
+      "cloudflare"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "strict-transport-security",
+      "max-age=31536000; includeSubDomains; preload"
+    ]
+  ],
+  "wire_encoding": "identity",
+  "wire_sha256": "8524456cab557902085c2dc169c60c110f5ee73136c65097ab0cc12d56a6ea1b",
+  "body_sha256": "8524456cab557902085c2dc169c60c110f5ee73136c65097ab0cc12d56a6ea1b",
+  "wire_bytes": 81588,
+  "body_bytes": 81588,
+  "TLS_verified": true,
+  "proxy": "general7892",
+  "known_at_basis": "actual_new_received_at_not_2024_publication",
+  "redirect_followed": false
+}
