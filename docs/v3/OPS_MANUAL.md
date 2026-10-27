@@ -1,11 +1,11 @@
 # Decision Hub 原产品运维手册（候选）
 
-本稿依据当前原产品启动、停止、备份和报告读取实现整理，供后续交付核验；编写本稿没有启动服务、操作数据库或执行下列命令。保留原 Decision Desk 界面及身份流程。局部测试、正常构建、服务就绪、真实报告和金融资格是不同证据，不能互相替代。
+本稿依据原产品启动、停止、备份和报告读取实现整理。保留原Decision Desk界面及身份流程。命令是操作模板，真实结果以具名维护回执为准。2026-10-27当前预览因更新主动维护停止，唯一normal仍在构建，离线报告和首份评分保留；旧启动记录不代表当前在线，见[本轮维护记录](reports/INCREMENTAL_EVENT_PAPER_MAIN_INTEGRATION.md)。
 
 ## 1. 启动前核对构建与数据身份
 
 - 从实际交付仓库根目录操作，核对 Node、Python、锁文件、官方 SDK、前端与插件产物和本次正常构建回执。回执必须与当前源文件、实际产物、归档及注册信息匹配；源码提交号或单独的 `dist` 目录不足以证明身份。
-- `infra/dsh/build-product.ps1` 的原入口要求 `OutputDirectory`、`PriorValidatedBuildReceipt` 和对应 SHA-256。Prior 应对应已安装运行基线；不要把较新的、尚未部署的构建候选当作已安装基线。保留执行记录、失败原件与旧输出，不手改校验器、回执或指针绕过差异。
+- `infra/dsh/build-product.ps1` 要求 `OutputDirectory`、`PriorValidatedBuildReceipt` 及对应SHA-256。默认使用已安装基线；也支持显式 `-CompletedMaintenancePrior`，将真实完成的维护构建作为prior并完整鉴真其到已安装基线的历史链。该选项不把候选冒充已安装版本；须提供精确旧源 `-OriginalSourceRoots`，按原规则核备份、来源和产物。保留失败原件与旧输出，不手改校验器、回执或指针。
 - `run-product.ps1` 接受显式 `-ValidatedBuildReceipt`，否则读取受校验的安装指针；无已安装回执时才可能进入原构建分支。无效指针或显式回执不匹配会失败，不应通过删除指针或换旧回执来获得启动成功。
 - 使用已核对的原启动参数和功能开关；不为阅读研究报告开启执行开关，不把 PAPER 成本假设说成真实账户费率。私有测试工作区、临时预览端口和单测产物不是交付入口。
 - 先确认数据根、历史 DSH Home、空闲空间、在途 Run、已有进程所有权与备份。迁移会写数据库；维护前应停机并完成一致备份。原 `Database.initialize()` 执行真实 Alembic `upgrade head`，不得用 `stamp`、`create_all` 或复制半迁移数据库代替。
@@ -103,3 +103,14 @@ Q024 的系统同步/偏差限属于操作政策，应与实际金融业务要�
 - 备份：[product_assets.py](../../tools/ops/product_assets.py)、[database.py](../../tools/ops/database.py)、[本机产品恢复说明](../operations/LOCAL_PRODUCT_RECOVERY.md)。
 - 原界面：[decisionSettings.ts](../../apps/decision-desk/src/api/decisionSettings.ts)、[PerpetualSavedReport.tsx](../../apps/decision-desk/src/product/PerpetualSavedReport.tsx)。
 - 验收覆盖：[原产品增量交付需求覆盖账本](reports/INCREMENTAL_DELIVERY_COVERAGE.md)。旧 runbook 中端口、迁移 head、模型和执行状态的历史示例不能覆盖当前源码或本次原件。
+
+
+## 维护恢复与到期采集（2026-10-27补充）
+
+旧预览已按PID及创建时间匹配停止，所属进程清理完成。新构建须沿同一个controller等待真实终态，随后做一次有限postflight。空日志和观察超时不等于失败；历史链校验会读取多份旧注册表，不另开重复构建或跳过原完整性检查。
+
+恢复时保留原数据库、owner、账户、设置、已保存报告和SDK会话原件。新插件使用独立named profile，原profile和依赖保留；不要原样重跑首次clone／initialize／owner bootstrap。新身份必须从实际成功构建绑定。先沿同Run原GET验证历史报告和评分，不能重新POST研究替代回读。具体脚本与停止入口以实际恢复回执为准。
+
+API、acquisition、MCP、Host四服务不覆盖持续到期评分；原 `apps.hub_worker.main --role realtime` 同时处理成熟预测与已保存周期计划，具有真实业务副作用。完整研究另需research角色。按原功能开关分角色配置并核来源、市场、LLM和执行范围，不将realtime称为纯只读评分进程。PAPER执行另核其配置、许可、报价和回执，不以研究进程在线替代。
+
+用户管理员授时后，有效同步事件和毫秒级NTP偏差已独立复测。当前时间服务Manual／Stopped，一次成功不证明持续时间健康；长期运行需持续保存真实偏差。历史known_at、原窗口、旧评分和封存试验不回填或倒签。
