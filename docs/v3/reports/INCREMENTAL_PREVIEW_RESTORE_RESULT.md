@@ -31,9 +31,9 @@
 
 首份真实结果仍为down、终点一分钟交易价close收益约-0.52%、Brier0.56/log loss约0.9163，不是长期胜率。realtime现在按Sources0/Market1/LLM0运行，风险/现货/执行关闭；它处理真实到期采集和已保存计划，并非只读。research保留原Study审核策略，未来可能使用模型。Root本次未开启周期研究、改账户或下单。
 
-六进程在线没有替代页面2/3的健康问题；报告本次读取约50秒也需要后续定位。新研究前还需核输入新鲜度，不能用结束于10月26日的旧资料冒作10月27日新鲜输入。正式installed49c和安装指针未切换，Main业务源/native/lib在本预览期间继续冻结。
+2/3已由原owner GET /v1/operations 200和前后端源码定位：固定三项为API、普通研究和优先研究，缺的是hub-research-priority-worker的offline空占位，身份/启动/心跳均null；不是source/history缺项，也不是stale/error。普通research min_priority=None，可在空闲时按priority降序领取合格请求，但不能抢占在途长任务。新controller将沿原run-product的MIN_PRIORITY=100/SERVICE_ID配置增加真正owned优先研究角色及readiness/cleanup；当前尚未启动该角色，不改分母或假造心跳。证据D:/DH-sidebar-health-read01/diagnosis.json，SHAa8748a78010e96e494218090ecd2d6dfd01e5147a416d5bf8101debc782bbe13。报告本次读取约50秒也需要后续定位。新研究前还需核输入新鲜度，不能用结束于10月26日的旧资料冒作10月27日新鲜输入。正式installed49c和安装指针未切换，Main业务源/native/lib在本预览期间继续冻结。
 
-用户管理员同步后的事件37/35与三次毫秒级偏差已独立复测；不追认旧未同步报告，不据一次同步宣称14天持续时间健康。六组合14自然日及P50/P95、至少两类真实事件全链、通知与后继、10真实PAPER成交/退出/恢复、四周真实评分、30完整失败业务回放、最终质量和正式交接均未全部完成。全部56任务/9阶段与原八工作包保持，目标ACTIVE，无新增ACCEPTED。
+用户管理员同步后，09:21事件37/35与三次毫秒级偏差已独立复测。11:37另一次只读三样本为+0.5843056/+0.6070478/+0.6025148秒（D:/DH-clock-continuity-20261027-1140/）；说明之前成功不能外推持续健康，不据无出处门槛断言这0.6秒合格或失败。持续授时方案单独处理，不重试已被OS拒绝的同步/任务、不改系统或旧known_at、不因此停止独立研发。微软也说明工作组的触发机制可能停止时间服务，单改Automatic不能保证持续运行，参见[官方说明](https://learn.microsoft.com/en-us/troubleshoot/windows-client/active-directory/w32time-not-start-on-workgroup)。不追认旧未同步报告，不据一次同步宣称14天持续时间健康。六组合14自然日及P50/P95、至少两类真实事件全链、通知与后继、10真实PAPER成交/退出/恢复、四周真实评分、30完整失败业务回放、最终质量和正式交接均未全部完成。全部56任务/9阶段与原八工作包保持，目标ACTIVE，无新增ACCEPTED。
 
 ## 具名证据
 
