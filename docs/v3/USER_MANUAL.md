@@ -2,7 +2,7 @@
 
 更新：2026-10-27。沿用原工作台和原操作流程，说明当前可核对的入口与按钮。
 
-**当前仍在验收，尚不能视为完整交付。** 一份真实ETH 4h已完成独立审核、原界面报告、JSON／HTML下载和首份到期评分。本轮事件日程与PAPER期限更新已通过构建及恢复验证，原网页已在线，同一账户的历史报告、评分和JSON／HTML实际下载均可用。当前是本地研究试用，运行链路因尚未启优先研究进程而显示2/3；见[恢复实测](reports/INCREMENTAL_PREVIEW_RESTORE_RESULT.md)。六组合、真实模拟成交及长期指标仍未全部通过；见[本轮接回记录](reports/INCREMENTAL_EVENT_PAPER_MAIN_INTEGRATION.md)和[真实报告验收](reports/INCREMENTAL_PROBABILITY_DELIVERY_FINAL_MILE.md)。
+**当前仍在验收，尚不能视为完整交付。** 2026-10-27 13:24 +0800 当前维护状态：17个事件后端源已实际接回Main，物理Main49例通过，新的唯一原normal正在session27841运行。旧预览已同句柄关闭，账户、设置、历史报告、评分和新采集日线均保留；当前网页暂停，构建成功及新七角色实际验收后恢复。详见[本轮接线实测](reports/INCREMENTAL_THREE_EVENT_FAMILY_MAIN_INTEGRATION.md)。一份历史ETH4h已验证报告/导出/评分；BTC与ETH新90日已实际取得，仍未发起新研究或授权成交。
 
 ## 1. 打开原工作台，先确认本机身份
 
