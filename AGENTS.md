@@ -443,3 +443,10 @@ PCE agenda14path独立peer已C0/I0/M0、Main before/78inputs无漂移；FOMC exp
 Root实际从normal选择17stage文件，源码hash核同、relative closure通过、dynamic import实际出现0；原公开manifest producer实际0/3.266s、430py/61schema、current159f39ee68869938c03e213d4780532fb04638aedf6be2024d55fd3127a5f1f1，SQL/HTTP/model/service0。证据D:/DH-work14-actual-release-inputs01。六Job恢复仍未执行：R1/R2 dynamic import闭包与nested plan locator问题已保反例，r3仅最小修复，等窄审后以实际三pin绑定，不重init/bootstrap/旧Run POST；旧预览仍维护，原DB/owner/报告及首份评分保留。
 
 PCE7及NFP minimal r2独审C0/I0/M0；Root新D:/DH-events-actual-composite01九源真实6例通过/guard0，9真实candidate来源、原Main三源/六缺路径前后同，composite-verification SHA917d75ad…ff2dc，未Main采用。两次私有装配失败（旧PCE loader抢独立candidate、缺2份真实method source资源）原件保留，只改私有装配/补真实资源、不改业务断言。复合旧三源strict新增尚未证，不外推父包new strict0。NFP prospective9及FOMC statement7已在新D封包，仍待非作者审与整合；完整事件/真实p/q/通知后继等未完。全部56任务/9阶段与原八工作包、14自然日/四周/10真实PAPER/30完整回放/最终质量交接门保留，目标ACTIVE，无新ACCEPTED。
+
+
+77. 覆盖76的待恢复状态：Root已用非作者r3窄审C0/I0/M0（43865c84…1969）和实际normal/native/current三原件完成唯一绑定，binding307ededb…4dfe0。预览session86756/outer3108/FT134375443675345354于UTC2026-10-27T03:12:47.4966142Z真实启动，六角色exact PID+FT均核在线；保持运行，不为结束会话停止。WORK14/owner/账户/设置/旧DB/workspace沿用，created=false，新named profile web-event-paper-20261027，原web17与SDK会话保留；恢复前关闭字节备份27项逐SHA同。未重跑initialize/bootstrap或研究POST；realtime Sources0/Market1/LLM0/风险执行0，原Study策略保留，未来研究可能用模型。
+
+同Run原report GET200/50.429938s、score GET200/0.319305s；Root guard0/业务POST0/SourceSQLite未开。18项不可变报告字段及source/artifact/publication同、11项评分字段及真实结果同，只有read_at正常变化；整封score因此不是字节同。原UI已实际显示旧40/20/40和到期评分，浏览器实际下载JSON/HTML通过，前后阅读包全部差异仅/report/read_at，HTML内嵌JSON同且外部资源0。证据D:/DH-work14-restored-readback01；详见docs/v3/reports/INCREMENTAL_PREVIEW_RESTORE_RESULT.md。页面2/3仍待诊断，PAPER未配置/真实成交0，旧窗口与建议过期、financial/execution仍false；不称全站健康或金融资格。精确Stop-PAPER-Preview-Resume.ps1仅parse未执行；Main业务源/native/lib继续冻结，正式installed49c及指针未切换。
+
+PCE/NFP minimal纯组合仍D-only；NFP prospective与FOMC statement独审均C0/I0/M1，分别是官方明确年份出处不足、moving动作误收at，正按新私有修正版关闭，未Main热改或冒完整事件完成。用户管理员授时已由74独立复测确认，旧记录不倒签；全部56任务/9阶段、原T01—T08与长期/金融/质量/正式交接门保留，目标ACTIVE，无新ACCEPTED。

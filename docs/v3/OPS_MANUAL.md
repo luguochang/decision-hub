@@ -1,6 +1,6 @@
 # Decision Hub 原产品运维手册（候选）
 
-本稿依据原产品启动、停止、备份和报告读取实现整理。保留原Decision Desk界面及身份流程。命令是操作模板，真实结果以具名维护回执为准。2026-10-27当前预览因更新主动维护停止，唯一normal已通过构建与有限核验，正在恢复原入口，离线报告和首份评分保留；旧启动记录不代表当前在线，见[本轮维护记录](reports/INCREMENTAL_EVENT_PAPER_MAIN_INTEGRATION.md)。
+本稿依据原产品启动、停止、备份和报告读取实现整理。保留原Decision Desk界面及身份流程。命令是操作模板，真实结果以具名维护回执为准。2026-10-27 11:32北京时间更新：唯一normal已通过构建与有限核验，原预览六角色已恢复，历史报告和评分回读、原页面JSON／HTML下载实测成功。当前为本地试用，运行链路仍显示2/3，正式安装指针未切换；见[恢复实测与停止入口](reports/INCREMENTAL_PREVIEW_RESTORE_RESULT.md)。
 
 ## 1. 启动前核对构建与数据身份
 
@@ -106,6 +106,10 @@ Q024 的系统同步/偏差限属于操作政策，应与实际金融业务要�
 
 
 ## 维护恢复与到期采集（2026-10-27补充）
+
+本次实际恢复：Root session86756，outer3108/creation FILETIME134375443675345354，UTC03:12:47.4966142Z启动。沿原WORK14、owner、数据库、账户和设置，workspace回读created=false；新named profile web-event-paper-20261027，原web及SDK会话字节保留。API/acquisition/MCP/Host/realtime/research六角色PID加创建时间均曾独立确认在线。realtime为Sources0/Market1/LLM0/风险和执行0，不把它当纯只读进程；原Study审核政策保留，后续研究可能使用模型。没有重跑initialize、bootstrap或研究POST。
+
+当前精确停止入口为D:/DH-work14-actual-release-inputs01/Stop-PAPER-Preview-Resume.ps1，只核本次outer身份并向runtime/preview-resume01/stop发停止信号；已语法核对，尚未执行。不得执行旧预览停止脚本或按同名进程全局结束。当前原页面2/3仍需诊断；六进程存在不能当全系统健康。报告GET本次200耗时50.430s，评分200耗时0.319s；慢读取不是新研究失败。详见上述恢复实测。
 
 旧预览已按PID及创建时间匹配停止，所属进程清理完成。新构建须沿同一个controller等待真实终态，随后做一次有限postflight。空日志和观察超时不等于失败；历史链校验会读取多份旧注册表，不另开重复构建或跳过原完整性检查。
 
