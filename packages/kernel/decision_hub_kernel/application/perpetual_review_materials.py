@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
+from typing import Any
 
 from packages.contracts_py.decision_hub_contracts.generated.decision_product_v2 import (
     DecisionReviewOriginalsV1,
@@ -35,10 +36,46 @@ SERVER_ROLES = (
 )
 
 
-def _event_source_rules(agenda):
+def _event_source_rules(agenda: dict[str, Any]) -> dict[str, Any]:
     """Frozen parser rules from authenticated schedule content, never date guesses."""
+    rules: list[dict[str, Any]]
+    gaps: list[dict[str, Any]]
     rules, gaps = [], []
     for entry in agenda["entries"]:
+        if entry["family"] == "pce" and entry["stage_id"] == "release":
+            from ..ports.pce_source_rules import pce_source_rule
+
+            rule = pce_source_rule(entry)
+            if rule is None:
+                gaps.append(dict(event_key=entry["event_key"],
+                                 reason="pce_reference_period_not_authenticated"))
+            else:
+                rules.append(rule)
+            continue
+        if entry["family"] == "nfp" and entry["stage_id"] == "release":
+            from ..ports.employment_source_rules import employment_source_rule
+
+            rule = employment_source_rule(entry)
+            if rule is not None:
+                rules.append(rule)
+            continue
+        if (
+            entry["family"] == "fomc"
+            and entry["stage_id"] in {"policy_statement", "press_conference"}
+        ):
+            from ..ports.fomc_source_rules import fomc_source_rule
+
+            fomc_rule = fomc_source_rule(entry)
+            if fomc_rule is not None:
+                rules.append(fomc_rule)
+            else:
+                reason = (
+                    "fomc_press_conference_actual_original_not_bound"
+                    if entry["stage_id"] == "press_conference"
+                    else "fomc_statement_source_rule_not_authenticated"
+                )
+                gaps.append(dict(event_key=entry["event_key"], reason=reason))
+            continue
         if entry["family"] != "cpi" or entry["stage_id"] != "release":
             continue
         original = json.loads(entry["original_json"])
@@ -85,6 +122,9 @@ def _event_source_rules(agenda):
             )
         )
     return dict(schema_version="event-scenario-source-rules.v1", rules=rules, gaps=gaps)
+
+
+event_source_rules_for_agenda = _event_source_rules
 
 
 def _entry(kind, role, body, original=None):

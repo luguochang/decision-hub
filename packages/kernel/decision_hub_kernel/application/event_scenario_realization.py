@@ -199,16 +199,46 @@ def read_event_scenario_actual_inputs_in_session(
     rule = originals.get(reference["ref"])
     if rule is None or content_hash(rule) != reference["hash"]:
         raise ValueError("event_actual_observation_rule_original_missing")
-    if rule.get("adapter") == "bls_cpi_release_document.v1":
-        from .event_scenario_cpi_realization import read_cpi_event_scenario_actual_inputs_in_session
+    if rule.get("adapter") == "bea_pce_release_selector.v1":
+        from .event_scenario_pce_prospective import read_pce_prospective_actual_inputs_in_session
 
-        return read_cpi_event_scenario_actual_inputs_in_session(
+        return read_pce_prospective_actual_inputs_in_session(
             session, plan=plan, originals=originals, cutoff_at=cutoff_at, archive=archive
         )
     if rule.get("adapter") == "bea_pce_release_document.v1":
         from .event_scenario_pce_realization import read_pce_event_scenario_actual_inputs_in_session
 
         return read_pce_event_scenario_actual_inputs_in_session(
+            session, plan=plan, originals=originals, cutoff_at=cutoff_at, archive=archive
+        )
+    if rule.get("adapter") == "bls_employment_release_selector.v1":
+        from .event_scenario_employment_prospective import (
+            read_employment_prospective_actual_inputs_in_session,
+        )
+
+        return read_employment_prospective_actual_inputs_in_session(
+            session, plan=plan, originals=originals, cutoff_at=cutoff_at, archive=archive
+        )
+    if rule.get("adapter") == "bls_employment_release_document.v1":
+        from .event_scenario_employment_realization import (
+            read_employment_event_scenario_actual_inputs_in_session,
+        )
+
+        return read_employment_event_scenario_actual_inputs_in_session(
+            session, plan=plan, originals=originals, cutoff_at=cutoff_at, archive=archive
+        )
+    if rule.get("adapter") == "fed_fomc_statement_selector.v1":
+        from .event_scenario_fomc_realization import (
+            read_fomc_event_scenario_actual_inputs_in_session,
+        )
+
+        return read_fomc_event_scenario_actual_inputs_in_session(
+            session, plan=plan, originals=originals, cutoff_at=cutoff_at, archive=archive
+        )
+    if rule.get("adapter") == "bls_cpi_release_document.v1":
+        from .event_scenario_cpi_realization import read_cpi_event_scenario_actual_inputs_in_session
+
+        return read_cpi_event_scenario_actual_inputs_in_session(
             session, plan=plan, originals=originals, cutoff_at=cutoff_at, archive=archive
         )
     _rule(plan, rule)

@@ -224,6 +224,13 @@ def collect_event_agenda_in_session(session, *, archive, as_of, instrument_refs,
             row["event_key"],
         )
     )
+    from .employment_period_original import bind_employment_period_in_session
+
+    entries = [
+        bind_employment_period_in_session(session, entry, archive=archive, as_of=at)
+        if entry["family"] == "nfp" else entry
+        for entry in entries
+    ]
     body = EventAgendaSnapshotV1.model_validate(
         dict(
             schema_version="event-agenda-snapshot.v1",
