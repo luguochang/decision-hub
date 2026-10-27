@@ -1,5 +1,13 @@
 # 原系统事件日程与PAPER全期限接回
 
+2026-10-27 10:48北京时间构建终态更新：唯一原normal已实际通过，有限postflight也通过，预览仍维护停止、恢复待实际验证。normal SHA1f1d2d3c1682ba6127115d8a955d9dda1f69da623e1c4997adfb1869c5023852，nativef0025cc8a71d08ff8c460d5f8c563d17d42f9aea136509c9f6b3ad0bbf34a6d4；Root同Handle4771.253秒、exit0，未重启或另开构建。final SHAfa0daf791ea46cd35540640786c6538eade9c4163fe20de3df3e36be06b6b8e6。
+
+原retention实际181→182、全部旧注册保留，captured旧graph10bb；raw1835/effective64339/正式artifact48/full lib-dist670是各自范围。UI和Host各1次成功，迁移/进程启停/指针/模型提交均0；原producer两完整守门已做，有限postflight没有再跑完整guard或H1。installed49c仍保留。实际新manifest由原公开producer生成，430py/61schema、hash159f39ee68869938c03e213d4780532fb04638aedf6be2024d55fd3127a5f1f1，零SQL/HTTP/服务。17个实际stage成员源字节一致，恢复脚本在最终窄审后才绑定这三个真实原件。
+
+原账户、数据库、历史报告和首份评分保留。当前没有新的六Job启动或网页恢复结论；r3修复了私有恢复门的computed import漏扫及nested元数据路径问题，原反例保留。旧报告必须通过新启动后的同Run原接口与原owner回读，不新发研究代替恢复验证。
+
+以下为先前采用与构建中的历史记录，当前状态以上述实际终态及后续启动回执为准。
+
 2026-10-27 09:29 北京时间更新：物理Main必要集成验证已全部通过，原standard normal已唯一启动，预览仍维护中。Main摘要SHA为8ed8d28b6986ebc6a06da52f955c7a13e5b758e1583a3d348bf8e620b2d8f64e：PAPER原8例197.15s、native3例14.86s，两pytest进程实际0；4h原5canonical纯检查同，未伪造其独立process returncode。14普通生产导入与19源前后同。最初私有NUL日志与tests namespace装配失败保留，未改变业务断言。
 
 Root normal唯一exec26811，outer19056/FT134375381652321677、supervisor15336，UTC01:29:25.1948663Z；builder4628/FT134375381678882876。prepared8e20146b…ad06、runnercdc9fe11…4cdbf，146controls/72native、14 prior源＋1 metadata、651输出前像已核，初始空闲17657602048B。原producer/真实3ea prior/CompletedMaintenancePrior、两原guard、8GiB child、10GiB门不变，没有额外H1/standalone guard。只有RUNNING，不是构建成功；同handle终态后做一次有限postflight。证据：D:/DecisionHub-v3-development/evidence/legacy-sdk-review/event-paper-normal-build01/。

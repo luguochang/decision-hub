@@ -2,7 +2,7 @@
 
 更新：2026-10-27。沿用原工作台和原操作流程，说明当前可核对的入口与按钮。
 
-**当前仍在验收，尚不能视为完整交付。** 一份真实ETH 4h已完成独立审核、原界面报告、JSON／HTML下载和首份到期评分。本轮事件日程与PAPER期限更新正在构建，网页维护停止，离线历史报告保留。六组合、真实模拟成交及长期指标仍未全部通过；见[本轮接回记录](reports/INCREMENTAL_EVENT_PAPER_MAIN_INTEGRATION.md)和[真实报告验收](reports/INCREMENTAL_PROBABILITY_DELIVERY_FINAL_MILE.md)。
+**当前仍在验收，尚不能视为完整交付。** 一份真实ETH 4h已完成独立审核、原界面报告、JSON／HTML下载和首份到期评分。本轮事件日程与PAPER期限更新已通过构建和有限核验，网页仍维护停止，正在恢复原入口；离线历史报告保留。六组合、真实模拟成交及长期指标仍未全部通过；见[本轮接回记录](reports/INCREMENTAL_EVENT_PAPER_MAIN_INTEGRATION.md)和[真实报告验收](reports/INCREMENTAL_PROBABILITY_DELIVERY_FINAL_MILE.md)。
 
 ## 1. 打开原工作台，先确认本机身份
 
@@ -97,7 +97,7 @@ pwsh -NoProfile -File .\infra\dsh\run-product.ps1
 
 ## 8. 当前验收范围与编写依据
 
-本稿保留原系统渐进修复路线。一份真实ETH 4h已验证审核、报告展示、浏览器阅读下载和到期评分。24h／72h PAPER身份与完整目标退出链目前通过隔离数据库软件测试，尚无本轮真实成交或长周期事件正向发布验收；新构建和恢复也未完成。单份研究不代替六组合、长期稳定性或金融质量验收。
+本稿保留原系统渐进修复路线。一份真实ETH 4h已验证审核、报告展示、浏览器阅读下载和到期评分。24h／72h PAPER身份与完整目标退出链目前通过隔离数据库软件测试，尚无本轮真实成交或长周期事件正向发布验收；本轮构建通过，恢复与重启回读尚未完成。单份研究不代替六组合、长期稳定性或金融质量验收。
 
 本稿复用原 `docs/user-guides/DECISION_HUB_CUSTOMER_USER_MANUAL_2026-09-22.md` 的身份、设置与回执说明，以及 `docs/hand-off/DECISION_HUB_UI_HANDOFF_2026-09-23.md` 的启动入口；按钮和读取边界按当前 `DecisionSettingsPanel.tsx`、`PerpetualPaperAccountPanel.tsx`、`PerpetualResearchPanel.tsx`、`PerpetualSavedReport.tsx` 与 `perpetualReportExport.ts` 核对。历史截图、示例余额和旧验收结论没有作为本次成功证明。
 
