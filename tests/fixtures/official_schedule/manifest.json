@@ -1,0 +1,44 @@
+{
+  "schema_version": "official-schedule-public-fixtures.v1",
+  "fixtures": {
+    "fed_calendar.html": {
+      "kind": "historical_public_http_body",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "final_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "http_status": 200,
+      "received_at": "2026-10-26T01:26:10.566143+00:00",
+      "body_sha256": "0e911e6fc012eed7364e3aefc62fbf8f63c14ec38b523330d3117e2814ee06ab",
+      "body_bytes": 167856,
+      "original_http_receipt_sha256": "0aa6c30495544871be61e423b91b202eb1d852a0238250352f7e1613ac31427e",
+      "receipt_note": "Historical receipt hash only; cookies, response headers and proxy configuration are not redistributed. Replay creates new synthetic unit capture rows."
+    },
+    "fomc_policy_2026.html": {
+      "kind": "historical_public_http_body",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm",
+      "final_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm",
+      "http_status": 200,
+      "received_at": "2026-10-26T01:27:59.448039+00:00",
+      "body_sha256": "8524456cab557902085c2dc169c60c110f5ee73136c65097ab0cc12d56a6ea1b",
+      "body_bytes": 81588,
+      "original_http_receipt_sha256": "e680bdd50369305e3a106bb1d2308d338bffe053a100b7d392a422fe00bb34ef",
+      "receipt_note": "Historical receipt hash only; cookies, response headers and proxy configuration are not redistributed. Replay creates new synthetic unit capture rows."
+    },
+    "bea_calendar.ics": {
+      "kind": "historical_public_native_http_body",
+      "url": "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics",
+      "http_status": 200,
+      "received_at": "2026-10-23T02:07:12.775646Z",
+      "body_sha256": "81be5c35e43d4a5209536a542012ef406b66a20db7d4e065cf0f73f8d5e6a81d",
+      "body_bytes": 43220,
+      "original_source_evidence_sha256": "2eef6924ad6e93220260b275ef1cda670abf0a119ccb5ba7b493c6fa6215f032",
+      "receipt_note": "Native capture metadata preserves no TLS_verified or final_url attestation; do not synthesize either. This body is replayed offline, not historical PIT proof."
+    },
+    "controlled_nfp_date_only.ics": {
+      "kind": "synthetic_unit_date_only_calendar",
+      "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+      "body_sha256": "6c5e311857737c0b1d30954460e8ac3fa5a5d1b863ba15070dc30341e54b78f4",
+      "body_bytes": 246,
+      "receipt_note": "Controlled fixture, never downloaded; not an official BLS HTTP original."
+    }
+  }
+}
