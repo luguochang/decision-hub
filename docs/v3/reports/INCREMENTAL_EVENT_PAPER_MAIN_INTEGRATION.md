@@ -1,6 +1,6 @@
 # 原系统事件日程与PAPER全期限接回
 
-2026-10-27 11:32北京时间更新：原预览已实际恢复运行，Root session86756/outer3108，原账户、数据库、设置、历史报告和首份评分沿用。六角色PID加创建时间独立确认在线；同Run报告与评分原GET均200，原界面显示与JSON／HTML实际下载通过。恢复前后阅读副本全部差异仅report.read_at，HTML内嵌JSON与同次下载一致、无外部资源。运行链路仍显示2/3，PAPER尚未配置、真实成交0；正式installed49c指针未切换。详见[恢复实测](INCREMENTAL_PREVIEW_RESTORE_RESULT.md)。
+2026-10-27 11:32北京时间更新：原预览已实际恢复运行，Root session86756/outer3108，原账户、数据库、设置、历史报告和首份评分沿用。六角色PID加创建时间独立确认在线；同Run报告与评分原GET均200，原界面显示与JSON／HTML实际下载通过。恢复前后阅读副本全部差异仅report.read_at，HTML内嵌JSON与同次下载一致、无外部资源。运行链路2/3已定位缺少独立优先研究进程，PAPER尚未配置、真实成交0；正式installed49c指针未切换。详见[恢复实测](INCREMENTAL_PREVIEW_RESTORE_RESULT.md)。
 
 以下10:48及更早段落保留构建和维护历史，不能把其中“维护中／待恢复”当作当前状态。
 

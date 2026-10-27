@@ -450,3 +450,10 @@ PCE7及NFP minimal r2独审C0/I0/M0；Root新D:/DH-events-actual-composite01九�
 同Run原report GET200/50.429938s、score GET200/0.319305s；Root guard0/业务POST0/SourceSQLite未开。18项不可变报告字段及source/artifact/publication同、11项评分字段及真实结果同，只有read_at正常变化；整封score因此不是字节同。原UI已实际显示旧40/20/40和到期评分，浏览器实际下载JSON/HTML通过，前后阅读包全部差异仅/report/read_at，HTML内嵌JSON同且外部资源0。证据D:/DH-work14-restored-readback01；详见docs/v3/reports/INCREMENTAL_PREVIEW_RESTORE_RESULT.md。页面2/3仍待诊断，PAPER未配置/真实成交0，旧窗口与建议过期、financial/execution仍false；不称全站健康或金融资格。精确Stop-PAPER-Preview-Resume.ps1仅parse未执行；Main业务源/native/lib继续冻结，正式installed49c及指针未切换。
 
 PCE/NFP minimal纯组合仍D-only；NFP prospective与FOMC statement独审均C0/I0/M1，分别是官方明确年份出处不足、moving动作误收at，正按新私有修正版关闭，未Main热改或冒完整事件完成。用户管理员授时已由74独立复测确认，旧记录不倒签；全部56任务/9阶段、原T01—T08与长期/金融/质量/正式交接门保留，目标ACTIVE，无新ACCEPTED。
+
+
+78. 2026-10-27本轮恢复后继续推进：Root原owner GET /v1/operations 200/0.026s和原UI/API/worker/startup源实核，2/3缺hub-research-priority-worker，后台补的offline行全部instance/start/heartbeat/interval为null，不是source/history缺项或stale/error。r3仅普通research、min_priority=None可空闲领manual100等合格请求但不能抢占长任务；原run-product以另一research进程及MIN_PRIORITY100/独立SERVICE_ID提供优先通道。D:/DH-sidebar-health-read01/diagnosis.json SHAa8748a78…bbe13；新D-only七角色controller正在准备，当前尚未实际启动优先角色，不假改分母或插心跳、不热改r3/Main。
+
+11:37北京时间Root新只读NTP三样本+0.5843056/+0.6070478/+0.6025148s，D:/DH-clock-continuity-20261027-1140/；09:21成功仍是真实历史，不能外推持续毫秒级健康，也不凭无出处阈值判当前合格/失败。持续授时方案独立排查，未调系统/服务/配置/旧时间、未重试已OS拒绝操作、未新增用户询问，独立开发继续。
+
+NFP prospective doc M1已准确撤回unsupported官方明确year有证措辞，改为controlled fixture，16旧pins/9源不变，非作者C0I0M0/ccf83027…cfe8；未证明官方格式或历史PIT。FOMC r2仅moving条件新增by门，原有效RED2→GREEN17/new6 strict/Ruff0；Root非作者49pins/13独立纯探针/guard0，C0I0M0/dabdb55e…f0f7，未重跑原48native。三事件族17源（12新/5旧）仅新D正确合并中，Main未采用。恢复文档六路径已本地D804330f…f869/正式v37c237ac…1fa6，Main Git/推送/正式部署0。全部总控及长期门保持，目标ACTIVE，无新ACCEPTED。
