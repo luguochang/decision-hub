@@ -468,3 +468,8 @@ Root唯一数据刷新真实0/5.367s：一个原POST202→DataJob2768b679…5d72
 物理Main02真实49PASS/pytest19.52s、harness24.4773436s/actual0/guard0，17生产普通import及215实际Main依赖、21私D SQLite，17源前后同；summary2b27515d…edfe、terminalc08a2023…5064。Main01在pytest前被合法共享.venv的元数据pin拒，原harness保留；Main02只两canonicalPath表达式与输入manifest项改变，业务断言/源不改。Root唯一原normal27841已UTC05:08:14.3868133Z启动，outer9208/FT134375512944166982/supervisor11540，builder14164/FT134375512974959587。prepared1ecb07ae…8a02/runner3261c375…0d9d；161controls/72native/5originals/672输出前像，native输入改动0不等于猜fingerprint。真实prior1f1d/CompletedMaintenancePrior、原producer两守门/8GiB child/10GiB物理内存floor保持，未另H1/standaloneguard；当前仅RUNNING，同句柄终态后一次有限postflight。Main业务/native/lib冻结。
 
 r4-r2七角色控制器非作者696aeb64…eecd C0I0M0，补graph规范/semantic SHA/normal source-schema交叉及bind时一次公开manifest全体比对；httpx连接/读超时按原45s截止恢复。尚未actual bind/7角色/UI3/3，不拿旧159f冒未来新身份。430是原manifest source_files条目数（含文档），旧记“430Python”口径不准，hash不变。持续授时r2 guard非作者e42a2272…04f2，管理员一次具名命令已交用户、未假定执行；普通账户此前OS拒绝事实保留，其他工作继续。NFP真实正文格式与非零PAPER funding结算仍另D处理，不在当前构建热改；原报告过期/financial和execution仍false。全部56任务9阶段/原T01—T08及14天/四周/10fill/30完整回放/最终质量部署门保留，目标ACTIVE，无新ACCEPTED。
+
+
+80. 2026-10-27 主流程优先及验收口径纠偏：用户明确指出授时等支线拖慢交付。当前优先接续唯一normal27841真实终态、一次有限postflight、已审r4-r2绑定/原WORK七角色恢复，再在原UI验证最新普通市场预测的生成、审核发布、阅读导出及到期评分。授时observer、NFP补充和非零funding候选停止新增工作，不作为上述恢复或方向研究的前置；仍保留最终事件、PAPER、14自然日、四周评分、30完整回放及质量交接全部范围。管理员持久授时Apply本次不再要求用户执行。
+
+合格研究逐项按01_REQUIREMENTS §4和DIAGNOSIS_AND_SOLUTION §6.1六条实证判定：冻结信息集与known_at、完整概率及期限、关键证据与反证、含成本的方案/观望转操作条件、独立审核、PC可读且重启可读。后者§7明确“预测效果评价（不作为单次阻断）”，样本不足可如实标“研究估计，未校准”。不得把financial_qualified/execution_authorized=false、未校准、单独NTP状态或临时observer的0.25s操作政策，擅自增设成普通研究的统一拒绝条件；这些也不能被改为真来制造执行许可。具体原件未来信息、时序破坏、成本或审核缺失仍按真实证据拒绝，已知时钟异常/旧失败完整保留，不回填时间或拼接cohort。旧14不因本说明自动计合格，须按六条逐项复核；方向概率不得冒充first-touch操作胜率。
