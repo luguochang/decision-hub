@@ -1,5 +1,9 @@
 # 原系统事件日程与PAPER全期限接回
 
+2026-10-27 11:32北京时间更新：原预览已实际恢复运行，Root session86756/outer3108，原账户、数据库、设置、历史报告和首份评分沿用。六角色PID加创建时间独立确认在线；同Run报告与评分原GET均200，原界面显示与JSON／HTML实际下载通过。恢复前后阅读副本全部差异仅report.read_at，HTML内嵌JSON与同次下载一致、无外部资源。运行链路仍显示2/3，PAPER尚未配置、真实成交0；正式installed49c指针未切换。详见[恢复实测](INCREMENTAL_PREVIEW_RESTORE_RESULT.md)。
+
+以下10:48及更早段落保留构建和维护历史，不能把其中“维护中／待恢复”当作当前状态。
+
 2026-10-27 10:48北京时间构建终态更新：唯一原normal已实际通过，有限postflight也通过，预览仍维护停止、恢复待实际验证。normal SHA1f1d2d3c1682ba6127115d8a955d9dda1f69da623e1c4997adfb1869c5023852，nativef0025cc8a71d08ff8c460d5f8c563d17d42f9aea136509c9f6b3ad0bbf34a6d4；Root同Handle4771.253秒、exit0，未重启或另开构建。final SHAfa0daf791ea46cd35540640786c6538eade9c4163fe20de3df3e36be06b6b8e6。
 
 原retention实际181→182、全部旧注册保留，captured旧graph10bb；raw1835/effective64339/正式artifact48/full lib-dist670是各自范围。UI和Host各1次成功，迁移/进程启停/指针/模型提交均0；原producer两完整守门已做，有限postflight没有再跑完整guard或H1。installed49c仍保留。实际新manifest由原公开producer生成，430py/61schema、hash159f39ee68869938c03e213d4780532fb04638aedf6be2024d55fd3127a5f1f1，零SQL/HTTP/服务。17个实际stage成员源字节一致，恢复脚本在最终窄审后才绑定这三个真实原件。
