@@ -9,7 +9,7 @@ schemas:
   contracts/schemas/artifact.schema.yaml: 7eb372a42d40aac1ddf3717f23b6786fc4b6803c2097b1412466e006053eb9f1
   contracts/schemas/common.schema.yaml: 2d210425d08c160bbb31861e6ae114efffc0c95aced9f0eab905a90a56a23196
   contracts/schemas/decision_product_v1.schema.yaml: 26e5d7ccd862942e4b36fa43c2779e2ed8fd5cd45846d45e733c598bf528a8ab
-  contracts/schemas/decision_product_v2.schema.yaml: cf63baaa80b0a991b823115a122b279101bf66885365f74035d51eab1b581b97
+  contracts/schemas/decision_product_v2.schema.yaml: cf7ebc644b107a2b6532b967a17e8ba61737448df24402bfb3ed2fdb68f3638e
   contracts/schemas/dsh_host_bridge.schema.yaml: ddb958da12388ab54c36f99f0710420ddea6f1279ed8914a8fdfea57d4aa358d
   contracts/schemas/event_asset.schema.yaml: fded19f3ba64c7b69a845a9febae9ee3049074980e8b6683c33c11bea04414ff
   contracts/schemas/evolution_job.schema.yaml: b435801b3bd6ab1b2e403dc0e8210412a8904614132b8f08fa1bc05f1d58fbb8

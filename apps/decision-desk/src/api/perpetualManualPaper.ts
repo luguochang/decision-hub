@@ -9,13 +9,14 @@ const ref = decisionSourceRefV1Schema, text = z.string().min(1).max(128), date =
 const positive = z.string().max(80).regex(/^(?:[1-9][0-9]*(?:\.[0-9]*[1-9])?|0\.[0-9]*[1-9])$/)
 const scope = z.enum(['perp-book:okx:BTC-USDT-SWAP', 'perp-book:okx:ETH-USDT-SWAP'])
 const ordinaryIdentity = z.object({ partition: decisionSettingsPartitionV1Schema, settings_revision: ref, settings_state_version: z.number().int().positive(),
-  revision: ref, expected_plan_state_version: z.number().int().positive(), account_revision: ref, account_state_version: z.number().int().positive(), protocol_ref: ref }).strict()
+  revision: ref, expected_plan_state_version: z.number().int().positive(), account_revision: ref, account_state_version: z.number().int().positive(), protocol_ref: ref,
+  horizon: z.enum(['24h', '72h']).optional() }).strict()
 const eventBinding = z.object({ event_plan_ref: ref, selection_ref: ref, branch_ref: ref, event_review_ref: ref, event_publication_ref: ref }).strict()
 const eventRefs = (value: object) => Object.fromEntries(Object.keys(eventBinding.shape).map(key => [key, (value as Record<string, unknown>)[key]]))
 const eventIdentity = ordinaryIdentity.extend(eventBinding.shape).strict()
 const identity = z.union([eventIdentity, ordinaryIdentity])
 const prepare = z.object({ schema_version: z.literal('perpetual-manual-prepare.v1'), request_id: text, partition: decisionSettingsPartitionV1Schema,
-  settings_revision: ref, settings_state_version: z.number().int().positive(), revision: ref, horizon: z.literal('4h') }).strict()
+  settings_revision: ref, settings_state_version: z.number().int().positive(), revision: ref, horizon: z.enum(['4h', '24h', '72h']) }).strict()
 const display = ordinaryIdentity.extend({ schema_version: z.literal('perpetual-manual-display.v1'), request_id: text }).strict()
 const execution = ordinaryIdentity.extend({ schema_version: z.literal('perpetual-manual-intent-command.v1'), request_id: text, display_receipt: ref,
   max_entry_notional_usdt: positive, stop_price_usdt: positive, take_profit_price_usdt: positive, exit_at: date, simulation_acknowledged: z.literal(true) }).strict()
@@ -25,7 +26,7 @@ const eventExecution = execution.extend({ ...eventBinding.shape, schema_version:
 const command = z.union([prepare, display, execution, eventPrepare, eventDisplay, eventExecution])
 const authority = { native_reviewed: z.literal(false), financial_qualified: z.literal(false), policy_authority: z.literal('user_explicit_paper_simulation') }
 const intentSchema = z.object({ schema_version: z.literal('perpetual-manual-execution-intent.v1'), id: text, owner_id: text, account_id: text, account_key: text,
-  protocol_ref: ref, scope_id: scope, event_key: text, plan_id: text, revision: ref, candidate_id: z.string(),
+  protocol_ref: ref, scope_id: scope, event_key: text, plan_id: text, revision: ref, candidate_id: z.string(), horizon: z.enum(['24h', '72h']).optional(),
   target_side: z.enum(['long', 'short']), phase: z.enum(['entry', 'reduce', 'exit']), command_request_id: text, command_hash: digest, command_json: z.string(),
   accepted_at: date, eligible_at: date, quote_deadline: date, sampling_generation: z.number().int().nonnegative(), episode_ref: ref.nullable(), trigger_ref: ref.nullable(),
   ...authority, payload_hash: digest }).strict()
@@ -78,6 +79,7 @@ export type ManualPaperExecution = z.infer<typeof executionView>
 const base = '/v1/decision-settings/paper-execution'
 export const manualPaperKey = (owner: string) => `decision-hub:manual-paper-intent.v1:${owner}`
 const same = (a: unknown, b: unknown) => canonical(a) === canonical(b)
+const manualHorizon = (value: { horizon?: string }) => value.horizon ?? '4h'
 function session() { const value = settingsApi.session(); if (!value) throw new Error('perp_manual_signed_owner_required'); return value }
 async function validate(value: unknown) {
   const original = saved.parse(value)
@@ -113,7 +115,7 @@ export async function archiveUnacceptedManualPaperIntent(value: ManualPaperInten
   return true
 }
 export function manualIntentMatches(value: ManualPaperIntent, selection: PerpetualAdviceSelection, revision: z.infer<typeof ref>, event?: ManualPaperEventBinding | null) {
-  return value.owner_id === selection.owner_id && selection.horizon === '4h' && same(value.command.partition, selection.partition)
+  return value.owner_id === selection.owner_id && manualHorizon(value.command) === selection.horizon && same(value.command.partition, selection.partition)
     && same(value.command.settings_revision, selection.settings_revision) && value.command.settings_state_version === selection.settings_state_version && same(value.command.revision, revision)
     && (event ? same(eventRefs(value.command), event) : !('event_plan_ref' in value.command))
 }
@@ -127,13 +129,14 @@ async function checked(raw: unknown, original: ManualPaperIntent): Promise<Manua
     const c = value.response.context, p = value.response.protocol
     if (!c || !p || !same(c.partition, original.command.partition) || !same(c.settings_revision, original.command.settings_revision)
       || c.settings_state_version !== original.command.settings_state_version || !same(c.revision, original.command.revision)
+      || manualHorizon(c) !== manualHorizon(original.command)
       || p.owner_id !== original.owner_id || p.account_id !== c.partition.account_id || !same(c.protocol_ref, { ref: p.id, hash: p.payload_hash })
       || p.payload_hash !== await hash(Object.fromEntries(Object.entries(p).filter(([key]) => key !== 'payload_hash')))) throw new Error('perp_manual_protocol_identity_mismatch')
     if ('event_plan_ref' in original.command && (!('event_plan_ref' in c) || !same(eventRefs(c), eventRefs(original.command)))) throw new Error('perp_manual_event_identity_mismatch')
   }
   if (value.response.status === 'queued') {
     const i = value.response.intent
-    if (!i || i.scope_id !== `perp-book:${original.command.partition.instrument_id}` || i.owner_id !== original.owner_id || i.command_hash !== original.command_hash || i.command_json !== canonical(original.command)
+    if (!i || manualHorizon(i) !== manualHorizon(original.command) || i.scope_id !== `perp-book:${original.command.partition.instrument_id}` || i.owner_id !== original.owner_id || i.command_hash !== original.command_hash || i.command_json !== canonical(original.command)
       || i.command_request_id !== original.command.request_id || i.plan_id !== value.plan_id || i.account_id !== original.command.partition.account_id
       || !same(i.revision, original.command.revision) || i.payload_hash !== await hash(Object.fromEntries(Object.entries(i).filter(([key]) => key !== 'payload_hash')))) throw new Error('perp_manual_intent_identity_mismatch')
   }
@@ -145,7 +148,8 @@ export const perpetualManualPaper = {
     const owner = session().owner_id
     const common = z.object({ owner_id: text, configured: z.boolean(), worker_liveness: z.literal('unknown'), horizon: z.literal('4h'), execution: z.literal('paper_only') })
     const value = z.union([common.extend({ schema_version: z.literal('perpetual-manual-capabilities.v1'), instrument_id: z.literal('okx:BTC-USDT-SWAP') }).strict(),
-      common.extend({ schema_version: z.literal('perpetual-manual-capabilities.v2'), instrument_ids: z.tuple([z.literal('okx:BTC-USDT-SWAP'), z.literal('okx:ETH-USDT-SWAP')]) }).strict()])
+      common.extend({ schema_version: z.literal('perpetual-manual-capabilities.v2'), instrument_ids: z.tuple([z.literal('okx:BTC-USDT-SWAP'), z.literal('okx:ETH-USDT-SWAP')]) }).strict(),
+      common.extend({ schema_version: z.literal('perpetual-manual-capabilities.v3'), horizons: z.tuple([z.literal('4h'), z.literal('24h'), z.literal('72h')]), instrument_ids: z.tuple([z.literal('okx:BTC-USDT-SWAP'), z.literal('okx:ETH-USDT-SWAP')]) }).strict()])
       .parse(await request(`${base}/capabilities`, { method: 'GET', credentials: 'include' }))
     if (value.owner_id !== owner || session().owner_id !== owner) throw new Error('perp_manual_owner_mismatch')
     return value
@@ -174,7 +178,7 @@ export const perpetualManualPaper = {
     const result = executionView.parse(await request(`${base}/intents/${encodeURIComponent(intentId)}`, { method: 'GET', credentials: 'include' }))
     const intent = result.intent
     if (result.schema_version !== 'perpetual-manual-execution-view.v1' || result.owner_id !== original.owner_id || intent.id !== intentId
-      || intent.scope_id !== `perp-book:${original.command.partition.instrument_id}`
+      || manualHorizon(intent) !== manualHorizon(original.command) || intent.scope_id !== `perp-book:${original.command.partition.instrument_id}`
       || intent.command_hash !== original.command_hash || intent.command_json !== canonical(original.command)
       || intent.payload_hash !== await hash(Object.fromEntries(Object.entries(intent).filter(([key]) => key !== 'payload_hash')))
       || session().owner_id !== original.owner_id) throw new Error('perp_manual_execution_identity_mismatch')

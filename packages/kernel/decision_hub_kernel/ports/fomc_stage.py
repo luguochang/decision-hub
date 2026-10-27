@@ -34,11 +34,27 @@ class FomcHttpOriginal:
 
 
 @dataclass(frozen=True)
+class FomcNativeOriginal:
+    """Native reader authenticates these fields; no HTTP receipt is synthesized."""
+
+    body: bytes
+    url: str
+    body_sha256: str
+    body_ref: str
+    byte_count: int
+    received_at: datetime
+    native_binding: bytes
+    known_at: datetime | None = None
+
+
+@dataclass(frozen=True)
 class FomcOriginalRef:
     url: str
     body_sha256: str
-    receipt_sha256: str
+    receipt_sha256: str | None
     received_at: datetime
+    native_binding_sha256: str | None = None
+    known_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -73,7 +89,31 @@ def _text(value: Tag) -> str:
     return " ".join(value.get_text(" ", strip=True).split())
 
 
-def _read(original: FomcHttpOriginal, url: str) -> tuple[str, FomcOriginalRef]:
+def _read_native(original: FomcNativeOriginal, url: str) -> tuple[str, FomcOriginalRef]:
+    digest = hashlib.sha256(original.body).hexdigest()
+    known = _utc(original.known_at or original.received_at)
+    if (
+        original.url != url
+        or original.body_sha256 != digest
+        or original.body_ref != "raw://sha256/" + digest
+        or original.byte_count != len(original.body)
+        or not original.native_binding
+        or known < _utc(original.received_at)
+    ):
+        raise ValueError("fomc_native_original_invalid")
+    return original.body.decode("utf-8"), FomcOriginalRef(
+        url,
+        digest,
+        None,
+        _utc(original.received_at),
+        hashlib.sha256(original.native_binding).hexdigest(),
+        known,
+    )
+
+
+def _read(original: FomcHttpOriginal | FomcNativeOriginal, url: str) -> tuple[str, FomcOriginalRef]:
+    if isinstance(original, FomcNativeOriginal):
+        return _read_native(original, url)
     try:
         receipt = json.loads(original.receipt)
         digest = hashlib.sha256(original.body).hexdigest()
@@ -172,7 +212,13 @@ def _result(
     reasons: tuple[str, ...] = (),
 ) -> FomcStageSchedule:
     result = FomcStageSchedule(
-        meeting, "date", status, stages, refs, max(ref.received_at for ref in refs), reasons
+        meeting,
+        "date",
+        status,
+        stages,
+        refs,
+        max(ref.known_at or ref.received_at for ref in refs),
+        reasons,
     )
     body = asdict(result)
     body.pop("payload_hash")
@@ -201,8 +247,8 @@ def _stages(
 
 
 def derive_fomc_stage_schedule(
-    calendar_original: FomcHttpOriginal,
-    policy_original: FomcHttpOriginal | None,
+    calendar_original: FomcHttpOriginal | FomcNativeOriginal,
+    policy_original: FomcHttpOriginal | FomcNativeOriginal | None,
     *,
     meeting_date: date,
     as_of: datetime,
@@ -210,7 +256,7 @@ def derive_fomc_stage_schedule(
     """Caller authenticates captured provenance; this pure value grants no permission."""
     cutoff = _utc(as_of)
     body, calendar_ref = _read(calendar_original, CALENDAR_URL)
-    if calendar_ref.received_at > cutoff:
+    if (calendar_ref.known_at or calendar_ref.received_at) > cutoff:
         raise ValueError("fomc_calendar_not_known_at_cutoff")
     label = _meeting(body, meeting_date)
     if label is None:
@@ -231,7 +277,7 @@ def derive_fomc_stage_schedule(
             meeting_date, "date_only", (calendar_ref,), reasons=("policy_original_unavailable",)
         )
     policy_body, policy_ref = _read(policy_original, POLICY_URL)
-    if policy_ref.received_at > cutoff:
+    if (policy_ref.known_at or policy_ref.received_at) > cutoff:
         return _result(
             meeting_date, "date_only", (calendar_ref,), reasons=("policy_not_known_at_cutoff",)
         )

@@ -30,6 +30,7 @@ from ..ports.perpetual_manual_execution import (
     ManualExecutionCommand,
     ManualExecutionIntent,
     ManualIdentity,
+    manual_horizon,
     manual_scope,
     parse_manual_display,
     parse_manual_execution,
@@ -110,7 +111,7 @@ class PerpetualManualPaperService:
                 expected_settings_ref=command.settings_revision.ref,
                 expected_settings_hash=command.settings_revision.hash,
                 expected_settings_state_version=command.settings_state_version,
-                horizon="4h",
+                horizon=command.horizon,
             )
         )
         if not event and (
@@ -120,7 +121,7 @@ class PerpetualManualPaperService:
         ):
             raise ValueError("perp_manual_current_advice_unavailable")
 
-        def read(session):
+        def read(session: Session) -> dict[str, Any]:
             current = DecisionSettingsService.current_in_session(
                 session, owner_id, command.partition
             )
@@ -171,6 +172,8 @@ class PerpetualManualPaperService:
             )
 
         prepared = prepare_originals(self.database, read)
+        if prepared.value["execution"]["target"]["horizon"] != command.horizon:
+            raise ValueError("perp_manual_horizon_target_mismatch")
         # Configuration activates prospectively; it cannot consume a quote.
         protocol = self.protocols.register_manual(
             owner_id=owner_id,
@@ -185,7 +188,7 @@ class PerpetualManualPaperService:
             self.database,
             lambda session: self.protocols.read_in_session(session, protocol.reference),
         )
-        context = dict(
+        context: dict[str, Any] = dict(
             partition=command.partition.model_dump(mode="json"),
             settings_revision=command.settings_revision.model_dump(mode="json"),
             settings_state_version=command.settings_state_version,
@@ -195,6 +198,8 @@ class PerpetualManualPaperService:
             account_state_version=prepared.value["ledger"]["state_version"],
             protocol_ref=protocol.reference.model_dump(mode="json"),
         )
+        if command.horizon != "4h":
+            context["horizon"] = command.horizon
         if event:
             context.update(prepared.value["execution"]["event_binding"])
         with self.database.session() as session:
@@ -250,7 +255,8 @@ class PerpetualManualPaperService:
             **partition.model_dump(mode="json"),
             expected_settings_ref=command.settings_revision.ref,
             expected_settings_hash=command.settings_revision.hash,
-            expected_settings_state_version=command.settings_state_version, horizon="4h",
+            expected_settings_state_version=command.settings_state_version,
+            horizon=manual_horizon(command),
         )
         view = None if event else (
             query.current(**dict(owner_id=owner, **parameters)) if session is None
@@ -270,6 +276,7 @@ class PerpetualManualPaperService:
                 raise ValueError("perp_manual_settings_changed")
             repo = ActionRepository(session)
             verified = None
+            execution: dict[str, Any]
             if event:
                 execution = read_event_manual_in_session(
                     session,
@@ -320,6 +327,8 @@ class PerpetualManualPaperService:
                     published_at=revision["published_at"],
                     latest_entry_at=head.valid_until.isoformat(),
                 )
+            if execution["target"]["horizon"] != manual_horizon(command):
+                raise ValueError("perp_manual_horizon_target_mismatch")
             ledger = PerpetualPaperRepository(session).current(owner, partition.account_id)
             account, position = self.paper.account_reader(session, owner, partition)
             if (
@@ -365,7 +374,7 @@ class PerpetualManualPaperService:
                     or shown.receipt_hash != command.display_receipt.hash
                     or shown.accepted_at > at
                     or {k: shown.response["command"].get(k) for k in identity_fields}
-                    != {k: command.model_dump(mode="json")[k] for k in identity_fields}
+                    != {k: command.model_dump(mode="json").get(k) for k in identity_fields}
                 ):
                     raise ValueError("perp_manual_display_original_required")
                 exit_at = aware_utc(datetime.fromisoformat(command.exit_at))
@@ -479,6 +488,7 @@ class PerpetualManualPaperService:
                 intent = seal(
                     ManualExecutionIntent,
                     dict(
+                        **({"horizon": command.horizon} if command.horizon else {}),
                         schema_version="perpetual-manual-execution-intent.v1",
                         id="perp_intent_" + canonical_hash([owner, command.request_id]),
                         owner_id=owner,
@@ -537,6 +547,7 @@ class PerpetualManualPaperService:
             intent.scope_id != manual_scope(command.partition.instrument_id.removeprefix("okx:"))
             or intent.account_id != command.partition.account_id
             or intent.account_key != account_key(intent.owner_id, command.partition.account_id)
+            or manual_horizon(intent) != manual_horizon(command)
         ):
             raise ValueError("perp_manual_intent_partition_scope_mismatch")
         receipt = ActionRepository(session).get_command(intent.owner_id, intent.command_request_id)

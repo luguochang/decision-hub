@@ -5952,13 +5952,16 @@
           "enum": [
             "cpi",
             "nfp",
-            "fomc"
+            "fomc",
+            "pce"
           ]
         },
         "stage_id": {
           "enum": [
             "release",
-            "meeting_date"
+            "meeting_date",
+            "policy_statement",
+            "press_conference"
           ]
         },
         "scheduled_at": {

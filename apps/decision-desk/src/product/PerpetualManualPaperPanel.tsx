@@ -44,10 +44,10 @@ export function PerpetualManualPaperPanel({ value, selection }: { value: Perpetu
   const revision = activeEvent?.selection_original?.plan_revision_ref ?? (value?.revision ? { ref: value.revision.revision_id, hash: value.revision.payload_hash } : null)
   const key = `decision-hub:manual-paper-preparation.v1:${selection.owner_id}`
   const selectionIdentity = canonicalDecisionBody({ owner_id: selection.owner_id, partition: selection.partition,
-    settings_revision: selection.settings_revision, settings_state_version: selection.settings_state_version, revision, eventBinding })
+    settings_revision: selection.settings_revision, settings_state_version: selection.settings_state_version, horizon: selection.horizon, revision, eventBinding })
   const selectionIdentityRef = useRef(selectionIdentity)
   selectionIdentityRef.current = selectionIdentity
-  const allowed = selection.horizon === '4h' && selection.partition.account_kind === 'paper' && (event ? Boolean(activeEvent)
+  const allowed = ['4h', '24h', '72h'].includes(selection.horizon) && selection.partition.account_kind === 'paper' && (event ? Boolean(activeEvent)
     : (value?.status === 'available' && value.context?.account_snapshot?.account_kind === 'paper' && value.context.account_snapshot.available_margin !== null
     && value.context.position_context?.state === 'flat' && value.revision?.selected_candidate.action === 'open'))
   useEffect(() => {
@@ -56,12 +56,13 @@ export function PerpetualManualPaperPanel({ value, selection }: { value: Perpetu
   }, [selectionIdentity])
   useEffect(() => {
     void perpetualManualPaper.capabilities().then(result => setConfigured(result.configured &&
-      (result.schema_version === 'perpetual-manual-capabilities.v2' ? result.instrument_ids.includes(selection.partition.instrument_id) : result.instrument_id === selection.partition.instrument_id))).catch(() => setConfigured(false))
+      (result.schema_version === 'perpetual-manual-capabilities.v1' ? result.instrument_id === selection.partition.instrument_id : result.instrument_ids.includes(selection.partition.instrument_id)) &&
+      (result.schema_version === 'perpetual-manual-capabilities.v3' ? result.horizons.includes(selection.horizon) : selection.horizon === '4h'))).catch(() => setConfigured(false))
     if (typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(entries => setVisible(entries.some(entry => entry.isIntersecting)))
     if (element.current) observer.observe(element.current)
     return () => observer.disconnect()
-  }, [])
+  }, [selection.horizon, selection.partition.instrument_id])
   useEffect(() => {
     let live = true
     setTickSize(null); setTickChecked(false)
@@ -181,8 +182,8 @@ export function PerpetualManualPaperPanel({ value, selection }: { value: Perpetu
       display_receipt: { ref: displayed.request_id, hash: displayed.receipt_hash }, simulation_acknowledged: true })
   }
   return <section ref={element} aria-label="手动模拟交易"><h4>手动确认一笔模拟</h4>
-    <p>使用模拟资金，按当前建议手动确认金额、止损、止盈和退出时间。当前支持 BTC/ETH 四小时空仓开仓。100 USDT 比较单位不是投入金额，不发送真实订单。</p>
-    {!allowed ? <p>请先保存真实模拟账户并读取可用的 BTC/ETH 四小时空仓开仓建议；其他情形暂不支持手动执行。</p> : <>
+    <p>使用模拟资金，按当前建议手动确认金额、止损、止盈和退出时间。当前支持 BTC/ETH 4、24、72小时空仓开仓。100 USDT 比较单位不是投入金额，不发送真实订单。</p>
+    {!allowed ? <p>请先保存真实模拟账户并读取可用的 BTC/ETH 4、24、72小时空仓开仓建议；其他情形暂不支持手动执行。</p> : <>
       <p>已保存的计划损失上限会在成交前按止损触发价和两边交易费核对。该估算的资金费仍未知，跳空后的实际损失可能超过计划。</p>
       <p>{configured ? '服务已配置模拟执行；工作进程是否在线仍未知，以执行原回执为准。' : '服务尚未配置模拟执行，暂不能提交；已有原回执仍可读取。'}</p>
       <p id="perpetual-manual-price-format">{!tickChecked && !guide ? '正在读取当前合约的交易所价格格式…' : (guide?.tick_sz ?? tickSize)
@@ -190,7 +191,7 @@ export function PerpetualManualPaperPanel({ value, selection }: { value: Perpetu
         : '当前合约的交易所价格格式尚未读取；止损和止盈仍由服务端按已保存合约原件核验，不会自动生成价格。'}</p>
       {activeEvent && <p>按已激活事件分支准备：{activeEvent.selection?.selected_action_id === 'open_short' ? '做空' : '做多'}。金额和保护条件由你确认，服务端重新核对当前账户与分支许可。</p>}
       {!context && <button disabled={!configured || busy || Boolean(pending)} onClick={() => void run(() => post({ schema_version: eventBinding ? 'perpetual-manual-prepare.v2' : 'perpetual-manual-prepare.v1', request_id: crypto.randomUUID(),
-        partition: selection.partition, settings_revision: selection.settings_revision, settings_state_version: selection.settings_state_version, revision, horizon: '4h', ...(eventBinding ?? {}) }))}>准备手动模拟</button>}
+        partition: selection.partition, settings_revision: selection.settings_revision, settings_state_version: selection.settings_state_version, revision, horizon: selection.horizon, ...(eventBinding ?? {}) }))}>准备手动模拟</button>}
       {context && !accepted && <fieldset disabled={!configured || busy || Boolean(pending)}><legend>本笔独立模拟意图</legend>
         {guideState === 'loading' && <p>正在读取这份准备回执已有的参考报价原件…</p>}
         {guideState === 'unavailable' && <p>参考报价暂未读取；已保留原准备回执，提交仍须通过当前入场许可核验，不会自动重新提交。</p>}

@@ -2005,8 +2005,8 @@ class EventAgendaEntryV1(DecisionProductV2Contract):
     source_id: Annotated[StrictStr, Field(max_length=128, min_length=1)]
     event_key: Annotated[StrictStr, Field(max_length=256, min_length=1)]
     event_id: Annotated[StrictStr, Field(max_length=256, min_length=1)]
-    family: Literal["cpi", "nfp", "fomc"]
-    stage_id: Literal["release", "meeting_date"]
+    family: Literal["cpi", "nfp", "fomc", "pce"]
+    stage_id: Literal["release", "meeting_date", "policy_statement", "press_conference"]
     scheduled_at: AwareDatetime | None
     scheduled_date: date | None
     time_precision: Literal["exact", "date", "unknown"]

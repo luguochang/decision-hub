@@ -188,10 +188,9 @@ export function PerpetualAdvicePanel({ selection }: { selection: PerpetualAdvice
       {(value.status === 'available' || value.status === 'expired' || value.status === 'invalidated') ? <><Advice value={value} /><PerpetualPlanWatchPanel key={value.revision!.revision_id} selection={selection!} value={value} /></> : <p>此处尚无可展示的已发布建议；可在研究入口核对原请求与进度。</p>}
       <EventScenarioPlans value={value} />
       {value.status === 'expired' && value.run_id && <ForecastResult key={JSON.stringify([owner, sessionEpoch, selection, value.run_id, value.snapshot?.bindings.final_target])} advice={value} />}
-      {selection!.horizon !== '4h' && <p>本期限仅展示研究预测，当前手动模拟执行仅支持 BTC/ETH 四小时。</p>}
       <small>读取时间：{time(value.updated_at)}</small>
     </>}
-    {permitted && selection!.horizon === '4h' && <PerpetualManualPaperPanel key={JSON.stringify(selection!.partition)} value={value ?? null} selection={selection!} />}
+    {permitted && <PerpetualManualPaperPanel key={JSON.stringify(selection!.partition)} value={value ?? null} selection={selection!} />}
     {permitted && <button type="button" disabled={query.isFetching} onClick={() => void query.refetch()}>重新读取建议原件</button>}
   </section>
 }
