@@ -1,6 +1,6 @@
 # 事前概率报告最后一段修复记录
 
-本次原Main源码已修复，定向验证及原normal构建均已通过，尚未交付新的真实前端报告。没有修改原前端样式、正式服务指针或旧研究裁决；没有新增ACCEPTED。
+最新结果：一份真实ETH4h事前研究报告已在原版前端展示，JSON与离线HTML实际下载及内容独立核验通过，可研究试用。概率未经校准且报告窗口已结束，不具备当前操作资格；全部任务和长期验收尚未完成。详见本文最后的“实际14”记录。以下历史过程保留。
 
 ## 已定位的失败
 
@@ -66,3 +66,20 @@ Root唯一标准构建exec86365已于UTC2026-10-26T16:13:37.3753144Z启动，out
 两源及公共回归已本地提交f6286d3961397965eeb84130991966e7b393371b，精确11文件/blob验证相同；Main无Git操作、无推送。公共5项在无强制OUT环境变量时通过，Ruff0，原业务断言与3份fixture保持，独立复核C0/I0/M0。性能索引优化仍为D候选，尚未采用或实测提速。
 
 实际14只先完成未绑定离线模板及静态复核；最终normal/native/SDK/源清单绑定、真实运行、canonical报告、原前端及JSON/HTML仍待验收。正式服务与installed49c未切换。全项目与长期验收目标继续进行，没有新增ACCEPTED。构建证据Ddev/evidence/legacy-sdk-review/blocked-slice-normal-build01/final-receipt.json，SHA d1031bda…db4b。
+
+
+## 实际14：原版报告与下载已验收，可研究试用
+
+真实Run `run_be0d276c61d5446b9527f145c0f46969` 已保存canonical `art_fa190171cd604b01be7f61a89c1456cb`。原独审首次要求补齐冻结信息，模型自行修订后第二次approved，冻结信息、概率完整性、证据平衡、成本与条件四项均passed。原finalize成功、worker returncode=0；后续Host会话终止事件没有覆盖业务成功。没有修改历史负评或延长原deadline。
+
+原报告GET实际200/31.830秒，物理Main原decoder与renderer实际0/11.651秒。Root在原版前端完成登录和同Run报告加载，页面真实显示“独立审核已通过”及40%/20%/40%方向分布，原“保存阅读快照JSON”和“保存离线HTML”按钮均实际产生Downloads文件。两个截图及Root记录保存在 `D:/DH-eth4h-live14/artifacts/gui-acceptance/`。
+
+独立只读核验25/25：canonical、JSON、HTML内嵌原文一致，原authorization/findings与四项passed一致，SourceDefs与引用hash成立，四份source cut字节同，736/736 pinned文件重新hash零差异。浏览器实际下载补验10/10：JSON仅report.read_at变化，HTML仅同一读取时间的两处变化，其他内容相同。证据为 `D:/DH-actual14-independent-acceptance/acceptance.md` 和 `browser-download-addendum.md`。
+
+报告原件SHA为5594bd727984ce79b036b96ff5cf5bba9e271083da350dc077de0978db527e1f。已保存阅读文件位于 `D:/DH-eth4h-live14/artifacts/report-readback/live14-report-r01/reading.json` 和 `reading.html`。完整audit bundle仍为unsupported_perpetual_version；本次验收的是自包含阅读导出，不回写原worker的report_export_accepted=false。
+
+可用范围是研究参考：原方向分布subjective/research_trial，上涨40%、横盘20%、下跌40%，未经校准；事件发生、条件结果、实际成交与机会盈利概率未获认证。financial_qualified和execution_authorized均false，没有可执行数量或实际订单。最终assigned window为北京时间2026-10-27 02:27–06:27；proposal/review有效期为03:19:12.568623。验收时都已结束，当前只作历史研究。原模型pending文字按原件保留，实际action publication有最终窗口。当前单次成功不证明六组合稳定性或P50/P95目标。
+
+预览由Root19788有意保持运行，outer25024/FT134375104106135867、WORK `D:/DH-eth4h-live14`，API与原UI39142。原Study自动复核政策保留，可能有后续模型调用；本次GUI没有创建研究/账户/订单或启用周期研究。页面“运行链路需检查/2/3”保持真实状态，不称整系统健康。交接说明及仅本预览身份匹配停止脚本在WORK/artifacts；停止脚本仅语法检查未执行。正式安装指针未切换。
+
+当前一份真实事前概率报告的研究→保存→原前端→阅读下载链路已经闭合。全56任务/9阶段及原T01—T08、六组合14自然日、真实事件/提醒后继、10笔PAPER退出恢复、四周评分、30完整失败回放、最终strict/Ruff与部署交接仍未全部验收，目标继续ACTIVE，不新增ACCEPTED。
