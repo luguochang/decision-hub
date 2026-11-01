@@ -1,5 +1,5 @@
 import { defineTool as At, parameterSchemaSpecToJsonSchema as Ct } from "@deepseek-ai/dsh-tools";
-import { p as S, a as Rt, b as Tt, s as Dt, c as Ot, d as Ie, e as F, f as Mt, m as Ae, H as I, M as Nt, t as jt, g as Bt, h as Ht, i as $t, j as Lt, k as Pt, l as Ft, r as Ut, n as zt, o as B, T as Jt, S as Kt, C as Wt, q as U, u as Ye, v as je, w as Ze, x as Vt, y as Gt, z as Yt, A as Zt, B as Qt, N as Xt, D as es, E as Z, F as Qe, G as ts, I as ss, J as is, K as ns, L as rs } from "./provider-input-BzHtE8v4.js";
+import { p as S, a as Rt, b as Tt, s as Dt, c as Ot, d as Ie, e as F, f as Mt, m as Ae, H as I, M as Nt, t as jt, g as Bt, h as Ht, i as $t, j as Lt, k as Pt, l as Ft, r as Ut, n as zt, o as B, T as Jt, S as Kt, C as Wt, q as U, u as Ye, v as je, w as Ze, x as Vt, y as Gt, z as Yt, A as Zt, B as Qt, N as Xt, D as es, E as Z, F as Qe, G as ts, I as ss, J as is, K as ns, L as rs } from "./provider-input-BiT55tke.js";
 import { createHash as G, timingSafeEqual as os, randomUUID as Ce } from "node:crypto";
 import { r as as, a as ds, o as Q, b as cs, u as ls, s as z, l as Ve, d as _e, c as te, e as us, n as Fe, f as hs, Z as _s, g as Xe, h as fs, i as ps, j as ms, k as gs, m as ws, p as vs, q as ys, t as bs, v as et, w as Is } from "./baseline-transport-CMVYRXyy.js";
 import { p as Be } from "./synthesis-tool-schema-CZ1FsJUV.js";
@@ -1796,7 +1796,7 @@ function mi(s, e, t, i) {
   }), S(t.deriveMessages()) !== S(r.map((h) => h === d ? u : h))) throw ue();
   return !0;
 }
-const se = "cf84e6889056a6540be5abb0930e93d823c2bcc0d97d5636d520d4f19628f124";
+const se = "f845f1a9e560b6ad1da39df19d15ea7de83f8e5088eb76cde0541ca51fbe739a";
 function Le(s) {
   const e = s?.session;
   if (!(!s || !e || e.id !== s.id || !e.header || !Number.isSafeInteger(e.firstLiveSeq) || !Number.isSafeInteger(e.seq) || !Array.isArray(e.events) || !e.events.every(ns) || !["idle", "running"].includes(s.status ?? "")))

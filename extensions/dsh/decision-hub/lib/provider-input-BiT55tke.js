@@ -2439,7 +2439,7 @@ function at(t, e, i = []) {
     }
   }
   const d = r.originals.filter((_) => _.source_kind === "server_material").map((_) => _.role);
-  if (new Set(d).size !== d.length || Ti.some((_) => !d.includes(_)) || d.some((_) => !Ti.includes(_) && _ !== "event_agenda" && _ !== "input_binding" && _ !== "direction_base_rate" && _ !== "event_scenario_source_rules" && !(n && Di.includes(_))) || o !== d.includes("input_binding")) throw new Error("decision_hub_perpetual_review_required_original_missing");
+  if (new Set(d).size !== d.length || Ti.some((_) => !d.includes(_)) || d.some((_) => !Ti.includes(_) && _ !== "event_agenda" && _ !== "input_binding" && _ !== "direction_base_rate" && _ !== "positioning_conditional" && _ !== "macro_liquidity_context" && _ !== "event_scenario_source_rules" && !(n && Di.includes(_))) || o !== d.includes("input_binding")) throw new Error("decision_hub_perpetual_review_required_original_missing");
   if (n) {
     if (Di.some((_) => !d.includes(_))) throw new Error("decision_hub_perpetual_event_plan_original_missing");
     St(t, r);
@@ -4570,4 +4570,4 @@ export {
   lr as y,
   ba as z
 };
-//# sourceMappingURL=provider-input-BzHtE8v4.js.map
+//# sourceMappingURL=provider-input-BiT55tke.js.map
