@@ -3811,3 +3811,9 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - T7五新路径及UI两路径/执行清单SHA见T7-root-integrated-source-manifest.json。逐窗29,376tick、4966源输入/旧T4七产物SHA均核验；实际记录53未授权候选/48误报，不能解释成已验证预警；strict静默两槽无满足数据，原始失败保留。
 - root视觉复核后尾部标成冻结历史基准路径触及频率且明确非当前状态触发概率，RED2FAIL7PASS→两组件20PASS9.86s；related全app8GiB tsc exit0零诊断。前端实拍原20检查PASS截图保留，新增文案/新源码正常实例的最终截图另做，不覆盖原证据。
 - 已更新执行清单：实现与离线验证项勾选，真实新研究/native receipts/最终正常实例1小时及终验仍未勾选。不存在符合strict quiet窗口是数据结果，不给该效果验收造PASS。
+
+### POS-LIVE-01 2026-11-01T17:07:05.828935+00:00 最终源码冻结与官方开发启动前
+- 全部实现已本地分批提交，最新85d5357；不push、不改git配置。T6-clock独审2PASS/0SKIP/2.95s、5源前后SHA同/两计算函数AST四方同；实读17:00最终两币快照真实等待4.400279/3.676272秒，无source_stale、partial和feature缺口仍在。最终跨模块只读复核由t4_probability另做D报告，不替真实研究或1h。
+- 计划官方run-dev源码入口，先安全关闭本人API/Vite只读preview；不build-product、不强制BuildPlugin、不改正式数据。新最终运行根D:/DH-positioning-runtime，事件默认小索引SHA核验D原件；positioning显式enabled1、notification_channel=local（邮件配置status configured=false/default，仅本轮环境local）。
+- readonly实查旧automatic Run run_d55d0f4800ea4331bdfa14ed1b0fa860仍admitted/priority50/automatic，changes0。采用现有DECISION_HUB_RESEARCH_MIN_PRIORITY=100，仅本次验收启动profile，原两条normal/priority claim lane数量/预算均不变；保全旧50待办，不改旧Run状态或直接SQL取消。新BTC/ETH4h manual100分别建真实准入，不改保存设置/不自动下单。
+- 仍待：官方ready、实际新准入完整prompt容量、native两child先独立/同session互查receipts、旧报告13项owner正常HTTP、最终正常实例1小时每5min持久评估/GUI。失败先落D/原Run不改，不盲付费重试。真实研究运行期间不写源码/不重启该实例。
