@@ -3787,3 +3787,11 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - 最终source_guard真实Query+transport+macro/catalog组12PASS37.36s；此前冻结23PASS39.27s；Python生产/新transport测试strict0/Ruff0；全app8GiB tsc exit0零诊断，先前OOM/类型fixture缺失均保留。
 - root17精确路径/SHA在T5-integrated-source-manifest.json；新增行尾备份备注：旧macro备份CRLF raw SHA和LF-normalized不同，独审报告已区分，不能冒称备份raw等原文件。
 - 仍待：新真实admission完整容量预检、旧owner13HTTP、BTC/ETH真实研究与两child/native互查receipts；protocol约250KB不当作真实admission已过。
+
+### POS-T6-07 2026-11-01T17:04:56.013406+00:00 持久爆仓参考、真实门禁数值与时钟等待最终候选
+- 本次9路径/SHA见T6-followup-root-source-manifest.json。新liquidation274行/52函数、validation约80行、clock84/37，live365/57；保留原T1≤30s契约及source_times未来负例，先等待本地真实clock追上再compute，不造future asof、不放宽门。
+- 累积器18项RED→GREEN、hook4RED→GREEN，相关145PASS39.97s；验证展示4RED→4GREEN、相关37PASS6.12s，读取真实ΔLL/CI、19/44、最大可靠性偏差而非固定文字，不改模型资格。
+- 新最终真实tick01于16:50两币12评估exit0，但实际源period快3–4秒被判stale，不能冒fresh通过。实际observed age和原SHA已存T6-clock-observation；11clock/hook RED→GREEN，未来负例仍通过；完整160PASS38.89s、strict/Ruff0。原28响应离线回放真实clock追上有效。
+- 改后实际新tick17:00:19–17:00:41 exit0/12评估，已无positioning_source_stale；真实partial爆仓及7d不足、f2/f8等缺口保留。D:/DH-positioning-runtime为最终运行根，按真实SHA仅复制过公共warm-tail/raw/capture原件，无旧DB/快照/评估/inputs移入。warm-copy与两版实际命令完整存D。
+- T6-followup-independent-review.md独立2PASS且前后6SHA同，未确认缺陷；clock最后delta单独独审进行中。T7 actual02结束后才改clock，current_threshold/current_baseline AST逐一SHA未变，锁before/after-function-lock；不假称8分钟回放已用新时钟函数，也无需重跑未调用该函数的历史数据实验。
+- 原一小时session94482仍在旧隔离root，必须分开版本；下一阶段官方开发实例以最终源码/最终D根持续监测，并核durable每5min评估，真实研究尚未开始。

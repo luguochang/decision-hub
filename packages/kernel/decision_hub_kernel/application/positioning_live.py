@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import math
 import uuid
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, cast
@@ -27,8 +28,16 @@ from packages.provider_adapters.research.raw_capture import (
     capture_scope,
 )
 
-from .positioning_features import PositioningFeaturesV1, compute_features, row_from_snapshot
+from .positioning_clock import observe_source_clock
+from .positioning_features import (
+    PositioningFeaturesV1,
+    PositioningRow,
+    compute_features,
+    row_from_snapshot,
+)
+from .positioning_liquidation import PositioningLiquidationAccumulator
 from .positioning_probability import PositioningModelV1, load_model, predict_positioning
+from .positioning_validation import validation_reasons
 
 _INDEX = Path(__file__).resolve().parents[4] / "packs/positioning/model.v1.json"
 _TAILS = ("up_3pct", "down_3pct", "up_5pct", "down_5pct")
@@ -89,8 +98,9 @@ def source_times(
             name in rows
             and rows[name].status == "ok"
             and rows[name].period_end is not None
-            and (now - rows[name].fetched_at).total_seconds() <= 900
-            and (now - cast(datetime, rows[name].period_end)).total_seconds()
+            and 0 <= (now - rows[name].fetched_at).total_seconds() <= 900
+            and 0
+            <= (now - cast(datetime, rows[name].period_end)).total_seconds()
             <= (28830 if name == "funding_rate" else 900)
             for name in required
         )
@@ -127,13 +137,18 @@ class PositioningLiveSampler:
         model_index: Path = _INDEX,
         transport: httpx.AsyncBaseTransport | None = None,
         clock: Callable[[], datetime] | None = None,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         self.root, self.model_index = root, model_index
         self.clock = clock or (lambda: datetime.now(UTC))
+        self.sleep = sleep
         proxy = getproxies().get("https") if transport is None else None
         self.adapter = PositioningAdapter(transport=transport, proxy=proxy, clock=self.clock)
         self.history = HistoryWindow(history_root)
         self.tail = PublicTail(root / "tail", transport=transport, proxy=proxy, clock=self.clock)
+        self.liquidation = PositioningLiquidationAccumulator(
+            root / "liquidation", raw_archive=RawBodyArchive(root / "captures" / "raw")
+        )
         self.model: PositioningModelV1 | None = None
         self.states: dict[str, Any] = {}
         self.index: dict[str, Any] = {}
@@ -176,12 +191,7 @@ class PositioningLiveSampler:
             status="qualified" if qualified else "not_qualified",
             model_version=self.model.version,
             training_cutoff=self.index["training_cutoff"],
-            reasons=[]
-            if qualified
-            else [
-                "条件模型未通过验证",
-                *["positioning_qualification_gate_failed:" + gate for gate in failed],
-            ],
+            reasons=[] if qualified else validation_reasons(evidence),
         )
 
     def validated_states(self, symbol: str) -> tuple[str, ...]:
@@ -236,15 +246,10 @@ class PositioningLiveSampler:
             for row in snapshots
             if row.status != "ok"
         )
-        as_of = self.clock()
-        current = [
-            row for snapshot in snapshots if (row := row_from_snapshot(snapshot)) is not None
-        ]
-        rows = merge_rows(historical, tail, current)
-        visible = [row for row in rows if row.period_end <= as_of and row.visible_at <= as_of]
-        features = compute_features(
-            [row for row in visible if row.metric != "minute_close"], as_of=as_of
-        )
+        observation = await observe_source_clock(snapshots, clock=self.clock, sleep=self.sleep)
+        as_of = datetime.fromisoformat(observation["as_of"])
+        gaps.extend(observation["gaps"])
+        features, visible = self._features(historical, tail, snapshots, as_of)
         gaps.extend("positioning_feature_missing:" + name for name in features.missing)
         inference = self._infer(symbol, features, visible, as_of)
         gaps.extend(inference.pop("gaps"))
@@ -252,7 +257,11 @@ class PositioningLiveSampler:
         gaps.extend(
             "positioning_source_stale:" + venue for venue, at in times.items() if at is None
         )
-        digest, input_path = self._save_input(symbol, features, inference, as_of)
+        liquidation = self.liquidation.observe(symbol, snapshots, as_of=as_of)
+        gaps.extend(liquidation["gaps"])
+        digest, input_path = self._save_input(
+            symbol, features, inference, as_of, liquidation["reference"], observation
+        )
         return dict(
             symbol=symbol,
             as_of=as_of.isoformat(),
@@ -266,9 +275,26 @@ class PositioningLiveSampler:
             input_sha256=digest,
             input_ref=str(input_path),
             validated_states=self.validated_states(symbol),
-            liquidation=dict(liquidation_complete=False, liquidation_reference_hours=0),
+            liquidation=liquidation["risk"],
+            liquidation_reference=liquidation["reference"],
+            source_clock=observation,
             **inference,
         )
+
+    def _features(
+        self,
+        historical: list[PositioningRow],
+        tail: list[PositioningRow],
+        snapshots: Sequence[PositioningSnapshotV1],
+        as_of: datetime,
+    ) -> tuple[PositioningFeaturesV1, list[PositioningRow]]:
+        current = [row for item in snapshots if (row := row_from_snapshot(item)) is not None]
+        rows = merge_rows(historical, tail, current)
+        visible = [row for row in rows if row.period_end <= as_of and row.visible_at <= as_of]
+        features = compute_features(
+            [row for row in visible if row.metric != "minute_close"], as_of=as_of
+        )
+        return features, visible
 
     def _save_input(
         self,
@@ -276,9 +302,13 @@ class PositioningLiveSampler:
         features: PositioningFeaturesV1,
         inference: dict[str, Any],
         as_of: datetime,
+        liquidation_reference: dict[str, Any],
+        source_clock: dict[str, Any],
     ) -> tuple[str, Path]:
         proof = dict(
             symbol=symbol,
+            liquidation_reference=liquidation_reference,
+            source_clock=source_clock,
             history=self.history.proof(symbol),
             tail_sha256=self.tail.digests.get(symbol),
             captures_metadata_sha256=hashlib.sha256(
