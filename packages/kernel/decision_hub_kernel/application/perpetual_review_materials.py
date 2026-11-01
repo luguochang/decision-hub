@@ -186,6 +186,14 @@ def build_review_originals(
                 materials["direction_base_rate_ref"],
             )
         )
+    for role in ("positioning_conditional", "macro_liquidity_context"):
+        if role in materials:
+            rows.append(_entry(
+                "server_material", role,
+                dict(schema_version="perpetual-optional-research-original.v1",
+                     parent_ref=materials[role + "_ref"], child_path="/" + role,
+                     **{role: materials[role]}), materials[role + "_ref"],
+            ))
     if "event_agenda" in materials:
         rows.append(
             _entry(
@@ -278,6 +286,15 @@ def validate_catalog(value):
         ):
             raise ValueError("perpetual_review_original_body_mismatch")
         keys.add(key)
+        if row["source_kind"] == "server_material" and row["role"] in (
+            "positioning_conditional", "macro_liquidity_context"
+        ):
+            role = row["role"]
+            if (set(body) != {"schema_version", "parent_ref", "child_path", role}
+                or body["schema_version"] != "perpetual-optional-research-original.v1"
+                or body["child_path"] != "/" + role
+                or row["original_ref"] is None or body["parent_ref"] != row["original_ref"]):
+                raise ValueError("perpetual_optional_research_original_mismatch")
         if row["source_kind"] == "server_material" and row["role"] == "input_binding":
             from ..ports.perpetual_research_inputs import ResearchAccountBindingV1
 
@@ -319,6 +336,8 @@ def validate_catalog(value):
             "event_agenda",
             "input_binding",
             "direction_base_rate",
+            "positioning_conditional",
+            "macro_liquidity_context",
             "event_scenario_source_rules",
             "event_scenario_plan",
             "event_scenario_method",

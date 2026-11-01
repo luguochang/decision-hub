@@ -455,6 +455,16 @@ def _authenticate_admission(session, admission, *, purpose="active_research"):
             != frozen
         ):
             raise ValueError("perpetual_research_base_rate_original_changed")
+    if "positioning_conditional" in admission:
+        from .perpetual_positioning_source import verify_positioning
+
+        verify_positioning(admission["positioning_conditional"], admission)
+    if "macro_liquidity_context" in admission:
+        from .perpetual_macro_context import verify_macro_context
+
+        verify_macro_context(
+            admission["macro_liquidity_context"], datetime.fromisoformat(admission["admitted_at"])
+        )
     return admission
 
 
@@ -1068,6 +1078,10 @@ def read_perpetual_research_binding_in_session(
             direction_base_rate_ref=admission_ref,
             direction_base_rate_path="/direction_base_rate",
         )
+    for role in ("positioning_conditional", "macro_liquidity_context"):
+        if role in admission:
+            materials.update({role: admission[role], role + "_ref": admission_ref,
+                              role + "_path": "/" + role})
     if "event_agenda" in admission:
         materials.update(
             event_agenda=admission["event_agenda"],

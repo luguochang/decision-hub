@@ -1,0 +1,171 @@
+"""Optional local macro and event material, frozen once at admission cutoff."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from packages.provider_adapters.macro_market.macro_history import (
+    DEFAULT_DATA_ROOT,
+    read_macro_history,
+)
+
+from ..ports.market_path import aware_utc, canonical_hash
+from . import positioning_event_material
+from .macro_liquidity import macro_liquidity_dashboard
+from .positioning_event_cards import event_dashboard
+from .positioning_event_catalog import CATALOG_PATH, load_catalog
+
+
+def _identity(path: Path) -> dict[str, str]:
+    return dict(path=str(path.resolve()), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def _slot(values: list[str], value: str | None) -> int | None:
+    if value is None:
+        return None
+    if value not in values:
+        values.append(value)
+    return values.index(value)
+
+
+def _catalog_table(dashboard: dict[str, Any], material: dict[str, Any], cutoff: datetime,
+                   clocks: list[str], sources: list[str]) -> tuple[list[str], list[list[Any]]]:
+    rows = []
+    for original in dashboard['catalog']:
+        row = dict(original)
+        row['source_url_index'] = _slot(sources, row.pop('source_url'))
+        known = material.get('measurements', {}).get(row['family'], {}).get('known_at')
+        if known is not None and aware_utc(datetime.fromisoformat(known)) > cutoff:
+            known = None
+        row['measurement_known_at_index'] = _slot(clocks, known)
+        rows.append(row)
+    columns = list(rows[0]) if rows else []
+    return columns, [[row[key] for key in columns] for row in rows]
+
+
+def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
+                       cutoff: datetime) -> dict[str, Any]:
+    clocks: list[str] = []
+    sources: list[str] = []
+    guidance: list[str] = []
+    rows, expectations, scenarios = [], [], []
+    for event in dashboard['events']:
+        # Family measurements live once in catalog; absent direction estimates stay explicit.
+        gaps = [gap for gap in event['gaps'] if gap not in (
+            'insufficient_sample', 'volatility_measurement_insufficient', 'expected_unknown')]
+        rows.append([event[key] for key in ('event_key', 'family', 'phase', 'scheduled_at')] + [
+            _slot(clocks, event['known_at']), _slot(sources, event['source_url']),
+            _slot(guidance, event['protective_guidance']), gaps])
+        if event['consensus_status'] != 'expected_unknown':
+            expectations.append({key: event[key] for key in (
+                'event_key', 'consensus_status', 'consensus_value',
+                'consensus_source_url', 'consensus_known_at')})
+        conditional = [{key: value for key, value in item.items() if key != 'action'}
+            for item in event['scenarios']
+            if item['probabilities'] is not None or item['sample_count']]
+        if conditional:
+            scenarios.append(dict(event_key=event['event_key'], scenarios=conditional))
+    columns, catalog = _catalog_table(dashboard, material, cutoff, clocks, sources)
+    return dict(schema_version='perpetual-research-event-calendar.v1', as_of=dashboard['as_of'],
+        events_columns=['event_key', 'family', 'phase', 'scheduled_at', 'known_at_index',
+                        'source_url_index', 'guidance_index', 'gaps'], events=rows,
+        catalog_columns=columns, catalog=catalog, known_at=clocks, source_urls=sources,
+        protective_guidance=guidance, uncovered_families=dashboard['uncovered_families'],
+        expectations=expectations, expectation_default='expected_unknown',
+        conditional_scenarios=scenarios,
+        conditional_scenario_default='unavailable_insufficient_sample_or_expectation',
+        measurement_lookup='catalog by family; each event uses the same family measurement',
+        table_encoding='Zip each row with its named columns; *_index resolves the named shared '
+                       'table (known_at_index/measurement_known_at_index -> known_at; '
+                       'source_url_index -> source_urls; guidance_index -> '
+                       'protective_guidance). Null measurement time means unknown.')
+
+
+def _event_times(calendar: dict[str, Any]) -> list[str]:
+    if calendar['schema_version'] == 'perpetual-research-event-calendar.v1':
+        return [*calendar['known_at'], *(row['consensus_known_at']
+                for row in calendar['expectations'])]
+    return [row['known_at'] for row in calendar['events']]
+
+
+def _macro(root: Path, cutoff: datetime) -> dict[str, Any]:
+    history, gaps = read_macro_history(root)
+    known, identity = {}, None
+    try:
+        path = root / 'manifest.json'
+        raw = path.read_bytes()
+        manifest = json.loads(raw)
+        identity = dict(path=str(path.resolve()), sha256=hashlib.sha256(raw).hexdigest())
+        for series in list(history):
+            at = manifest['series'][series].get('downloaded_at')
+            if at is None or aware_utc(datetime.fromisoformat(at)) > cutoff:
+                history.pop(series)
+                gaps[series] = 'macro_source_not_known_at_cutoff'
+            else:
+                known[series] = at
+    except (OSError, ValueError, KeyError, TypeError):
+        history = {}
+        gaps['manifest'] = 'macro_manifest_unavailable'
+    return dict(macro_liquidity=macro_liquidity_dashboard(history, cutoff), gaps=gaps,
+                series_known_at=known, macro_source=identity)
+
+
+def _events(cutoff: datetime, catalog_path: Path, events_path: Path | None) -> dict[str, Any]:
+    catalog, material, identities, gaps = [], {}, {}, []
+    try:
+        # The catalog has no observation clock; its captured local publication is explicit.
+        known = datetime.fromtimestamp(catalog_path.stat().st_mtime, UTC)
+        if known > cutoff:
+            raise ValueError('event_catalog_not_known_at_cutoff')
+        catalog = load_catalog(catalog_path)
+        identities['catalog'] = _identity(catalog_path) | dict(known_at=known.isoformat())
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        gaps.append('event_catalog_unavailable:'+type(error).__name__)
+    try:
+        material, path = positioning_event_material.read_event_material(events_path)
+        if path is not None:
+            identities['events'] = _identity(path)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        gaps.append('event_material_unavailable:'+type(error).__name__)
+    try:
+        dashboard = event_dashboard(catalog, material, cutoff)
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        gaps.append('event_material_invalid:'+type(error).__name__)
+        material = {}
+        dashboard = event_dashboard(catalog, {}, cutoff)
+    return dict(event_catalog=_research_calendar(dashboard, material, cutoff),
+                event_sources=identities, event_gaps=gaps)
+
+
+def freeze_macro_context(cutoff: datetime, *, macro_root: Path | None = None,
+                         catalog_path: Path = CATALOG_PATH,
+                         events_path: Path | None = None) -> dict[str, Any]:
+    """Read existing files only; current revised data is never a historical vintage."""
+    cutoff = aware_utc(cutoff)
+    root = macro_root or Path(os.getenv('DECISION_HUB_MACRO_ROOT', str(DEFAULT_DATA_ROOT)))
+    body: dict[str, Any] = dict(schema_version='perpetual-macro-context.v1',
+        as_of=cutoff.isoformat(),
+        **_macro(root, cutoff), **_events(cutoff, catalog_path, events_path))
+    body['status'] = 'available' if any(
+        metric['value'] is not None for metric in body['macro_liquidity']['metrics']
+    ) else 'unavailable'
+    body['material_sha256'] = canonical_hash(body)
+    return body
+
+
+def verify_macro_context(original: dict[str, Any], cutoff: datetime) -> None:
+    """The admission retains the complete small body; mutable catalogs are not reread."""
+    body = {key: value for key, value in original.items() if key != 'material_sha256'}
+    if (canonical_hash(body) != original['material_sha256']
+        or aware_utc(datetime.fromisoformat(body['as_of'])) != aware_utc(cutoff)
+        or any(aware_utc(datetime.fromisoformat(at)) > cutoff
+               for at in body['series_known_at'].values())
+        or any(aware_utc(datetime.fromisoformat(at)) > cutoff
+               for at in _event_times(body['event_catalog']))
+        or any(row['available_at'] is not None and aware_utc(datetime.fromisoformat(
+            row['available_at'])) > cutoff for row in body['macro_liquidity']['metrics'])):
+        raise ValueError('perpetual_macro_context_original_changed')

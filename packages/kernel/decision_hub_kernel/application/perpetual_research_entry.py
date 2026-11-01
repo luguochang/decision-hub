@@ -431,6 +431,9 @@ class PerpetualResearchEntryService:
             if automatic_source is not None:
                 until = min(until, datetime.fromisoformat(automatic_source["source"]["deadline_at"]))
         inst = command.partition.instrument_id.split(":", 1)[1]
+        from .perpetual_macro_context import freeze_macro_context
+
+        macro_context = freeze_macro_context(at)
         study_id = stable_id(
             "study", json.dumps(["crypto", inst, command.horizon, QUESTION], ensure_ascii=False)
         )
@@ -504,6 +507,10 @@ class PerpetualResearchEntryService:
                     ),
                     horizon_seconds=horizon_seconds,
                 )
+            from .perpetual_positioning_source import freeze_positioning
+
+            admission["positioning_conditional"] = freeze_positioning(admission)
+            admission["macro_liquidity_context"] = macro_context
             return body
 
         inputs = prepare_originals(self.database, read)

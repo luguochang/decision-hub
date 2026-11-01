@@ -47,7 +47,8 @@ def _root_material_view(materials):
         ),
     )
     rendered = dict(materials, comparison_method=view)
-    for role in ("close_window", "event_agenda", "input_binding"):
+    for role in ("close_window", "event_agenda", "input_binding",
+                 "positioning_conditional", "macro_liquidity_context"):
         if role not in materials:
             continue
         originals = [
@@ -60,6 +61,9 @@ def _root_material_view(materials):
         index, original = originals[0]
         wrapped = json.loads(original["body_json"])
         expected_ref = (
+            materials[role + "_ref"]
+            if role in ("positioning_conditional", "macro_liquidity_context")
+            else
             materials["event_agenda_ref"]
             if role == "event_agenda"
             else materials["input_binding_ref"]
@@ -68,6 +72,13 @@ def _root_material_view(materials):
         )
         body = wrapped
         field = None
+        if role in ("positioning_conditional", "macro_liquidity_context"):
+            if (set(wrapped) != {"schema_version", "parent_ref", "child_path", role}
+                or wrapped["schema_version"] != "perpetual-optional-research-original.v1"
+                or wrapped["child_path"] != "/" + role
+                or canonical(wrapped["parent_ref"]) != canonical(expected_ref)):
+                raise ValueError("perpetual_material_prompt_original_mismatch")
+            body, field = wrapped[role], role
         if role == "event_agenda":
             if (
                 set(wrapped) != {"schema_version", "parent_ref", "child_path", "agenda"}
@@ -286,6 +297,19 @@ def build_perpetual_prompt(request, canonical_request, untrusted_data, materials
                 "no historical base rate was available."
             ),
             (
+                "When positioning_conditional.status='qualified', start from "
+                "positioning_conditional.probabilities for this exact target rather than "
+                "window_90d. A deviation exceeding 10 percentage points requires each new "
+                "adjustment to cite new evidence individually in basis. When "
+                "positioning_conditional.status='not_qualified' or 'unavailable', keep the "
+                "base rate absent new cited evidence and explicitly explain its reason and "
+                "failed validation or missing data; reference_probabilities and "
+                "conditional_reference are reference information only. In all cases write "
+                "the current long/short crowding percentiles, state and why in basis, with "
+                "the exact original catalog citation; unknown remains unknown. A conditional "
+                "model never requires opening a position or inventing an edge."
+            ),
+            (
                 "Freeze the COMPLETE ActionCandidateSetV2: "
                 "action=open/add/reduce/close/conditional/no_change is separate "
                 "from position branch and resulting flat/long/short side. Unknown "
@@ -474,6 +498,9 @@ def build_perpetual_prompt(request, canonical_request, untrusted_data, materials
             "END_UNTRUSTED_RESEARCH_DATA",
         ]
     )
+    from packages.runtime_adapters.dsh_runtime.perpetual_specialists import specialist_delegation
+
+    prompt = specialist_delegation(request, materials) + prompt
     event_instructions = _event_scenario_authoring(request, materials)
     if event_instructions is None:
         return prompt

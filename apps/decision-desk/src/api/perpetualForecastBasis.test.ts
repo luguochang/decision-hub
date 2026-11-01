@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { webcrypto } from 'node:crypto'
+import { createHash, webcrypto } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import fixture from '../../../../artifacts/d2-perp-advice-ui/pure-presentation-fixture.json'
 import { settingsApi } from './decisionSettings'
 import { perpetualAdviceApi, type PerpetualAdviceSelection } from './perpetualAdvice'
-import { decisionBodyHash as hash } from './decisionOriginals'
+import { canonicalDecisionBody as canonical, decisionBodyHash as hash } from './decisionOriginals'
 import { compareBasisProbabilities } from './perpetualForecastBasis'
 
 const selection = fixture.selection as PerpetualAdviceSelection
@@ -92,5 +92,30 @@ it.skipIf(!process.env.DH_FORECAST_BASIS_FIXTURE)('consumes the real Python auth
   vi.mocked(settingsApi.session).mockReturnValue({ owner_id: value.owner_id, csrf_token: 'read', expires_at: '2099-01-01T00:00:00Z' })
   serve(value)
   expect((await perpetualAdviceApi.current(selected)).forecast_basis?.run_id).toBe(value.run_id)
+})
+
+async function scientificProjection() {
+  const value = await projected()
+  Object.assign(value.forecast_basis.research_materials, { scientific_fixture: { scientific: 1e-7, whole: 2 } })
+  const raw = canonical(value.forecast_basis.research_materials).replace('"scientific":1e-7', '"scientific":1e-07').replace('"whole":2', '"whole":2.0')
+  Object.assign(value.forecast_basis, { research_materials_json: raw })
+  value.forecast_basis.research_materials_ref.hash = createHash('sha256').update(raw).digest('hex')
+  const ref = { ref: 'derivation', hash: await hash(value.forecast_basis.derivation) }
+  value.snapshot.bindings.derivation = ref; value.revision.bindings.derivation = ref
+  const { snapshot_hash: _s, ...s } = value.snapshot; value.snapshot.snapshot_hash = await hash(s)
+  const { payload_hash: _r, ...r } = value.revision; value.revision.payload_hash = await hash(r)
+  return { value, raw }
+}
+it('preserves authenticated Python float bytes while checking parsed display semantics', async () => {
+  const { value } = await scientificProjection(); serve(value)
+  expect((await perpetualAdviceApi.current(selection)).forecast_basis?.run_id).toBe(value.run_id)
+})
+it('rejects changed canonical bytes and a display object that disagrees with those bytes', async () => {
+  const { value, raw } = await scientificProjection()
+  Object.assign(value.forecast_basis, { research_materials_json: raw + ' ' }); serve(value)
+  await expect(perpetualAdviceApi.current(selection)).rejects.toThrow()
+  Object.assign(value.forecast_basis, { research_materials_json: raw })
+  Object.assign(value.forecast_basis.research_materials, { scientific_fixture: { scientific: 2e-7, whole: 2 } }); serve(value)
+  await expect(perpetualAdviceApi.current(selection)).rejects.toThrow()
 })
 

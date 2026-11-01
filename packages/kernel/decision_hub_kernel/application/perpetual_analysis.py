@@ -104,6 +104,10 @@ class PerpetualAnalysisQuery:
                 admission["context"]["horizon"],
             )
             result.update(admission_ref=reference, baseline_probabilities=_baseline(admission))
+            if "positioning_conditional" in admission:
+                from .perpetual_positioning_source import positioning_projection
+
+                result["positioning"] = positioning_projection(admission["positioning_conditional"])
             artifact_id = run.artifact_id
         if artifact_id is None:
             return result

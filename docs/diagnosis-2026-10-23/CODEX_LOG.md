@@ -3714,3 +3714,76 @@ FAILED ::test_missing_last_reference_bucket_is_not_replaced_by_fresh_query - ...
 - 累计28个精确路径/SHA见D/T8-integrated-source-manifest.json；共享decision_settings_routes本提交同时包含root overview两行接线，核心模块已在195a4fe提交。原测量输入/统计公式/阈值未改，cards默认reader是接口补全；原两份material SHA未变，不重测统计。
 - 实验登记由root串行后补2条描述性RV行至D:/DH-positioning-experiments/registry.csv，注册时机并非事前，事前方法已D冻结；N/A明确事件价格含October但非M1留出建模，不冒log-loss。具体登记收据D/T8-registry-append.json。
 - 真实浏览器验收进行中，尚未宣称全页面PASS；历史一致预期PIT/初请未来时刻/BOJ决议时刻缺口保留。
+
+### POS-GUI-01 2026-11-01T16:45:07.761763+00:00 真实页面20检查PASS与视觉复核后的口径补正
+- API+Vite受控只读预览，无workers/DSH/LLM，owner正常配对；真实home/research桌面1600与窄屏390完成20项检查PASS：四区稳定、模型不合格/宏观/64事件及远期折叠、当前背景时点、旧12记录与评分/失败码、无越界/匿名403/no-store/无业务写和pageerror。截图和完整结果D/T7-browser/page-acceptance.json。深旧报告读取最慢146.657s，未写成瞬时完成。
+- Root实际查看3张桌面/窄屏图后发现显示口径可改进：未资格时tail实际为冻结历史基准频率，应明确标注，不能笼统“未来概率”；四条门禁代码目前重复泛文案，应展示真实失败统计数值。先前20功能检查不等于这些文案已经完善。拟仅改PositioningSummary+行为测试；T6负责model_info中文实际数值reasons（schema不变），T7 actual02等最后pin再起。
+
+### POS-BRIDGE-01 2026-11-01T16:56:06.469875+00:00 Python真实认证夹具→前端桥接RED，浮点原文传输修复前记录
+- T5最终冻结组23PASS/39.27s，原publication+40s fixture失败已实际修后通过；首命令误写calendar测试名exit4/0tests，正确新标签回归保留。fixture实际保存完整advice（明确synthetic条件，但生产持久化/认证Query真实执行），用其启用既有DH_FORECAST_BASIS_FIXTURE桥接。
+- RED：Vitest 1FAIL/4PASS，perpetual_forecast_basis_binding_mismatch；D/t7-python-ts-bridge01/hash-probe.json证实derivation哈希相同，仅source不同。Python原文9.259259259259259e-05，JS重序列化为0.00009259259259259259，数值相同而字节不同，不能删除/放宽原件校验。
+- 计划：新可选传输字段research_materials_json保留Python已核验的canonical原文；前端同时要求原文SHA匹配既有source ref且解析语义与显示对象相同。旧无字段响应继续原hash逻辑；原frozen对象/存储/概率/哈希不修改。拟改forecast_basis Python/TS与真实桥接及篡改行为测试。
+- T7 actual02已exit0/489.20s、全部29376tick与源/原T4 SHA核验PASS，原输出留存；T6时钟等待将在该实验结束后修，不在运行中改变pin。
+
+# T5 implementation log
+
+Scope authorized by root's D:/DH-pos-complete-20261101T155045Z/T5-brief.md. No services, real models, formal data, T4/T6/T8 changes, UI changes, CODEX_LOG changes, commits or dependency installation by this agent.
+
+## RED evidence
+- `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_positioning_source.py -q --tb=short` -> 14 failed (missing new production module). Evidence: red-source.txt. The first shell pipeline printed tail and therefore itself returned 0; pytest summary is explicit 14 failed.
+- source implementation -> same command -> 14 passed, exit 0; green-source.txt.
+- `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_positioning_binding.py tests/runtime/test_perpetual_positioning_roles.py -q --tb=short` -> 4 failed, exit 1; red-binding-roles.txt. Three expected missing wiring failures; one fixture was incomplete (cost_assumptions_ref) and was corrected to real ResearchRequestFactory material before using it as a feature check.
+- Corrected wrapper RED run collided with concurrent source editing and failed original_preparation_source_changed. red-wrapper-corrected.txt preserves that failure; it does NOT prove the missing wrapper branch. Later actual catalog mutation test must pass before claiming coverage.
+- `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_macro_context.py -q --tb=short` -> 2 failed missing production module, exit 1; red-macro.txt.
+
+## Static baseline
+- `.venv/Scripts/python.exe -m pyright packages/kernel/decision_hub_kernel/application/perpetual_research_entry.py packages/kernel/decision_hub_kernel/application/perpetual_research_binding.py packages/kernel/decision_hub_kernel/application/perpetual_review_materials.py packages/kernel/decision_hub_kernel/application/perpetual_forecast_basis.py packages/kernel/decision_hub_kernel/application/perpetual_analysis.py packages/runtime_adapters/dsh_runtime/perpetual_profile.py --outputjson` -> baseline-pyright.json: 174 errors across six existing files. Must compare newly introduced diagnostics and not claim these old files globally clean.
+- New-module initial pyright -> 3 errors (macro dict inferred too narrowly), pyright-new-first.json.
+- New-file initial Ruff -> 12 diagnostics (imports/line length/unused import), ruff-first.txt.
+
+## Decisions
+- No alternate LLM client. Native continuable subagent production prompt declares macro_liquidity and positioning roles. They combine existing root-cause/opposing-mechanism duties; each first pass receives only its material group + exact common target context and matching existing canonical capability slots. Both results precede same-session cross-review and final synthesis. Existing aggregate budgets/capabilities/publication reviewer remain unchanged. Actual model child execution not yet tested; root must verify receipts after complete candidate freeze.
+- No arbitrary target threshold: source uses authenticated close_window threshold for selected horizon, and infers from caller's frozen 90d exact baseline. Current monitor probabilities are never reused. Non4h remains unavailable.
+- Historical positioning verification reads immutable snapshot file/SHA and frozen model file/SHA, never latest.json or current model index. Snapshot input proof is verified when supplied, and sampler metadata counts/missing are required rather than fabricated.
+- Macro first read occurs before prepare_originals; only local history reader/dashboard/event catalog projection, no HTTP/training. Frozen small macro+event body and source identities remain in admission; later mutable catalogs are not recomputed for historical reads. Publication/download clocks <= cutoff, current revised non-PIT disclosure retained. Existing material byte ceiling stays 256000.
+
+## Final verification / handoff commands
+- Full targeted command: `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_positioning_source.py tests/decision_product/test_perpetual_positioning_binding.py tests/decision_product/test_perpetual_macro_context.py tests/runtime/test_perpetual_positioning_roles.py tests/decision_product/test_perpetual_base_rate_source.py tests/decision_product/test_perpetual_forecast_basis.py tests/decision_product/test_perpetual_analysis.py tests/runtime/test_perpetual_research_content.py -q --tb=short` -> 63 passed, 1 failed in 187.54s, exit1; targeted-regression.txt. Known new fixture now=AT < published AT+30s fixed to +40s; final isolated rerun deferred to root source freeze because other agents resumed writing.
+- `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_macro_context.py::test_invalid_optional_event_body_remains_an_explicit_gap -q --tb=short` -> actual 1failed/AttributeError before implementation; red-invalid-event.txt.
+- `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_macro_context.py::test_default_event_index_is_frozen_and_sha_mismatch_stays_unknown -q --tb=short` -> actual 1failed/KeyError events before default resolver integration; red-default-event.txt.
+- `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_positioning_source.py tests/decision_product/test_perpetual_macro_context.py tests/runtime/test_perpetual_positioning_roles.py -q --tb=short` -> final 19passed in4.25s, exit0; green-final-unit.txt.
+- `.venv/Scripts/python.exe -m pyright packages/kernel/decision_hub_kernel/application/perpetual_positioning_source.py packages/kernel/decision_hub_kernel/application/perpetual_macro_context.py packages/runtime_adapters/dsh_runtime/perpetual_specialists.py --outputjson` -> final0errors, exit0; pyright-new.json.
+- `.venv/Scripts/python.exe -m ruff check packages/kernel/decision_hub_kernel/application/perpetual_positioning_source.py packages/kernel/decision_hub_kernel/application/perpetual_macro_context.py packages/runtime_adapters/dsh_runtime/perpetual_specialists.py tests/decision_product/test_perpetual_positioning_source.py tests/decision_product/test_perpetual_positioning_binding.py tests/decision_product/test_perpetual_macro_context.py tests/runtime/test_perpetual_positioning_roles.py` -> All checks passed, exit0; ruff-new.txt.
+- Same six existing modules pyright ->174errors baseline/after, Ruff ->19 baseline/after, multiset additions0; static-comparison.json. Baseline Ruff derived using `git show HEAD:<path>` piped as bytes to Ruff `--stdin-filename <path> --output-format json -`; these six were clean in git at task entry. No repository mutation for baseline reads.
+- Inline Python AST+SHA generation verified all seven newfiles<=400/functions<=60, wrote changed-files-manifest.json with13paths. Model/sample generation used only local load_model/predict_positioning and read verified immutable T6 snapshot; no public fetch/model session. Synthetic threshold/features clearly labelled in current-model-protocol-sample.json; actual runtime sample explicitly not authenticated research.
+- Root supplied new default event resolver interface after first candidate: added only same-helper integration and RED/GREEN; final code refrozen, no additional gating/limits/capability budget changes.
+- No commit/push, service/model startup, formal data mutation, whole-repo build/tests, or dependency install performed. All real owner API/browser/model/role/session and long-run acceptance remain NOTEXECUTED by this agent.
+
+
+# T5-prompt-preflight commands and evidence
+
+1. Read-only DB export (inline Python): sqlite3.connect(Path('data/development/default/data/db/decision_hub.sqlite3').resolve().as_uri()+'?mode=ro', uri=True); PRAGMA query_only=ON; select only the two root-given run_id roles; compared raw payload SHA to payload_hash, wrote copies to this D directory. No DB or service mutation.
+2. `.venv/Scripts/python.exe D:/DH-pos-complete-20261101T155045Z/T5-prompt-preflight/preflight-before.py` -> exit1 ModuleNotFoundError packages (external script path omits cwd sys.path), before-output.txt. Corrected invocation uses runpy from repo cwd, does not change production code.
+3. `.venv/Scripts/python.exe -c "import runpy; runpy.run_path('D:/DH-pos-complete-20261101T155045Z/T5-prompt-preflight/preflight-before.py', run_name='__main__')"` -> exit0; before-output-corrected.txt / before-preflight.json. Production material rejection actual BTC355205/ETH355324 bytes. Unmodified old agenda with current wrapper cutoff also separately fails agenda range consistency, explicitly retained in this evidence.
+4. D-only design probes compact-design-probe.json / compact-design-table-probe.json assessed shape and full wrapper sizes before repository implementation; these are discarded design artifacts, not authenticated source bodies.
+5. `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_macro_calendar.py -q --tb=short --basetemp D:/DH-pos-complete-20261101T155045Z/T5-prompt-preflight/red-tmp` -> exit1, actual2FAIL in2.99s, red-calendar.txt. Only after this RED: new compact calendar/source lookup/historical time compatibility implementation.
+6. `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_macro_calendar.py tests/decision_product/test_perpetual_macro_context.py -q --tb=short --basetemp D:/DH-pos-complete-20261101T155045Z/T5-prompt-preflight/green-tmp` -> exit0,6PASS in2.74s; green-calendar.txt.
+7. `.venv/Scripts/python.exe -c "import runpy; runpy.run_path('D:/DH-pos-complete-20261101T155045Z/T5-prompt-preflight/preflight-after.py', run_name='__main__')"` first exit1 because generated protocol agenda as_of used +00:00 > existing30char bound; after-output.txt. D fixture only changed to UTC Z, no production bound changes. after-output-corrected.txt exit0. Added explicit known_at/measurement_known_at index explanation, then final same command -> exit0; after-output-final.txt / after-preflight.json final BTC250582/ETH250701 materials and actual296865/296984 fullprompt returned.
+8. `.venv/Scripts/python.exe -m ruff check packages/kernel/decision_hub_kernel/application/perpetual_macro_context.py tests/decision_product/test_perpetual_macro_calendar.py --fix` -> initial one import fix + remaining line length; ruff.txt. Wrapped only that new comprehension line.
+9. `.venv/Scripts/python.exe -m pytest tests/decision_product/test_perpetual_positioning_source.py tests/decision_product/test_perpetual_macro_context.py tests/decision_product/test_perpetual_macro_calendar.py tests/runtime/test_perpetual_positioning_roles.py -q --tb=short --basetemp D:/DH-pos-complete-20261101T155045Z/T5-prompt-preflight/verified-unit-tmp` -> exit0,22PASS in4.53s; verified-unit.txt. Earlier final-unit.txt also22PASS in4.60s before index-explanation text; fresh verified-unit is final source candidate.
+10. `.venv/Scripts/python.exe -m pyright packages/kernel/decision_hub_kernel/application/perpetual_macro_context.py --outputjson` -> exit0,0errors, pyright-final.json.
+11. `.venv/Scripts/python.exe -m ruff check packages/kernel/decision_hub_kernel/application/perpetual_macro_context.py tests/decision_product/test_perpetual_macro_calendar.py` -> exit0 All checks passed, ruff-final.txt.
+12. Inline Python AST/SHA/D-only diff/preservation comparison -> exit0; preservation-manifest-check.txt, changed-files-manifest.json, source-delta.patch. Baseline reconstructed from exact bounded inverse patch and SHA-verified against prior independently reviewed manifest; no historical source/recipe or independent review overwritten.
+
+No factory inventory/source_guard/new admission/fullrepo tests/publishing build/network/services/models or paid research executed. Actual newly authenticated candidate prompt and real child receipts remain root final-freeze work.
+
+13. Final root-directed test-only export: appended exact json.dumps(advice) output to tmp_path/authenticated-advice-view.json after the same already authenticated Python reader result; no synthetic JSON. This test remains root final-freeze NOTEXECUTED by this agent. `.venv/Scripts/python.exe -m ruff check packages/kernel/decision_hub_kernel/application/perpetual_macro_context.py tests/decision_product/test_perpetual_macro_calendar.py tests/decision_product/test_perpetual_positioning_binding.py` -> exit0, final All checks passed, ruff-final.txt. D-only inverse-diff/SHA verified binding baseline, regenerated three-file source-delta.patch and changed-files-manifest.json. No production or test changes after notifying root final freeze.
+
+
+### POS-BRIDGE-02 2026-11-01T17:03:59.423713+00:00 新材料整链/compact回归与原文桥GREEN
+- 初次T5独审13SHA一致、3纯unit PASS；compact实际P2 optional坏measurement回归已复现并根修fallback清material。root null/list/family-null RED保留；family-null初fixture错用了FOMC目录后改CPI输入，断言没放宽；最终macro10PASS2.61s。独立原D probe复跑关闭P2，64事件/19目录关键字段逐值保留通过；报告T5-compact-independent-review.md。
+- 传输增加可选research_materials_json，仅新positioning/macro材料：Python已认证canonical原文；TS必须原文SHA仍等既有source ref且parse后对象与显示源语义相同，旧无字段仍原hash路径。不改旧frozen资料/哈希/概率、不放宽校验。Python1RED→1GREEN，TS科学计数法/2.0/原文与显示篡改1RED→6PASS1未给fixture时SKIP。
+- 启用实际Python持久认证Query夹具桥：初1FAIL4PASS定位Python9.259e-05与JS0.00009259字节差异；修后重投影夹具7PASS0SKIP，再用最终当前真实保存/认证读出的完整advice（明确synthetic条件）7PASS0SKIP。源ref/hash不变，非市场/ownerHTTP验收。
+- 最终source_guard真实Query+transport+macro/catalog组12PASS37.36s；此前冻结23PASS39.27s；Python生产/新transport测试strict0/Ruff0；全app8GiB tsc exit0零诊断，先前OOM/类型fixture缺失均保留。
+- root17精确路径/SHA在T5-integrated-source-manifest.json；新增行尾备份备注：旧macro备份CRLF raw SHA和LF-normalized不同，独审报告已区分，不能冒称备份raw等原文件。
+- 仍待：新真实admission完整容量预检、旧owner13HTTP、BTC/ETH真实研究与两child/native互查receipts；protocol约250KB不当作真实admission已过。

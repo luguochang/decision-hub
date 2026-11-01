@@ -30,7 +30,7 @@ const derivation = z.object({ research_materials_ref: decisionSourceRefV1Schema,
   final_target_ref: decisionSourceRefV1Schema, comparison_ref: decisionSourceRefV1Schema }).passthrough()
 export const perpetualForecastBasisSchema = z.object({ schema_version: z.literal('perpetual-forecast-basis.v1'),
   run_id: z.string().min(1), horizon: decisionHorizonV2Schema, research_materials_ref: decisionSourceRefV1Schema,
-  research_materials: materials, derivation, market_distribution_ref: decisionSourceRefV1Schema,
+  research_materials: materials, research_materials_json: z.string().optional(), derivation, market_distribution_ref: decisionSourceRefV1Schema,
   baseline_window: z.literal('window_90d'), baseline_probabilities: probabilities, model_probabilities: probabilities.nullable(),
   positioning: positioningSchema.nullable().optional(),
   relation: z.enum(['equal', 'different', 'unknown']), max_absolute_difference_pp: decimal.nullable(),
@@ -66,6 +66,16 @@ export function compareBasisProbabilities(base: PerpetualForecastBasis['baseline
   return { relation: delta === 0n ? 'equal' : 'different', difference: difference || '0' }
 }
 
+async function materialsDigest(basis: PerpetualForecastBasis): Promise<string> {
+  const raw = basis.research_materials_json
+  if (raw === undefined) return hash(basis.research_materials)
+  let parsed: unknown
+  try { parsed = JSON.parse(raw) } catch { throw new Error('perpetual_forecast_basis_binding_mismatch') }
+  if (!same(parsed, basis.research_materials)) throw new Error('perpetual_forecast_basis_binding_mismatch')
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
+  return Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, '0')).join('')
+}
+
 export async function checkForecastBasis(value: PerpetualAdviceView) {
   const basis = value.forecast_basis
   if (!basis) return
@@ -95,5 +105,5 @@ export async function checkForecastBasis(value: PerpetualAdviceView) {
     || Date.parse(window.window_start) >= Date.parse(window.window_end) || Date.parse(window.window_end) > Date.parse(prior.as_of)
     || Date.parse(prior.as_of) > Date.parse(frozen.forecast_as_of)
     || await hash(basis.derivation) !== snapshot.bindings.derivation.hash
-    || await hash(source) !== basis.research_materials_ref.hash) throw new Error('perpetual_forecast_basis_binding_mismatch')
+    || await materialsDigest(basis) !== basis.research_materials_ref.hash) throw new Error('perpetual_forecast_basis_binding_mismatch')
 }

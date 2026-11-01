@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from decimal import Decimal, localcontext
 from typing import Any
@@ -77,4 +78,24 @@ def forecast_basis(
         max_absolute_difference_pp=difference,
         target_window=dict(window_start=target["window_start"], window_end=target["window_end"],
                            threshold_fraction=target["threshold_fraction"]),
+        **_positioning(materials, derivation["admission_ref"]),
+        **_material_json(materials),
     )
+
+
+def _material_json(materials: dict[str, Any]) -> dict[str, str]:
+    if not any(key in materials for key in ('positioning_conditional', 'macro_liquidity_context')):
+        return {}
+    return dict(research_materials_json=json.dumps(
+        materials, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False))
+
+
+def _positioning(materials: dict[str, Any], admission_ref: dict[str, Any]) -> dict[str, Any]:
+    if "positioning_conditional" not in materials:
+        return {}
+    from .perpetual_positioning_source import positioning_projection
+
+    if (materials.get("positioning_conditional_ref") != admission_ref
+            or materials.get("positioning_conditional_path") != "/positioning_conditional"):
+        raise ValueError("perpetual_forecast_basis_binding_mismatch")
+    return dict(positioning=positioning_projection(materials["positioning_conditional"]))
