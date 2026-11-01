@@ -73,7 +73,8 @@ it('new positioning projection follows authenticated material core fields, prese
   const value = await projected()
   const positioning = { status: 'qualified', model_version: 'm1', probabilities: { up: 0.6, neutral: 0.2, down: 0.2 },
     tail: { up_3pct: null, down_3pct: 0.1, up_5pct: null, down_5pct: null }, crowding: { long: 0.9, short: 0.8 },
-    state: 'A', as_of: '2026-01-01T00:00:00Z', input_sha256: 'a'.repeat(64), reason: null }
+    state: 'A', as_of: '2026-01-01T00:00:00Z', input_sha256: 'a'.repeat(64), reason: '冻结原因',
+    reference_probabilities: { up: .3, neutral: .4, down: .3 }, features: { f3: 2 } }
   Object.assign(value.forecast_basis.research_materials, { positioning_conditional: { ...positioning, schema_version: 'frozen-positioning.v1', source: 'preserved' } })
   Object.assign(value.forecast_basis, { positioning: structuredClone(positioning) })
   value.forecast_basis.research_materials_ref.hash = await hash(value.forecast_basis.research_materials)
@@ -83,6 +84,28 @@ it('new positioning projection follows authenticated material core fields, prese
   const { payload_hash: _r, ...r } = value.revision; value.revision.payload_hash = await hash(r)
   serve(value); expect((await perpetualAdviceApi.current(selection)).forecast_basis?.positioning?.probabilities?.up).toBe(0.6)
   Object.assign(value.forecast_basis, { positioning: { ...positioning, status: 'not_qualified' } })
+  serve(value); await expect(perpetualAdviceApi.current(selection)).rejects.toThrow('positioning')
+  for (const mutation of [
+    { reference_probabilities: { up: .99, neutral: .005, down: .005 } },
+    { features: { f3: -999 } }, { reason: '伪造的合格原因' },
+  ]) {
+    Object.assign(value.forecast_basis, { positioning: { ...positioning, ...mutation } })
+    serve(value); await expect(perpetualAdviceApi.current(selection)).rejects.toThrow('positioning')
+  }
+})
+
+it('rejects optional display fields absent from the frozen source', async () => {
+  const value = await projected()
+  const frozen = { status: 'unavailable', model_version: null, probabilities: null,
+    tail: { up_3pct: null, down_3pct: null, up_5pct: null, down_5pct: null },
+    crowding: { long: null, short: null }, state: 'unknown', as_of: '2026-01-01T00:00:00Z', input_sha256: 'a'.repeat(64) }
+  Object.assign(value.forecast_basis.research_materials, { positioning_conditional: frozen })
+  Object.assign(value.forecast_basis, { positioning: { ...frozen, reference_probabilities: { up: .99, neutral: .005, down: .005 } } })
+  value.forecast_basis.research_materials_ref.hash = await hash(value.forecast_basis.research_materials)
+  const ref = { ref: 'derivation', hash: await hash(value.forecast_basis.derivation) }
+  value.snapshot.bindings.derivation = ref; value.revision.bindings.derivation = ref
+  const { snapshot_hash: _s, ...s } = value.snapshot; value.snapshot.snapshot_hash = await hash(s)
+  const { payload_hash: _r, ...r } = value.revision; value.revision.payload_hash = await hash(r)
   serve(value); await expect(perpetualAdviceApi.current(selection)).rejects.toThrow('positioning')
 })
 it.skipIf(!process.env.DH_FORECAST_BASIS_FIXTURE)('consumes the real Python authenticated publication projection', async () => {

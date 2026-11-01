@@ -3817,3 +3817,13 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - 计划官方run-dev源码入口，先安全关闭本人API/Vite只读preview；不build-product、不强制BuildPlugin、不改正式数据。新最终运行根D:/DH-positioning-runtime，事件默认小索引SHA核验D原件；positioning显式enabled1、notification_channel=local（邮件配置status configured=false/default，仅本轮环境local）。
 - readonly实查旧automatic Run run_d55d0f4800ea4331bdfa14ed1b0fa860仍admitted/priority50/automatic，changes0。采用现有DECISION_HUB_RESEARCH_MIN_PRIORITY=100，仅本次验收启动profile，原两条normal/priority claim lane数量/预算均不变；保全旧50待办，不改旧Run状态或直接SQL取消。新BTC/ETH4h manual100分别建真实准入，不改保存设置/不自动下单。
 - 仍待：官方ready、实际新准入完整prompt容量、native两child先独立/同session互查receipts、旧报告13项owner正常HTTP、最终正常实例1小时每5min持久评估/GUI。失败先落D/原Run不改，不盲付费重试。真实研究运行期间不写源码/不重启该实例。
+
+### POS-FINAL-REVIEW-01 2026-11-01T17:14:02.424634+00:00 最终跨审P2/P3与首次官方启动失败
+- 独审发现P2：条件投影reference_probabilities/features/reason未按原件presence/value绑定，D probe可仅把显示参考改99%而保留源hash仍通过；P3：T3 none正常态映射遗漏。root修前已有D独审/评论，CODEX本条实际在补丁后追加，不伪称提前；真实模型尚未入队。
+- root正式RED3FAIL14PASS1fixtureSKIP，改为11个显示字段两侧own-presence和值一致，仍允许原件额外schema/proof隐藏元数据；none与normal兼容中文正常态。旧无新字段读取逻辑及raw SHA+parsed语义校验保留。相关有真实Python夹具GREEN及types结果后附。
+- 首次官方启动17:07 profile我误设置LLM_ENABLED1，触发API的备用LangGraph路径要求其APIkey，API90s未ready，exit1；不是DSH真实研究失败，没有新Run/model派发。日志final-run-dev.log与17:07默认APIstderr保留。官方stop-dev已实际exit0，无手改状态/盲杀PID。D启动profile恢复原LLM_ENABLED0，实际research worker仍明确dsh-web/live，使用原角色配置，不请求新secret、不改模型预算/容量。
+
+### POS-FINAL-REVIEW-02 2026-11-01T17:14:58.986057+00:00 最终投影绑定P2与正常态P3独立关闭
+- source/display11个字段两侧own-presence/逐值一致，补参考/features/reason篡改和无源字段注入；不把隐藏原件metadata形状作全等门。none正常态中文映射修正。正式RED3FAIL14PASS1SKIP→真实Python夹具启用29PASS0SKIP12.45s，targeted strict tsc exit0/零诊断。
+- t4_probability原漏洞复现文件/JSON保留，新的独立closure2PASS8.48s，P2/P3已关闭；最终跨审当前无确认未关闭缺陷，native/normal1h尚待不可冒通过。
+- 首次官方失败已stop0，下面第二官方启动将用新独立D标签日志/profile/source-freeze-r2，不覆盖前一证据；API备用LLM0，实际worker DSH/live及原双lane预算不变。

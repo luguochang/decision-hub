@@ -46,6 +46,12 @@ it.each(['not_qualified', 'unavailable'] as const)('未资格或缺输入的尾�
     expect(host.textContent).toContain('10%')
   })
 })
+it('正常none状态明确显示为已观测条件正常', async () => {
+  await render(<PositioningSummary value={{ ...value, state: 'none' }} />, host => {
+    expect(host.textContent).toContain('已观测条件正常')
+    expect(host.textContent).not.toContain('状态待核对')
+  })
+})
 it('中文reason直接可读，不被当作内部英文错误隐藏', async () => {
   const reason = '训练月份不足，不能使用条件模型'
   await render(<ProbabilityComparison positioning={{ ...value, status: 'unavailable', reason }} />, host => {

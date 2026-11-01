@@ -25,7 +25,7 @@ export function PositioningQualification({ value }: { value?: Positioning | null
   </div>
 }
 type SummaryValue = Pick<Positioning, 'crowding' | 'tail' | 'state'> & { status?: string }
-const stateName: Record<string, string> = { A: '多头拥挤', B: '空头拥挤', C: '去杠杆完成', D: '波动压缩', normal: '已观测条件正常', unknown: '状态未知' }
+const stateName: Record<string, string> = { A: '多头拥挤', B: '空头拥挤', C: '去杠杆完成', D: '波动压缩', none: '已观测条件正常', normal: '已观测条件正常', unknown: '状态未知' }
 export function PositioningSummary({ value, frozenAt }: { value?: SummaryValue | null; frozenAt?: string | null }) {
   const referenceTail = value?.status === 'not_qualified' || value?.status === 'unavailable'
   return <section className="positioning-summary" aria-label="持仓拥挤度与尾部风险">

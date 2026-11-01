@@ -85,8 +85,9 @@ export async function checkForecastBasis(value: PerpetualAdviceView) {
   if (basis.positioning) {
     const conditional = source.positioning_conditional
     if (!conditional || typeof conditional !== 'object' || Array.isArray(conditional)
-      || (['status', 'model_version', 'probabilities', 'as_of', 'input_sha256', 'tail', 'crowding', 'state'] as const)
-        .some(key => key in conditional && !same(basis.positioning![key], (conditional as Record<string, unknown>)[key]))
+      || (['status', 'model_version', 'probabilities', 'as_of', 'input_sha256', 'tail', 'crowding', 'state', 'reference_probabilities', 'features', 'reason'] as const)
+        .some(key => Object.prototype.hasOwnProperty.call(conditional, key) !== Object.prototype.hasOwnProperty.call(basis.positioning, key)
+          || !same(basis.positioning![key], (conditional as Record<string, unknown>)[key]))
       || Date.parse(basis.positioning.as_of) > Date.parse(frozen.forecast_as_of)) throw new Error('perpetual_forecast_basis_positioning_mismatch')
   }
   const comparison = compareBasisProbabilities(basis.baseline_probabilities, basis.model_probabilities)
