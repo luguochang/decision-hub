@@ -3590,3 +3590,69 @@ FAILED ::test_missing_last_reference_bucket_is_not_replaced_by_fresh_query - ...
 - 证据：D:/DH-pos-complete-20261101T155045Z/baseline-commit.log及下一baseline-commit-identity.log。
 - 偏离本方案之处及原因：用户允许gitcommit，现有仓库署名可直接沿用；不修改全局/仓库配置，不发远端。
 - 下一步：记录实际commit SHA后继续T4/T8与固定首页实现。
+
+
+### POS-ALL-05 2026-11-01T15:58:20.032830+00:00 基线已提交与首页四区实现范围登记
+- 目的：用户可复核本地基线，并实现固定位置展示，不把数据藏在设置操作中。
+- 改动文件：下一T7-ui只改ProductPages、AnalysisRecords、MacroLiquidity必要布局、原建议/概率显示与独立ResearchSignalBoard/PositioningSummary/overview客户端及相关测试；不改T8事件组件/后端或T4源码。
+- 命令：复用五条历史提交相同署名，仅本次子进程环境，git commit。
+- 退出码：修正署名后的commit0。
+- 结果：基线d26a8f8e0e2b485b7d6451ef9e403fe6a8435cb6，精确44路径；先前失败日志保留。128Python与26Vitest新验证已通过。
+- 证据：D:/DH-pos-complete-20261101T155045Z/baseline-commit.json与baseline-commit-identity.log、T7-ui-brief.md。
+- 偏离本方案之处及原因：首页四稳定section/按钮滚动，沿现有hash路由；最新建议只读，不迁入手动PAPER。条件模型字段独立于旧最终LLM字段，空/错误/不合格均保留区块和原因。
+- 下一步：T7-ui先RED再组件实现/定向测试；后端和真实页面验收由根代理接续，不能把组件通过当实际页面通过。
+
+
+### POS-T6-01 2026-11-01T16:00:24.721050+00:00 哨兵有限范围与持久化接缝排查
+- 目的：原spot价格规则保持原义，新增拥挤度规则族与5分钟持久评估，先离线规则/去重测试。
+- 改动文件：拟新建ports/positioning_risk.py、application/positioning_risk_monitor.py、tests/market_risk/test_positioning_risk_monitor.py；原application/risk_monitor.py仅增加新规则族选择隔离；后续worker接线/快照投影另记录。
+- 命令：完整只读原risk_monitor.py、risk_records.py、outbox.py及RiskConditionV1、worker安装接缝、原market_risk查询。
+- 退出码：读取0；两个旧路径/通配查询失败已更正，未运行业务。
+- 结果：复用原risk_plan/evaluation/alert和Outbox表及短writer/lease模式，使用独立positioning scope和rule_version前缀；旧spot选择器必须排除新族，避免误用旧Pydantic规则解码。新API另读positioning告警，不把它塞成spot价格告警。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T6/；原源码现状与执行计划Task5。
+- 偏离本方案之处及原因：不新增数据库表或依赖；现有spot UI只列spot scopes，新scope不会伪装为价格变化。状态A–D保护提示须T4各状态验证结果准许；data.stale本身不等方向模型。无状态验证时保留unknown与原因。
+- 下一步：先写并运行RED，覆盖确认/冷却/反转/过期/镜像/Outbox幂等/爆仓冷启动及旧选择器隔离；随后最小实现。
+
+
+### POS-T6-02 2026-11-01T16:05:19.926082+00:00 规则确认/冷却/反转与完全缺数RED到GREEN
+- 目的：完成哨兵规则服务有限切片，保留真实RED和静态失败，继续采集/调度接线。
+- 改动文件：ports/positioning_risk.py、application/positioning_risk_rules.py、application/positioning_risk_monitor.py、tests/market_risk/test_positioning_risk_monitor.py；原risk_monitor.py仅claim/selection排除positioning新族。
+- 命令：run_task.py t6-red、t6-first-behavior、t6-stale-red、t6-green01、t6-static01/02、t6-types01/02；ruff只对4个新文件归组/格式。
+- 退出码：初次缺模块setup11ERROR/exit1，非行为验证；首次实际行为10PASS1FAIL/旧服务错误解码新规则；隔离后完全缺数1FAIL1PASS；修复后新12+原11=23PASS/22.38s；最终Ruff0、Pyright0。初静态8Ruff/3types诊断已定向闭合。
+- 结果：模式复用原持久风险表和Outbox事务，12个新测试无FAIL/SKIP；静态三新生产文件0。生产77/84/296行，测试233行，函数均<=60。全量缺数用本次检查时刻证明stale，不将无市场bar误作无风险。未开始真实1小时验收。
+- 证据：D:/DH-pos-complete-20261101T155045Z/t6-*/；本任务专用T6/。
+- 偏离本方案之处及原因：保护状态依赖T4实证状态资格；未验证时unknown，非降低方向模型门槛。local Outbox只作本地记录，未声称邮件/用户送达。
+- 下一步：新增provider positioning_history、application positioning_runtime/positioning_live、worker positioning_tick和owner overview route及定向测试；先离线RED，再补当前历史尾部、捕获实时原件、保存最新评估；不改T2历史原件。
+
+
+### POS-T6-03 2026-11-01T16:14:12.954039+00:00 持久快照与owner只读接口GREEN，实时接线分派
+- 目的：实时采集/历史补尾/5分钟评估接线，重要数据由固定API投影读取。
+- 改动文件：新增application/positioning_runtime.py、apps/hub_api/positioning_routes.py及两测试；下一provider positioning_history、application positioning_live、worker positioning_tick/唯一main安装点及测试。
+- 命令：run_task t6-runtime-red/green01、t6-route-red/green01；t6-green02。
+- 退出码：runtime6FAIL缺模块→6PASS/5.17s；route4FAIL缺模块→4PASS/3.81s；最终新规则12PASS/12.12s。
+- 结果：有界5分钟调度、重新启动去重、异常留痕、内容SHA快照、未来截止隔离、过期指标保留但标stale、匿名403和no-store均通过；GET不采集/不开模型/不写文件。新增runtime和route尚待定向静态及独审，owner路由尚未挂总router。
+- 证据：D:/DH-pos-complete-20261101T155045Z/t6-runtime-*/、t6-route-*/、t6-green02/、T6-live-brief.md。
+- 偏离本方案之处及原因：原有数据至10-31而当前已11-02北京时间，必须实际公开源补尾，不能拿旧特征冒实时。历史原件只读，新增尾部/捕获全在D。
+- 下一步：代理实现实时collector/worker，根代理接T5及独立review；之后源码冻结启动一次真实1小时观察，未执行前不标通过。
+
+
+### POS-ALL-06 2026-11-01T16:16:36.179012+00:00 T4唯一留出集核定与T5接线范围
+- 目的：按原门槛保留真实模型结果，继续研究材料/宏观角色/前端投影，不因未合格停在计划。
+- 改动文件：T4小索引model.v1.json；下一T5 perpetual_positioning_source及材料/准入/提示/显示投影/角色与相关测试，范围见T5-brief。
+- 命令：根代理完整读T4六模块；核selection-lock/interface-lock和所有source pins、开发pickle、参数digest，写root-holdout-authorization.json；代理唯一holdout实际0。
+- 退出码：根核0；唯一October0（实验正常完成，不等于模型合格）。
+- 结果：开发前四门均失败；October344预测LL1.09078617835 vs基准1.09410720363，总体五门F/F/F/F/T，not_qualified；状态保护资格全未通过。冻结modelSHA008f17cea07764fa6e2586972d150ae13f13119ad7e30777b373455368e81b44；M2前置未过不执行。Root实审发现缺顶层reference别名和未知tail被填.5，均真实RED后修复，不改模型参数或重算留出。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T4/root-holdout-authorization.json及backtest-corrected/全部原件，T5-brief.md。
+- 偏离本方案之处及原因：最终研究概率保持基准，条件估计只参考；这正是原方案不合格路径，不伪造优势。旧材料和原有约束保留，新字段可选；宏观/持仓角色在原能力与子会话预算内独立后互查。
+- 下一步：T5先RED后接线；T6真实采集/补尾、T8覆盖补充并行；随后统一源码冻结后做真实研究/页面/1小时观察。
+
+### POS-T4-01 2026-11-01T16:15:44.430806+00:00 条件概率与离线回测完成，模型未合格
+- 目的：实现只读冻结JSON推理、M0/M1 chronological WF、固定五门禁与状态/费用统计。
+- 改动文件：见D:/DH-pos-complete-20261101T155045Z/T4/source-manifest.json（8新文件，absent→最终SHA）；不改历史原件。
+- 命令：完整原文见D:/DH-pos-complete-20261101T155045Z/T4/commands-ledger.json；最终T4 pytest24PASS、当前推理12PASS、Ruff0、strict6文件0。
+- 退出码：最终测试/静态/两次开发/一次October均0；真实RED、首合成校准失败及一次路径误写exit4均保留日志并已纠正。
+- 结果：代码完成；测试通过；真实回测流程完成，五门F/F/F/F/T，最终not_qualified。M2未执行；方向开仓资格0、保护资格0。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T4/task-report.md；D:/DH-pos-complete-20261101T155045Z/T4/backtest-corrected/REPORT.md；registry只追加6行。
+- 偏离本方案之处及原因：Root裁决动态theta+收益CDF兼容真实target；先RED修完整12月边界并保留首实验、认证复用dataset重算WF；接口补reference mapping与未知tail不填.5，另interface-lock绑定，未改训练/参数/门槛、未重复October。Vision为当下取得的历史重建可见假定，非当年系统PIT存证。
+- 下一步：Root统一复核提交；T5仅注入参考信息并精确保留基准概率，T6无资格时不能启动保护提醒。
+

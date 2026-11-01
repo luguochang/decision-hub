@@ -1,0 +1,18 @@
+{
+  "version": "positioning-model-index.v1",
+  "model_path": "D:/DH-pos-complete-20261101T155045Z/T4/backtest-corrected/model.v1.json",
+  "model_sha256": "008f17cea07764fa6e2586972d150ae13f13119ad7e30777b373455368e81b44",
+  "qualification_status": "not_qualified",
+  "threshold_policy_id": "perp-close-target-method.v1",
+  "dynamic_threshold": true,
+  "horizon_seconds": 14400,
+  "training_cutoff": "2026-10-01T00:00:00+00:00",
+  "states_path": "D:/DH-pos-complete-20261101T155045Z/T4/backtest-corrected/states.json",
+  "paper_path": "D:/DH-pos-complete-20261101T155045Z/T4/backtest-corrected/paper.json",
+  "walk_forward_path": "D:/DH-pos-complete-20261101T155045Z/T4/backtest-corrected/walk_forward.json",
+  "feature_sha256": "69c809af3cbf9618d4044238be9c820a7b321129a44cedf5b014b69b191860a8",
+  "reason": "条件模型未通过验证；概率精确保留调用方基准，仅展示条件参考信息。",
+  "states_sha256": "7b3c895511905cd0073878bcf84242d2040fa086b9ae1a6649d8f36d0f5de3d8",
+  "walk_forward_sha256": "1caa1e979d959c987e879adf35743a9c064fcd4952615218069aac4b3dd2296a",
+  "paper_sha256": "abd5c6b4f6143bfeb600d3a9e735dff7b90fd5e11875d293501f419ed507cff1"
+}
