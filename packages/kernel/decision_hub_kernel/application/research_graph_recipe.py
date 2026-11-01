@@ -45,6 +45,8 @@ from packages.kernel.decision_hub_kernel.ports.research_observation import (
     Sha,
 )
 
+from .research_graph_resources import graph_resource_inputs, graph_resource_refs
+
 # Deliberately outside research_graph_%: a selection is not an admitted round.
 SELECTION_ROLE = "graph_recipe_selection"
 SELECTION_SCHEMA = "research-graph-recipe-selection.v2"
@@ -178,8 +180,8 @@ _import_names_bytes = 0
 
 
 def _parse_import_names(relative: str, payload: bytes) -> tuple[str, ...]:
-    if relative == _FINITE_METHOD_SOURCE_REF:
-        return ()  # One declared method input is Markdown, never Python code.
+    if relative in graph_resource_refs():
+        return ()  # Declared data resources are never Python source.
     package_parts = relative.removesuffix(".py").split("/")[:-1]
     names: list[str] = []
     for node in ast.walk(ast.parse(payload, filename=relative)):
@@ -257,11 +259,10 @@ def _build_graph_recipe_manifest_v2() -> GraphRecipeManifestV2:
                 pending.append(dependency)
         if len(seen) > 1024:
             raise ValueError("research_graph_recipe_dependency_limit")
-    if "packages/kernel/decision_hub_kernel/application/perpetual_close_source.py" in seen:
-        source = _ROOT / _FINITE_METHOD_SOURCE_REF
-        seen[_FINITE_METHOD_SOURCE_REF] = GraphRecipeDependencyV2(
-            path=_FINITE_METHOD_SOURCE_REF,
-            payload_hash=hashlib.sha256(source.read_bytes()).hexdigest()
+    for relative in graph_resource_refs(seen):
+        seen[relative] = GraphRecipeDependencyV2(
+            path=relative,
+            payload_hash=hashlib.sha256((_ROOT / relative).read_bytes()).hexdigest()
         )
     schemas = [
         GraphRecipeDependencyV2(
@@ -340,6 +341,8 @@ def _memo_helpers() -> _MemoHelpers | None:
         _build_graph_recipe_manifest_v2,
         _import_names,
         _parse_import_names,
+        graph_resource_inputs,
+        graph_resource_refs,
         _module_file,
         _manifest_fingerprint,
         _source_resolution,
@@ -458,8 +461,7 @@ def _manifest_fingerprint(manifest: GraphRecipeManifestV2) -> str | None:
         names.update(_import_names(item.path, payload, item.payload_hash))
     resolutions = tuple(_source_resolution(name) for name in sorted(names))
     selected = {relative for _, relative, _ in resolutions if relative is not None}
-    if "packages/kernel/decision_hub_kernel/application/perpetual_close_source.py" in selected:
-        selected.add(_FINITE_METHOD_SOURCE_REF)
+    selected.update(graph_resource_refs(selected))
     # A new resolution between construction and eligibility cannot seed a
     # memo for an incomplete closure. All original source guards stay separate.
     if selected != {item.path for item in manifest.source_files}:

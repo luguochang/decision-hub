@@ -5,12 +5,54 @@ import json
 from typing import Any
 
 
+def _peer_input_policy() -> dict[str, Any]:
+    return dict(schema_version='specialist-peer-input-policy.v1',
+        recipients=['macro_liquidity', 'positioning'],
+        allowed_sources=['both_completed_first_pass_originals', 'designated_frozen_opposite_group'],
+        opposite_material_keys=dict(macro_liquidity='positioning_conditional',
+            positioning='macro_liquidity_context'),
+        preserve_originals=['refs', 'hashes', 'timestamps', 'first_pass_output_text'],
+        reuse_actual_first_pass_sessions=True, require_both_first_passes_terminal=True,
+        forbidden_sources=['root_new_acquisitions', 'reports_outside_two_first_pass_originals'],
+        forbidden_without_ids=True, root_new_acquisition_use='root_synthesis_only')
+
+
+def _peer_input_instructions() -> str:
+    return ('Before any peer send_message to either child, apply peer_input_policy. Send '
+        'only the two completed first-pass original outputs and the designated '
+        'frozen opposite group, '
+        'preserving their original refs, hashes and timestamps and the same actual session IDs. '
+        'Do not append ROOT new acquisitions or outside third-party reports, '
+        'including no-ID scalar summaries or paraphrases, even when ROOT acquired them legally. '
+        'ROOT new acquisitions are for ROOT synthesis only, never specialist peer inputs. '
+        'Do not merge them into first-pass outputs or frozen groups. '
+        'Keep the existing cross-review ordering, capabilities, budgets, deadlines and '
+        'independent publication review process.\n')
+
+
+def _draft_authoring_instructions() -> str:
+    return ('CONCISE_DRAFT_AUTHORING=complete.v1. Before synthesis prepare, '
+        'keep each complete draft concise. Reuse a local_id reference only for an identical '
+        'local assumption role, semantics, conditions and evidence. Do not merge distinct '
+        'assumptions. Use short statements instead of repeating long report prose. '
+        'Use existing authenticated server ref/hash in draft reference fields; '
+        'do not copy original bodies into draft prose. Preserve bodies required by other schemas '
+        'and every required field and required ref occurrence. Do not recast observed facts as '
+        'assumptions. Preserve all causal conditions, evidence/data, roles, unknowns, '
+        'invalidation and validity times. For each complete draft attempt, issue one direct '
+        'decision_hub_synthesis_submit(action=prepare) call with the complete typed draft, '
+        'without surrounding long narration. Keep the existing revision/review/finalize sequence '
+        'and original output limit, reasoning setting, tool permissions, aggregate budget '
+        'and deadline.\n')
+
+
 def specialist_delegation(request: Any, materials: dict[str, Any]) -> str:
     if not any(role in materials for role in (
         'positioning_conditional', 'macro_liquidity_context'
     )):
         return ''
     plan = dict(schema_version='native-macro-positioning-delegation.v2', tool='subagent',
+        peer_input_policy=_peer_input_policy(),
         root_owned_requirement_ids=[row.requirement_id for row in request.evidence_requirements
             if row.requirement_id in (
                 'macro_transmission', 'cross_asset_confirmation', 'usd_reserve_balances')],
@@ -42,7 +84,8 @@ def specialist_delegation(request: Any, materials: dict[str, Any]) -> str:
             'adjustments; retain disagreements. Await both cross-review results before '
             'synthesis.')),
         budget=request.execution_budget.model_dump(mode='json'))
-    return ('Call the existing native continuable subagent tool for BOTH first_pass briefs; '
+    return (_draft_authoring_instructions() + _peer_input_instructions() +
+        'Call the existing native continuable subagent tool for BOTH first_pass briefs; '
         'retain their actual session IDs. These two roles combine the existing root-cause and '
         'opposing-mechanism responsibilities. ROOT independently completes '
         'root_owned_requirement_ids using their original request actor_id and exact allowed '

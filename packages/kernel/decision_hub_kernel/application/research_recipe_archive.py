@@ -13,12 +13,14 @@ import json
 import os
 import re
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Mapping, Sequence
 
 from .product_release_provenance import SOURCE_REF as _PROVENANCE_CODEC_REF
 from .product_release_provenance import resolve_product_receipt
+from .research_graph_resources import RESOURCE_SOURCE_REF, read_graph_resource_refs
 
 _SHA = re.compile(r"[a-f0-9]{64}")
 _BASE = "packages/kernel/research_recipe_versions/"
@@ -201,6 +203,22 @@ def _recipe_initial_modules(raw: bytes | None, *, version: int) -> tuple[str, ..
         raise _fail("research_recipe_archive_initial_declaration_invalid") from error
 
 
+def _planned_resource_inputs(
+    payload: Callable[[str], bytes | None], seen: dict[str, str],
+) -> int:
+    declaration = payload(RESOURCE_SOURCE_REF) if RESOURCE_SOURCE_REF in seen else None
+    total = 0
+    for relative in read_graph_resource_refs(declaration, seen):
+        if relative in seen:
+            continue
+        raw = payload(relative)
+        if raw is None:
+            raise _fail("research_recipe_archive_planned_dependency_missing")
+        total += len(raw)
+        seen[relative] = _sha(raw)
+    return total
+
+
 def _planned_manifest(root: Path, overlay: Mapping[str, bytes | None], runtime: Mapping[str, str], *, version: int = 2, closed_overlay: bool = False) -> dict[str, Any]:
     """Mirror the installed v2 AST closure; equality is checked before use."""
     def payload(relative: str) -> bytes | None:
@@ -257,7 +275,7 @@ def _planned_manifest(root: Path, overlay: Mapping[str, bytes | None], runtime: 
             for name in names:
                 if (dependency := module_file(name)) is not None:
                     pending.append(dependency)
-    # The installed builder declares this ONE non-Python method input. Old
+    # The original builder declared this non-Python method input. Old
     # original builders lack the declaration and keep their exact old closure.
     recipe_raw = payload("packages/kernel/decision_hub_kernel/application/research_graph_recipe.py")
     finite = [] if recipe_raw is None else [
@@ -278,6 +296,7 @@ def _planned_manifest(root: Path, overlay: Mapping[str, bytes | None], runtime: 
             raise _fail("research_recipe_archive_method_resource_missing")
         total += len(raw)
         seen[name] = _sha(raw)
+    total += _planned_resource_inputs(payload, seen)
     schema_names = set() if closed_overlay else {path.relative_to(root).as_posix()
                     for path in (root / "contracts/schemas").rglob("*")
                     if path.is_file() and path.suffix in {".json", ".yaml", ".yml"}}

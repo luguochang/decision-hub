@@ -27,6 +27,7 @@ from ..persistence.db import DshSessionLinkRecord, RunRecord, RunRoleOutputRecor
 from ..ports.research_observation import ObservedExecutionRef, Sha
 from . import research_graph_recipe as legacy
 from .product_release_provenance import resolve_product_receipt
+from .research_graph_resources import graph_resource_refs
 from .research_publication_binding import observation_json, observation_sha
 from .research_quality_projection import QualityProjectionContextV1
 
@@ -185,6 +186,8 @@ def _import_names(relative: str, payload: bytes, payload_hash: str) -> tuple[str
     Module resolution and source/schema/installation authentication are never
     cached. A changed body is parsed again even when it has the same file name.
     """
+    if relative in graph_resource_refs():
+        return ()
     with _INSTALL_LOCK:
         cached = _IMPORT_PARSE_CACHE.get(relative)
     if cached is not None and cached[0] == payload_hash:
@@ -339,8 +342,7 @@ def graph_recipe_manifest_v3() -> GraphRecipeManifestV3:
             dependency = legacy._module_file(name)  # pyright: ignore[reportPrivateUsage]
             if dependency is not None:
                 pending.append(dependency)
-    if "packages/kernel/decision_hub_kernel/application/perpetual_close_source.py" in seen:
-        relative = legacy._FINITE_METHOD_SOURCE_REF
+    for relative in graph_resource_refs(seen):
         raw = _read_resource(relative)
         total += len(raw)
         if total > _MAX_CLOSURE_BYTES:
