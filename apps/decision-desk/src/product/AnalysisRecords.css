@@ -11,3 +11,12 @@
 .analysis-reason summary { cursor: pointer; }
 .analysis-reason p { white-space: pre-wrap; }
 .analysis-warning { color: var(--text-secondary, #6d4d2f); }
+.analysis-records td[data-probability="conditional"] { white-space: normal; min-width: 140px; }
+.analysis-records pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.analysis-mobile-cards { display: none; }
+.analysis-mobile-card { padding: 16px 0; border-bottom: 1px solid #dfe4eb; min-width: 0; overflow-wrap: anywhere; }
+.analysis-mobile-card h3 { font-size: 14px; }
+.analysis-card-probabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; font-size: 11px; }
+.analysis-card-probabilities h4 { font-size: 12px; }
+.analysis-mobile-card pre { white-space: pre-wrap; font-size: 11px; }
+@media (max-width: 760px) { .analysis-scroll { display: none; } .analysis-mobile-cards { display: block; } }

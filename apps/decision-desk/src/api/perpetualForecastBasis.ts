@@ -5,6 +5,18 @@ import type { PerpetualAdviceView } from './perpetualAdvice'
 
 const decimal = z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
 const probabilities = z.array(z.object({ outcome_id: z.enum(['up', 'neutral', 'down']), value: decimal }).strict()).length(3)
+export const positioningProbabilitiesSchema = z.object({ up: z.number().finite().min(0).max(1), neutral: z.number().finite().min(0).max(1), down: z.number().finite().min(0).max(1) }).strict()
+  .refine(value => Math.abs(value.up + value.neutral + value.down - 1) <= 1e-6, '方向概率合计须为1')
+const fraction = z.number().finite().min(0).max(1).nullable()
+export const positioningTailSchema = z.object({ up_3pct: fraction, down_3pct: fraction, up_5pct: fraction, down_5pct: fraction }).strict()
+export const positioningCrowdingSchema = z.object({ long: fraction, short: fraction }).strict()
+export const positioningSchema = z.object({ status: z.enum(['qualified', 'not_qualified', 'unavailable']), model_version: z.string().nullable(),
+  probabilities: positioningProbabilitiesSchema.nullable(), reference_probabilities: positioningProbabilitiesSchema.nullable().optional(),
+  tail: positioningTailSchema, features: z.record(z.union([z.number().finite(), z.string(), z.null()])).optional(), state: z.string(),
+  crowding: positioningCrowdingSchema, as_of: z.string().datetime({ offset: true }), input_sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  reason: z.string().nullable().optional(),
+}).strict()
+export type Positioning = z.infer<typeof positioningSchema>
 const historicalWindow = z.object({ status: z.literal('available'), probabilities, horizon_seconds: z.number().int().positive(),
   threshold_fraction: decimal, window_start: z.string().datetime({ offset: true }), window_end: z.string().datetime({ offset: true }),
 }).passthrough()
@@ -20,6 +32,7 @@ export const perpetualForecastBasisSchema = z.object({ schema_version: z.literal
   run_id: z.string().min(1), horizon: decisionHorizonV2Schema, research_materials_ref: decisionSourceRefV1Schema,
   research_materials: materials, derivation, market_distribution_ref: decisionSourceRefV1Schema,
   baseline_window: z.literal('window_90d'), baseline_probabilities: probabilities, model_probabilities: probabilities.nullable(),
+  positioning: positioningSchema.nullable().optional(),
   relation: z.enum(['equal', 'different', 'unknown']), max_absolute_difference_pp: decimal.nullable(),
   target_window: z.object({ window_start: z.string().datetime(), window_end: z.string().datetime(), threshold_fraction: decimal }).strict(),
 }).strict()
@@ -59,6 +72,13 @@ export async function checkForecastBasis(value: PerpetualAdviceView) {
   const { target, frozen_forecast: frozen, snapshot, market_distribution: market } = value
   if (!target || !frozen || !snapshot || !market || !snapshot.bindings.derivation) throw new Error('perpetual_forecast_basis_original_missing')
   const source = basis.research_materials, prior = source.direction_base_rate, window = prior.window_90d
+  if (basis.positioning) {
+    const conditional = source.positioning_conditional
+    if (!conditional || typeof conditional !== 'object' || Array.isArray(conditional)
+      || (['status', 'model_version', 'probabilities', 'as_of', 'input_sha256', 'tail', 'crowding', 'state'] as const)
+        .some(key => key in conditional && !same(basis.positioning![key], (conditional as Record<string, unknown>)[key]))
+      || Date.parse(basis.positioning.as_of) > Date.parse(frozen.forecast_as_of)) throw new Error('perpetual_forecast_basis_positioning_mismatch')
+  }
   const comparison = compareBasisProbabilities(basis.baseline_probabilities, basis.model_probabilities)
   if (basis.run_id !== value.run_id || basis.horizon !== value.horizon
     || !same(source.context, snapshot.context) || prior.inst_id !== value.partition.instrument_id.replace(/^okx:/, '')

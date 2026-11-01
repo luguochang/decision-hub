@@ -3656,3 +3656,12 @@ FAILED ::test_missing_last_reference_bucket_is_not_replaced_by_fresh_query - ...
 - 偏离本方案之处及原因：Root裁决动态theta+收益CDF兼容真实target；先RED修完整12月边界并保留首实验、认证复用dataset重算WF；接口补reference mapping与未知tail不填.5，另interface-lock绑定，未改训练/参数/门槛、未重复October。Vision为当下取得的历史重建可见假定，非当年系统PIT存证。
 - 下一步：Root统一复核提交；T5仅注入参考信息并精确保留基准概率，T6无资格时不能启动保护提醒。
 
+
+### POS-T7-UI 固定首页四区实施（待Root统一追加）
+
+- 修改范围见 task-report.md 的14个本人拥有文件；不含T8并行文件。首页四区、当前建议只读身份绑定、条件与最终概率分离、未合格参考/delta/门禁、独立拥挤度/尾部、宏观与事件接线、全部分析/窄屏卡片与4位评分已实现。
+- RED实际：首轮7FAIL；新定位投影篡改1FAIL；未合格参考/delta1FAIL；reason=ok误译1FAIL，各有日志。
+- 最终相关Vitest：12files，86PASS/1既有真实fixtureSKIP，exit0，31.63秒。SKIP未计PASS。
+- app默认4GiB tsc OOM exit134；命令级8GiB检查定位1条测试夹具类型收窄诊断并修正；最终8GiB全app tsc实际exit0/零诊断。日志与具名结果已保留。
+- 本子任务未启动实例/浏览器/模型，未改后端/T4/T8、正式数据、CODEX_LOG或commit。Root负责真实数据/旧读链整合、独立review、桌面/窄屏截图和本地提交。
+

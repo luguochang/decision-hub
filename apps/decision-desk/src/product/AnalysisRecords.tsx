@@ -3,9 +3,11 @@ import { useEffect, useState } from 'react'
 import type { ResearchRunView } from '../api/types'
 import { settingsApi } from '../api/decisionSettings'
 import { analysisRecordsApi, type AnalysisRecord } from './analysisRecordsApi'
+import { PositioningQualification, signalPercent } from './PositioningSummary'
 import './AnalysisRecords.css'
 
-type Row = { run: ResearchRunView; detail?: AnalysisRecord; error?: string }
+export type AnalysisRowValue = { run: ResearchRunView; detail?: AnalysisRecord; error?: string }
+type Row = AnalysisRowValue
 const time = (value: string) => new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })
 const statusNames: Record<string, string> = { admitted: '已接收', queued: '排队中', running: '研究中', researching: '研究中',
   retry_wait: '等待重试', completed: '研究完成', degraded: '降级', research_only: '仅供研究', rejected: '未通过审核', failed: '研究失败', cancelled: '已取消' }
@@ -15,16 +17,26 @@ const percent = (value: string) => `${Number((Number(value) * 100).toFixed(4))}%
 function Probabilities({ values, empty }: { values?: AnalysisRecord['baseline_probabilities']; empty: string }) {
   return values ? <>{(['up', 'neutral', 'down'] as const).map((id, index) => <div key={id}>{['涨', '横', '跌'][index]} {percent(values.find(row => row.outcome_id === id)!.value)}</div>)}</> : <span>{empty}</span>
 }
+const scoreNumber = (value: string | null | undefined) => value === null || value === undefined || !Number.isFinite(Number(value)) ? '未知' : Number(value).toFixed(4)
 function Score({ value }: { value?: AnalysisRecord }) {
-  if (value?.score_error) return <>评分读取失败：{value.score_error}</>
+  if (value?.score_error) return <>评分读取失败，原因见记录限制。<details><summary>评分读取原码</summary>{value.score_error}</details></>
   const score = value?.score
   if (!score) return <>暂无到期评分</>
   if (score.status !== 'observed' || !score.result) return <>{({ not_due: '尚未到期', pending: '到期待采集', unsupported: '评分期限未支持', observed: '结果缺失' })[score.status]}</>
   const result = score.result, loss = result.log_loss
   return <><div>实际{({ up: '上涨', neutral: '横盘', down: '下跌' })[result.actual_category]} {percent(result.actual_return_fraction)}</div>
-    <div>Brier {result.multiclass_brier ?? '未知'}</div>
-    {loss && <div>log loss {loss.status === 'finite' ? loss.value : loss.status === 'infinite' ? '∞（实际方向预测为零）' : '未知'}</div>}
-    {result.base_rate_comparison && <div>基准 Brier {result.base_rate_comparison.base_rate_brier ?? '未知'}；技能 {result.base_rate_comparison.brier_skill ?? '未知'}</div>}</>
+    <div>Brier {scoreNumber(result.multiclass_brier)}</div>
+    {loss && <div>log loss {loss.status === 'finite' ? scoreNumber(loss.value) : loss.status === 'infinite' ? '∞（实际方向预测为零）' : '未知'}</div>}
+    {result.base_rate_comparison && <div>基准 Brier {scoreNumber(result.base_rate_comparison.base_rate_brier)}；技能 {scoreNumber(result.base_rate_comparison.brier_skill)}</div>}
+    <details data-score-original><summary>评分原精度与记录</summary><p>Brier {result.multiclass_brier ?? '未知'}；log loss {loss?.value ?? '未知'}</p><pre>{JSON.stringify(score, null, 2)}</pre></details></>
+}
+function ConditionalProbability({ value }: { value?: AnalysisRecord }) {
+  const positioning = value?.positioning
+  return <>{positioning?.probabilities ? (['up', 'neutral', 'down'] as const).map((id, index) => <div key={id}>{['涨', '横', '跌'][index]} {signalPercent(positioning.probabilities![id])}</div>) : '未接入／未知'}<PositioningQualification value={positioning} /></>
+}
+function Reasons({ reasons }: { reasons: string[] }) {
+  const visible = reasons.filter(reason => /[\u3400-\u9fff]/.test(reason)), internal = reasons.filter(reason => !/[\u3400-\u9fff]/.test(reason))
+  return <>{visible.map(reason => <small className="analysis-warning" key={reason}>{reason}</small>)}{internal.length > 0 && <><small className="analysis-warning">研究或来源存在限制，原因见原码。</small><details><summary>失败原因与限制原码</summary>{internal.map(reason => <p key={reason}>{reason}</p>)}</details></>}</>
 }
 function AnalysisRow({ run, detail: value, error }: Row) {
   const reasons = [...new Set([run.failure?.error_code, run.failure?.cause_code, run.stop_reason?.detail,
@@ -34,10 +46,10 @@ function AnalysisRow({ run, detail: value, error }: Row) {
     <td>{value?.instrument_id ?? '未知'}<small>{statusNames[value?.run_status ?? run.status] ?? value?.run_status}</small>
       {value?.run_status && value.run_status !== run.status && <small>阅读口径：{statusNames[run.status]}</small>}</td><td>{value?.horizon ?? '未知'}</td>
     <td data-probability="baseline"><Probabilities values={value?.baseline_probabilities} empty={value ? '未知' : error ? '读取失败' : '读取中…'} /></td>
-    <td>未接入</td><td data-probability="final"><Probabilities values={value?.final_probabilities} empty={value ? '未形成／未知' : error ? '读取失败' : '读取中…'} /></td>
+    <td data-probability="conditional" className={value?.positioning?.status !== 'qualified' ? 'signal-reference' : ''}><ConditionalProbability value={value} /></td><td data-probability="final"><Probabilities values={value?.final_probabilities} empty={value ? '未形成／未知' : error ? '读取失败' : '读取中…'} /></td>
     <td className="analysis-reason"><strong>{value?.action ? `${actions[value.action.action] ?? value.action.action}${sides[value.action.target_side] ?? value.action.target_side}` : '未形成已发表建议'}</strong>
       {value?.reason && <details><summary>建议理由与分析</summary><p>{value.reason}</p></details>}
-      {reasons.map(reason => <small className="analysis-warning" key={reason}>{reason}</small>)}</td>
+      <Reasons reasons={reasons as string[]} /></td>
     <td>{value?.valid_until ? <><time dateTime={value.valid_until}>{time(value.valid_until)}</time><small>历史建议</small></> : '未形成／未知'}</td>
     <td><Score value={value} /></td>
   </tr>
@@ -47,7 +59,7 @@ export function AnalysisRecordsTable({ rows }: { rows: Row[] }) {
     {['时间（北京时间） / 原记录', '标的 / 状态', '期限', '基准率（涨/横/跌）', '条件模型（涨/横/跌）', '最终（涨/横/跌）', '建议操作和理由 / 失败原因', '有效期至（北京时间）', '到期实际结果和评分'].map(label => <th scope="col" key={label}>{label}</th>)}
   </tr></thead><tbody>{rows.map(row => <AnalysisRow key={row.run.run_id} {...row} />)}</tbody></table></div>
 }
-export function AnalysisRecords() {
+export function useAnalysisRecords() {
   const signedOwner = () => { try { return settingsApi.session()?.owner_id ?? null } catch { return null } }
   const [session, setSession] = useState(() => ({ owner: signedOwner(), epoch: 0 }))
   useEffect(() => {
@@ -55,20 +67,37 @@ export function AnalysisRecords() {
     for (const event of ['decision-hub-settings-session-changed', 'decision-hub-settings-session-unavailable']) window.addEventListener(event, changed)
     return () => { for (const event of ['decision-hub-settings-session-changed', 'decision-hub-settings-session-unavailable']) window.removeEventListener(event, changed) }
   }, [])
-  const runs = useQuery({ queryKey: ['analysis-records'], queryFn: analysisRecordsApi.runs, retry: false })
+  const owner = signedOwner() === session.owner ? session.owner : null
+  const runs = useQuery({ queryKey: ['analysis-records'], queryFn: analysisRecordsApi.runs, retry: false, staleTime: 30_000, refetchInterval: 30_000, refetchIntervalInBackground: false })
   const details = useQueries({ queries: (runs.data ?? []).map(run => ({
     queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.updated_at, run.status, run.artifact_id],
-    queryFn: ({ signal }: { signal: AbortSignal }) => analysisRecordsApi.read(run.run_id, signal), enabled: Boolean(session.owner),
+    queryFn: ({ signal }: { signal: AbortSignal }) => analysisRecordsApi.read(run.run_id, signal), enabled: Boolean(owner),
     retry: false, staleTime: Infinity, refetchOnWindowFocus: false })) })
-  const refresh = () => { void runs.refetch(); for (const query of details) if (session.owner) void query.refetch() }
+  const refresh = () => { void runs.refetch(); for (const query of details) if (owner) void query.refetch() }
+  const rows: Row[] = (runs.data ?? []).map((run, index) => ({ run,
+    detail: owner && details[index]?.data?.owner_id === owner ? details[index]?.data : undefined,
+    error: owner ? details[index]?.error?.message : undefined }))
+  return { rows, owner, epoch: session.epoch, runs, refresh }
+}
+export type AnalysisRecordsState = ReturnType<typeof useAnalysisRecords>
+export function AnalysisRecordsView({ records, limit }: { records: AnalysisRecordsState; limit?: number }) {
+  const { rows, owner, runs, refresh } = records
+  const sorted = [...rows].sort((a, b) => b.run.created_at.localeCompare(a.run.created_at) || b.run.run_id.localeCompare(a.run.run_id))
+  const shown = limit ? sorted.slice(0, limit) : sorted
   return <section className="product-card" aria-label="分析记录"><div className="product-card-head"><h2>分析记录</h2><span>{runs.data ? `共 ${runs.data.length} 次研究` : '全部研究'}</span><button className="button secondary" onClick={refresh}>刷新分析记录</button></div>
-    <p className="product-muted">每次研究均保留，包括失败、取消与降级。基准率为冻结的90日历史频率；条件模型未接入，最终概率保留原研究估计。历史建议不代表当前操作授权。</p>
+    <p className="product-muted">每次研究均保留，包括失败、取消与降级。基准率为冻结的90日历史频率；条件模型资格单独标注，最终概率保留原研究估计。历史建议不代表当前操作授权。</p>
     {runs.isLoading && <p role="status">正在读取分析记录…</p>}
     {runs.isError && <p role="alert">分析记录读取失败：{runs.error.message}</p>}
-    {!session.owner && <p>请使用开发实例私有入口配对，以读取每次研究的概率、建议和评分。</p>}
-    {runs.data && <AnalysisRecordsTable rows={runs.data.map((run, index) => ({ run,
-      detail: details[index]?.data?.owner_id === session.owner ? details[index]?.data : undefined,
-      error: details[index]?.error?.message }))} />}
+    {!owner && <p>请使用开发实例私有入口配对，以读取每次研究的概率、建议和评分。</p>}
+    {runs.data && <><AnalysisRecordsTable rows={shown} /><div className="analysis-mobile-cards">{shown.map(({ run, detail, error }) => <article className="analysis-mobile-card" key={run.run_id}>
+      <h3>{detail?.instrument_id ?? '标的未知'} · {detail?.horizon ?? '期限未知'} · {statusNames[detail?.run_status ?? run.status]}</h3><p>{time(run.created_at)}</p>
+      <div className="analysis-card-probabilities"><section><h4>基准率</h4><Probabilities values={detail?.baseline_probabilities} empty="未知" /></section><section><h4>条件模型</h4><ConditionalProbability value={detail} /></section><section><h4>最终研究</h4><Probabilities values={detail?.final_probabilities} empty="未形成／未知" /></section></div>
+      <p>{detail?.action ? `${actions[detail.action.action] ?? '建议动作待核对'}${sides[detail.action.target_side] ?? ''}` : '未形成已发表建议'}</p>{detail?.reason && <details><summary>建议理由</summary><p>{detail.reason}</p></details>}
+      <Reasons reasons={[run.failure?.error_code, run.stop_reason?.detail, detail?.error_code, detail?.report_error, error, ...(detail?.gaps ?? [])].filter((reason): reason is string => Boolean(reason))} />
+      <p>有效期至：{detail?.valid_until ? time(detail.valid_until) : '未知'} · 历史建议</p><Score value={detail} /><a href={`#/${run.artifact_id ? 'report' : 'runs'}?run=${encodeURIComponent(run.run_id)}`}>打开原研究记录</a>
+    </article>)}</div></>}
+    {limit && <a className="product-link" href="#/research">查看全部分析历史与效果</a>}
     {runs.data?.length === 0 && <p>暂无研究记录。</p>}
   </section>
 }
+export function AnalysisRecords({ limit }: { limit?: number }) { return <AnalysisRecordsView records={useAnalysisRecords()} limit={limit} /> }

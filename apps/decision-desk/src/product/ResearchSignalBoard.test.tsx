@@ -1,0 +1,137 @@
+// @vitest-environment jsdom
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { api } from '../api/client'
+import { settingsApi } from '../api/decisionSettings'
+import { saveSettingsSelection } from '../api/decisionSettings'
+import { perpetualAdviceApi, type PerpetualAdviceSelection, type PerpetualAdviceView } from '../api/perpetualAdvice'
+import type { DecisionSettingsCurrentViewV1 } from '../api/decisionSettings'
+import fixture from '../../../../artifacts/d2-perp-advice-ui/pure-presentation-fixture.json'
+import * as basis from '../api/perpetualForecastBasis'
+import type { ResearchRunView } from '../api/types'
+import { ProductPages } from './ProductPages'
+import { AnalysisRecordsTable } from './AnalysisRecords'
+import { analysisRecordsApi, type AnalysisRecord } from './analysisRecordsApi'
+
+;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+vi.mock('./RiskDashboard', () => ({ RiskDashboard: () => null }))
+const probabilities = [{ outcome_id: 'up', value: '0.4' }, { outcome_id: 'neutral', value: '0.2' }, { outcome_id: 'down', value: '0.4' }] as const
+const run = (id: string, status = 'completed', date = '2026-11-01T00:00:00Z') => ({ run_id: id, status,
+  created_at: date, updated_at: date, artifact_id: status === 'failed' ? null : 'artifact', event_title: 'BTC研究', admission_origin: 'manual' } as ResearchRunView)
+const record = (id: string): AnalysisRecord => ({ owner_id: 'owner', run_id: id, instrument_id: 'okx:BTC-USDT-SWAP', horizon: '4h',
+  admission_ref: null, baseline_probabilities: [...probabilities], final_probabilities: [...probabilities], action: { action: 'no_change', target_side: 'flat' },
+  reason: '证据尚不支持新增风险', valid_until: '2026-11-01T04:00:00Z', gaps: [], error_code: null, report_error: null, score_error: null, score: null })
+const positioning = { status: 'qualified', model_version: 'm1', probabilities: { up: 0.6, neutral: 0.2, down: 0.2 },
+  tail: { up_3pct: null, down_3pct: 0.12, up_5pct: null, down_5pct: null }, crowding: { long: 0.9, short: 0.8 },
+  state: 'A', as_of: '2026-11-01T00:00:00Z', input_sha256: 'a'.repeat(64), reason: null }
+let owner: string | null
+beforeEach(() => {
+  owner = null
+  vi.spyOn(settingsApi, 'session').mockImplementation(() => owner ? ({ owner_id: owner, csrf_token: 'private', expires_at: '2099-01-01T00:00:00Z' }) : null)
+  vi.spyOn(api, 'operations').mockImplementation(() => new Promise<never>(() => undefined))
+  vi.spyOn(api, 'researchHome').mockResolvedValue({ latest_report: null, latest_run: null, latest_report_at: null,
+    latest_report_headline: null, active_runs: [], active_count: 0, generated_at: '2026-11-01T00:00:00Z' })
+  vi.spyOn(api, 'macroEvents').mockResolvedValue([])
+  vi.spyOn(analysisRecordsApi, 'runs').mockResolvedValue([])
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 })))
+})
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); sessionStorage.clear() })
+async function render(value: React.ReactNode, verify: (host: HTMLDivElement) => void | Promise<void>) {
+  const host = document.createElement('div'); document.body.append(host)
+  const root = createRoot(host), client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+  try { await act(async () => root.render(<QueryClientProvider client={client}>{value}</QueryClientProvider>)); await act(async () => { await new Promise(resolve => setTimeout(resolve, 90)) }); await verify(host) }
+  finally { await act(async () => root.unmount()); client.clear(); host.remove() }
+}
+it('未配对及空数据首页仍保留四个固定区域和三列概率，不挂手动模拟交易控件', async () => {
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    for (const id of ['signal-latest', 'signal-market', 'signal-events', 'signal-history']) expect(host.querySelector(`#${id}`)?.querySelector('h2')).not.toBeNull()
+    expect(host.querySelector('#signal-latest')?.textContent).toContain('尚无研究')
+    expect(host.querySelector('#signal-latest')?.textContent).toContain('条件模型')
+    expect(host.querySelector('#signal-market')?.textContent).toContain('宏观流动性')
+    expect(host.querySelector('#signal-latest')?.textContent).not.toContain('手动模拟')
+    expect(host.querySelectorAll('nav[aria-label="研究固定区域"] button')).toHaveLength(4)
+  })
+})
+it('来源请求失败仍保留市场区域，未知风险不补零', async () => {
+  owner = 'owner'
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const market = host.querySelector('#signal-market')!
+    expect(market).not.toBeNull(); expect(market.textContent).toContain('读取失败')
+    expect(market.textContent).toContain('未知'); expect(market.querySelectorAll('[role="meter"]')).toHaveLength(0)
+    expect(Array.from(market.querySelectorAll('.signal-tail strong')).map(node => node.textContent)).toEqual(['未知', '未知', '未知', '未知'])
+  })
+})
+it('最近一次失败不会被上一份完成研究替换，owner切换立即隐藏旧分析', async () => {
+  owner = 'owner'
+  vi.mocked(analysisRecordsApi.runs).mockResolvedValue([run('old'), run('latest', 'failed', '2026-11-02T00:00:00Z')])
+  vi.spyOn(analysisRecordsApi, 'read').mockImplementation(async id => ({ ...record(id), owner_id: owner!,
+    ...(id === 'latest' ? { final_probabilities: null, action: null, reason: null, error_code: 'provider_timeout' } : { reason: '旧owner私有依据' }) }))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, async host => {
+    const latest = host.querySelector('#signal-latest')!
+    expect(latest.textContent).toContain('研究失败'); expect(latest.querySelector('[data-latest-run]')?.getAttribute('data-latest-run')).toBe('latest')
+    expect(latest.textContent).toContain('上一份历史研究')
+    await act(async () => { owner = null; window.dispatchEvent(new Event('decision-hub-settings-session-unavailable')) })
+    expect(host.textContent).not.toContain('旧owner私有依据')
+  })
+})
+it('首页评分显示四位小数并可查看原精度', async () => {
+  const value = record('scored'); value.score = { status: 'observed', result: { actual_category: 'down', actual_return_fraction: '-0.005',
+    multiclass_brier: '0.56', log_loss: { status: 'finite', value: '0.916290731874', reason: null },
+    base_rate_comparison: { base_rate_brier: '0.48', brier_skill: '-0.1666666667' } } }
+  await render(<AnalysisRecordsTable rows={[{ run: run('scored'), detail: value }]} />, host => {
+    for (const text of ['Brier 0.5600', 'log loss 0.9163', '技能 -0.1667']) expect(host.textContent).toContain(text)
+    expect(host.querySelector('details[data-score-original]')?.textContent).toContain('0.916290731874')
+  })
+})
+it.each(['qualified', 'not_qualified', 'unavailable'])('共享条件模型schema接受%s，拒绝非法概率和尾部', status => {
+  const schema = (basis as unknown as { positioningSchema?: { safeParse: (value: unknown) => { success: boolean } } }).positioningSchema
+  expect(schema?.safeParse({ ...positioning, status }).success).toBe(true)
+  expect(schema?.safeParse({ ...positioning, probabilities: { up: 0.8, neutral: 0.2, down: 0.2 } }).success).toBe(false)
+  expect(schema?.safeParse({ ...positioning, tail: { ...positioning.tail, down_3pct: Infinity } }).success).toBe(false)
+})
+it('深链接和区域导航保留原hash路由，定位到对应区块', async () => {
+  const scroll = vi.fn(); Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll })
+  try {
+    await render(<ProductPages scene="home" params={new URLSearchParams({ focus: 'signal-market' })} onNavigate={vi.fn()} />, host => {
+      expect(scroll).toHaveBeenCalledWith({ block: 'start' })
+      const buttons = host.querySelectorAll<HTMLButtonElement>('nav[aria-label="研究固定区域"] button')
+      buttons[3].click(); expect(scroll).toHaveBeenLastCalledWith({ behavior: 'smooth', block: 'start' })
+      expect(host.querySelector('a[href="#/home?focus=signal-latest"]')).not.toBeNull()
+      expect(host.querySelector('a[href="#signal-latest"]')).toBeNull()
+    })
+  } finally { Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView') }
+})
+it('当前建议仅显示保存设置的对应标的，切换到未保存标的不会沿用前一个账户建议', async () => {
+  owner = fixture.selection.owner_id
+  saveSettingsSelection(owner, (fixture.selection as PerpetualAdviceSelection).partition)
+  vi.spyOn(settingsApi, 'current').mockResolvedValue({ state_version: fixture.selection.settings_state_version, revision: {
+    owner_id: owner, operation: 'upsert', values: {}, partition: fixture.selection.partition,
+    revision_id: fixture.selection.settings_revision.ref, payload_hash: fixture.selection.settings_revision.hash,
+  } } as unknown as DecisionSettingsCurrentViewV1)
+  vi.spyOn(perpetualAdviceApi, 'current').mockResolvedValue(fixture.value as PerpetualAdviceView)
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, async host => {
+    const current = host.querySelector('[aria-label="当前已发布建议"]')!
+    expect(current.textContent).toContain('已发布'); expect(current.querySelector('a[href*="run="]')).not.toBeNull()
+    const eth = Array.from(host.querySelectorAll<HTMLButtonElement>('[aria-label="研究标的"] button')).find(button => button.textContent === 'ETH')!
+    await act(async () => eth.click())
+    expect(current.textContent).toContain('当前建议未知'); expect(current.querySelector('a[href*="run="]')).toBeNull()
+  })
+})
+it('模型未通过仍完整显示回退基准、条件参考、百分点差距与门禁原因', async () => {
+  owner = 'owner'
+  const snapshot = { schema_version: 'positioning-overview.v1', owner_id: owner, as_of: '2026-11-01T00:00:00Z',
+    model: { status: 'not_qualified', model_version: 'm1', training_cutoff: '2026-10-01T00:00:00Z', reasons: ['bootstrap_not_passed'] },
+    instruments: [{ instrument_id: 'okx:BTC-USDT-SWAP', symbol: 'BTCUSDT', as_of: '2026-11-01T00:00:00Z', status: 'not_qualified', model_version: 'm1',
+      probabilities: { up: 0.4, neutral: 0.2, down: 0.4 }, reference_probabilities: { up: 0.6, neutral: 0.2, down: 0.2 }, tail: positioning.tail,
+      crowding: positioning.crowding, state: 'A', metrics: [], alerts: [], gaps: [] }] }
+  vi.stubGlobal('fetch', vi.fn(async input => new Response(JSON.stringify(String(input).endsWith('/positioning') ? snapshot : {}), { status: String(input).endsWith('/positioning') ? 200 : 503 })))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const market = host.querySelector('#signal-market')!
+    expect(market.textContent).toContain('回退基准率'); expect(market.textContent).toContain('条件参考估计')
+    expect(market.textContent).toContain('+20.00'); expect(market.textContent).toContain('按月块抽样')
+    expect(market.querySelector('[data-model-comparison]')?.textContent).toContain('60%')
+    expect(market.querySelector('[data-model-comparison]')?.textContent).toContain('40%')
+  })
+})

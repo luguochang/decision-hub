@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { api, requestResponse } from '../api/client'
 import type { ResearchRunView } from '../api/types'
 import { settingsApi } from '../api/decisionSettings'
+import { positioningSchema } from '../api/perpetualForecastBasis'
 const probabilities = z.array(z.object({ outcome_id: z.enum(['up', 'neutral', 'down']), value: z.string() }).strict()).length(3).nullable()
 const resultSchema = z.object({ actual_category: z.enum(['up', 'neutral', 'down']), actual_return_fraction: z.string(),
   multiclass_brier: z.string().nullable(), log_loss: z.object({ status: z.enum(['finite', 'infinite', 'unavailable']),
@@ -12,6 +13,7 @@ const schema = z.object({ owner_id: z.string(), run_id: z.string(), run_status: 
   instrument_id: z.string().nullable(), horizon: z.string().nullable(),
   admission_ref: z.object({ ref: z.string(), hash: z.string() }).strict().nullable(), baseline_probabilities: probabilities,
   final_probabilities: probabilities, action: z.object({ action: z.string(), target_side: z.string() }).strict().nullable(),
+  positioning: positioningSchema.nullable().optional(),
   reason: z.string().nullable(), valid_until: z.string().datetime({ offset: true }).nullable(), gaps: z.array(z.string()),
   error_code: z.string().nullable(), report_error: z.string().nullable(), score_error: z.string().nullable(),
   score: z.object({ status: z.enum(['not_due', 'pending', 'unsupported', 'observed']), result: resultSchema.nullable() }).passthrough().nullable(),

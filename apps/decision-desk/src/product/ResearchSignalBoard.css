@@ -1,0 +1,39 @@
+.research-signal-board { display: grid; gap: 22px; min-width: 0; }
+.signal-navigation { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid #dce6f1; border-radius: 12px; background: #fff; }
+.signal-navigation button { min-height: 44px; border: 0; border-radius: 7px; padding: 8px 14px; color: #22466f; background: #edf3fa; cursor: pointer; }
+.signal-section { min-width: 0; scroll-margin-top: 86px; }
+.signal-section > h2, .signal-section > .product-card-head > h2 { color: #18314f; font-size: 19px; margin: 0 0 14px; }
+.signal-section .product-card-head { flex-wrap: wrap; }
+.signal-symbols { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+.signal-symbols button[aria-pressed="true"] { background: #e6f0fd; border-color: #4682bd; color: #123f70; }
+.signal-current-advice { padding: 14px; background: #f3f6fa; border-radius: 10px; margin: 16px 0; }
+.signal-current-advice h3 { margin: 0; }
+.signal-probabilities { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: auto; }
+.signal-probabilities th, .signal-probabilities td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #e0e7f0; overflow: visible; text-overflow: clip; }
+.signal-probabilities thead { background: #f1f5fa; }
+.signal-reference { color: #667085; }
+.signal-qualified { color: #315b43; }
+.signal-market-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.signal-market-layout > * { min-width: 0; }
+.signal-market-layout .macro-liquidity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.signal-market-layout .macro-liquidity-metric { padding: 12px; }
+.signal-market-layout .macro-liquidity-metric dl > div { flex-wrap: wrap; gap: 3px 8px; }
+.signal-market-layout .macro-liquidity-metric dd { text-align: left; }
+.signal-crowding { display: grid; gap: 14px; margin: 18px 0 8px; font-size: 13px; }
+.signal-crowding-bar, .signal-empty-bar { height: 9px; border-radius: 6px; background: #e8edf4; margin-top: 7px; overflow: hidden; }
+.signal-crowding-bar > span { display: block; height: 100%; background: #a57354; }
+.signal-crowding-bar.short > span { background: #677ab6; }
+.signal-empty-bar { height: auto; color: #68768c; font-size: 11px; padding: 3px 8px; }
+.signal-tail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+.signal-tail > div { display: grid; gap: 5px; padding: 12px; background: #f3f6fa; border-radius: 8px; }
+.positioning-summary small { font-size: 11px; line-height: 1.6; color: #64748b; }
+.signal-market-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.signal-market-metrics article { border-top: 1px solid #dce6f1; padding-top: 10px; min-width: 0; }
+.signal-market-metrics h4 { margin: 0 0 7px; font-size: 12px; }
+.signal-market-metrics small { display: block; font-size: 11px; margin-top: 5px; color: #667085; }
+.signal-section p, .signal-section a, .signal-section pre, .signal-market-metrics strong { overflow-wrap: anywhere; }
+.signal-section pre { white-space: pre-wrap; font-size: 11px; }
+.signal-section details { margin: 12px 0; font-size: 12px; }
+.signal-alert { padding-left: 12px; border-left: 3px solid #bb8746; }
+@media (max-width: 1100px) { .signal-market-layout { grid-template-columns: 1fr; } .signal-market-layout .macro-liquidity-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+@media (max-width: 600px) { .research-signal-board { gap: 17px; } .signal-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; } .signal-navigation button { padding: 8px; font-size: 12px; } .signal-probabilities { font-size: 11px; } .signal-probabilities th, .signal-probabilities td { padding: 10px 4px; } .signal-market-layout .macro-liquidity-grid { grid-template-columns: 1fr; } .signal-market-metrics { grid-template-columns: 1fr; } }
