@@ -1,0 +1,27 @@
+schema_version: macro-release-rules.v1
+timing_basis: configured_release_schedule
+vintage_status: current_visible_not_historical_vintage
+# These are the T9 requested policies, not verified historical publication clocks.
+limitations:
+  - 当前CSV含事后修订，非历史vintage，不可直接用于合格PIT回测。
+  - 日度T+1是指定估计规则；H.10美元实际按周发布，H.15也可能更晚。
+  - 日历只覆盖美国联邦常规假日；未覆盖临时休市和SIFMA特殊闭市。
+calendar:
+  fixed: ["01-01", "06-19", "07-04", "11-11", "12-25"]
+  nth_weekday: [[1, 0, 3], [2, 0, 3], [5, 0, -1], [9, 0, 1], [10, 0, 2], [11, 3, 4]]
+rules:
+  h41: {mode: weekly, weekday: 3, time: "16:30", timezone: America/New_York}
+  nyfed: {mode: next_business_day, time: "08:00", timezone: America/New_York}
+  daily: {mode: next_business_day, time: "00:00", timezone: UTC}
+series:
+  WALCL: {rule: h41, source_unit: million_usd}
+  WTREGEN: {rule: h41, source_unit: million_usd}
+  WRESBAL: {rule: h41, source_unit: million_usd}
+  RRPONTSYD: {rule: nyfed, source_unit: billion_usd}
+  SOFR: {rule: nyfed, source_unit: percent}
+  IORB: {rule: nyfed, source_unit: percent}
+  DTWEXBGS: {rule: daily, source_unit: index}
+  DGS10: {rule: daily, source_unit: percent}
+  DFII10: {rule: daily, source_unit: percent}
+  BAMLH0A0HYM2: {rule: daily, source_unit: percent}
+  VIXCLS: {rule: daily, source_unit: index}

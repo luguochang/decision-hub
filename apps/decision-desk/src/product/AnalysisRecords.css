@@ -1,0 +1,13 @@
+.analysis-scroll { overflow-x: auto; }
+.analysis-records { width: 100%; min-width: 1120px; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+.analysis-records th { background: var(--surface-alt, #f4f6fa); text-align: left; font-weight: 600; }
+.analysis-records th, .analysis-records td { padding: 12px 9px; border-bottom: 1px solid var(--border, #dfe4eb); vertical-align: top; }
+.analysis-records small { display: block; margin-top: 5px; overflow-wrap: anywhere; }
+.analysis-records td:first-child { max-width: 150px; }
+.analysis-records td:nth-child(2) { overflow-wrap: anywhere; max-width: 120px; }
+.analysis-records td[data-probability] { white-space: nowrap; }
+.analysis-records .analysis-reason { width: 23%; min-width: 160px; }
+.analysis-reason details { margin-top: 5px; }
+.analysis-reason summary { cursor: pointer; }
+.analysis-reason p { white-space: pre-wrap; }
+.analysis-warning { color: var(--text-secondary, #6d4d2f); }

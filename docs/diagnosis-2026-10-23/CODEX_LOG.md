@@ -1109,3 +1109,2484 @@ Task4原signed_entry剩余冻结验收1PASS/23.48秒，3SHA前后同；D:/DH-hou
 原worker已有v2到期评分：BTC北京10/29 09:06–13:06 down -0.788117%，Brier0.685149605624142661221227709190672154；ETH09:54–13:54 up+0.304770%，Brier0.636718535665294924767112482853223594。两者model/prior完全同，Brier skill0、logloss同。D:/DH-outcomes-20261031-01/REPORT.md、verified-outcomes.json；生产parser/分类/评分纯重放各241分钟close，各19checks TRUE，6评分源SHA同原software，DBtotal_changes0。Root独立Decimal复算exit0：D:/DH-core-validation-root-20261031/independent-score-check.json。不是长期样本，不含10/30攻击，不能外推盈利/强平保护。
 D-only prepare fixture实际探针exit0：generic+emptyrefs、direction.source_ref=cost_policy均accepted，只证明引用装配不等于调整支持，不冒线上审核一定批准。D:/DH-probability-review-gap-20261031-1910/REVIEW.md。shared prepare也被旧报告读链重建使用，不能直接追溯改拒绝规则；新增POLICY解释也要防旧original整字典比较失败。Laplace实际计算正确，可读方法缺失为独立解释缺口，不能当条件预测根因。
 核心执行记录已补CORE_PROBABILITY_VALIDATION_2026-10-31.md：核心效果未达标，先可复算条件假设/严格PIT对照再新真实研究；1H history配末端1m theta不能冒生产PIT；P3标签/15pp审核和邮件均不能代替增益。没有为显得不同强改概率，没有声称功能全部完成。执行者此次少量只读命令因Windows literal wildcard/猜错文件路径报os error123/2，已按rg files与-g纠正；不归咎产品，也未因此改源或重跑业务。前轮过早推进邮件/常驻的优先级错误保留记录。
+
+### POS-T0-01 2026-11-01T13:04:45Z 范围与现场状态核对，先记录后源码
+- 目的：仅执行T0分析记录列表；复用现有研究/报告/到期评分，不执行T1–T9，不新发付费研究。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md（仅追加）；拟新增apps/decision-desk/src/product/AnalysisRecords.tsx及对应Vitest，拟修改ProductPages.tsx接入；现有API如缺只读列表再按证据限定范围，修改前后SHA另记。
+- 命令：Get-Content AGENTS.md（分段完整）；只读方案第8节执行顺序/T0及第9/10节；Get-Content DEVELOPMENT_WORKFLOW.md；& 'C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File infra/dsh/status-dev.ps1
+- 退出码：0。
+- 结果：PASS 0 / FAIL 0 / SKIP 0（此步为只读排查，非测试）；status recorded_state=running、observed_state=absent、listeners=[]，旧保存PID不代表在线。尚未修改产品源、尚未启动开发实例。未核：12次研究具体列表字段/分页、失败标的期限、评分读取及页面位置。
+- 证据：D:/DH-pos-T0-20261101T1245Z/status-before.log
+- 偏离本方案之处及原因：无。本次明确指定Main当前checkout及不提交，覆盖旧隔离分支/提交步骤；证据目录沿用用户已创建的本任务目录，各次测试用新子目录。
+- 下一步：只读核对现有查询，保存涉及文件前像/SHA，先写并运行RED，再最小实现；开发实例原absent，验收后按官方手册停止恢复原状。代码完成/测试通过/真实页面验证通过均尚未达到。
+
+### POS-T0-02 2026-11-01T13:06:52Z 只读确认12次研究与最小实现范围
+- 目的：分页保留全部研究，失败和降级不丢；同Run只读投影，不新建存储。
+- 改动文件：拟新建E:/project/study/codex/dsh/decision-hub/packages/kernel/decision_hub_kernel/application/perpetual_analysis.py、apps/hub_api/perpetual_analysis_routes.py、tests/decision_product/test_perpetual_analysis.py、apps/decision-desk/src/product/analysisRecordsApi.ts、AnalysisRecords.tsx、AnalysisRecords.test.tsx、AnalysisRecords.css；修改ProductPages.tsx、apps/hub_api/decision_settings_routes.py。两旧文件SHA/逐字前像见preimages.json；新文件修改前不存在，后SHA待实际实现后记录。
+- 命令：mode=ro/query_only查询开发库runs/原件结构；rg核researchRunsPage/PerpetualSavedReportQuery/PerpetualForecastResultQuery/read_perpetual_admission_identity_in_session；Copy-Item保存两旧文件前像。
+- 退出码：只读Python0；路径探查中曾因literal通配/猜测文件名发生os error123、FileNotFound及PowerShell递归长路径错误，未进入测试或改源，改用已发现的精确路径，不重试相同扫描。
+- 结果：PASS 0 / FAIL 0 / SKIP 0（非测试）。实际12次：9failed、1cancelled、1degraded、1completed；total_changes=0，无活动研究。新增owner-only每Run只读摘要，用原admission身份/冻结90日prior、原report reader鉴真最终报告和建议、原result_query到期评分；所有读取错误单列原因不隐藏行，条件模型固定未接入。现成分页用于全列表，保留原导航/报告入口。
+- 证据：D:/DH-pos-T0-20261101T1245Z/db-readonly-inventory.log、run-inventory-before.json、preimages.json及preimages/。
+- 偏离本方案之处及原因：新增必要只读接口，属用户明确允许范围；不增加writer、schema或依赖。
+- 下一步：新增Python与Vitest失败测试并保留RED原输出，再写实现。代码完成/测试通过/真实页面验证通过均未达到。
+
+### POS-T0-03 2026-11-01T13:08:17Z 失败测试RED实际输出已保留
+- 目的：先证明五种行、全12条分页、读错误保留与owner边界当前未实现。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/decision_product/test_perpetual_analysis.py（新建），apps/decision-desk/src/product/AnalysisRecords.test.tsx（新建）；四个目标模块仅空实现用于行为RED，尚无产品功能。源码后SHA在最终manifest统一记录，前像不存在。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T0-20261101T1245Z/red-behavior-py-tmp -o log_file=D:/DH-pos-T0-20261101T1245Z/red-behavior-py-internal.log tests/decision_product/test_perpetual_analysis.py；在apps/decision-desk执行 & 'C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe' node_modules/vitest/vitest.mjs run src/product/AnalysisRecords.test.tsx --cache=false
+- 退出码：两项均1。
+- 结果：Python PASS 0 / FAIL 8 / SKIP 0；Vitest PASS 0 / FAIL 8 / SKIP 0。首次模块不存在另存red-python.log（1failed/7errors）、red-vitest.log（1suite failed/0tests），不冒行为RED。最初pnpm不在当前PATH，命令未启动且PowerShell包装返回0，不能算测试通过；随后使用已有确切Node/Vitest入口，未安装依赖。
+Python最后40行：
+        query, engine, _, reports, _, _ = case
+        with Session(engine) as session:
+            session.get(RunRecord, "r").artifact_id = "art"
+            session.commit()
+        def unavailable(*args):
+            raise ValueError("archived_original_missing")
+        reports.read = unavailable
+        row = query.read("owner", "r")
+>       assert row["final_probabilities"] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'final_probabilities'
+
+tests\decision_product\test_perpetual_analysis.py:133: KeyError
+_______________ test_route_requires_owner_and_only_supports_get _______________
+
+    def test_route_requires_owner_and_only_supports_get():
+        routes = importlib.import_module("apps.hub_api.perpetual_analysis_routes")
+        app = FastAPI()
+        def no_owner(*args):
+            raise HTTPException(401, "owner_required")
+        app.include_router(routes.perpetual_analysis_router(
+            SimpleNamespace(read=lambda *args: pytest.fail("anonymous query")), owner=no_owner))
+        with TestClient(app) as client:
+>           assert client.get("/research/analysis/r").status_code == 401
+E           AssertionError: assert 404 == 401
+E            +  where 404 = <Response [404 Not Found]>.status_code
+E            +    where <Response [404 Not Found]> = get('/research/analysis/r')
+E            +      where get = <starlette.testclient.TestClient object at 0x00000213BC3A76B0>.get
+
+tests\decision_product\test_perpetual_analysis.py:146: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/decision_product/test_perpetual_analysis.py::test_failed_row_keeps_frozen_prior_and_error_without_report
+FAILED tests/decision_product/test_perpetual_analysis.py::test_saved_rows_use_report_and_existing_scoring_reader[completed]
+FAILED tests/decision_product/test_perpetual_analysis.py::test_saved_rows_use_report_and_existing_scoring_reader[degraded]
+FAILED tests/decision_product/test_perpetual_analysis.py::test_wrong_owner_cannot_read_even_failed_admission
+FAILED tests/decision_product/test_perpetual_analysis.py::test_absent_prior_stays_unknown
+FAILED tests/decision_product/test_perpetual_analysis.py::test_score_error_preserves_report_and_exposes_reason
+FAILED tests/decision_product/test_perpetual_analysis.py::test_report_error_keeps_row_and_does_not_invent_final
+FAILED tests/decision_product/test_perpetual_analysis.py::test_route_requires_owner_and_only_supports_get
+============================== 8 failed in 9.20s ==============================
+Vitest最后40行：
+-   "r6",
+-   "r7",
+-   "r8",
+-   "r9",
+-   "r10",
+-   "r11",
+- ]
++ Array []
+
+ ❯ src/product/AnalysisRecords.test.tsx:73:68
+     71|   const first = Array.from({ length: 8 }, (_, i) => run('failed', `r${…
+     72|   vi.spyOn(api, 'researchRunsPage').mockResolvedValueOnce({ items: fir…
+     73|   expect((await analysisRecordsApi.runs()).map(row => row.run_id)).toE…
+       |                                                                    ^
+     74|   expect(api.researchRunsPage).toHaveBeenLastCalledWith({ limit: 100, …
+     75| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/product/AnalysisRecords.test.tsx > 研究页组件从列表渲染全部12行，摘要错误不隐藏失败行
+AssertionError: expected  to have a length of 12 but got +0
+
+- Expected
++ Received
+
+- 12
++ 0
+
+ ❯ src/product/AnalysisRecords.test.tsx:83:47
+     81|   try { await render(<QueryClientProvider client={client}><AnalysisRec…
+     82|     await act(async () => { await new Promise(resolve => setTimeout(re…
+     83|     expect(host.querySelectorAll('tbody tr')).toHaveLength(12)
+       |                                               ^
+     84|     expect(host.textContent).toContain('共 12 次'); expect(host.textCo…
+     85|   }) } finally { client.clear() }
+ ❯ render src/product/AnalysisRecords.test.tsx:27:52
+ ❯ src/product/AnalysisRecords.test.tsx:81:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+- 证据：D:/DH-pos-T0-20261101T1245Z/red-behavior-python.log、red-behavior-vitest.log及首轮日志。
+- 偏离本方案之处及原因：无；空实现用来让测试进入实际断言，不把缺模块的setup/collection错误算行为通过。
+- 下一步：实现最小只读投影/owner路由、三列概率及全部行列表，既有报告/评分边界不变。代码完成/测试通过/真实页面验证通过均未达到。
+
+### POS-T0-04 2026-11-01T13:10:18Z 最小实现及连接只读状态边界RED到GREEN
+- 目的：完成分析记录代码，证明只读请求不会污染连接池的后续读写状态。
+- 改动文件：本轮既定9份产品/测试源与1份CSS（最终完整清单及SHA另存manifest）；实现只读摘要、原报告/评分复用、原研究页分析列表和分页。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T0-20261101T1245Z/green-py-tmp -o log_file=D:/DH-pos-T0-20261101T1245Z/green-py-internal.log tests/decision_product/test_perpetual_analysis.py；相同Vitest入口run src/product/AnalysisRecords.test.tsx --cache=false；新增连接两负例-k 'pooled_connection or denial_also'；全新green-final-py-tmp重跑10项。
+- 退出码：初GREEN Python0/Vitest0；连接RED1；连接修复后Python0。
+- 结果：首轮Python PASS8/FAIL0/SKIP0，Vitest PASS8/FAIL0/SKIP0；连接2项RED后修复为Python PASS10/FAIL0/SKIP0。系统排查技能定位PRAGMA query_only属底层连接而非Session，采用同Connection持有/rollback/finally恢复原值。未改旧断言。连接RED最后40行：
+tests\decision_product\test_perpetual_analysis.py FF                     [100%]
+
+================================== FAILURES ===================================
+_____________ test_read_does_not_leave_pooled_connection_readonly _____________
+
+case = (<packages.kernel.decision_hub_kernel.application.perpetual_analysis.PerpetualAnalysisQuery object at 0x0000028C75AC4B...lease_owner, runs.lease_expires_at AS runs_lease_expires_at \nFROM runs \nWHERE runs.run_id = ?', 'PRAGMA query_only'])
+
+    def test_read_does_not_leave_pooled_connection_readonly(case):
+        query, engine, _, _, _, _ = case
+        query.read("owner", "r")
+        with engine.connect() as connection:
+>           assert connection.exec_driver_sql("PRAGMA query_only").scalar_one() == 0
+E           AssertionError: assert 1 == 0
+E            +  where 1 = scalar_one()
+E            +    where scalar_one = <sqlalchemy.engine.cursor.CursorResult object at 0x0000028C75A86510>.scalar_one
+E            +      where <sqlalchemy.engine.cursor.CursorResult object at 0x0000028C75A86510> = exec_driver_sql('PRAGMA query_only')
+E            +        where exec_driver_sql = <sqlalchemy.engine.base.Connection object at 0x0000028C75986C30>.exec_driver_sql
+
+tests\decision_product\test_perpetual_analysis.py:114: AssertionError
+_________________ test_owner_denial_also_restores_connection __________________
+
+case = (<packages.kernel.decision_hub_kernel.application.perpetual_analysis.PerpetualAnalysisQuery object at 0x0000028C75D3B2...cals>.<lambda> at 0x0000028C75DB8680>), ['PRAGMA query_only=ON', 'PRAGMA query_only=ON', 'BEGIN', 'PRAGMA query_only'])
+
+    def test_owner_denial_also_restores_connection(case):
+        query, engine, _, _, _, _ = case
+        with pytest.raises(PermissionError):
+            query.read("wrong", "r")
+        with engine.connect() as connection:
+>           assert connection.exec_driver_sql("PRAGMA query_only").scalar_one() == 0
+E           AssertionError: assert 1 == 0
+E            +  where 1 = scalar_one()
+E            +    where scalar_one = <sqlalchemy.engine.cursor.CursorResult object at 0x0000028C75DC00C0>.scalar_one
+E            +      where <sqlalchemy.engine.cursor.CursorResult object at 0x0000028C75DC00C0> = exec_driver_sql('PRAGMA query_only')
+E            +        where exec_driver_sql = <sqlalchemy.engine.base.Connection object at 0x0000028C75AC4CE0>.exec_driver_sql
+
+tests\decision_product\test_perpetual_analysis.py:122: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/decision_product/test_perpetual_analysis.py::test_read_does_not_leave_pooled_connection_readonly
+FAILED tests/decision_product/test_perpetual_analysis.py::test_owner_denial_also_restores_connection
+======================= 2 failed, 8 deselected in 4.91s =======================
+- 证据：D:/DH-pos-T0-20261101T1245Z/green-python.log、green-vitest.log、red-connection.log、green-final-python.log。Ruff首检仅新测试101字符1项E501，换行后3files0；首次Pyright36诊断（1个Generator注解及35测试注解/fixture类型）原件pyright-first.log，已针对性补类型，待复检。
+- 偏离本方案之处及原因：无。页面仍未启动；代码完成为候选，测试仅局部GREEN，不宣称真实页面通过。
+- 下一步：局部静态/必要回归及独立只读review；冻结源码后按官方run-dev启动，禁止新研究/付费；真实页面验证后恢复实例原absent状态。
+
+### POS-T0-05 2026-11-01T13:12:24Z 独立复核两项缓存缺口及补充RED
+- 目的：防止后续研究完成/评分补齐后仍看旧摘要，防止owner切换继续显示前owner私有建议。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/packages/kernel/decision_hub_kernel/application/perpetual_analysis.py、apps/decision-desk/src/product/analysisRecordsApi.ts、AnalysisRecords.tsx、AnalysisRecords.test.tsx（本任务新建源的后续修改）；摘要增加owner_id；前端owner/session/Run状态入queryKey，迟到响应重核owner，提供显式刷新。
+- 命令：独立只读review；同Vitest入口run src/product/AnalysisRecords.test.tsx --cache=false，输出red-review.log。3files Pyright0/Ruff0；相关五文件Vitest29PASS1SKIP；完整app tsc仍运行，未据此称通过。
+- 退出码：补充RED1；既有局部静态/相关回归0。
+- 结果：补充Vitest PASS8/FAIL3/SKIP0，覆盖刷新评分、会话切换缓存、响应owner不匹配；原8assert保留。独审C0/I2/M1，两I按RED修复待GREEN；M1建议额外serialized/v3 stub，留待真实页面接口验证，不扩范围。RED最后40行：
+    120|   }) } finally { client.clear() }
+ ❯ render src/product/AnalysisRecords.test.tsx:31:52
+ ❯ src/product/AnalysisRecords.test.tsx:113:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/product/AnalysisRecords.test.tsx > 摘要响应的owner不匹配时拒绝读取
+AssertionError: expected [Function] to throw error including 'perpetual_analysis_owner_changed' but got '[\n  {\n    "c
+ode": "unrecognized_key…'
+
+- Expected
++ Received
+
+- perpetual_analysis_owner_changed
++ [
++   {
++     "code": "unrecognized_keys",
++     "keys": [
++       "owner_id"
++     ],
++     "path": [],
++     "message": "Unrecognized key(s) in object: 'owner_id'"
++   }
++ ]
+
+ ❯ src/product/AnalysisRecords.test.tsx:126:9
+    124|   const original = globalThis.fetch
+    125|   globalThis.fetch = vi.fn(async () => new Response(JSON.stringify({ .…
+    126|   try { await expect(analysisRecordsApi.read('r')).rejects.toThrow('pe…
+       |         ^
+    127|   finally { globalThis.fetch = original }
+    128| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  21:11:31
+   Duration  9.48s (transform 6.69s, setup 0ms, collect 8.29s, tests 442ms, environment 361ms, prepare 99ms)
+
+- 证据：D:/DH-pos-T0-20261101T1245Z/independent-review.txt、red-review.log、vitest-regression.log、pyright-final.log、ruff-typed.log。
+- 偏离本方案之处及原因：无。更正POS-T0-04数量措辞：实际源码/测试/CSS共9文件，另CODEX_LOG一份，不是额外第10份产品源。
+- 下一步：最终GREEN/静态后冻结源码；官方开发启动前已查review_schedules=0、perpetual_research_schedules=0且12Run终态，不发POST研究；页面验证后官方stop恢复原absent。浏览器控制工具首次getState在派发前aborted，无UI操作，后续使用本地浏览器测试能力取截图。
+
+### POS-T0-06 2026-11-01T13:13:59Z 冻结源码并启动唯一开发页面验收实例
+- 目的：验证真实开发API及页面全部12行，验收后恢复原absent状态。
+- 改动文件：产品源码停止编辑，9files SHA/行数见source-frozen.json；3新Python模块/测试均≤400行且函数≤60；CODEX_LOG仅追加。12Run全字段及1544旧原件ID/hash/schema/时间前像immutable-before.json保留。
+- 命令：Python新10项final-python.log；Vitest新11项green-review.log；完整app tsc --noEmit --incremental false -p tsconfig.json以8192MiB既有Node预算执行，首轮3个fixture id推断类型错误已显式注解，末轮tsc-final.log尚待终态；& pwsh7 -NoProfile -File infra/dsh/run-dev.ps1 -DisableRiskMonitoring（实际命令后续记录退出和readiness）。
+- 退出码：Python0/Vitest0；tsc/开发实例尚运行，不能填写通过。
+- 结果：Python PASS10/FAIL0/SKIP0，Vitest PASS11/FAIL0/SKIP0；3files Pyright0/Ruff0。开发前官方status absent/listeners0，review_schedules及perpetual_research_schedules均0、12Run均终态。无研究POST/付费授权，验收仅owner配对与GET；使用官方DisableRiskMonitoring参数减小无关动作。
+- 证据：D:/DH-pos-T0-20261101T1245Z/source-frozen.json、immutable-before.json、prelaunch-freeze.log、prelaunch-queue-check.log、final-python.log、green-review.log、tsc-final.log，待写run-dev.log。
+- 偏离本方案之处及原因：无；PATH仅当前进程补已有Node及pnpm fallback，测试/进程TEMP/TMP指向D任务子目录，不改系统PATH或git配置。当前三档：代码完成候选；局部测试通过，静态末轮待终态；真实页面未验证。
+- 下一步：观察同一个官方run-dev直到就绪，保留现有服务启动日志；在真实浏览器通过配对入口读分析页，截图并对照12个Run，最后官方stop。
+
+### POS-T0-07 2026-11-01T13:16:27Z 首次源码启动就绪与末轮格式收尾
+- 目的：保留真实就绪证据，修清新接线块的3项局部格式诊断后再做最终页面验收。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/apps/hub_api/decision_settings_routes.py（仅本任务新增接线块格式，准备修改）；其余9文件候选不改。前像为source-frozen.json中的SHA，格式后SHA将在source-frozen-final.json记录。
+- 命令：官方run-dev.ps1 -DisableRiskMonitoring；httpx.Client(trust_env=False) GET /health/ready和DSH /decision-hub/v1/readiness；ruff stdin前后比较；官方stop-dev.ps1；status-dev.ps1；完整app Node8192MiB tsc --noEmit --incremental false -p tsconfig.json。
+- 退出码：真实API/DSH均200/ready=true；stop0；被正常stop终止的run-dev控制进程原生-1（不冒自然成功）；tsc最终0/无输出。
+- 结果：PASS0/FAIL0/SKIP0（本步骤实例/静态核验，不是新增测试）。完整app类型通过；新接线旧模块Ruff52→55，多3项I001/E501需格式修正，其他52旧诊断保留，不把仅新3files0冒全静态0。首次status观察文件由WinPS5重定向为UTF16，初按UTF8解码失败已保留，按BOM读取确认starting/running；不是启动失败。首次Ruff比较命令误用PowerShell不支持的输入重定向，未运行Ruff，后改Python subprocess真实stdin，原结果保留。
+- 证据：D:/DH-pos-T0-20261101T1245Z/run-dev.log、stop-for-format.log、status-after-format-stop.log、tsc-final.log、ruff-existing-comparison.json。
+- 偏离本方案之处及原因：首次启动未进行页面截图，因发现本任务新增接线格式3诊断，已官方停止再仅格式修正；需要第二次官方启动验证最终源码。无研究POST、新Run或付费调用；队列前像保留。
+- 下一步：接线块仅格式处理、核AST等/源SHA后最终启动；完成实际12行、失败原因、两已存报告与评分截图，再官方stop恢复原状。
+
+### POS-T0-08 2026-11-01T13:18:10Z 官方启动自动准入副作用已停止，改为无worker只读预览
+- 目的：禁止新付费研究，保全官方来源发现自动新增记录，不删除或改其状态；继续真实页面读取验收。
+- 改动文件：产品仅POS-T0-07说明的接线格式改动，Ruff恢复52→52/new0，最终9源source-frozen-final.json；D:/DH-pos-T0-20261101T1245Z/read-only-preview.ps1、accept-page.cjs为本任务临时验收脚本。正式目录未修改。
+- 命令：官方stop0后mode=ro逐RunID复核；后续不再run-dev全角色。临时预览以现成源码API+Vite、原默认开发库和原owner-launch配置运行，所有研究/来源/DSH/演进worker不启动，LLM/Sources/Market/Risk显式0；只使用GET及原owner-session配对。
+- 退出码：首次严格全runs数组比较1（发现新增记录）；逐ID复核0。Ruff旧模块最终52项/new0。
+- 结果：原12Run全字段逐ID完全相同，1544旧原件ID/hash/schema/时间全同，total_changes=0。官方realtime来源发现自动新增run_d55d0f4800ea4331bdfa14ed1b0fa860，来源bea-news，status admitted/runtime pending、无lease/snapshot/artifact/cost，未观察到执行；不手动取消/删除/改状态。先前检查只查定时表不足以排除来源自动准入，这是执行安排缺口。start1-postcheck.json用zip比位置把插入导致的错位误报为旧行字段变动，已保留并以start1-postcheck-corrected.json按ID纠正，旧12并未变化。
+- 证据：D:/DH-pos-T0-20261101T1245Z/start1-postcheck-corrected.json、immutable-before.json、ruff-existing-final.json、status-after-format-stop.log、read-only-preview.ps1。
+- 偏离本方案之处及原因：官方run-dev会启来源/研究角色，不能在已新增待研究记录时再次启动；改用同一开发库和最终源码的API+Vite受控只读预览，不能冒官方七角色完整实例验证。真实页现在应有13行（原12+自动准入1），不得隐藏新增记录凑12。最终将清理仅本次具名PID/创建时间归属的预览，官方状态仍stopped/absent。
+- 下一步：启动该无worker预览，实际浏览器核原12行及新增行全部显示并截图；逐RunID/旧hash复核后停止，不重启全角色或新付费研究。
+
+### POS-T0-09 2026-11-01T13:22:56Z 首次真实页面发现非永续行与终态投影缺口并先补RED
+- 目的：不把全部12次误当永续4h；保留真实非永续期限，区分Run终态与仅供研究的材料阅读口径。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/decision_product/test_perpetual_analysis.py、apps/decision-desk/src/product/AnalysisRecords.test.tsx（先补RED）；拟仅对应perpetual_analysis.py/analysisRecordsApi.ts/AnalysisRecords.tsx修复。首版截图/原件保留，不覆盖。
+- 命令：Node accept-page.cjs；mode=ro查询原run_1d3a8a13dc40452a96c5183f40aadd6f的Study及原件角色；写preview.stop并观察只读预览exit0、具名进程清理；Python -k 'failed_row or nonperpetual'；Vitest新补投影终态case。
+- 退出码：首浏览器验收1；只读预览正常stop0；补Python RED1、Vitest RED1。
+- 结果：真实13行全部显示，原12齐全、失败码可见、两真实报告最终概率/建议/到期评分均可见、业务写请求0；严格7门中6PASS/1FAIL（原12摘要全200失败）。实因为其中1次是FOMC普通研究、无永续admission，Study真实标的BTC-USDT-SWAP/期限30m,24h,72h，不能猜成4h或假造prior。另原ResearchRunView把completed/degraded均投影research_only，导致未显示原降级终态；须摘要携带原Run状态，同时保留材料口径。API原读取伴随既有fontTools可选字体警告228行，无ERROR/Traceback；不新增依赖。
+Python RED最后40行：
+
+    def test_nonperpetual_metadata_is_visible_without_inventing_perpetual_probabilities(
+        case: Case, monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        query, engine, _, _, _, _ = case
+        module = importlib.import_module(MODULE)
+        def no_admission(session: Session, run: str) -> None:
+            return None
+        monkeypatch.setattr(module, "read_perpetual_admission_identity_in_session", no_admission)
+        with Session(engine) as session:
+            session.add(StudyRecord(study_id="s", scope_key="scope", title="FOMC",
+                                   market="crypto", instrument="BTC-USDT-SWAP",
+                                   horizon_scope="30m,24h,72h", question_key="event",
+                                   identity_basis="occurrence", status="active",
+                                   created_at=AT, updated_at=AT))
+            run = session.get(RunRecord, "r")
+            assert run is not None
+            run.study_id = "s"
+            session.commit()
+>       row = query.read("owner", "r")
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\decision_product\test_perpetual_analysis.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <packages.kernel.decision_hub_kernel.application.perpetual_analysis.PerpetualAnalysisQuery object at 0x000001858DB13CE0>
+owner_id = 'owner', run_id = 'r'
+
+    def read(self, owner_id: str, run_id: str) -> dict[str, Any]:
+        with _readonly(self.database) as session:
+            identity = read_perpetual_admission_identity_in_session(session, run_id)
+            if identity is None:
+>               raise LookupError("perpetual_analysis_admission_missing")
+E               LookupError: perpetual_analysis_admission_missing
+
+packages\kernel\decision_hub_kernel\application\perpetual_analysis.py:76: LookupError
+=========================== short test summary info ===========================
+FAILED tests/decision_product/test_perpetual_analysis.py::test_failed_row_keeps_frozen_prior_and_error_without_report
+FAILED tests/decision_product/test_perpetual_analysis.py::test_nonperpetual_metadata_is_visible_without_inventing_perpetual_probabilities
+======================= 2 failed, 9 deselected in 4.89s =======================
+Vitest RED最后40行：
+
+ RUN  v2.1.9 E:/project/study/codex/dsh/decision-hub/apps/decision-desk
+
+ ❯ src/product/AnalysisRecords.test.tsx (12 tests | 1 failed) 547ms
+   × 列表材料口径为research_only时仍显示原Run的降级终态 8ms
+     → expected '时间（北京时间） / 原记录标的 / 状态期限基准率（涨/横/跌）条件模型…' to contain '降级'
+
+node.exe : ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+所在位置 行:2 字符: 62
++ ... =$env:TEMP; & 'C:/Users/90603/.cache/codex-runtimes/codex-primary-run ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ FAIL  src/product/AnalysisRecords.test.tsx > 列表材料口径为research_only时仍显示原Run的降级终态
+AssertionError: expected '时间（北京时间） / 原记录标的 / 状态期限基准率（涨/横/跌）条件模型…' to contain '降级'
+
+Expected: "降级"
+Received: "时间（北京时间） / 原记录标的 / 状态期限基准率（涨/横/跌）条件模型（涨/横/跌）最终（涨/横/跌）建议操作和理由 / 失败原因有效期至（北京时间）到期实际结果和评分2026/10/29 08:23:00res
+earch_onlyokx:BTC-USDT-SWAP仅供研究4h涨 40%横 20%跌 40%未接入涨 40%横 20%跌 40%维持空仓建议理由与分析证据分歧，保留基准率2026/10/29 09:00:00历史建议暂无到期评分"
+
+ ❯ src/product/AnalysisRecords.test.tsx:52:30
+     50| it('列表材料口径为research_only时仍显示原Run的降级终态', async () => {
+     51|   await render(<AnalysisRecordsTable rows={[{ run: run('research_only'…
+     52|     expect(host.textContent).toContain('降级')
+       |                              ^
+     53|     expect(host.textContent).toContain('仅供研究')
+     54|   })
+ ❯ render src/product/AnalysisRecords.test.tsx:31:58
+ ❯ src/product/AnalysisRecords.test.tsx:51:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  21:22:24
+   Duration  9.25s (transform 6.63s, setup 0ms, collect 7.95s, tests 547ms, environment 355ms, prepare 93ms)
+
+- 证据：D:/DH-pos-T0-20261101T1245Z/page-acceptance.json、analysis-records-all-12.png、analysis-records-with-reasons.png、red-page-python.log、red-page-vitest.log、preview-stopped.json。
+- 偏离本方案之处及原因：12条中不是全部永续，先前范围假设不准确；本次最小修复缺admission时只显示原公开Run/Study元数据和未知概率，不进入私有原报告/评分，不放宽任何已有原件鉴真。未改旧Run或新增运行。
+- 下一步：按两RED修复，相关GREEN/静态后在全新preview02证据名验收一次；不覆盖首轮FAIL，不通过调低原截图门槛制造通过。三档仍为代码候选/局部测试通过/真实页面未通过。
+
+### POS-T0-10 2026-11-01T13:24:07Z 真实差异两项修复GREEN并冻结最终候选
+- 目的：所有研究行保留真实标的/期限/原Run终态；普通研究无永续原件时保持概率未知。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/packages/kernel/decision_hub_kernel/application/perpetual_analysis.py、tests/decision_product/test_perpetual_analysis.py、apps/decision-desk/src/product/analysisRecordsApi.ts、AnalysisRecords.tsx、AnalysisRecords.test.tsx（本任务新增文件后续修订）。前后SHA链source-frozen-final.json→source-frozen-delivery.json；其他4源SHA核同。普通元数据仅Run/Study公开字段，不读取未知owner的私有报告/评分；有admission仍原owner/hash鉴真，未吞掉无效admission错误。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T0-20261101T1245Z/green-page-py-tmp -o log_file=D:/DH-pos-T0-20261101T1245Z/green-page-py-internal.log tests/decision_product/test_perpetual_analysis.py；Node Vitest原入口五文件run（AnalysisRecords/ProductPages.perpetualEntry/perpetualForecastResult/perpetualForecastResultV2/perpetualForecastBasis）--cache=false；新3Python Ruff/Pyright；完整app tsc末轮tsc-delivery.log仍待终态。
+- 退出码：Python0/Vitest0/Ruff0/Pyright0；tsc尚运行。
+- 结果：Python PASS11/FAIL0/SKIP0；Vitest PASS33/FAIL0/SKIP1，其中新列表12PASS。新3Python Pyright0诊断/Ruff0；9源冻结/新Python函数均≤60。原1SKIP保留，不算通过。真实页面尚未通过，新一轮将在preview02独立保存，不覆盖首轮7门6PASS1FAIL。
+- 证据：D:/DH-pos-T0-20261101T1245Z/green-page-python.log、vitest-delivery.log、ruff-delivery.log、pyright-delivery.log、source-frozen-delivery.json。
+- 偏离本方案之处及原因：非永续元数据分支是覆盖真实全部研究所需，未新增预测/存储/写入；owner/session与刷新两项独审修复已由覆盖测试验证，不冒复审重新签字。
+- 下一步：API+Vite无worker预览02，严格保留原页面门并增验原completed/degraded终态、FOMC期限及全部13摘要HTTP200；截图/源与历史核验后停止恢复原状。
+
+### POS-T0-11 2026-11-01T13:29:10Z 最终真实页面10项通过并保存截图
+- 目的：按真实默认开发库及最终源码验证原12次研究全部显示，不隐藏失败/降级/普通研究；截图留存。
+- 改动文件：以下为本任务最终源码/测试/CSS完整清单（旧两源前像已保留；此步源码未改），CODEX_LOG仅追加：
+- E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\perpetual_analysis.py（新建，不存在 → 57d2f355425515ceeddc567b34bdf2a8895273357932462bb537c57af4f43d64）
+- E:\project\study\codex\dsh\decision-hub\apps\hub_api\perpetual_analysis_routes.py（新建，不存在 → 4668ec95f18ef524e367da72b09a08c4d048d8bb731ea0cf5e73b227d5fc8196）
+- E:\project\study\codex\dsh\decision-hub\apps\hub_api\decision_settings_routes.py（修改，04da21315af9606fa60d29a00fb39f5eceb4ffefec4a2c30fa28e3e53238fc01 → 96e010239e2498d270f6593de7f5df574a68a859c7321b62a7080aebf7f32461）
+- E:\project\study\codex\dsh\decision-hub\tests\decision_product\test_perpetual_analysis.py（新建，不存在 → b15af754db9d456db14fc5bb0fbd9bae001425103a7d4f27aa68357711df9d0c）
+- E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\analysisRecordsApi.ts（新建，不存在 → d83106290aa7821f7f62e4e1fd9f34a995f77d621ecdffb7d5efb46f0c0182a5）
+- E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\AnalysisRecords.tsx（新建，不存在 → 17604d184c6e82b72908a705c47871443802fee8b766c0b3098b4526a65cfedd）
+- E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\AnalysisRecords.test.tsx（新建，不存在 → d071dea4deff0249d40d4468cebba715dd29b6f8b10a75e9b76a384c052f1cc8）
+- E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\AnalysisRecords.css（新建，不存在 → 6a1f202d5fcf7eb59e2e753678a6143f9516a1157f2fa7bb88e6af0ed8546c57）
+- E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\ProductPages.tsx（修改，0ef8616876d51ba1ecc8705fe80bae72cbc6f1d2d82d5669e6187c85bdb1fda4 → 7dca6cd89b52bd35cfbb77e9e6e1c632c561e2b242f79bb0059531002ac6270b）
+- 命令：C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe D:/DH-pos-T0-20261101T1245Z/accept-page.cjs D:/DH-pos-T0-20261101T1245Z/preview02；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T0-20261101T1245Z/final-check.py；写preview02/preview.stop后观察同controller真实exit0、Stop-ProductProcessTree按已保存PID+创建ticks清理。
+- 退出码：浏览器0；final-check0；preview02控制器0。
+- 结果：浏览器PASS10/FAIL0/SKIP0；最终完整性PASS8/FAIL0/SKIP0。显示13行，其中原12齐全、9failed/1cancelled/1degraded/1completed的原终态保持；新准入1行不隐藏。所有13摘要HTTP200；失败码、普通FOMC真实期限、两报告最终概率/建议/有效期/到期Brier/log loss均实际可见；条件模型全行未接入；业务写请求0、pageerror0。第二轮门没有放宽首轮7项，并增验原终态/非永续期限/全部13HTTP200。
+- 证据：D:/DH-pos-T0-20261101T1245Z/preview02/page-acceptance.json、browser.log、analysis-records-all-12.png、analysis-records-top.png、analysis-records-with-reasons.png；page-evidence-index.json记录3截图SHA/字节；final-integrity.json。
+- 偏离本方案之处及原因：页面验收为同默认库、同端口、现成owner配置的API+Vite真实浏览器读取；未启研究/来源/DSH角色，不能冒官方七角色完整在线验收。首次官方启动自动准入1条保留为admitted/pending，无lease/snapshot/artifact/cost或新role output，未手动取消/删除/回写。独审M1的额外v3 serialized fixture未单独新增；本轮两份实际已存报告的serialized原件链真实读验通过，不能外推v3分支全覆盖。
+- 下一步：仅完成官方status/监听/历史终态复核及日志收口，结束T0，不执行T1–T9。
+
+### POS-T0-12 2026-11-01T13:29:10Z 三档结果与停止交接，T0结束待Claude复核
+- 目的：分别记录代码完成、测试通过、真实页面验证通过及范围限制，恢复原无实例状态。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md（仅追加）；产品9文件SHA与source-frozen-delivery.json逐一相同，未再修改。测试/日志/临时脚本及截图均在本任务D目录；不commit/push、不改git config、不调用build-product.ps1、不改三个正式数据目录、不删历史。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T0-20261101T1245Z/green-page-py-tmp -o log_file=D:/DH-pos-T0-20261101T1245Z/green-page-py-internal.log tests/decision_product/test_perpetual_analysis.py
+在E:/project/study/codex/dsh/decision-hub/apps/decision-desk执行：C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe node_modules/vitest/vitest.mjs run src/product/AnalysisRecords.test.tsx src/product/ProductPages.perpetualEntry.test.tsx src/api/perpetualForecastResult.test.ts src/api/perpetualForecastResultV2.test.ts src/api/perpetualForecastBasis.test.ts --cache=false
+同目录：C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit --incremental false -p tsconfig.json
+仓库根：.venv/Scripts/python.exe -B -X utf8 -m ruff check packages/kernel/decision_hub_kernel/application/perpetual_analysis.py apps/hub_api/perpetual_analysis_routes.py tests/decision_product/test_perpetual_analysis.py
+仓库根：.venv/Scripts/python.exe -B -X utf8 -m pyright packages/kernel/decision_hub_kernel/application/perpetual_analysis.py apps/hub_api/perpetual_analysis_routes.py tests/decision_product/test_perpetual_analysis.py
+最后：& 'C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File infra/dsh/status-dev.ps1；Get-NetTCPConnection -State Listen；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T0-20261101T1245Z/final-check.py
+- 退出码：上述最终测试/静态/状态/完整性均0；首次官方被正常stop的控制进程-1如POS07保留，不冒自然成功。
+- 结果：代码完成（T0候选，9源文件）；测试通过（Python11PASS0FAIL0SKIP，Vitest33PASS0FAIL1SKIP，其中新增12PASS；新3Python Ruff0/Pyright0；完整app tsc0）。既有路由Ruff52→52/new0，不称全仓静态零诊断。旧SKIP为DH_FORECAST_BASIS_FIXTURE未配置的真实Python投影fixture桥接；不算PASS。真实页面验证通过（同库受控API+Vite，10PASS0FAIL0SKIP，非官方七角色在线验收）。final-check-after-stop仍8项true，原12Run全字段同、1544旧原件元数据同、总13仅新增已说明自动准入1条；该新增仍admitted/pending且无执行标志。官方status recorded_state=stopped/observed_state=absent、port_inventory=observed/listeners[]，5个开发端口实际监听0，preview02 residual=[]；恢复原无存活实例状态。
+- 证据：D:/DH-pos-T0-20261101T1245Z/commands-and-results.json、green-page-python.log、vitest-delivery.log、tsc-delivery.log、ruff-delivery.log、pyright-delivery.log、final-check-after-stop.log、status-final-full.json、listeners-final-explicit.json、preview02/preview-stopped.json。所有RED/初次失败日志和首版截图保留，未改既有断言或阈值。
+- 偏离本方案之处及原因：POS08/09/11已逐项记录实际副作用/普通研究假设纠偏/只读预览验收路径。未进行额外v3独立fixture、整仓回归或官方全角色最终页面复验；不以局部通过宣告全项目、条件模型或金融效果完成。SHA集中manifest与POS11完整展开，旧步骤中的简写命令在本条及commands-and-results.json补全，未改写历史日志。
+- 下一步：结束本次T0交用户/Claude复核；自动准入记录保留，普通全角色run-dev会具备研究执行角色，不擅自重启消费它。不执行T1–T9或新付费研究。
+
+### REVIEW-POS-T0 2026-11-01T13:40Z Claude 复核：通过（附 3 项待跟进）
+- 日志：POS-T0-01 至 12 齐全，格式符合第 10.1 节。
+- git：改动与日志列出的 10 个文件一致，无日志外改动。ProductPages.tsx 实际内容只改 2 行（加 import 和 `<AnalysisRecords />`），其余 111 行是空白变化，无功能影响。
+- 受保护目录：core-live / dsh-live / product-local 文件数、字节数、最新修改时间与派发前一致。
+- 禁止操作：运行日志中 `git clean` 只出现在技能文档的引用文字里，未执行。无 commit/push/build-product。
+- 亲自重跑：`tests/decision_product/test_perpetual_analysis.py` 11 passed（证据 D:/DH-pos-T0-20261101T1245Z/claude-rerun）。
+- 页面截图核对：失败、降级、完成都有行；三列概率、建议理由、有效期、到期评分都在；条件模型显示"未接入"。
+- 待跟进：
+  1. 官方 run-dev 启动时，来源发现流程自动新增 1 条 admitted 研究（BTC 30m/24h/72h，2026-11-01 13:15Z）。下次带 worker 启动时可能被执行，成为一次真实付费研究。后续任务若不需要 worker，不要用完整 run-dev。
+  2. Brier/log-loss 显示 36 位小数，建议理由中混有英文内部说明。并入 T7 前端任务一起改：评分保留 4 位，内部英文说明折叠。
+  3. 修改已有文件时不要改动无关行的空白。
+
+### POS-T1-01 2026-11-01T13:35:17Z ??????????????
+- ??????T1????????????????T1??????????T2?T9????worker??????
+- ??????????????? E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/market/positioning.py?packages/kernel/decision_hub_kernel/ports/positioning.py?tests/market_risk/test_positioning_adapter.py?tests/fixtures/positioning/ ??JSON?????????????SHA???????SHA?????????????
+- ???Get-Content -Encoding UTF8 AGENTS.md????????????2?7?/?8?????/T1??/?9/10/12??DEVELOPMENT_WORKFLOW.md?rg -n '^### (POS-|REVIEW-POS-)' docs/diagnosis-2026-10-23/CODEX_LOG.md????????git status --short --untracked-files=normal?& 'C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File infra/dsh/status-dev.ps1
+- ??????/??/Git??0???????crowding??/??/??????????exit1???????????rg --files??????????????
+- ???PASS 0 / FAIL 0 / SKIP 0???????????? recorded_state=stopped/observed_state=absent/listeners=[]???T0?10?Git????????????/worker????????????????????????JSON???????????????
+- ???D:/DH-pos-T1-20261101T1333Z/??????git/protected????????baseline.json?status-before.json???
+- ???????????????Main??checkout/???????D????????/???E?????????????????????????T0?????/??????T7??????????????????????????
+- ??????????/??????????????????????????????RED????GREEN?????/????/?????????????
+
+### POS-T1-02 2026-11-01T13:35:46Z 补记排查记录编码与保存前像
+- 目的：明确T1范围并保留已有10项T0改动；只读状态核对，未改产品代码。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（仅追加）；拟新建T1端口/适配器/测试/夹具，前像不存在。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/task_evidence.py baseline
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（非测试）。现场stopped/absent/listeners=[]。首条POS-T1-01通过Windows PowerShell管道传Python时中文被替成问号；原条保留，此条用UTF8文件执行补记。已完整读取AGENTS、方案2–7/执行顺序/T1/9/10/12、开发手册及近期POS/REVIEW。尚未核真实响应路径、单位、时间语义。
+- 证据：D:\DH-pos-T1-20261101T1333Z\baseline.json、status-before.json、log-before.bin；派发前protected-before.txt。
+- 偏离本方案之处及原因：中文日志编码失误已识别，改为UTF8文件执行并仅追加；Main当前checkout、不提交、本任务D盘目录按用户明确要求。T0评分/英文归T7，本任务不处理。
+- 下一步：核HTTP捕获及官方字段语义、保存真实公开响应作为夹具，然后先RED再GREEN；本任务不启动实例或模型。三档均未达到。
+
+### POS-T1-03 2026-11-01T13:36:51Z 公开响应已录制，明确逐指标错误及原值语义
+- 目的：核实CapturingAsyncClient/现有错误码及实际JSON，固定T1最小接口后先写RED。
+- 改动文件：拟新增的T1两生产模块、test_positioning_adapter.py及tests/fixtures/positioning/*.json（此前均不存在）；现有生产源零修改。CODEX_LOG仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/record_public.py；只读crowding.py/raw_capture.py/ports/market_path.py及官方公开API文档。
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（录制非单测）。12个公开只读GET均HTTP200，未入库/未调用模型。保存原始字节、URL、抓取UTC与SHA；先前3.1实测未定位响应路径，本轮响应不冒充此前原件。
+- 证据：D:/DH-pos-T1-20261101T1333Z/recordings/index.json及12份.body/.json；record_public.py。
+- 偏离本方案之处及原因：方案未定方法签名，采用PositioningAdapter.fetch(symbol)->tuple[PositioningSnapshotV1,...]，支持BTC/ETH，四venue逐指标status=ok/error，错误value/period_end可空而非补0；新增unit和冻结raw_values元组保留原始比例/基差输入。OKX rubik实返本身已是long/short=2.41，直接存且保留原比，Bybit buyRatio/sellRatio再除。12个endpoint中premium产生funding/basis两项；OKX爆仓REST缺完整1h/合约名义金额保证时两项provider_output_invalid并明示原因，不能伪造完整汇总。Deribit仅取已闭合1h柱（起点+1h），不使用未闭合close。公开代理仅沿本机既选OS代理，未打印其凭据/读正式配置。
+- 下一步：复制本轮小JSON原字节到指定fixtures并加来源索引；用MockTransport阻断测试网络，覆盖正常/500/429/timeout/缺字段/NaN/毫秒、跨venue隔离及时间/原件绑定，保留RED输出；三档均未达到。
+
+### POS-T1-04 2026-11-01T13:37:51Z T1离线测试RED已实际运行并保留输出
+- 目的：先用真实JSON夹具验证缺失实现会失败，再写适配器和冻结端口。
+- 改动文件：新建 E:/project/study/codex/dsh/decision-hub/tests/market_risk/test_positioning_adapter.py 及 tests/fixtures/positioning/12份响应+provenance.json；此前不存在。两生产模块尚未创建。SHA统一保存后续source-manifest.json。
+- 命令：$env:PYTHONDONTWRITEBYTECODE='1'；.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1333Z/red-tmp -o log_file=D:/DH-pos-T1-20261101T1333Z/red-internal.log tests/market_risk/test_positioning_adapter.py *> D:/DH-pos-T1-20261101T1333Z/red.log
+- 退出码：1
+- 结果：PASS 1 / FAIL 35 / SKIP 0，2.92s。35失败均因计划要求的适配器尚不存在（ModuleNotFoundError）；唯一PASS是12份fixture原字节SHA与录制索引核对，不能算产品通过。测试HTTP只使用MockTransport，无真实联网。失败最后40行如下。
+
+```text
+E       ModuleNotFoundError: No module named 'packages.provider_adapters.market.positioning'
+
+tests\market_risk\test_positioning_adapter.py:39: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[binance-oi_value-7571018626.56360000]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[binance-global_ls_ratio-2.3300]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[binance-top_ls_ratio-1.6446]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[binance-taker_ratio-1.0477]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[binance-funding_rate-0.00010000]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[okx-oi_value-2694394568.48446523281734]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[okx-global_ls_ratio-2.41]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[okx-funding_rate-0.0001000000000000]
+FAILED tests/market_risk/test_positioning_adapter.py::test_recorded_payloads_map_latest_values[deribit-dvol-39.44]
+FAILED tests/market_risk/test_positioning_adapter.py::test_original_ratios_and_basis_inputs_are_retained
+FAILED tests/market_risk/test_positioning_adapter.py::test_milliseconds_and_closed_dvol_end_time_are_utc
+FAILED tests/market_risk/test_positioning_adapter.py::test_raw_hash_uses_exact_wire_bytes_and_existing_capture_scope
+FAILED tests/market_risk/test_positioning_adapter.py::test_one_venue_failure_does_not_discard_other_metrics[500-provider_upstream_unavailable]
+FAILED tests/market_risk/test_positioning_adapter.py::test_one_venue_failure_does_not_discard_other_metrics[429-provider_rate_limited]
+FAILED tests/market_risk/test_positioning_adapter.py::test_one_venue_failure_does_not_discard_other_metrics[403-provider_request_rejected]
+FAILED tests/market_risk/test_positioning_adapter.py::test_one_venue_failure_does_not_discard_other_metrics[fault3-provider_timeout]
+FAILED tests/market_risk/test_positioning_adapter.py::test_one_venue_failure_does_not_discard_other_metrics[fault4-provider_transport_unavailable]
+FAILED tests/market_risk/test_positioning_adapter.py::test_missing_required_fields_are_errors_not_zero[sumOpenInterestValue]
+FAILED tests/market_risk/test_positioning_adapter.py::test_missing_required_fields_are_errors_not_zero[timestamp]
+FAILED tests/market_risk/test_positioning_adapter.py::test_missing_required_fields_are_errors_not_zero[symbol]
+FAILED tests/market_risk/test_positioning_adapter.py::test_invalid_oi_numeric_values_never_escape[NaN]
+FAILED tests/market_risk/test_positioning_adapter.py::test_invalid_oi_numeric_values_never_escape[Infinity]
+FAILED tests/market_risk/test_positioning_adapter.py::test_invalid_oi_numeric_values_never_escape[-Infinity]
+FAILED tests/market_risk/test_positioning_adapter.py::test_invalid_oi_numeric_values_never_escape[garbage]
+FAILED tests/market_risk/test_positioning_adapter.py::test_invalid_oi_numeric_values_never_escape[-1]
+FAILED tests/market_risk/test_positioning_adapter.py::test_invalid_basis_does_not_hide_valid_funding_from_same_response
+FAILED tests/market_risk/test_positioning_adapter.py::test_http_200_provider_error_is_not_success[okx_oi]
+FAILED tests/market_risk/test_positioning_adapter.py::test_http_200_provider_error_is_not_success[bybit_global]
+FAILED tests/market_risk/test_positioning_adapter.py::test_http_200_provider_error_is_not_success[deribit_dvol]
+FAILED tests/market_risk/test_positioning_adapter.py::test_wrong_symbol_and_future_data_are_rejected
+FAILED tests/market_risk/test_positioning_adapter.py::test_zero_short_ratio_is_rejected_and_original_ratio_is_not_synthesized
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_sample_is_not_presented_as_full_hour_notional
+FAILED tests/market_risk/test_positioning_adapter.py::test_contract_is_frozen_finite_and_requires_real_success_metadata
+FAILED tests/market_risk/test_positioning_adapter.py::test_eth_requests_are_explicitly_bound_and_not_mislabeled_btc
+FAILED tests/market_risk/test_positioning_adapter.py::test_unsupported_symbol_is_rejected_before_any_request
+======================== 35 failed, 1 passed in 2.92s =========================
+```
+- 证据：D:/DH-pos-T1-20261101T1333Z/red.log、red-internal.log、recordings/；原RED不覆盖。
+- 偏离本方案之处及原因：官方文档进一步确认OKX公共爆仓REST已在2023年文档下线，现行频道亦不保证总量，因此不能给完整1h金额；保留请求原件和两项明确错误，不宣称爆仓聚合实现。Binance taker时间为桶起点，需+5分钟并只取已闭合桶；Deribit同样仅闭合小时。测试HTTP错误分支的原SHA断言将在实现前加强为明确相等/空值，属于消除原无效断言，不改预期或放宽验收。
+- 下一步：新增两生产模块，不改旧源；GREEN后只对本任务文件做Ruff/Pyright及独立复核，最后一次真实adapter只读验收。三档尚未达到。
+
+### POS-T1-05 2026-11-01T13:39:05Z 最小实现36项GREEN，静态诊断待定向修正
+- 目的：实现四交易所逐指标隔离、有限Decimal、UTC/已结束桶和原字节绑定，记录首次实际GREEN与静态结果。
+- 改动文件：新建 E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/market/positioning.py、packages/kernel/decision_hub_kernel/ports/positioning.py；本任务测试已有一处原SHA断言加强（POS04说明）；其他源码不改。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/run_command.py D:/DH-pos-T1-20261101T1333Z/green01.log .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1333Z/green01-tmp -o log_file=D:/DH-pos-T1-20261101T1333Z/green01-internal.log tests/market_risk/test_positioning_adapter.py；同run_command.py分别运行-m ruff check和-m pyright，仅三新Python路径，完整argv见对应.command.json。
+- 退出码：pytest0；Ruff1；Pyright1；首次D包装器CreateProcess相对带/可执行路径WinError2（pytest未启动），随后只resolve真实exe绝对路径，未改业务或测试。
+- 结果：PASS 36 / FAIL 0 / SKIP 0（2.73s）。Ruff4项（imports及3长行）；Pyright2项UnknownLambdaType（_latest pair、测试capture callback），尚不算测试/静态全部通过。将仅修这6项，不抑制规则、不改旧源。
+- 证据：D:/DH-pos-T1-20261101T1333Z/green01.log、green01.command.json、ruff01.log、pyright01.log及对应.command.json；包装器路径失误原tool输出/codex-run.log保留。
+- 偏离本方案之处及原因：无新增依赖或写库。方案未定错误字段，status/error_code/error_message明确承载同crowding错误码；原件捕获在实际CaptureBatch上下文内测试验证。官方已核OKX ts不是下一fundingTime；源保留此区别。未运行全仓回归，按T1及开发手册仅相关验证。
+- 下一步：修格式/局部注解，完成只读独立review；针对发现的本任务真实缺口先增RED再修。代码候选已写出；测试档仍待静态收口；真实adapter验收未执行。
+
+### POS-T1-06 2026-11-01T13:39:58Z 复核发现解码隔离与数值精度缺口，新增反例已RED
+- 目的：不只依赖首轮GREEN；验证HTTP响应解码失败不影响其他venue，JSON数字不得先转float丢精度。
+- 改动文件：本任务三新Python文件：两生产源只做POS05预告的格式/注解修订；test_positioning_adapter.py新增禁止真实HTTPTransport的autouse保护及4个针对性用例（解码隔离、Decimal精度、坏JSON原SHA、taker闭合桶）。原36用例预期不改。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/run_command.py D:/DH-pos-T1-20261101T1333Z/red02.log .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1333Z/red02-tmp -o log_file=D:/DH-pos-T1-20261101T1333Z/red02-internal.log tests/market_risk/test_positioning_adapter.py
+- 退出码：1
+- 结果：PASS 38 / FAIL 2 / SKIP 0（2.92s）。独立只读review确认httpx.DecodingError不属于TransportError，会穿出gather；新反例实际整体抛异常。另新高精度JSON数字反例实际39.44123456789012不等于39.441234567890123456789，证明默认JSON float会丢精度。坏JSON/闭合桶用例已PASS。最后40行如下。
+
+```text
+D:\CodexProjectStorage\decision-hub-core-20261020\.venv\Lib\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+D:\CodexProjectStorage\decision-hub-core-20261020\.venv\Lib\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+D:\CodexProjectStorage\decision-hub-core-20261020\.venv\Lib\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\CodexProjectStorage\decision-hub-core-20261020\.venv\Lib\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\CodexProjectStorage\decision-hub-core-20261020\.venv\Lib\site-packages\httpx\_transports\mock.py:34: in handle_async_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('GET', 'https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=5min&limit=2')>
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        name = PATHS[request.url.path]
+        replacement = (overrides or {}).get(name)
+        if isinstance(replacement, Exception):
+>           raise replacement
+E           httpx.DecodingError: invalid gzip
+
+tests\market_risk\test_positioning_adapter.py:53: DecodingError
+_____________ test_json_number_precision_is_preserved_as_decimal ______________
+
+    async def test_json_number_precision_is_preserved_as_decimal() -> None:
+        payload = body("deribit_dvol").replace(b"39.44]", b"39.441234567890123456789]")
+        row = item(await collect({"deribit_dvol": payload}), "deribit", "dvol")
+>       assert row.value == Decimal("39.441234567890123456789")
+E       AssertionError: assert Decimal('39.44123456789012') == Decimal('39.441234567890123456789')
+E        +  where Decimal('39.44123456789012') = PositioningSnapshotV1(symbol='BTCUSDT', venue='deribit', metric='dvol', status='ok', value=Decimal('39.44123456789012'...7b10fb486d7b447af289f9243', raw_values=(('close', Decimal('39.44123456789012')),), error_code=None, error_message=None).value
+E        +  and   Decimal('39.441234567890123456789') = Decimal('39.441234567890123456789')
+
+tests\market_risk\test_positioning_adapter.py:288: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_adapter.py::test_response_decoding_error_does_not_abort_other_venues
+FAILED tests/market_risk/test_positioning_adapter.py::test_json_number_precision_is_preserved_as_decimal
+======================== 2 failed, 38 passed in 2.92s =========================
+```
+- 证据：D:/DH-pos-T1-20261101T1333Z/red02.log、red02.command.json；独立review消息。首轮static失败原件ruff01/pyright01保留。
+- 偏离本方案之处及原因：这是T1失败隔离/Decimal接口内的必要修复；不放宽断言。将DecodingError映射已有provider_output_invalid，其他RequestError映射已有provider_transport_unavailable；JSON parse_float=Decimal保持原数值。没有重试真实请求或研究。
+- 下一步：最小修复两个已复现缺口，再GREEN/定向旧crowding与capture回归及Ruff/Pyright，独审收口后冻结源码并仅一次真实adapter验收。
+
+### POS-T1-07 2026-11-01T13:40:55Z 43项GREEN及三新文件静态收口，等待独审后真实只读验收
+- 目的：收口已复现的解码隔离和数值精度；只对T1与直接参考crowding做相关验证。
+- 改动文件：本任务三新Python文件；适配器270行/最大函数37行，端口60行/15行，测试304行/20行，均小于400/60。最终仅测试一行断行处理；现有产品文件未修改。13个JSON夹具均原字节。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1333Z/green02-tmp -o log_file=D:/DH-pos-T1-20261101T1333Z/green02-internal.log tests/market_risk/test_positioning_adapter.py tests/research/test_crypto_crowding.py；.venv/Scripts/python.exe -B -X utf8 -m ruff check packages/provider_adapters/market/positioning.py packages/kernel/decision_hub_kernel/ports/positioning.py tests/market_risk/test_positioning_adapter.py；.venv/Scripts/python.exe -B -X utf8 -m pyright packages/provider_adapters/market/positioning.py packages/kernel/decision_hub_kernel/ports/positioning.py tests/market_risk/test_positioning_adapter.py（D/run_command.py分别留存原argv和输出）；AST统计source-size.json。
+- 退出码：pytest0/Pyright0/最终Ruff0；中间Ruff02仍1项新测试102字符长行，已仅断行修正。
+- 结果：PASS 43 / FAIL 0 / SKIP 0（新40+原crowding3，2.70s）；三新文件Pyright0 errors/0 warnings/0 informations；Ruff最终All checks passed。Pyright工具有新版本提示，未安装/升级。补贴前两次静态失败最后40行，保留失败边界。
+
+D:/DH-pos-T1-20261101T1333Z/ruff01.log
+```text
+17 +     ResearchCapabilityError,
+18 + )
+19 | from packages.kernel.decision_hub_kernel.ports.positioning import (
+   |
+
+E501 Line too long (101 > 100)
+  --> packages\provider_adapters\market\positioning.py:16:101
+   |
+14 | import httpx
+15 |
+16 | from packages.kernel.decision_hub_kernel.application.research_evidence import ResearchCapabilityError
+   |                                                                                                     ^
+17 | from packages.kernel.decision_hub_kernel.ports.positioning import (
+18 |     PositioningError,
+   |
+
+E501 Line too long (101 > 100)
+  --> packages\provider_adapters\market\positioning.py:47:101
+   |
+45 |         requests.append(_Request("binance", kind, url, (cast(PositioningMetric, metric),)))
+46 |     requests.append(_Request("binance", "premium",
+47 |         f"https://fapi.binance.com/fapi/v1/premiumIndex?symbol={symbol}", ("funding_rate", "basis")))
+   |                                                                                                     ^
+48 |     inst = f"{base}-USDT-SWAP"
+49 |     for kind, path, params, metrics in (
+   |
+
+E501 Line too long (105 > 100)
+  --> packages\provider_adapters\market\positioning.py:67:101
+   |
+65 |     requests.append(_Request("deribit", "dvol",
+66 |         "https://www.deribit.com/api/v2/public/get_volatility_index_data?"
+67 |         + urlencode({"currency": base, "start_timestamp": int((now-timedelta(hours=3)).timestamp()*1000),
+   |                                                                                                     ^^^^^
+68 |                      "end_timestamp": int(now.timestamp()*1000), "resolution": "3600"}), ("dvol",)))
+69 |     return tuple(requests)
+   |
+
+Found 4 errors.
+[*] 1 fixable with the `--fix` option.
+```
+
+D:/DH-pos-T1-20261101T1333Z/pyright01.log
+```text
+e:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py
+  e:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py:133:41 - error: Type of parameter "pair" is partially unknown (reportUnknownLambdaType)
+e:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py
+  e:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py:121:33 - error: Type of parameter "_entry" is partially unknown (reportUnknownLambdaType)
+2 errors, 0 warnings, 0 informations
+```
+
+D:/DH-pos-T1-20261101T1333Z/ruff02.log
+```text
+E501 Line too long (102 > 100)
+   --> tests\market_risk\test_positioning_adapter.py:133:101
+    |
+131 |         pass
+132 |
+133 |     batch = CaptureBatch("positioning-test", "positioning.v1", RawBodyArchive(tmp_path), ignore_entry)
+    |                                                                                                     ^^
+134 |     with capture_scope(batch):
+135 |         rows = await collect()
+    |
+
+Found 1 error.
+```
+- 证据：D:/DH-pos-T1-20261101T1333Z/green02.log、pyright02.log、ruff-final.log及对应.command.json、source-size.json。
+- 偏离本方案之处及原因：没有运行全仓回归或页面，符合本任务与开发手册的定向验证；补充测试所需高精度数值和坏JSON仅明确反例，不冒真实市场数据。尚未进行真实adapter请求；先前12HTTP200只是录制前件，不冒最终适配器验收。
+- 下一步：独立review余项收口后冻结SHA；只一次BTC真实adapter fetch（12个公开GET/14指标，无重试，不入库），保存live-sample.json与CaptureBatch原件。三档：代码候选已完成；定向测试/静态通过；真实数据最终验收未执行。
+
+### POS-T1-08 2026-11-01T13:41:34Z 独立复核收口并冻结16个新文件，准备一次真实请求
+- 目的：真实验收之前固定源码身份；不启动任何实例或worker。
+- 改动文件：
+  - E:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py（新建，不存在 → f18bf5d85238d880a051acd6b79e5c3ed36420ef8e028c0984f9bd037bc8bed7）
+  - E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\ports\positioning.py（新建，不存在 → ebaf86378102ace5889e7dd4cde83ed6467eab8282562741ae92dd32ce2d6c66）
+  - E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（新建，不存在 → 48e684438342f3423bae10d53a8736414a82a94d981223b43b99c7c49a5985ec）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\binance_global.json（新建，不存在 → 07f73186639c1175a25f3d946b4fd472c12cde895f30d2c97923179feaab821a）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\binance_oi.json（新建，不存在 → a6868b56096d0c14ac24d1bfb5b5315ebe1d8cc83f40126053a24be79f7001a9）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\binance_premium.json（新建，不存在 → e6b39dd75d0d2afd39ca9a5aa7886b6eacdbdf6481d5baca189c147390d55c93）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\binance_taker.json（新建，不存在 → b6003d6ce61763ed424818ef0d61c13c5e8b88b7f950f669d3ac13d11bee49bb）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\binance_top.json（新建，不存在 → 0fa4875d7bb997d7172046ba94f10eb925c63625f52c27302646c7f3ecaf4024）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\bybit_global.json（新建，不存在 → 64d8c850ff23e48241de4e75191a145ca9d57fc466831bb0bf4f1087232efafe）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\deribit_dvol.json（新建，不存在 → e9c0b21b782c03b39ee1ed17ca29082ad5d788fe3da72730d93c4dbe2b61d6c5）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\okx_funding.json（新建，不存在 → 3b9e39b26666da44234251a7ddb56676e1605abdc98b3132df27533bd4c256a4）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\okx_global.json（新建，不存在 → 64087bd7326843d39bba381c634fd1e15316288df8426b8b3099e403ca8c7668）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\okx_liquidation.json（新建，不存在 → 3faaea9b90a8a3ffa6a66fb31c397d5cc53842f382df587412332762a8b5c98d）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\okx_oi.json（新建，不存在 → 88f8f63a47c8e226aeb58cf1335a5dd7f90054bb878ad9f9b4f2333d618a6bec）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\okx_taker.json（新建，不存在 → e266b163df671f69b65e959d38be86a4418e15c408b7c32974a8b0fcf9a0d83a）
+  - E:\project\study\codex\dsh\decision-hub\tests\fixtures\positioning\provenance.json（新建，不存在 → e7d74e9aa2b2a25d0c6d0e92f2cac4217ac7322cfed3ba709a3cd2e1aaeb02cf）
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/freeze_sources.py；下一命令：.venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T1-20261101T1333Z/live_sample.py', run_name='__main__')"
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（冻结/复核非pytest）。独立review C0/I0/M0；此前解码隔离I1已关闭。独立实际坏gzip小探针仍14结果且其余venue保留；12份fixture逐字等录制原件。独审adapter f18bf5d85238d880a051acd6b79e5c3ed36420ef8e028c0984f9bd037bc8bed7、端口ebaf86378102ace5889e7dd4cde83ed6467eab8282562741ae92dd32ce2d6c66，已核与当前一致。
+- 证据：D:\DH-pos-T1-20261101T1333Z\source-manifest.json；独立review消息转存independent-review.json。
+- 偏离本方案之处及原因：无。真实阶段预期爆仓两项明确error，不能因此把完整T1所有指标记为真实数据全通过。完整一小时爆仓无可靠免费接口保障，明确保留未完成项，交Claude复核，不自行换来源或扩WebSocket任务。
+- 下一步：执行唯一BTC fetch，12个公开只读GET，无重试/无DB；保存live-sample.json、captures和D/raw。随后只读核对源码SHA/Git/保护目录/实例状态，结束T1。
+
+### POS-T1-09 2026-11-01T13:42:06Z 唯一真实适配器验收失败，9成功5错误且原件已保留
+- 目的：真实只读验收必须报告实际数据，不把HTTP200或代码GREEN等同全指标通过。
+- 改动文件：E盘源码冻结16文件不变，CODEX_LOG仅追加；D盘新增live-sample.json/live-raw/live.log及live.command.json。没有写任何数据库或三个受保护目录。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/run_command.py D:/DH-pos-T1-20261101T1333Z/live.log .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T1-20261101T1333Z/live_sample.py', run_name='__main__')"
+- 退出码：1
+- 结果：真实请求只一次逻辑fetch/12GET/14指标，无重试；可解析成功9项、错误5项，unexpected_error_count=3。原件SHA绑定及归档字节复算均true。Binance funding_rate/basis和OKX oi_value的源时间超过系统fetched_at，校验拒绝；两爆仓项仍明确完整1h不可验证。不是pytest，不能把这些计入43PASS。最后40行如下。
+
+```text
+  "ok_count": 9,
+  "error_count": 5,
+  "unexpected_error_count": 3,
+  "raw_hash_binding_valid": true,
+  "archived_bytes_verified": true,
+  "all_metrics_verified": false,
+  "complete_liquidation_1h_verified": false
+}
+[
+  {
+    "metric": "funding_rate",
+    "venue": "binance",
+    "error_code": "provider_output_invalid",
+    "error_message": "持仓数据无效：1 validation error for PositioningSnapshotV1\n  Value error, positioning_future_period [type=value_error, input_value={'symbol': 'BTCUSDT', 've...ecimal('0.00010000')),)}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+  },
+  {
+    "metric": "basis",
+    "venue": "binance",
+    "error_code": "provider_output_invalid",
+    "error_message": "持仓数据无效：1 validation error for PositioningSnapshotV1\n  Value error, positioning_future_period [type=value_error, input_value={'symbol': 'BTCUSDT', 've...mal('77951.03000000')))}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+  },
+  {
+    "metric": "oi_value",
+    "venue": "okx",
+    "error_code": "provider_output_invalid",
+    "error_message": "持仓数据无效：数据时间晚于接收时刻"
+  },
+  {
+    "metric": "liq_long_1h",
+    "venue": "okx",
+    "error_code": "provider_output_invalid",
+    "error_message": "持仓数据无效：公共爆仓接口不保证完整一小时覆盖及名义金额，不能输出完整汇总"
+  },
+  {
+    "metric": "liq_short_1h",
+    "venue": "okx",
+    "error_code": "provider_output_invalid",
+    "error_message": "持仓数据无效：公共爆仓接口不保证完整一小时覆盖及名义金额，不能输出完整汇总"
+  }
+]
+```
+- 证据：D:/DH-pos-T1-20261101T1333Z/live-sample.json、live.log、live.command.json、live-raw/（12个响应原件）。
+- 偏离本方案之处及原因：真实数据验证未通过；未来时间的原因尚未确认，不能凭现象归因本机时钟或交易所。保留默认时间一致性拒绝，不改系统时间/阈值、不重新采集凑通过；完整1h爆仓缺口继续交Claude复核。
+- 下一步：只读已保存的12原件，列出三项源时间与接收UTC实际差；核固定源SHA/GitHEAD/已有T0改动/保护目录统计和实例absent，追加三档最终结论并结束T1，不执行其他任务。
+
+### POS-T1-10 2026-11-01T13:43:38Z 三档结果与受保护目录核对边界，结束T1待Claude复核
+- 目的：如实交付代码/离线测试及真实失败原件；不把局部通过写成T1全验收。
+- 改动文件：本任务新增16文件逐SHA与POS08/source-manifest.json同；E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md仅追加。既有9份T0源码SHA逐一未变；Git HEAD未变；无日志清单外Git路径。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/diagnose_time.py；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1333Z/final_integrity.py；final_integrity.py调用官方status-dev.ps1只读状态；保护目录沿D:/DH-pos-tasks/dispatch.sh/review.sh的find计数/字节/newest三次元数据口径，完整命令及输出见protected-after-initial.json/protected-after.json。
+- 退出码：时间离线诊断0/源码与Git状态核对0；真实adapter验收仍exit1；保护目录core-live与dsh-live各find状态0/0/0，product-local为1/1/1。
+- 结果：代码档：候选实现完成（含无法验证的爆仓指标明确error），270/60/304行及函数≤60。测试档：新40+原crowding3=PASS43/FAIL0/SKIP0，三新文件Ruff0/Pyright0；首轮RED35FAIL1PASS、补充RED2FAIL38PASS均保留。最终只读完整性7项true（非pytest）。真实数据档：未通过，12HTTP200/14指标中9ok5error；Binance两个指标源时刻比系统接收早后关系异常（实际领先3.441849秒），OKX OI领先3.688801秒；无外部UTC基准，原因未确立；两个爆仓指标完整1h不可验证。官方状态stopped/absent/listeners=[]，本轮从未启动实例。三个保护目录观察到的files/bytes/newest摘要均与派发前相同；product-local枚举非零，不能认定完整枚举/全SHA通过，且不再重扫。
+- 证据：D:\DH-pos-T1-20261101T1333Z\source-manifest.json、green02.log、ruff-final.log、pyright02.log、independent-review.json、official-api-review.json、live-sample.json、live.log、time-diagnosis.json、final-integrity.json、status-final.json、protected-after.json。
+- 偏离本方案之处及原因：完整1h爆仓未实现有效聚合，官方旧REST不保证完整覆盖/合约名义换算；真实时间异常未修复/未重采，没有调整OS时间或放宽校验。period_end≤fetched_at是沿现有市场端口PIT惯例采用的实现检查，T1未指定容差，现保持拒绝并交Claude核对。Bybit原份额换算，OKX本身L/S不重复换算；原值保留。POS01中文编码损坏已由POS02追加补记，原记录保留。D包装器最初路径错误、首轮静态及真实验收失败均不隐去。保护目录元数据扫描在product-local三项find均exit1，原参考命令屏蔽stderr未捕获具体原因；拟议后续命令仅JS解析失败未执行，已停止重试，最终仅离线重解析初次输出。本轮不读写正式库、不改旧Run/时间/哈希、不build-product、不commit/push/改git config。
+- 下一步：结束本次T1，交Claude复核代码、日志、源码diff及真实失败；T1真实全指标验收未达到，不标整个功能完成，不执行其他任务或继续重试。
+
+### REVIEW-POS-T1 2026-11-01T13:50Z Claude 复核：未通过，退回返工
+- 通过部分：新增 4 处文件与日志一致；43 项测试、Ruff、pyright 结果有原始命令；受保护目录前后一致；无禁止操作。
+- 未通过 1：3 项指标被判 provider_output_invalid。Claude 实测根因：本机时钟比 Binance 服务器慢约 3.4s（serverTime 1793540715398 对本机 1793540712026）。校验无容差导致误判。
+- 未通过 2：爆仓一小时金额在数据不完整时直接报错，应标 partial 并给出实际覆盖区间。
+- POS-T1-01 标题编码损坏，已由 02 补记，保留原文即可。
+- 返工说明：D:/DH-pos-tasks/T1-fix.md。
+
+### POS-T1-11 2026-11-01T13:47:47Z 返工排查与最小范围冻结
+- 目的：核对REVIEW-POS-T1及前次live-sample/time-diagnosis；修复30秒源时间容差和爆仓partial，不重写已通过部分。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py（拟修改，前像SHA256 f18bf5d85238d880a051acd6b79e5c3ed36420ef8e028c0984f9bd037bc8bed7）; E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\ports\positioning.py（拟修改，前像SHA256 ebaf86378102ace5889e7dd4cde83ed6467eab8282562741ae92dd32ce2d6c66）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（拟修改，前像SHA256 48e684438342f3423bae10d53a8736414a82a94d981223b43b99c7c49a5985ec）; E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（仅追加）
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py baseline；Get-Content -Encoding UTF8 AGENTS.md/方案指定章节/开发手册/日志近期POS；& pwsh7 -NoProfile -File infra/dsh/status-dev.ps1
+- 退出码：baseline 0；官方status 0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（排查非测试）。三项时间异常与两项硬拒绝代码已定位；前次源领先3.4秒，与Claude确认的本机偏慢相符。不校时。现场stopped/absent/listeners=[]，本轮不启动实例。
+- 证据：D:\DH-pos-T1-20261101T1345Z\baseline.json；source-before/；log-before.bin；前次1333Z/time-diagnosis.json
+- 偏离本方案之处及原因：按本次用户授权覆盖旧严格period_end<=fetched_at与爆仓硬error预期；相关旧测试仅更新这两处被明确改变的合同，其他断言保留。不运行全仓/完整发布，不枚举product-local。方案和修法已由Claude给定，直接执行TDD，不重新设计。
+- 下一步：先加离线失败用例并保存RED，再实现；代码/测试/真实数据三档本次均待验证。
+
+### POS-T1-12 2026-11-01T13:49:06Z 时间容差、探时隔离和爆仓覆盖用例已RED
+- 目的：先确认新合同在旧实现失败，再进行生产修复。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（修改，48e684438342f3423bae10d53a8736414a82a94d981223b43b99c7c49a5985ec → 7868902d429126eed7d8d9f584f56d550a91c50e5dd61a5f9dece34de9f14ea4）；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（追加）；两生产源前像SHA未变。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run red .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1345Z/red-tmp -o log_file=D:/DH-pos-T1-20261101T1345Z/red-internal.log tests/market_risk/test_positioning_adapter.py
+- 退出码：1
+- 结果：PASS 41 / FAIL 12 / SKIP 0，3.01s。领先3.4/30秒被旧代码拒绝、旧实现无time GET/clock字段、爆仓仍硬error，失败与缺失修复一致；31秒拒绝仍PASS。测试全部MockTransport且真实HTTPTransport禁止。
+
+```text
+
+tests\market_risk\test_positioning_adapter.py:367: AssertionError
+____ test_liquidation_coverage_and_contract_notional[offsets2-partial-0-0] ____
+
+offsets = [], status = 'partial', total_long = '0', total_short = '0'
+
+    @pytest.mark.parametrize("offsets,status,total_long,total_short", [
+        ([-3600, -1800, 0], "ok", "10", "20"),
+        ([-1800, -600], "partial", "10", "20"), ([], "partial", "0", "0")])
+    async def test_liquidation_coverage_and_contract_notional(offsets: list[int], status: str,
+                                                            total_long: str, total_short: str) -> None:
+        details = [{"ts": str(int((NOW+timedelta(seconds=offset)).timestamp()*1000)),
+                    "posSide": "long" if i == 0 else "short", "side": "sell" if i == 0 else "buy",
+                    "sz": "1" if i < 2 else "0", "bkPx": "1000" if i == 0 else "2000"}
+                   for i, offset in enumerate(offsets)]
+        payload = {"code": "0", "data": [{"instId": "BTC-USDT-SWAP", "details": details}]}
+        rows = await collect({"okx_liquidation": payload})
+        for metric, total in [("liq_long_1h", total_long), ("liq_short_1h", total_short)]:
+            row = item(rows, "okx", metric)
+>           assert row.status == status and row.value == Decimal(total) and row.unit == "USDT"
+E           AssertionError: assert ('error' == 'partial'
+E             
+E             - partial
+E             + error)
+
+tests\market_risk\test_positioning_adapter.py:367: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_sample_is_not_presented_as_full_hour_notional
+FAILED tests/market_risk/test_positioning_adapter.py::test_source_clock_lead_has_bounded_tolerance[binance_premium-3.4-True]
+FAILED tests/market_risk/test_positioning_adapter.py::test_source_clock_lead_has_bounded_tolerance[binance_premium-30-True]
+FAILED tests/market_risk/test_positioning_adapter.py::test_source_clock_lead_has_bounded_tolerance[okx_oi-3.4-True]
+FAILED tests/market_risk/test_positioning_adapter.py::test_source_clock_lead_has_bounded_tolerance[okx_oi-30-True]
+FAILED tests/market_risk/test_positioning_adapter.py::test_single_clock_probe_is_optional_and_preserves_metrics[probe0-3.4]
+FAILED tests/market_risk/test_positioning_adapter.py::test_single_clock_probe_is_optional_and_preserves_metrics[probe1--2.0]
+FAILED tests/market_risk/test_positioning_adapter.py::test_single_clock_probe_is_optional_and_preserves_metrics[probe2-None]
+FAILED tests/market_risk/test_positioning_adapter.py::test_single_clock_probe_is_optional_and_preserves_metrics[probe3-None]
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_coverage_and_contract_notional[offsets0-ok-10-20]
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_coverage_and_contract_notional[offsets1-partial-10-20]
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_coverage_and_contract_notional[offsets2-partial-0-0]
+======================== 12 failed, 41 passed in 3.01s ========================
+```
+- 证据：D:\DH-pos-T1-20261101T1345Z\red.log；red.command.json
+- 偏离本方案之处及原因：旧合同两处断言按用户授权改为partial及31秒拒绝，不改其他既有预期。新增测试的合约规格是显式受控数据，不冒真实录制。爆仓金额需额外同次只读OKX public/instruments，按sz×ctVal×ctMult×bkPx计算USDT名义金额，不能把合约张数当币数；官方文档https://www.okx.com/docs-v5/en/及https://www.okx.com/en-gb/help/how-can-i-do-derivatives-trading-with-the-jupyter-notebook。coverage记录本合约feed最早/最晚ts，value只合计近1h内记录；时间跨度覆盖窗口才标ok，此为时间覆盖，不声称交易所全量爆仓/实际成交额。无新增依赖或正式数据写入。
+- 下一步：最小实现：端口30秒常量/三个可选字段，单次容错time GET，爆仓金额/覆盖聚合；再GREEN和定向静态。
+
+### POS-T1-13 2026-11-01T13:49:30Z 最小实现56项GREEN并进入定向静态复核
+- 目的：实现两个已复现问题，不扩其他任务。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py（修改，f18bf5d85238d880a051acd6b79e5c3ed36420ef8e028c0984f9bd037bc8bed7 → 9f24c7b36f9ee1e23963de48d97c88c1ec8fb15ee50498c602881d7c412f15d0）; E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\ports\positioning.py（修改，ebaf86378102ace5889e7dd4cde83ed6467eab8282562741ae92dd32ce2d6c66 → 6345e4dd9174c63a3538278540af7152b34b872997f26df5a63595dc31b00ec1）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（修改，48e684438342f3423bae10d53a8736414a82a94d981223b43b99c7c49a5985ec → 7868902d429126eed7d8d9f584f56d550a91c50e5dd61a5f9dece34de9f14ea4）；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（仅追加）
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run green01 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1345Z/green01-tmp -o log_file=D:/DH-pos-T1-20261101T1345Z/green01-internal.log tests/market_risk/test_positioning_adapter.py tests/research/test_crypto_crowding.py
+- 退出码：0
+- 结果：PASS 56 / FAIL 0 / SKIP 0，2.81s（T1 53+原crowding 3）。30秒容差同时用于端口和瞬时源解析；已闭合K线/统计桶仍保持原判断。一个Binance time探测独立返回源时刻减本机接收时刻，可负/失败null，不修改系统时钟或原时间。爆仓空/部分/整窗时间覆盖及Decimal名义金额测试通过；尚未真实请求验收。
+- 证据：D:\DH-pos-T1-20261101T1345Z\green01.log；green01.command.json；red.log
+- 偏离本方案之处及原因：新增一次公开规格请求，仅供非空爆仓金额换算；USDT标量保真不冒USD；两原件由现有CapturingAsyncClient捕获。爆仓feed不保证全交易所全量；ok仅表达本任务时间窗口覆盖，不授予全量金额资格。
+- 下一步：核静态/函数行数和独立review，必要新增边界先RED，再冻结源码并仅一次真实采集。
+
+### POS-T1-14 2026-11-01T13:50:06Z 空爆仓与坏响应隔离补测RED，保留首次静态失败
+- 目的：核查新metadata分支不能导致整体失败或破坏空列表0/partial合同。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（新增边界测试，7868902d429126eed7d8d9f584f56d550a91c50e5dd61a5f9dece34de9f14ea4 → 34cf9b8c7ac6177f08c2ee5cd5b58253a8440146ef7ca1d8c5d44bd089f86f2c）；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（追加），生产源仍POS13。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run red02 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1345Z/red02-tmp -o log_file=D:/DH-pos-T1-20261101T1345Z/red02-internal.log tests/market_risk/test_positioning_adapter.py -k liquidation_empty_or_malformed；ruff01/pyright01完整命令见对应.command.json（仅三文件）。
+- 退出码：RED1/Ruff1/Pyright1
+- 结果：PASS 1 / FAIL 2 / SKIP 0 / deselected53，2.87s。坏响应KeyError逃出fetch、空details因metadata超时误报error；根因均在新增分支，先补测再修。Ruff6项imports/长行、Pyright1项可空end尚未收口。
+ruff01.log
+```text
+305 |             return tuple(self._result(request, metric, symbol, fetched, raw_hash, payload, instrument)
+    |                                                                                                     ^^
+306 |                          for metric in request.metrics)
+307 |         fetched = self.clock()
+    |
+
+E501 Line too long (106 > 100)
+   --> packages\provider_adapters\market\positioning.py:312:101
+    |
+311 |     def _result(self, request: _Request, metric: PositioningMetric, symbol: str,
+312 |                 fetched: datetime, raw_hash: str, payload: Any, instrument: Any) -> PositioningSnapshotV1:
+    |                                                                                                     ^^^^^^
+313 |         try:
+314 |             if request.kind == "liquidation":
+    |
+
+E501 Line too long (107 > 100)
+   --> packages\provider_adapters\market\positioning.py:318:101
+    |
+316 |                     metric=metric, unit=_unit(request.venue, metric), fetched_at=fetched,
+317 |                     source_url=request.url, raw_sha256=raw_hash,
+318 |                     **_liquidations(_checked_payload("okx", payload), instrument, symbol, metric, fetched))
+    |                                                                                                     ^^^^^^^
+319 |             value, end, originals = _parse(request, metric, payload, symbol, fetched)
+320 |             return PositioningSnapshotV1(symbol=cast(Any, symbol), venue=request.venue,
+    |
+
+E501 Line too long (103 > 100)
+   --> tests\market_risk\test_positioning_adapter.py:326:101
+    |
+324 | @pytest.mark.parametrize("seconds,valid", [(3.4, True), (30, True), (31, False)])
+325 | @pytest.mark.parametrize("name", ["binance_premium", "okx_oi"])
+326 | async def test_source_clock_lead_has_bounded_tolerance(name: str, seconds: float, valid: bool) -> None:
+    |                                                                                                     ^^^
+327 |     payload = json.loads(body(name))
+328 |     timestamp = int((NOW + timedelta(seconds=seconds)).timestamp()*1000)
+    |
+
+Found 6 errors.
+[*] 1 fixable with the `--fix` option.
+```
+
+pyright01.log
+```text
+e:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py
+  e:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py:213:70 - error: Operator ">=" not supported for "None" (reportOptionalOperand)
+1 error, 0 warnings, 0 informations
+WARNING: there is a new pyright version available (v1.1.411 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+
+```
+
+red02.log
+```text
+packages\provider_adapters\market\positioning.py:257: in fetch
+    groups = await asyncio.gather(*(self._fetch(client, request, normalized)
+packages\provider_adapters\market\positioning.py:282: in _fetch
+    if request.kind == "liquidation" and _checked_payload("okx", payload):
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+venue = 'okx', payload = {}
+
+    def _checked_payload(venue: PositioningVenue, payload: Any) -> Any:
+        code: object = None
+        if venue == "okx":
+>           code = payload["code"]
+                   ^^^^^^^^^^^^^^^
+E           KeyError: 'code'
+
+packages\provider_adapters\market\positioning.py:94: KeyError
+_ test_liquidation_empty_or_malformed_data_preserves_other_metrics[payload2-partial] _
+
+payload = {'code': '0', 'data': [{'details': [], 'instId': 'BTC-USDT-SWAP'}]}
+status = 'partial'
+
+    @pytest.mark.parametrize("payload,status", [({}, "error"), ({"code": "0", "data": []}, "partial"),
+        ({"code": "0", "data": [{"instId": "BTC-USDT-SWAP", "details": []}]}, "partial")])
+    async def test_liquidation_empty_or_malformed_data_preserves_other_metrics(
+        payload: object, status: str
+    ) -> None:
+        rows = await collect({"okx_liquidation": payload, "okx_instrument": httpx.ReadTimeout("offline")})
+        row = item(rows, "okx", "liq_long_1h")
+>       assert row.status == status
+E       AssertionError: assert 'error' == 'partial'
+E         
+E         - partial
+E         + error
+
+tests\market_risk\test_positioning_adapter.py:383: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_empty_or_malformed_data_preserves_other_metrics[payload0-error]
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_empty_or_malformed_data_preserves_other_metrics[payload2-partial]
+================= 2 failed, 1 passed, 53 deselected in 2.87s ==================
+```
+- 证据：D:\DH-pos-T1-20261101T1345Z\red02.log；ruff01.log；pyright01.log及各.command.json
+- 偏离本方案之处及原因：均为返工所需失败隔离/空列表边界，未改已有非授权断言；格式只动新行。
+- 下一步：将新解析异常映射既有provider_output_invalid，空details不请求规格；修新行静态，再GREEN。
+
+### POS-T1-15 2026-11-01T13:50:47Z 独立复核金额边界补测RED
+- 目的：防止未来记录计入当前窗口及零量记录撑满时间覆盖。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（修改，34cf9b8c7ac6177f08c2ee5cd5b58253a8440146ef7ca1d8c5d44bd089f86f2c → 418296dc0914101c24542231fa832aca66b312abbff72cc362609a52ec790747）；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（追加）；生产两文件修复POS14后续边界并保留局部diff。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run red03 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1345Z/red03-tmp -o log_file=D:/DH-pos-T1-20261101T1345Z/red03-internal.log tests/market_risk/test_positioning_adapter.py -k liquidation_amount_excludes_future_and_zero_size；green02/ruff02/pyright02完整命令见各.command.json。
+- 退出码：red03 1；此前green02 0/pyright02 0/ruff02 1
+- 结果：此前PASS59/FAIL0/SKIP0（2.97s）；pyright0 errors；Ruff仅新测试一处102字符长行，已只断该行。本次RED PASS0/FAIL2/SKIP0/deselected56：未来1秒记录被计10USDT、零量记录被视有效。
+
+```text
+offset = 1, size = '1', value = '0', status = 'partial'
+
+    @pytest.mark.parametrize("offset,size,value,status", [(1, "1", "0", "partial"), (0, "0", None, "error")])
+    async def test_liquidation_amount_excludes_future_and_zero_size(
+        offset: int, size: str, value: str | None, status: str
+    ) -> None:
+        payload = {"code": "0", "data": [{"instId": "BTC-USDT-SWAP", "details": [{
+            "ts": str(int((NOW+timedelta(seconds=offset)).timestamp()*1000)),
+            "posSide": "long", "side": "sell", "sz": size, "bkPx": "1000"}]}]}
+        row = item(await collect({"okx_liquidation": payload}), "okx", "liq_long_1h")
+>       assert row.status == status and row.value == (Decimal(value) if value is not None else None)
+E       AssertionError: assert ('partial' == 'partial'
+E         
+E           partial and Decimal('10.00') == Decimal('0'))
+E        +  where Decimal('10.00') = PositioningSnapshotV1(symbol='BTCUSDT', venue='okx', metric='liq_long_1h', status='partial', value=Decimal('10.00'), u...erage_end=datetime.datetime(2026, 11, 1, 13, 40, 1, tzinfo=datetime.timezone.utc), error_code=None, error_message=None).value
+
+tests\market_risk\test_positioning_adapter.py:399: AssertionError
+____ test_liquidation_amount_excludes_future_and_zero_size[0-0-None-error] ____
+
+offset = 0, size = '0', value = None, status = 'error'
+
+    @pytest.mark.parametrize("offset,size,value,status", [(1, "1", "0", "partial"), (0, "0", None, "error")])
+    async def test_liquidation_amount_excludes_future_and_zero_size(
+        offset: int, size: str, value: str | None, status: str
+    ) -> None:
+        payload = {"code": "0", "data": [{"instId": "BTC-USDT-SWAP", "details": [{
+            "ts": str(int((NOW+timedelta(seconds=offset)).timestamp()*1000)),
+            "posSide": "long", "side": "sell", "sz": size, "bkPx": "1000"}]}]}
+        row = item(await collect({"okx_liquidation": payload}), "okx", "liq_long_1h")
+>       assert row.status == status and row.value == (Decimal(value) if value is not None else None)
+E       AssertionError: assert ('partial' == 'error'
+E         
+E         - error
+E         + partial)
+
+tests\market_risk\test_positioning_adapter.py:399: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_amount_excludes_future_and_zero_size[1-1-0-partial]
+FAILED tests/market_risk/test_positioning_adapter.py::test_liquidation_amount_excludes_future_and_zero_size[0-0-None-error]
+====================== 2 failed, 56 deselected in 2.72s =======================
+```
+- 证据：D:\DH-pos-T1-20261101T1345Z\red03.log；green02.log；ruff02.log；pyright02.log；独立review消息
+- 偏离本方案之处及原因：先前full-hour合成样例末笔sz=0，独审指出不能代表实际成交覆盖；已把该笔改为真实正数量，独立复算short总额20→40（不是放宽门槛），新零量反例要求error。coverage仍实际源ts、不校时。
+- 下一步：只修新金额窗口上界/正数量及规格唯一SWAP绑定；完成最终定向验证、复核后一次真实请求。
+
+### POS-T1-16 2026-11-01T13:51:56Z 最终61项测试与静态通过，源码冻结待真实采集
+- 目的：在真实验收前完成两处返工和独立复核，固定实际源码身份。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\provider_adapters\market\positioning.py（修改，f18bf5d85238d880a051acd6b79e5c3ed36420ef8e028c0984f9bd037bc8bed7 → 5239fa610b5a04e8014b216a782d4e6d079ef142fb0c09f8312f0f8785c7117e）; E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\ports\positioning.py（修改，ebaf86378102ace5889e7dd4cde83ed6467eab8282562741ae92dd32ce2d6c66 → 6345e4dd9174c63a3538278540af7152b34b872997f26df5a63595dc31b00ec1）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_adapter.py（修改，48e684438342f3423bae10d53a8736414a82a94d981223b43b99c7c49a5985ec → 4d7e651a8d1f1ce9192ce42b444a1c41a8d33c12dac59bc2009b4b5a6ea1a593）；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（仅追加）
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run green-verified .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T1-20261101T1345Z/green-verified-tmp -o log_file=D:/DH-pos-T1-20261101T1345Z/green-verified-internal.log tests/market_risk/test_positioning_adapter.py tests/research/test_crypto_crowding.py；.venv/Scripts/python.exe -B -X utf8 -m ruff check packages/provider_adapters/market/positioning.py packages/kernel/decision_hub_kernel/ports/positioning.py tests/market_risk/test_positioning_adapter.py；.venv/Scripts/python.exe -B -X utf8 -m pyright packages/provider_adapters/market/positioning.py packages/kernel/decision_hub_kernel/ports/positioning.py tests/market_risk/test_positioning_adapter.py；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/freeze.py（静态完整argv另见.command.json）
+- 退出码：pytest0/Ruff0/Pyright0/freeze0
+- 结果：代码档：返工完成。测试档：PASS 61 / FAIL 0 / SKIP 0，2.88s（T1 58+原crowding3）；Ruff All checks passed；Pyright0 errors/0 warnings/0 informations。adapter345行/最大函数45；端口73/24；测试400/37。独审C0/I0/M0。最后新增parametrize长行首次Ruff失败保留，现仅断新行已通过：
+
+```text
+E501 Line too long (105 > 100)
+   --> tests\market_risk\test_positioning_adapter.py:391:101
+    |
+391 | @pytest.mark.parametrize("offset,size,value,status", [(1, "1", "0", "partial"), (0, "0", None, "error")])
+    |                                                                                                     ^^^^^
+392 | async def test_liquidation_amount_excludes_future_and_zero_size(
+393 |     offset: int, size: str, value: str | None, status: str
+    |
+
+Found 1 error.
+```
+- 证据：D:\DH-pos-T1-20261101T1345Z\source-manifest.json；source-size.json；三个局部.diff；green-verified.log；ruff-pass.log；pyright-verified.log；independent-review.json
+- 偏离本方案之处及原因：仅T1三源+日志；13个旧fixture逐字保持。单次探测估计含网络延迟，只展示不校时。ok为时间覆盖；公开feed的非全量限制保留。最新用户要求的两个原预期已明确替换，其余已通过部分保留。
+- 下一步：执行一次BTC真实只读fetch（12原行情GET+1time GET+非空时1规格GET，无重试/无库/无模型），保存本任务live-sample.json及原始CaptureBatch；再核SHA/Git/实例状态收尾。
+
+### POS-T1-17 2026-11-01T13:52:18Z 一次真实只读采集12ok两partial，达到本次验收标准
+- 目的：核实修复后的真实14指标；不把HTTP成功或单测替代真实结果。
+- 改动文件：E盘三源码SHA与POS16/source-manifest逐字相同；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md（仅追加）；D盘新增live-sample.json、live-raw/及live命令原件。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run live .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T1-20261101T1345Z/live_sample.py', run_name='__main__')"
+- 退出码：0
+- 结果：真实数据档：通过本次明确验收，14指标=12ok/2partial/0error，partial只在OKX liq_long_1h/liq_short_1h。一次逻辑fetch/14只读GET（含唯一time探测及一份合约规格）、retry0/无数据库写入/无模型调用。clock_skew_seconds=3.734264；raw_hash_binding_valid=true/archived_bytes_verified=true。源码前后SHA同。实际开始2026-11-01T13:51:59.354530+00:00，结束2026-11-01T13:52:00.553904+00:00。
+
+```text
+{
+  "started_at": "2026-11-01T13:51:59.354530+00:00",
+  "finished_at": "2026-11-01T13:52:00.553904+00:00",
+  "adapter_file": "E:\\project\\study\\codex\\dsh\\decision-hub\\packages\\provider_adapters\\market\\positioning.py",
+  "read_only": true,
+  "database_writes": 0,
+  "model_calls": 0,
+  "retry_count": 0,
+  "request_count": 14,
+  "metric_count": 14,
+  "ok_count": 12,
+  "partial_count": 2,
+  "error_count": 0,
+  "partial_only_liquidation": true,
+  "clock_skew_seconds": 3.734264,
+  "raw_hash_binding_valid": true,
+  "archived_bytes_verified": true,
+  "acceptance_passed": true,
+  "complete_exchange_liquidation_total_verified": false,
+  "liquidation_notional_basis": "observed sz * ctVal * ctMult * bkPx, USDT; last local 1h only",
+  "coverage_semantics": "earliest/latest returned matching-contract transaction timestamp; temporal coverage only"
+}
+```
+- 证据：D:\DH-pos-T1-20261101T1345Z\live-sample.json（SHA256 a9f167a8131c6ca42483786f6a5fe0f4d428c30d7da04996e6bc33cda286f132）；live.log；live.command.json；live-raw/
+- 偏离本方案之处及原因：无额外重采或重试。爆仓源可见区间未覆盖当前整小时，返回部分样本而非伪造全量。金额为合约规格与bkPx计算的USDT名义金额，不能称交易所总额/真实成交损失；time差含网络延迟。公开规格多一个只读请求的必要原因已在POS12/13记录。
+- 下一步：只读核GitHEAD/其他已有变更/13份fixture/源码/日志前缀及官方实例状态，追加最终三档并结束T1。
+
+### POS-T1-18 2026-11-01T13:53:07Z 最终三档交付及只读完整性核对，结束T1返工
+- 目的：交Claude复核本轮最小diff、日志和真实样本，不开始其他任务。
+- 改动文件：仅POS16列出的三文件及E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md追加；相较本轮baseline恰为这4路径变化。T0已有9源码及13个旧fixture未变；无新增Git路径/HEAD变化。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/final_integrity.py；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T1-20261101T1345Z/evidence.py run status-final C:/Users/90603/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe -NoProfile -File infra/dsh/status-dev.ps1；只读三份局部diff及live-sample.json
+- 退出码：integrity0/status0；git diff --check限定三路径0（本任务文件未跟踪，完整实际变更另核局部before/after diff，不冒空diff为代码审查）
+- 结果：代码完成：两处返工已实现，源345/73行/测试400行，最大函数≤60。测试通过：最终PASS61/FAIL0/SKIP0（T1 58+crowding3），Ruff0/Pyright0，独审C0/I0/M0。真实数据验证通过本次标准：12ok/2partial/0error，唯一fetch/14公共GET/0重试，原件及SHA均核实。只读完整性10项全true：源SHA、前序文件、HEAD、日志追加性及请求计数均符合。官方现场stopped/absent/listeners=[]；本轮从未启动开发实例/worker。无commit/push/git config/build-product/付费模型/旧Run修改；未写三个受保护目录。
+- 证据：D:\DH-pos-T1-20261101T1345Z\final-integrity.json；status-final.log/status-final.command.json；source-manifest.json；三份局部.diff；live-sample.json；所有RED/静态初次失败保留。
+- 偏离本方案之处及原因：只核本轮明确范围，未跑全仓或页面/worker（任务不需要）。未枚举product-local，按用户说明交Claude比较保护目录。额外同次公开规格GET用于合约金额换算，已记录；名义金额单位USDT。两爆仓源实际区间2026-11-01T08:33:45.164Z→12:18:34.628Z，已早于采集时近1h窗口，所以窗口内可见合计均0/partial；这不代表该小时没有爆仓。coverage保留源样本区间，value只合计近1h。公开feed全所总额未验证，单次市场采集不证明预测有效或其他任务完成。
+- 下一步：结束本次T1返工，等待Claude按REVIEW-POS-T1复核；不启动实例或执行T2–T9。
+
+### REVIEW-POS-T1-R2 2026-11-01T14:00Z Claude 复核：返工通过
+- 两处返工都已实现：时间容差 30s 加本机偏差探测（实测 +3.73s，与 Claude 测得的 3.4s 一致）；爆仓不完整时标 partial 并给出覆盖区间。
+- 真实只读采集 12 ok / 2 partial / 0 error，partial 只出现在两项爆仓指标上，达到验收标准。
+- 受保护目录前后一致；无禁止操作；源文件 ≤400 行、函数 ≤60 行。
+- Claude 亲自重跑 tests/market_risk/test_positioning_adapter.py，结果见下方命令输出（证据 D:/DH-pos-T1-20261101T1345Z/claude-rerun）。
+- 已知限制：OKX 爆仓接口只返回最近若干笔，0/partial 不代表该小时没有爆仓。按方案，爆仓只进哨兵、不进模型。
+
+### POS-T2-01 2026-11-01T13:57:31Z 范围排查与离线接口确定，先日志后源码
+- 目的：只实施T2历史数据集；核对方案第2–7节、第8节执行顺序/T2及第9/10/12节、开发手册与最近POS/REVIEW记录。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md（仅追加）；待新建两源binance_vision_metrics.py、deribit_dvol.py及tests/historical/test_binance_vision_metrics.py，改前均不存在。
+- 命令：Get-Content AGENTS.md（分段完整读取）；Get-Content docs/diagnosis-2026-10-23/POSITIONING_SIGNAL_PLAN_2026-11-01.md；Get-Content docs/diagnosis-2026-10-23/DEVELOPMENT_WORKFLOW.md；读取CODEX_LOG最近POS/REVIEW；git status --short；git rev-parse HEAD；官方pwsh -NoProfile -File infra/dsh/status-dev.ps1。
+- 退出码：只读检查0；不存在的tests/conftest.py读取报错，已确认本仓库该文件不存在，无重试或改动。
+- 结果：PASS 0 / FAIL 0 / SKIP 0（尚未测试）。HEAD ca836ec22df72b6235fececb80cf86708840f30e；已有T0/T1变更保留。官方实例stopped/absent/listeners=[]；不启动页面/worker，不碰正式库/旧Run，不构建发布。D盘剩余约1.13TB。
+- 证据：D:/DH-pos-T2-20261101T1355Z/git-head-before.txt、git-status-before.txt、protected-before.txt；本轮将补baseline.json和status-before.log。
+- 偏离本方案之处及原因：遵用户补充，K线优先月档，仅最近两月缺口补日档；funding用月档。新增每日CSV含period_end并保原字段；zip/CHECKSUM另保，manifest同时索引两者。接口用独立模块CLI --symbol/--dataset/--start/--end/--output，沿用现有httpx与标准库，不增依赖。用户指定工作区、不提交与D证据覆盖技能的worktree/commit/额外ledger建议；只做T2，不执行其余任务或全仓付费/服务测试。源码未实现。
+- 下一步：写离线小zip及DVOL分页测试，实际运行RED并保留输出；再最小实现。公开文档核对委托只读并行agent，日志和源码由主执行者单独写入。
+
+### POS-T2-02 2026-11-01T13:58:22Z 离线14例RED已运行，保留原始失败输出
+- 目的：先证明解析、校验、缺口、幂等、周期结束、月档选择/日档补缺、限流退避及DVOL分页验收尚无实现。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py（新建，absent → 70c85f9e3c26af7b7450f71ad40c6bae5e852eadde523c6ca1c448ba0ed879a6）；CODEX_LOG.md（仅追加）。D盘新增evidence.py命令记录器和baseline.json。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run red01 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T2-20261101T1355Z/red01-tmp -o log_file=D:/DH-pos-T2-20261101T1355Z/red01-internal.log tests/historical/test_binance_vision_metrics.py
+- 退出码：1
+- 结果：PASS 0 / FAIL 14 / SKIP 0（2.89s），测试已收集，失败因目标模块尚未创建。首次证据runner相对Windows executable路径WinError2，尚未pytest；仅将已有exe路径转绝对后上述RED真实运行，原red.log保留为空，不冒业务RED。
+- 证据：D:/DH-pos-T2-20261101T1355Z/red01.log、red01.command.json、baseline.json、log-prefix.bin、source-audit/audit.json。
+- 偏离本方案之处及原因：增加DVOL分页/空响应和校验篡改负例，均为T2实际需求；fixture是测试在D临时目录/内存生成的小ZIP，不新增E盘大物料。DVOL官方文档未说明timestamp开/收，采用timestamp+1h作为保守period_end推断，保留timestamp原值并在manifest记录此假设，不提前视为可见。最多3次总尝试（初次+2重试），满足用户同错两次重试停止上界。
+- 下一步：只新增两下载模块，实现后运行GREEN、定向静态及独立只读复核；真实下载按标的/数据类别顺序执行，总并发≤4。
+
+```text
+tests\historical\test_binance_vision_metrics.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\historical\test_binance_vision_metrics.py:54: in download
+    return await module().download(root, 'BTCUSDT', dataset, DAY, end, client=client)
+                 ^^^^^^^^
+tests\historical\test_binance_vision_metrics.py:27: in module
+    return importlib.import_module(f'packages.provider_adapters.historical.{name}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\_shared\runtimes\uv-python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+name = 'packages.provider_adapters.historical.binance_vision_metrics'
+import_ = <function _gcd_import at 0x000002026F9D80E0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'packages.provider_adapters.historical.binance_vision_metrics'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/historical/test_binance_vision_metrics.py::test_local_zip_parses_original_fields_and_period_end
+FAILED tests/historical/test_binance_vision_metrics.py::test_checksum_mismatch_is_rejected_without_daily_output
+FAILED tests/historical/test_binance_vision_metrics.py::test_missing_day_stays_a_gap_not_a_fabricated_row
+FAILED tests/historical/test_binance_vision_metrics.py::test_resume_hashes_existing_files_and_does_not_request_again
+FAILED tests/historical/test_binance_vision_metrics.py::test_resume_detects_tampered_daily_file
+FAILED tests/historical/test_binance_vision_metrics.py::test_klines_use_monthly_archive_and_end_not_open_time[klines_1m-2022-01-01T00:01:00+00:00]
+FAILED tests/historical/test_binance_vision_metrics.py::test_klines_use_monthly_archive_and_end_not_open_time[klines_1h-2022-01-01T01:00:00+00:00]
+FAILED tests/historical/test_binance_vision_metrics.py::test_funding_keeps_rate_time_and_interval
+FAILED tests/historical/test_binance_vision_metrics.py::test_recent_month_gap_falls_back_to_daily_klines
+FAILED tests/historical/test_binance_vision_metrics.py::test_rate_limit_has_bounded_backoff_and_records_failure
+FAILED tests/historical/test_binance_vision_metrics.py::test_oversized_concurrency_is_rejected_before_network
+FAILED tests/historical/test_binance_vision_metrics.py::test_dvol_paginates_continuation_and_preserves_end_time
+FAILED tests/historical/test_binance_vision_metrics.py::test_dvol_empty_response_reports_missing_day
+FAILED tests/historical/test_binance_vision_metrics.py::test_symbol_mismatch_rejects_metrics_file
+============================= 14 failed in 2.89s ==============================
+```
+
+### POS-T2-03 2026-11-01T13:59:37Z 两模块最小实现14例GREEN，进入静态和独立复核
+- 目的：完成T2可断点离线下载、原件校验、每日拆分、manifest逐文件进度及缺口记录。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/binance_vision_metrics.py (SHA256=fdecdb8cf7db734bf0a5e76ff13d685c09b0ed7bf8800d43aaf72ab17d517804); E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/deribit_dvol.py (SHA256=3e51ebcc12307258aa9053ae9eef1e43711707fec73a2bb43dae2fbe61349c2d); E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py (SHA256=70c85f9e3c26af7b7450f71ad40c6bae5e852eadde523c6ca1c448ba0ed879a6)；两生产源新建（absent→上述SHA），测试保持POS02字节；CODEX_LOG.md仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run green01 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T2-20261101T1355Z/green01-tmp -o log_file=D:/DH-pos-T2-20261101T1355Z/green01-internal.log tests/historical/test_binance_vision_metrics.py
+- 退出码：0
+- 结果：PASS14 / FAIL0 / SKIP0（2.86s）。代码初版完成，尚未真实数据验证。原字段保持字符串避免浮点改写；K线period_end=open+interval且验证close_time+1ms匹配；metrics按方案create_time；funding按calc_time；DVOL按POS02保守假设。校验失败不产CSV，缺日不造行，原件/每日SHA恢复时均重核。最多4并发；429/指定5xx/传输错误总3尝试，耗尽即停止该批新请求并以exit2交接，404不重试记缺口。
+- 证据：D:/DH-pos-T2-20261101T1355Z/green01.log、green01.command.json；red01.log原件保留。
+- 偏离本方案之处及原因：通用存储/请求辅助留在binance_vision_metrics.py供DVOL复用，未新增第三生产模块。每日CSV以原始观测所属日期命名，末根period_end可能次日00:00；manifest保period_end最小/最大与expected_rows，缺行标partial_dates，不能当连续完整日。没有插值或替代数据。代码尚未定稿，独审与静态在进行。
+- 下一步：读静态输出并只修本任务问题，独审后冻结源码，再按10个标的/类别批次运行真实公开数据下载。
+
+### POS-T2-04 2026-11-01T14:00:35Z 独审两处缺口补测3RED及首次静态失败记录
+- 目的：修真实断点续跑边界及资金费率日内缺口识别，先补反例。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py（追加断言和两新例，POS03 SHA→473c7effb9a106e4445059ae45bbfda4a0271b1a418f317f4c210aebf2b41710）；CODEX_LOG.md仅追加；两生产源仍POS03身份。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run red02 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T2-20261101T1355Z/red02-tmp -o log_file=D:/DH-pos-T2-20261101T1355Z/red02-internal.log tests/historical/test_binance_vision_metrics.py -k "funding or reaches"；Ruff/Pyright首次完整argv见ruff01.command.json/pyright01.command.json。
+- 退出码：RED1/Ruff1/Pyright1。
+- 结果：PASS0 / FAIL3 / SKIP0 / deselected13（2.77s）；Ruff4诊断（2未用import、2超长行）；Pyright2未用import。断点复现首文件缓存后因旧retry_exhausted提前停止；资金费率单条8h错误地未标缺时段。独立probe同结果。
+- 证据：D:/DH-pos-T2-20261101T1355Z/red02.log、red02.command.json、ruff01.log、pyright01.log、source-audit/review-probes/resume-failure.json。
+- 偏离本方案之处及原因：无放宽断言；新增资金费率partial断言加强缺口诚实性。实现将只依据本次当前文件的重试耗尽停止；旧失败保留到该文件实际成功。资金费率固定间隔按源字段计算日内缺口，变间隔日保守标未核覆盖，不能硬套每天3条。
+- 下一步：定向修复、16项GREEN及静态收口，保原失败日志。
+
+```text
+            failed = False
+            second = await module().download(tmp_path, 'BTCUSDT', 'metrics', DAY, date(2022, 1, 2),
+                                              client=client, concurrency=1, sleep=pause)
+>       assert second['missing_dates'] == [] and second['files'] == 2
+E       AssertionError: assert (['2022-01-02'] == []
+E         
+E         Left contains one more item: '2022-01-02'
+E         Use -v to get more diff)
+
+tests\historical\test_binance_vision_metrics.py:254: AssertionError
+________________ test_dvol_resume_reaches_failed_second_month _________________
+
+tmp_path = WindowsPath('D:/DH-pos-T2-20261101T1355Z/red02-tmp/test_dvol_resume_reaches_faile0')
+
+    @pytest.mark.asyncio
+    async def test_dvol_resume_reaches_failed_second_month(tmp_path: Path) -> None:
+        failed = True
+        async def pause(seconds: float) -> None:
+            return None
+        def respond(request: httpx.Request) -> httpx.Response:
+            start = int(request.url.params['start_timestamp'])
+            if failed and start > MS:
+                return httpx.Response(429)
+            return httpx.Response(200, json={'result': {
+                'data': [[start, 50, 52, 49, 51]], 'continuation': None}})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+            await module('deribit_dvol').download(tmp_path, 'BTCUSDT', DAY, date(2022, 2, 1),
+                                                  client=client, sleep=pause)
+            failed = False
+            result = await module('deribit_dvol').download(
+                tmp_path, 'BTCUSDT', DAY, date(2022, 2, 1), client=client, sleep=pause)
+>       assert result['files'] == 2 and result['failures'] == {}
+E       assert (1 == 2)
+
+tests\historical\test_binance_vision_metrics.py:275: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/historical/test_binance_vision_metrics.py::test_funding_keeps_rate_time_and_interval
+FAILED tests/historical/test_binance_vision_metrics.py::test_resume_reaches_failed_second_file_after_cached_first_file
+FAILED tests/historical/test_binance_vision_metrics.py::test_dvol_resume_reaches_failed_second_month
+====================== 3 failed, 13 deselected in 2.77s =======================
+```
+
+### POS-T2-05 2026-11-01T14:01:11Z 两处RED到GREEN共22项通过，静态零诊断并冻结源码
+- 目的：闭合独审I1/I2，真实下载前固定代码和边界。
+- 改动文件：本任务三文件最终SHA/行数见D:/DH-pos-T2-20261101T1355Z/source-manifest.json（两源307/125行，测试275行，最大函数46行）；CODEX_LOG.md仅追加。生产两源从POS03身份仅修当前文件耗尽判断、日内覆盖及首次静态问题；测试只补强断言/新反例、移未用import，旧断言不放宽。
+- 命令：green02完整pytest命令见green02.command.json（T2测试+原test_market_event_archives.py）；.venv/Scripts/python.exe -B -X utf8 -m ruff check packages/provider_adapters/historical/binance_vision_metrics.py packages/provider_adapters/historical/deribit_dvol.py tests/historical/test_binance_vision_metrics.py；同三文件-m pyright；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/freeze.py。
+- 退出码：pytest0/Ruff0/Pyright0/freeze0。
+- 结果：代码档完成；测试档PASS22/FAIL0/SKIP0（T2 16+原回归6，2.64s）；Ruff All checks passed/Pyright0 errors。独审C0/I2两项均已有RED→GREEN，未隐去首次失败。真实数据档尚未执行。
+- 证据：D:/DH-pos-T2-20261101T1355Z/green02.log、ruff02.log、pyright02.log及.command.json、source-manifest.json、source-audit/code-review.json。
+- 偏离本方案之处及原因：资金费率若当日源字段单一固定间隔，用其推日内应有时刻；变间隔日保守标variable_funding_interval_unverified/partial，不造缺时段。所有规则都只描述历史数据覆盖，未做特征/模型/留出集统计。只做必要相关回归，不运行全仓数据库/模型/完整发布测试。
+- 下一步：逐批公开只读下载BTC/ETH×metrics/1m/1h/funding/DVOL，范围2022-01-01至2026-10-31；每批结束保存manifest副本与验收日志。遇第三次同URL失败停止全任务，不自动重启失败批次。
+
+### POS-T2-06 2026-11-01T14:03:52Z 冻结后独立验收窄审C0I0及精确最终源码身份
+- 目的：在下载期间只读复核范围、测试和日志，不扩大T2。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md（仅追加）；源码不变。相对POS03，E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/binance_vision_metrics.py → SHA256 2a9bb6039b7c3019d5d88692ac7b735e5d16c9c6be2f08b3cbcb3593ef076c6f；E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/deribit_dvol.py → aa94830c1c07447941af6fe8bc2862a6bf5b276c5239f32809955e465ae6c460；E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py → 473c7effb9a106e4445059ae45bbfda4a0271b1a418f317f4c210aebf2b41710。三文件本任务起始均absent，旧SHA已在POS03/04记录。
+- 命令：独立agent只读核对三源、source-manifest.json、green02.log、red02.log及本轮POS日志；没有重跑测试或联网。
+- 退出码：不适用（只读审查）。
+- 结果：PASS0 / FAIL0 / SKIP0（不折算测试数）；Critical0/Important0，无需新增实现。原I1/I2均有有效RED→GREEN。BTC metrics下载进度独立快照1457日档/1457原件/0失败，仍非批次终态。
+- 证据：D:/DH-pos-T2-20261101T1355Z/acceptance-audit.json；source-audit/code-review.json；source-manifest.json。
+- 偏离本方案之处及原因：无。补读AGENTS历史遗漏分段及v3 README/STATUS，只读，不从旧T000启动或改其状态。
+- 下一步：继续持有当前唯一BTC metrics下载进程至真实终态；随后按批次接续。
+
+### POS-T2-07 2026-11-01T14:03:56Z BTCUSDT-metrics真实下载批次终态及覆盖记录
+- 目的：下载BTCUSDT/metrics历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/BTCUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run BTCUSDT-metrics .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" BTCUSDT metrics
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为真实数据批次，不计单测）。请求范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数508187，每日字节72375501；原件文件1765，原件字节20117141；CHECKSUM字节171205；本类别数据总字节92663847（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：["2023-09-12", "2024-02-16", "2024-10-28", "2025-08-29"]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-metrics-summary.json、BTCUSDT-metrics-manifest.json、BTCUSDT-metrics-http.jsonl、BTCUSDT-metrics.log及.command.json；manifest SHA256 e79582ed3262a463b54afb9141f3cdb564cc17335d4a70840eeeae99095d22aa。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-08 2026-11-01T14:04:52Z BTCUSDT-klines_1m真实下载批次终态及覆盖记录
+- 目的：下载BTCUSDT/klines_1m历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/BTCUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run BTCUSDT-klines_1m .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" BTCUSDT klines_1m
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为真实数据批次，不计单测）。请求范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1764，行数2540160，每日字节355352721；原件文件87，原件字节107238563；CHECKSUM字节7833；本类别数据总字节462599117（不含manifest/日志）。
+- 缺失日期列表：["2026-10-28"]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{"https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404", "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10-28.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10-28.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"}
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-klines_1m-summary.json、BTCUSDT-klines_1m-manifest.json、BTCUSDT-klines_1m-http.jsonl、BTCUSDT-klines_1m.log及.command.json；manifest SHA256 722d6fa4f816e335144f60417865440f431999bdf3d61b2b00ca9b4f27ff5608。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-09 2026-11-01T14:05:41Z BTCUSDT-klines_1h真实下载批次终态及覆盖记录
+- 目的：下载BTCUSDT/klines_1h历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/BTCUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run BTCUSDT-klines_1h .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" BTCUSDT klines_1h
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为真实数据批次，不计单测）。请求范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1764，行数42336，每日字节6542346；原件文件87，原件字节2197907；CHECKSUM字节7833；本类别数据总字节8748086（不含manifest/日志）。
+- 缺失日期列表：["2026-10-28"]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{"https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-10.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-10.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404", "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-10-28.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-10-28.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"}
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-klines_1h-summary.json、BTCUSDT-klines_1h-manifest.json、BTCUSDT-klines_1h-http.jsonl、BTCUSDT-klines_1h.log及.command.json；manifest SHA256 b191ce5e5753aafe3d8064bc436b156d5f7723e429dc5228ac8c192792383557。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-10 2026-11-01T14:05:55Z 资金费率URL自查发现文件名缺段，暂停下一批先补RED
+- 目的：避免把错误URL的404误记为源数据缺口。既有binance_vision.py和官方文件名为BTCUSDT-fundingRate-YYYY-MM.zip，新拼接遗漏fundingRate段。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md仅追加；下一步只补本任务资金费率测试精确URL断言，再改一条suffix表达式。
+- 命令：只读对照packages/provider_adapters/historical/binance_vision.py的资金费率URL和新archive_urls函数；当前BTC klines_1h已同进程真实exit0，尚无资金费率真实请求。
+- 退出码：只读0；测试未执行。
+- 结果：PASS0/FAIL0/SKIP0。已完成三批原件与manifest保留，不重跑；冻结源将在新RED→GREEN后重封身份。此前C0I0窄审未覆盖此文件名错误，不能据审查结果认真实funding已通过。
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-klines_1h.command.json；此前source-manifest.json将另存source-manifest-before-funding-fix.json。
+- 偏离本方案之处及原因：无范围扩大；纯URL修复仍属于T2。没有活动下载/研究进程，修改不会让已完成批次混用源码身份。
+- 下一步：精确URL断言RED；修复GREEN/静态并重新冻结后才下载funding。
+
+### POS-T2-11 2026-11-01T14:06:07Z 精确资金费率文件名断言已RED
+- 目的：防止funding错误路径被当真实数据缺口。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py（修改，473c7effb9a106e4445059ae45bbfda4a0271b1a418f317f4c210aebf2b41710 → 2327d0c539c88adf96e7b13a8c588f7e80ebc1ae2433cfb2234e129e27a19650）；CODEX_LOG.md仅追加。
+- 命令：red03.command.json所载完整pytest命令，T2测试文件-k funding_keeps，--basetemp D:/DH-pos-T2-20261101T1355Z/red03-tmp，-o log_file=D:/DH-pos-T2-20261101T1355Z/red03-internal.log。
+- 退出码：1
+- 结果：PASS0/FAIL1/SKIP0/deselected15（2.91s），断言明确显示实际URL少fundingRate段，不是传输失败。
+- 证据：D:/DH-pos-T2-20261101T1355Z/red03.log、red03.command.json。
+- 偏离本方案之处及原因：新增精确官方文件名断言，保全部原断言。未发错误URL真实请求。
+- 下一步：只修suffix表达式，重跑22项/静态，重封源码身份。
+
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: E:\project\study\codex\dsh\decision-hub
+configfile: pyproject.toml
+plugins: anyio-4.14.2, langsmith-0.11.1, asyncio-0.26.0, typeguard-4.6.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 16 items / 15 deselected / 1 selected
+
+tests\historical\test_binance_vision_metrics.py F                        [100%]
+
+================================== FAILURES ===================================
+__________________ test_funding_keeps_rate_time_and_interval __________________
+
+tmp_path = WindowsPath('D:/DH-pos-T2-20261101T1355Z/red03-tmp/test_funding_keeps_rate_time_a0')
+
+    @pytest.mark.asyncio
+    async def test_funding_keeps_rate_time_and_interval(tmp_path: Path) -> None:
+        calls: list[str] = []
+        payload = archive(f'calc_time,funding_interval_hours,last_funding_rate\n{MS},8,0.0001\n')
+        async with client_for(payload, calls) as client:
+            summary = await download(tmp_path, client, 'funding')
+        assert '/monthly/fundingRate/' in calls[0]
+>       assert calls[0].endswith('/BTCUSDT-fundingRate-2022-01.zip')
+E       AssertionError: assert False
+E        +  where False = <built-in method endswith of str object at 0x000001E433A70F60>('/BTCUSDT-fundingRate-2022-01.zip')
+E        +    where <built-in method endswith of str object at 0x000001E433A70F60> = 'https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-2022-01.zip'.endswith
+
+tests\historical\test_binance_vision_metrics.py:144: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/historical/test_binance_vision_metrics.py::test_funding_keeps_rate_time_and_interval
+====================== 1 failed, 15 deselected in 2.91s =======================
+```
+
+### POS-T2-12 2026-11-01T14:06:21Z 资金费率一行修复22GREEN并重新冻结
+- 目的：按真实归档文件名下载funding，不制造假404缺口。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/binance_vision_metrics.py（修改，2a9bb6039b7c3019d5d88692ac7b735e5d16c9c6be2f08b3cbcb3593ef076c6f → 41bf3d45742777bec123d83ac4745c28f092f18ace9ce7bf321c9b7bf26b4d0c，仅suffix一行）；E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py最终2327d0c539c88adf96e7b13a8c588f7e80ebc1ae2433cfb2234e129e27a19650；deribit_dvol.py仍aa94830c1c07447941af6fe8bc2862a6bf5b276c5239f32809955e465ae6c460。CODEX_LOG.md仅追加。
+- 命令：green03/ruff03/pyright03.command.json完整命令（同三文件静态、同两个测试文件，green03新临时目录）；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/freeze.py。
+- 退出码：四项均0。
+- 结果：PASS22/FAIL0/SKIP0（2.73s），Ruff0/Pyright0；最终307/125/276行，最大函数46。修复后URL已由精确literal断言通过；三批已下原件不改，不重跑无关真实请求。
+- 证据：D:/DH-pos-T2-20261101T1355Z/green03.log、ruff03.log、pyright03.log、source-manifest.json；原source-manifest-before-funding-fix.json保留历史身份。
+- 偏离本方案之处及原因：无；首次独审遗漏由执行者自查补RED闭合，修复不改变metrics/K线/DVOL运行行为。
+- 下一步：从BTC funding批次继续，后续每批按新manifest核代码前后SHA。
+
+### POS-T2-13 2026-11-01T14:06:33Z BTCUSDT-funding真实下载批次终态及覆盖记录
+- 目的：下载BTCUSDT/funding历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/BTCUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run BTCUSDT-funding .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" BTCUSDT funding
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为真实数据批次，不计单测）。请求范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数5295，每日字节406591；原件文件58，原件字节51984；CHECKSUM字节5684；本类别数据总字节464259（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：["2022-01-01", "2022-01-02", "2022-01-03", "2022-01-04", "2022-01-05", "2022-01-06", "2022-01-07", "2022-01-08", "2022-01-09", "2022-01-10", "2022-01-11", "2022-01-12", "2022-01-13", "2022-01-14", "2022-01-15", "2022-01-16", "2022-01-17", "2022-01-18", "2022-01-19", "2022-01-20", "2022-01-21", "2022-01-22", "2022-01-23", "2022-01-24", "2022-01-25", "2022-01-26", "2022-01-27", "2022-01-28", "2022-01-29", "2022-01-30", "2022-02-01", "2022-02-02", "2022-02-03", "2022-02-04", "2022-02-05", "2022-02-07", "2022-02-08", "2022-02-09", "2022-02-10", "2022-02-11", "2022-02-12", "2022-02-13", "2022-02-14", "2022-02-15", "2022-02-16", "2022-02-17", "2022-02-18", "2022-02-19", "2022-02-20", "2022-02-21", "2022-02-22", "2022-02-23", "2022-02-24", "2022-02-25", "2022-02-26", "2022-02-27", "2022-02-28", "2022-03-01", "2022-03-02", "2022-03-03", "2022-03-04", "2022-03-05", "2022-03-06", "2022-03-07", "2022-03-08", "2022-03-09", "2022-03-10", "2022-03-11", "2022-03-12", "2022-03-13", "2022-03-14", "2022-03-15", "2022-03-16", "2022-03-17", "2022-03-18", "2022-03-19", "2022-03-20", "2022-03-21", "2022-03-22", "2022-03-23", "2022-03-24", "2022-03-25", "2022-03-26", "2022-03-27", "2022-03-28", "2022-03-29", "2022-03-30", "2022-03-31", "2022-04-01", "2022-04-02", "2022-04-03", "2022-04-04", "2022-04-05", "2022-04-06", "2022-04-07", "2022-04-08", "2022-04-09", "2022-04-10", "2022-04-11", "2022-04-12", "2022-04-13", "2022-04-14", "2022-04-15", "2022-04-16", "2022-04-17", "2022-04-18", "2022-04-19", "2022-04-20", "2022-04-21", "2022-04-22", "2022-04-23", "2022-04-24", "2022-04-25", "2022-04-26", "2022-04-27", "2022-04-28", "2022-04-29", "2022-04-30", "2022-05-01", "2022-05-02", "2022-05-03", "2022-05-04", "2022-05-05", "2022-05-06", "2022-05-07", "2022-05-08", "2022-05-09", "2022-05-10", "2022-05-11", "2022-05-12", "2022-05-13", "2022-05-14", "2022-05-16", "2022-05-17", "2022-05-18", "2022-05-19", "2022-05-20", "2022-05-21", "2022-05-22", "2022-05-23", "2022-05-24", "2022-05-25", "2022-05-26", "2022-05-27", "2022-05-28", "2022-05-29", "2022-05-30", "2022-05-31", "2022-06-01", "2022-06-02", "2022-06-03", "2022-06-04", "2022-06-05", "2022-06-06", "2022-06-07", "2022-06-08", "2022-06-10", "2022-06-11", "2022-06-12", "2022-06-13", "2022-06-14", "2022-06-15", "2022-06-16", "2022-06-17", "2022-06-18", "2022-06-19", "2022-06-20", "2022-06-21", "2022-06-22", "2022-06-23", "2022-06-24", "2022-06-25", "2022-06-26", "2022-06-27", "2022-06-28", "2022-06-29", "2022-07-01", "2022-07-02", "2022-07-03", "2022-07-04", "2022-07-05", "2022-07-06", "2022-07-07", "2022-07-08", "2022-07-09", "2022-07-10", "2022-07-11", "2022-07-12", "2022-07-13", "2022-07-14", "2022-07-15", "2022-07-16", "2022-07-17", "2022-07-18", "2022-07-19", "2022-07-20", "2022-07-21", "2022-07-22", "2022-07-23", "2022-07-24", "2022-07-25", "2022-07-26", "2022-07-27", "2022-07-28", "2022-07-30", "2022-07-31", "2022-08-01", "2022-08-02", "2022-08-03", "2022-08-04", "2022-08-05", "2022-08-06", "2022-08-07", "2022-08-08", "2022-08-09", "2022-08-10", "2022-08-11", "2022-08-12", "2022-08-13", "2022-08-15", "2022-08-16", "2022-08-17", "2022-08-18", "2022-08-19", "2022-08-20", "2022-08-21", "2022-08-22", "2022-08-23", "2022-08-24", "2022-08-25", "2022-08-26", "2022-08-27", "2022-08-28", "2022-08-29", "2022-08-30", "2022-08-31", "2022-09-01", "2022-09-02", "2022-09-03", "2022-09-04", "2022-09-05", "2022-09-06", "2022-09-07", "2022-09-08", "2022-09-09", "2022-09-10", "2022-09-11", "2022-09-12", "2022-09-13", "2022-09-15", "2022-09-17", "2022-09-18", "2022-09-19", "2022-09-20", "2022-09-21", "2022-09-22", "2022-09-23", "2022-09-24", "2022-09-25", "2022-09-26", "2022-09-27", "2022-09-28", "2022-09-29", "2022-09-30", "2022-10-01", "2022-10-02", "2022-10-03", "2022-10-04", "2022-10-05", "2022-10-06", "2022-10-07", "2022-10-08", "2022-10-09", "2022-10-10", "2022-10-11", "2022-10-12", "2022-10-13", "2022-10-14", "2022-10-15", "2022-10-16", "2022-10-17", "2022-10-18", "2022-10-19", "2022-10-20", "2022-10-21", "2022-10-22", "2022-10-23", "2022-10-24", "2022-10-25", "2022-10-26", "2022-10-27", "2022-10-28", "2022-10-29", "2022-10-30", "2022-10-31", "2022-11-02", "2022-11-03", "2022-11-04", "2022-11-05", "2022-11-06", "2022-11-07", "2022-11-08", "2022-11-09", "2022-11-10", "2022-11-11", "2022-11-12", "2022-11-13", "2022-11-15", "2022-11-16", "2022-11-17", "2022-11-18", "2022-11-19", "2022-11-20", "2022-11-21", "2022-11-23", "2022-11-24", "2022-11-25", "2022-11-26", "2022-11-27", "2022-11-28", "2022-11-29", "2022-11-30", "2022-12-01", "2022-12-02", "2022-12-03", "2022-12-04", "2022-12-05", "2022-12-06", "2022-12-08", "2022-12-09", "2022-12-10", "2022-12-11", "2022-12-12", "2022-12-13", "2022-12-14", "2022-12-15", "2022-12-16", "2022-12-17", "2022-12-18", "2022-12-20", "2022-12-21", "2022-12-22", "2022-12-23", "2022-12-24", "2022-12-25", "2022-12-26", "2022-12-27", "2022-12-28", "2022-12-29", "2022-12-31", "2023-01-01", "2023-01-02", "2023-01-03", "2023-01-04", "2023-01-05", "2023-01-06", "2023-01-07", "2023-01-08", "2023-01-09", "2023-01-10", "2023-01-11", "2023-01-13", "2023-01-14", "2023-01-15", "2023-01-16", "2023-01-17", "2023-01-18", "2023-01-19", "2023-01-21", "2023-01-22", "2023-01-23", "2023-01-24", "2023-01-25", "2023-01-26", "2023-01-27", "2023-01-28", "2023-01-29", "2023-01-30", "2023-01-31", "2023-02-01", "2023-02-02", "2023-02-03", "2023-02-04", "2023-02-05", "2023-02-06", "2023-02-07", "2023-02-08", "2023-02-09", "2023-02-10", "2023-02-11", "2023-02-12", "2023-02-13", "2023-02-14", "2023-02-15", "2023-02-16", "2023-02-17", "2023-02-18", "2023-02-19", "2023-02-20", "2023-02-21", "2023-02-22", "2023-02-23", "2023-02-24", "2023-02-25", "2023-02-26", "2023-02-27", "2023-02-28", "2023-03-01", "2023-03-02", "2023-03-03", "2023-03-04", "2023-03-05", "2023-03-06", "2023-03-07", "2023-03-08", "2023-03-09", "2023-03-10", "2023-03-11", "2023-03-12", "2023-03-13", "2023-03-14", "2023-03-15", "2023-03-16", "2023-03-17", "2023-03-18", "2023-03-19", "2023-03-20", "2023-03-21", "2023-03-22", "2023-03-23", "2023-03-24", "2023-03-25", "2023-03-26", "2023-03-27", "2023-03-28", "2023-03-29", "2023-03-30", "2023-03-31", "2023-04-01", "2023-04-02", "2023-04-03", "2023-04-04", "2023-04-05", "2023-04-06", "2023-04-07", "2023-04-08", "2023-04-09", "2023-04-10", "2023-04-11", "2023-04-12", "2023-04-13", "2023-04-14", "2023-04-15", "2023-04-16", "2023-04-17", "2023-04-18", "2023-04-19", "2023-04-20", "2023-04-21", "2023-04-22", "2023-04-23", "2023-04-24", "2023-04-25", "2023-04-26", "2023-04-27", "2023-04-28", "2023-04-29", "2023-04-30", "2023-05-01", "2023-05-02", "2023-05-03", "2023-05-04", "2023-05-05", "2023-05-06", "2023-05-07", "2023-05-08", "2023-05-09", "2023-05-10", "2023-05-11", "2023-05-12", "2023-05-13", "2023-05-14", "2023-05-15", "2023-05-16", "2023-05-17", "2023-05-18", "2023-05-19", "2023-05-20", "2023-05-21", "2023-05-22", "2023-05-23", "2023-05-24", "2023-05-25", "2023-05-26", "2023-05-27", "2023-05-28", "2023-05-29", "2023-05-30", "2023-05-31", "2023-06-01", "2023-06-02", "2023-06-03", "2023-06-05", "2023-06-06", "2023-06-07", "2023-06-08", "2023-06-11", "2023-06-12", "2023-06-20", "2023-06-22", "2023-06-30", "2023-07-02", "2023-07-04", "2023-07-16", "2023-07-19", "2023-07-21", "2023-07-26", "2023-07-27", "2023-07-29", "2023-07-31", "2023-08-03", "2023-08-05", "2023-08-06", "2023-08-10", "2023-08-14", "2023-08-15", "2023-08-16", "2023-08-28", "2023-09-01", "2023-09-06", "2023-09-11", "2023-09-14", "2023-09-19", "2023-09-21", "2023-09-27", "2023-10-05", "2023-10-08", "2023-10-19", "2023-10-20", "2023-10-23", "2023-10-25", "2023-10-26", "2023-10-28", "2023-10-31", "2023-11-02", "2023-11-06", "2023-11-07", "2023-11-12", "2023-11-14", "2023-11-16", "2023-11-17", "2023-11-23", "2023-11-27", "2023-11-29", "2023-12-13", "2023-12-16", "2023-12-18", "2023-12-23", "2023-12-29", "2023-12-30", "2023-12-31", "2024-01-05", "2024-01-07", "2024-01-09", "2024-01-12", "2024-01-13", "2024-01-14", "2024-01-16", "2024-01-18", "2024-01-19", "2024-01-20", "2024-01-25", "2024-01-26", "2024-01-29", "2024-01-30", "2024-02-01", "2024-02-03", "2024-02-04", "2024-02-06", "2024-02-09", "2024-02-10", "2024-02-11", "2024-02-22", "2024-02-24", "2024-02-25", "2024-03-02", "2024-03-06", "2024-03-09", "2024-03-13", "2024-03-14", "2024-03-18", "2024-03-19", "2024-03-20", "2024-03-25", "2024-03-27", "2024-03-31", "2024-04-02", "2024-04-08", "2024-04-09", "2024-04-10", "2024-04-12", "2024-04-13", "2024-04-15", "2024-04-16", "2024-04-19", "2024-04-23", "2024-04-25", "2024-04-26", "2024-04-27", "2024-05-02", "2024-05-13", "2024-05-16", "2024-05-20", "2024-05-21", "2024-05-29", "2024-06-01", "2024-06-06", "2024-06-09", "2024-06-10", "2024-06-11", "2024-06-13", "2024-06-16", "2024-06-19", "2024-06-24", "2024-06-26", "2024-06-27", "2024-06-29", "2024-07-01", "2024-07-03", "2024-07-07", "2024-07-09", "2024-07-11", "2024-07-17", "2024-07-20", "2024-07-28", "2024-07-29", "2024-07-30", "2024-08-02", "2024-08-03", "2024-08-07", "2024-08-08", "2024-08-11", "2024-08-19", "2024-08-20", "2024-08-21", "2024-08-22", "2024-08-24", "2024-08-26", "2024-08-27", "2024-08-28", "2024-08-29", "2024-09-01", "2024-09-02", "2024-09-03", "2024-09-05", "2024-09-06", "2024-09-09", "2024-09-13", "2024-09-14", "2024-09-16", "2024-09-17", "2024-09-18", "2024-09-19", "2024-09-20", "2024-09-21", "2024-09-24", "2024-09-25", "2024-09-26", "2024-09-28", "2024-09-29", "2024-09-30", "2024-10-01", "2024-10-04", "2024-10-06", "2024-10-07", "2024-10-11", "2024-10-12", "2024-10-16", "2024-10-17", "2024-10-18", "2024-10-26", "2024-10-28", "2024-10-29", "2024-10-30", "2024-11-05", "2024-11-11", "2024-11-12", "2024-11-13", "2024-11-14", "2024-11-16", "2024-11-17", "2024-11-20", "2024-11-21", "2024-11-22", "2024-11-24", "2024-11-27", "2024-12-02", "2024-12-05", "2024-12-09", "2024-12-10", "2024-12-11", "2024-12-12", "2024-12-13", "2024-12-16", "2024-12-20", "2024-12-21", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-28", "2024-12-30", "2025-01-01", "2025-01-02", "2025-01-06", "2025-01-07", "2025-01-08", "2025-01-17", "2025-01-18", "2025-01-20", "2025-01-23", "2025-01-25", "2025-02-02", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-12", "2025-02-13", "2025-02-14", "2025-02-21", "2025-02-27", "2025-02-28", "2025-03-01", "2025-03-03", "2025-03-04", "2025-03-06", "2025-03-07", "2025-03-08", "2025-03-09", "2025-03-11", "2025-03-12", "2025-03-22", "2025-03-25", "2025-03-26", "2025-03-27", "2025-03-28", "2025-04-01", "2025-04-02", "2025-04-06", "2025-04-09", "2025-04-11", "2025-04-12", "2025-04-15", "2025-04-17", "2025-04-21", "2025-04-22", "2025-04-23", "2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-04", "2025-05-05", "2025-05-06", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-15", "2025-05-16", "2025-05-17", "2025-05-19", "2025-05-20", "2025-05-21", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-05-29", "2025-05-30", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-09", "2025-06-10", "2025-06-11", "2025-06-12", "2025-06-13", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-21", "2025-07-22", "2025-07-23", "2025-07-24", "2025-07-26", "2025-07-27", "2025-07-28", "2025-07-29", "2025-07-30", "2025-07-31", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-06", "2025-08-07", "2025-08-08", "2025-08-09", "2025-08-10", "2025-08-12", "2025-08-13", "2025-08-14", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-27", "2025-08-28", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-08", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-29", "2025-09-30", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-07", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-23", "2025-10-24", "2025-10-25", "2025-10-26", "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2025-11-06", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-27", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-25", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-29", "2026-01-30", "2026-01-31", "2026-02-01", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-07", "2026-02-08", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-14", "2026-02-15", "2026-02-16", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-21", "2026-02-22", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-02-28", "2026-03-01", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-07", "2026-03-08", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-13", "2026-03-14", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-13", "2026-04-14", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-16", "2026-05-17", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-23", "2026-05-24", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-20", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-03", "2026-07-04", "2026-07-05", "2026-07-09", "2026-07-10", "2026-07-12", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-18", "2026-07-19", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-24", "2026-07-25", "2026-07-26", "2026-07-27", "2026-07-29", "2026-07-31", "2026-08-01", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-14", "2026-08-15", "2026-08-16", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-23", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-19", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-27", "2026-10-28", "2026-10-30", "2026-10-31"]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-funding-summary.json、BTCUSDT-funding-manifest.json、BTCUSDT-funding-http.jsonl、BTCUSDT-funding.log及.command.json；manifest SHA256 def134c7d5b9c2ab307e7fefe10dd10168670b5ef9388725a5393a89cbcb33bf。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-14 2026-11-01T14:07:21Z 真实funding毫秒结算导致覆盖误报，先记录再补RED
+- 目的：修复完整资金费率日被整点逐字检查误标partial的真实边界；不改原始时间戳。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md仅追加；待补本任务测试和coverage函数。D盘保存当前源码manifest-before-funding-coverage.json；BTCUSDT-funding-summary.json/manifest原批次证据保留不覆盖。
+- 命令：只读BTCUSDT/funding/2022-01-01.csv等三个日档与manifest；下载进程已真实exit0。
+- 退出码：0（只读）；尚未补测。
+- 结果：PASS0/FAIL0/SKIP0；原件显示2022-01-01结算calc_time为1640995200006、1641024000009、1641052800000（+6ms/+9ms/整点），各属源声明的8h结算区间；当前literal整点比较误报1250日partial。真实批次无缺日/校验失败，5295原行保持。
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-funding-summary.json、BTCUSDT-funding-manifest.json；D:/DH-positioning-data/BTCUSDT/funding/2022-01-01.csv，绑定月原件见manifest。
+- 偏离本方案之处及原因：定义funding覆盖为源声明间隔的UTC区间是否各有记录；不引入毫秒容差，不四舍五入period_end，不用条数单独判完整。变间隔日继续未核覆盖。此规则只用于数据覆盖元数据，不是T3特征计算或发布时间校正。
+- 下一步：用真实+6/+9ms和重复同区间负例补RED，修复GREEN后只对已有funding原件离线重建覆盖索引，网络禁止；不重复下载。
+
+### POS-T2-15 2026-11-01T14:07:36Z 实际毫秒时间覆盖1RED及重复区间负例1PASS
+- 目的：区分完整资金费间隔与缺间隔，不抹去源毫秒。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py（修改，2327d0c539c88adf96e7b13a8c588f7e80ebc1ae2433cfb2234e129e27a19650 → 468138cfa6f0e314af35049e64e4b4bbffd6a00e0b33782b5a6b58c385eb52d7）；CODEX_LOG.md仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run red04 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T2-20261101T1355Z/red04-tmp -o log_file=D:/DH-pos-T2-20261101T1355Z/red04-internal.log tests/historical/test_binance_vision_metrics.py -k funding_coverage
+- 退出码：1
+- 结果：PASS1/FAIL1/SKIP0/deselected16（2.76s）。完整三个8h区间被误判partial已RED；三条挤在两个区间的反例仍partial已PASS。
+- 证据：D:/DH-pos-T2-20261101T1355Z/red04.log、red04.command.json。
+- 偏离本方案之处及原因：无阈值放宽，不将ms抹为整点；覆盖按原资金费周期分桶，仅覆盖元数据规范化。
+- 下一步：修改coverage计算，保原period_end逐字；24项回归/静态再离线重索引。
+
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: E:\project\study\codex\dsh\decision-hub
+configfile: pyproject.toml
+plugins: anyio-4.14.2, langsmith-0.11.1, asyncio-0.26.0, typeguard-4.6.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 18 items / 16 deselected / 2 selected
+
+tests\historical\test_binance_vision_metrics.py F.                       [100%]
+
+================================== FAILURES ===================================
+_ test_funding_coverage_uses_intervals_without_rounding_settlement_ms[57600000-partial0] _
+
+tmp_path = WindowsPath('D:/DH-pos-T2-20261101T1355Z/red04-tmp/test_funding_coverage_uses_int0')
+last_offset = 57600000, partial = []
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('last_offset,partial', [(57600000, []), (28800018, ['2022-01-01'])])
+    async def test_funding_coverage_uses_intervals_without_rounding_settlement_ms(
+        tmp_path: Path, last_offset: int, partial: list[str],
+    ) -> None:
+        text = 'calc_time,funding_interval_hours,last_funding_rate\n'
+        text += ''.join(f'{point},8,0.0001\n' for point in (MS+6, MS+28800009, MS+last_offset))
+        async with client_for(archive(text), []) as client:
+            summary = await download(tmp_path, client, 'funding')
+>       assert summary['partial_dates'] == partial
+E       AssertionError: assert ['2022-01-01'] == []
+E         
+E         Left contains one more item: '2022-01-01'
+E         Use -v to get more diff
+
+tests\historical\test_binance_vision_metrics.py:288: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/historical/test_binance_vision_metrics.py::test_funding_coverage_uses_intervals_without_rounding_settlement_ms[57600000-partial0]
+================= 1 failed, 1 passed, 16 deselected in 2.76s ==================
+```
+
+### POS-T2-16 2026-11-01T14:08:03Z 毫秒覆盖修复24GREEN，准备禁止联网重索引
+- 目的：修正funding覆盖元数据，不更改原始时间/资金费率/文件字节。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/binance_vision_metrics.py（修改，41bf3d45742777bec123d83ac4745c28f092f18ace9ce7bf321c9b7bf26b4d0c → f5d7c1420d1f7cf90301373ae79943bd3c26c4668be5ab8c719ee046dcc00bfb）；E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py最终468138cfa6f0e314af35049e64e4b4bbffd6a00e0b33782b5a6b58c385eb52d7；deribit_dvol.py仍aa94830c1c07447941af6fe8bc2862a6bf5b276c5239f32809955e465ae6c460；CODEX_LOG.md仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T2-20261101T1355Z/green04-tmp -o log_file=D:/DH-pos-T2-20261101T1355Z/green04-internal.log tests/historical/test_binance_vision_metrics.py tests/historical/test_market_event_archives.py；同三源Ruff/Pyright命令见ruff04/pyright04.command.json；freeze.py。
+- 退出码：四项均0。
+- 结果：PASS24/FAIL0/SKIP0（T2 18+原回归6，2.71s）；Ruff0/Pyright0。源313/125、测试289行；最大函数46行。真实毫秒完整区间已GREEN，重复区间仍partial；不改period_end。
+- 证据：D:/DH-pos-T2-20261101T1355Z/green04.log、ruff04.log、pyright04.log、source-manifest.json；before-funding-coverage原像保留。
+- 偏离本方案之处及原因：D盘batch.py新增离线拒网模式，仅为已有真实58份funding原件重建coverage；原始CSV/zip/CHECKSUM不得改变，旧批次summary保留，另写-reindexed证据。原metrics/K线未再下载。此前red03完整命令补记：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider --basetemp D:/DH-pos-T2-20261101T1355Z/red03-tmp -o log_file=D:/DH-pos-T2-20261101T1355Z/red03-internal.log tests/historical/test_binance_vision_metrics.py -k funding_keeps。
+- 下一步：T2_OFFLINE=1、T2_BATCH_LABEL=-reindexed执行BTC funding，0HTTP后接续DVOL/ETH各批次。
+
+### POS-T2-17 2026-11-01T14:08:11Z BTCUSDT-funding-reindexed离线重索引终态及覆盖记录
+- 目的：下载BTCUSDT/funding历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/BTCUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run BTCUSDT-funding-reindexed .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" BTCUSDT funding
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应0，离线模式True。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数5295，每日字节406591；原件文件58，原件字节51984；CHECKSUM字节5684；本类别数据总字节464259（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-funding-reindexed-summary.json、BTCUSDT-funding-reindexed-manifest.json、BTCUSDT-funding-reindexed-http.jsonl、BTCUSDT-funding-reindexed.log及.command.json；manifest SHA256 6f6c97cab50541de15023349048bb183660e4ed7abebd15fd8a7e7dfbbf1ed7f。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-18 2026-11-01T14:09:03Z BTCUSDT-dvol真实下载批次终态及覆盖记录
+- 目的：下载BTCUSDT/dvol历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/BTCUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run BTCUSDT-dvol .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" BTCUSDT dvol
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应58，离线模式False。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数42360，每日字节2767853；原件文件58，原件字节1686796；CHECKSUM字节0；本类别数据总字节4454649（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/BTCUSDT-dvol-summary.json、BTCUSDT-dvol-manifest.json、BTCUSDT-dvol-http.jsonl、BTCUSDT-dvol.log及.command.json；manifest SHA256 41432c7a4e6adb1ec61e6a6be67f9a5541622bb1c0da9b4d73d1507b1e91b030。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-19 2026-11-01T14:12:01Z ETHUSDT-metrics真实下载批次终态及覆盖记录
+- 目的：下载ETHUSDT/metrics历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/ETHUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run ETHUSDT-metrics .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" ETHUSDT metrics
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应3530，离线模式False。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数508187，每日字节72994619；原件文件1765，原件字节20735067；CHECKSUM字节171205；本类别数据总字节93900891（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：["2023-09-12", "2024-02-16", "2024-10-28", "2025-08-29"]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/ETHUSDT-metrics-summary.json、ETHUSDT-metrics-manifest.json、ETHUSDT-metrics-http.jsonl、ETHUSDT-metrics.log及.command.json；manifest SHA256 db8e064dc5c0fecb099f82400cb0d933590f124b1fb1ea55d2473870e5434cc5。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-20 2026-11-01T14:13:00Z ETHUSDT-klines_1m真实下载批次终态及覆盖记录
+- 目的：下载ETHUSDT/klines_1m历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/ETHUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run ETHUSDT-klines_1m .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" ETHUSDT klines_1m
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应176，离线模式False。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1764，行数2540160，每日字节349185394；原件文件87，原件字节109839852；CHECKSUM字节7833；本类别数据总字节459033079（不含manifest/日志）。
+- 缺失日期列表：["2026-10-28"]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{"https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-10.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-10.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404", "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-10-28.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-10-28.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"}
+- 证据：D:/DH-pos-T2-20261101T1355Z/ETHUSDT-klines_1m-summary.json、ETHUSDT-klines_1m-manifest.json、ETHUSDT-klines_1m-http.jsonl、ETHUSDT-klines_1m.log及.command.json；manifest SHA256 8c144faa4c1b8438c11973402453234d5bade77ba1399dd3438d5bc7002c481b。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-21 2026-11-01T14:13:28Z ETHUSDT-klines_1h真实下载批次终态及覆盖记录
+- 目的：下载ETHUSDT/klines_1h历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/ETHUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run ETHUSDT-klines_1h .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" ETHUSDT klines_1h
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应176，离线模式False。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1764，行数42336，每日字节6440161；原件文件87，原件字节2234322；CHECKSUM字节7833；本类别数据总字节8682316（不含manifest/日志）。
+- 缺失日期列表：["2026-10-28"]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{"https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-10.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-10.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404", "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1h/ETHUSDT-1h-2026-10-28.zip": "Client error '404 Not Found' for url 'https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1h/ETHUSDT-1h-2026-10-28.zip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"}
+- 证据：D:/DH-pos-T2-20261101T1355Z/ETHUSDT-klines_1h-summary.json、ETHUSDT-klines_1h-manifest.json、ETHUSDT-klines_1h-http.jsonl、ETHUSDT-klines_1h.log及.command.json；manifest SHA256 cd276c7224cd20126b3fc3e91d5b6c896191a7b6adf8e475246c7ccae1591bdd。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-22 2026-11-01T14:13:43Z ETHUSDT-funding真实下载批次终态及覆盖记录
+- 目的：下载ETHUSDT/funding历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/ETHUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run ETHUSDT-funding .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" ETHUSDT funding
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应116，离线模式False。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数5295，每日字节406760；原件文件58，原件字节52434；CHECKSUM字节5684；本类别数据总字节464878（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/ETHUSDT-funding-summary.json、ETHUSDT-funding-manifest.json、ETHUSDT-funding-http.jsonl、ETHUSDT-funding.log及.command.json；manifest SHA256 eeb5e1482f9ff6d1b2ffe94fb952cb4698db36e6a94eebc56ec0c68ab25f0771。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-23 2026-11-01T14:14:53Z ETHUSDT-dvol真实下载批次终态及覆盖记录
+- 目的：下载ETHUSDT/dvol历史数据，按每日文件落盘，保缺口。
+- 改动文件：CODEX_LOG.md仅追加；E盘三源码与source-manifest.json前后SHA同。D:/DH-positioning-data/ETHUSDT/新增原件、每日CSV及manifest.json；证据目录新增本批manifest副本/summary/HTTP日志。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run ETHUSDT-dvol .venv/Scripts/python.exe -B -X utf8 -c "import runpy; runpy.run_path('D:/DH-pos-T2-20261101T1355Z/batch.py', run_name='__main__')" ETHUSDT dvol
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（本项为数据批次，不计单测），实际HTTP响应58，离线模式False。范围2022-01-01至2026-10-31（1765日）；有数据起止2022-01-01至2026-10-31；每日文件1765，行数42360，每日字节2777649；原件文件58，原件字节1696604；CHECKSUM字节0；本类别数据总字节4474253（不含manifest/日志）。
+- 缺失日期列表：[]
+- 日内不完整日期列表：[]
+- 校验失败列表：[]
+- 请求/解析失败明细：{}
+- 证据：D:/DH-pos-T2-20261101T1355Z/ETHUSDT-dvol-summary.json、ETHUSDT-dvol-manifest.json、ETHUSDT-dvol-http.jsonl、ETHUSDT-dvol.log及.command.json；manifest SHA256 a9a10bcf9ae1bc8c7815f04a56f8d7836a1e171663aefc41aab65a796600be31。
+- 偏离本方案之处及原因：真实批次注入与T1相同的Windows公开HTTPS代理（urllib.getproxies），不读正式env或模型凭据，不改OS代理；总并发≤4，只有公开GET。缺失与partial原样保留，未插值/补造/用其它数据集代替。真实数据完整性另做最终逐SHA核验，不能把本批终态当全部T2完成。
+- 下一步：继续下一独立标的/类别批次，再汇总验收。
+
+### POS-T2-24 2026-11-01T14:15:57Z 十类真实数据完整性核验通过，缺口原样交付
+- 目的：验收已落盘真实数据，按类别记录起止、文件数、字节、缺口与校验失败。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md仅追加；三源码仍source-manifest.json冻结身份；D:/DH-positioning-data/BTCUSDT/manifest.json、ETHUSDT/manifest.json为最终逐类索引，两个最终副本与总表存本任务证据目录。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run data-verification .venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/verify_data.py；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run summary .venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/summarize.py；官方pwsh -NoProfile -File infra/dsh/status-dev.ps1（完整绝对argv见status-final.command.json）。
+- 退出码：三项均0。
+- 结果：测试数仍PASS24/FAIL0/SKIP0；真实数据验收：10批全部实际终态，17646个每日CSV、4110份原件、3994份CHECKSUM，6276676行。逐个现存文件SHA/CSV行数/时间去重、每份Binance ZIP与原.CHECKSUM声明匹配及ZIP CRC、每份Deribit原JSON结构核验均通过，实际命令输出ALL_PRESENT_DATA_HASHES_COUNTS_AND_ARCHIVE_CHECKSUMS_VERIFIED。每日CSV 869249595B，原件265850670B，CHECKSUM 385110B，总1135485375B（不含manifest/证据日志）。
+  - BTCUSDT/metrics：2022-01-01至2026-10-31；每日1765、原件1765、行508187、总字节92663847；缺日[]；日内不完整['2023-09-12', '2024-02-16', '2024-10-28', '2025-08-29']；校验失败[]。
+  - BTCUSDT/klines_1m：2022-01-01至2026-10-31；每日1764、原件87、行2540160、总字节462599117；缺日['2026-10-28']；日内不完整[]；校验失败[]。
+  - BTCUSDT/klines_1h：2022-01-01至2026-10-31；每日1764、原件87、行42336、总字节8748086；缺日['2026-10-28']；日内不完整[]；校验失败[]。
+  - BTCUSDT/funding：2022-01-01至2026-10-31；每日1765、原件58、行5295、总字节464259；缺日[]；日内不完整[]；校验失败[]。
+  - BTCUSDT/dvol：2022-01-01至2026-10-31；每日1765、原件58、行42360、总字节4454649；缺日[]；日内不完整[]；校验失败[]。
+  - ETHUSDT/metrics：2022-01-01至2026-10-31；每日1765、原件1765、行508187、总字节93900891；缺日[]；日内不完整['2023-09-12', '2024-02-16', '2024-10-28', '2025-08-29']；校验失败[]。
+  - ETHUSDT/klines_1m：2022-01-01至2026-10-31；每日1764、原件87、行2540160、总字节459033079；缺日['2026-10-28']；日内不完整[]；校验失败[]。
+  - ETHUSDT/klines_1h：2022-01-01至2026-10-31；每日1764、原件87、行42336、总字节8682316；缺日['2026-10-28']；日内不完整[]；校验失败[]。
+  - ETHUSDT/funding：2022-01-01至2026-10-31；每日1765、原件58、行5295、总字节464878；缺日[]；日内不完整[]；校验失败[]。
+  - ETHUSDT/dvol：2022-01-01至2026-10-31；每日1765、原件58、行42360、总字节4474253；缺日[]；日内不完整[]；校验失败[]。
+- 请求状态汇总：{'200': 8104, '404': 8}；404是四个K线月档缺档和2026-10-28对应四日档，均不重试；其余已取原件校验失败总数0。未发生429/重试耗尽，不触发用户停止条件。
+- 证据：D:/DH-pos-T2-20261101T1355Z/data-verification.json、data-verification.log/.command.json；final-summary.json；BTCUSDT-manifest-final.json；ETHUSDT-manifest-final.json；http-status-summary.json；funding-reindex-byte-integrity.json（1765个CSV及58个原件全部SHA保持）。
+- 偏离本方案之处及原因：DVOL无交易所CHECKSUM，原响应JSON存储SHA，官方未明确timestamp开/收，因此period_end=原ts+1h为保守推断并保原ts（与T1一致）。资金费覆盖只对源间隔分桶，结算毫秒不改。四个K线整日缺口与两标的各4个metrics日内缺口均不补造，不用其它数据代替，不据此称零缺口数据集。未运行T3/T4、未评估2026-10留出集，实验登记表不产生实验行。
+- 下一步：核对Git HEAD、前序文件、仅三新增路径和日志只追加，再追加三档交接；结束T2，不开始其它任务。
+
+### POS-T2-25 2026-11-01T14:16:43Z 补记首轮静态失败原始输出，保留失败链
+- 目的：补齐POS04首次静态失败的原始末40行，不用最终零诊断覆盖旧失败。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md仅追加；源码不变。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m ruff check packages/provider_adapters/historical/binance_vision_metrics.py packages/provider_adapters/historical/deribit_dvol.py tests/historical/test_binance_vision_metrics.py；.venv/Scripts/python.exe -B -X utf8 -m pyright packages/provider_adapters/historical/binance_vision_metrics.py packages/provider_adapters/historical/deribit_dvol.py tests/historical/test_binance_vision_metrics.py（此处记录POS04当时命令，不是再执行）。
+- 退出码：当时两项均1；已在ruff02/pyright02及最终ruff04/pyright04中实际0。
+- 结果：单测最终PASS24/FAIL0/SKIP0保持；首轮Ruff4诊断/Pyright2诊断，分别为未用import和新长行，修复只动本任务新文件。
+- 证据：D:/DH-pos-T2-20261101T1355Z/ruff01.log、pyright01.log及.command.json；最终ruff04.log、pyright04.log。
+- 偏离本方案之处及原因：POS04当时只记录诊断数和证据路径，此处按日志格式补贴原输出，不删除旧记录。
+- 下一步：最终三档交接并结束T2。
+
+ruff01.log
+```text
+   --> packages\provider_adapters\historical\binance_vision_metrics.py:267:101
+    |
+265 |     store = Store(root, symbol, dataset, start, end)
+266 |     if client is not None:
+267 |         return await _download(store, symbol, client, concurrency, today or datetime.now(UTC).date(),
+    |                                                                                                     ^
+268 |                                sleep)
+269 |     async with httpx.AsyncClient(timeout=30, follow_redirects=True) as network:
+    |
+
+E501 Line too long (102 > 100)
+   --> packages\provider_adapters\historical\binance_vision_metrics.py:270:101
+    |
+268 |                                sleep)
+269 |     async with httpx.AsyncClient(timeout=30, follow_redirects=True) as network:
+270 |         return await _download(store, symbol, network, concurrency, today or datetime.now(UTC).date(),
+    |                                                                                                     ^^
+271 |                                sleep)
+    |
+
+F401 [*] `datetime.UTC` imported but unused
+  --> tests\historical\test_binance_vision_metrics.py:9:22
+   |
+ 7 | import json
+ 8 | import zipfile
+ 9 | from datetime import UTC, date, datetime
+   |                      ^^^
+10 | from pathlib import Path
+11 | from typing import Any
+   |
+help: Remove unused import: `datetime.UTC`
+   |
+8  | import zipfile
+   - from datetime import UTC, date, datetime
+9  + from datetime import date, datetime
+10 | from pathlib import Path
+   |
+
+Found 4 errors.
+[*] 2 fixable with the `--fix` option.
+```
+pyright01.log
+```text
+e:\project\study\codex\dsh\decision-hub\packages\provider_adapters\historical\binance_vision_metrics.py
+  e:\project\study\codex\dsh\decision-hub\packages\provider_adapters\historical\binance_vision_metrics.py:6:8 - error: Import "calendar" is not accessed (reportUnusedImport)
+e:\project\study\codex\dsh\decision-hub\tests\historical\test_binance_vision_metrics.py
+  e:\project\study\codex\dsh\decision-hub\tests\historical\test_binance_vision_metrics.py:9:22 - error: Import "UTC" is not accessed (reportUnusedImport)
+2 errors, 0 warnings, 0 informations
+WARNING: there is a new pyright version available (v1.1.411 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+
+```
+
+### POS-T2-26 2026-11-01T14:16:44Z 最终三档交接与工作区只追加核对，结束T2
+- 目的：仅交付T2，供Claude按源码、日志、git diff及受保护目录复核。
+- 改动文件：新建E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/binance_vision_metrics.py（absent→f5d7c1420d1f7cf90301373ae79943bd3c26c4668be5ab8c719ee046dcc00bfb，313行/最大函数29）；新建E:/project/study/codex/dsh/decision-hub/packages/provider_adapters/historical/deribit_dvol.py（absent→aa94830c1c07447941af6fe8bc2862a6bf5b276c5239f32809955e465ae6c460，125行/最大函数46）；新建E:/project/study/codex/dsh/decision-hub/tests/historical/test_binance_vision_metrics.py（absent→468138cfa6f0e314af35049e64e4b4bbffd6a00e0b33782b5a6b58c385eb52d7，289行/最大函数23）；修改E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md（仅追加POS-T2-01至26）。D盘证据脚本/日志/manifest副本均留本任务专用目录；数据只在D:/DH-positioning-data。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/evidence.py run integrity-final .venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T2-20261101T1355Z/final_integrity.py；最终24项测试完整命令见POS16及green04.command.json，未无理由重复；所有真实批次及verify_data/summarize完整命令已逐条记录。
+- 退出码：integrity0；最终pytest0/Ruff0/Pyright0/真实核验0/summary0/status0。
+- 结果：代码完成；测试通过PASS24/FAIL0/SKIP0（18个T2+6原历史回归）；真实数据验证通过（有公开源缺口，非零缺口集），10类全部尝试并完成可得下载，17646日文件/6276676行/1135485375B，校验失败0。两标的1m/1h各缺2026-10-28；两标的metrics各在2023-09-12、2024-02-16、2024-10-28、2025-08-29缺日内时段。资金费率和DVOL无缺日/缺时段。首轮funding覆盖误报已0HTTP重索引，仅元数据变化，1765CSV/58原件SHA均同。五项完整性检查全true：HEAD不变、26份前序已有文件除日志外逐SHA不变、仅3个任务新路径、源pin相同、日志前缀保留且只追加。官方实例最终stopped/absent/listeners=[]；旧一个PID被复用但非原身份，未动它。本轮从未启动开发实例或worker。
+- 证据：D:/DH-pos-T2-20261101T1355Z/final-summary.json、data-verification.json、funding-reindex-byte-integrity.json、final-integrity.json、source-manifest.json、status-final.log；全部RED/首次静态失败及每批日志保留。最终日志标题另存log-entry-titles.txt。
+- 偏离本方案之处及原因：1. 用户补充明确月档优先，K线最新月缺档后用同数据集日档补，源404缺口原样保留。2. DVOL时间戳开/收官方不明确，用原ts+1h保守推断并保原ts；与T1一致。3. funding源存在毫秒结算延迟，覆盖按源周期桶检查，period_end原样保存。4. 使用公开HTTPS代理注入客户端延续T1，不改系统/正式env。5. 最终未跑页面/worker/全仓测试/发布构建/模型/回测，因为T2离线任务不需要。没有改正式三目录/旧Run/旧时间/旧哈希，没有commit/push/git config或新增依赖；未另对受保护目录做全量逐SHA扫描，前后保护目录独立核对由Claude持before证据完成。
+- 下一步：结束本次T2，交Claude复核；不启动T3/T4或旧全项目任务。
+
+### REVIEW-POS-T2 2026-11-01T14:25Z Claude 复核：通过
+- 新增 3 个文件与日志一致，受保护目录前后一致，无禁止操作。
+- 数据：D:/DH-positioning-data/ 共 1.2GB，BTC/ETH 各有 metrics、klines_1m、klines_1h、funding、dvol 五类，时间 2022-01-01 至 2026-10-31。抽查 BTCUSDT metrics 2026-10-29：289 行（288 个 5 分钟加表头），列与 Claude 11-01 直接从源站取的 zip 一致。
+- 亲自重跑 tests/historical/test_binance_vision_metrics.py：18 passed。
+- 过程中 Codex 自己发现资金费率文件名和毫秒覆盖两处错误，先补 RED 再修，处理方式正确。
+- 已知缺口（如实保留，T3/T4 必须处理成缺失、不能插值）：两标的 K 线缺 2026-10-28（源站 404）；metrics 在 2023-09-12、2024-02-16、2024-10-28、2025-08-29 有日内缺段。2026-10-28 在 2026-10 留出集内，T4 报告里要写明。
+
+### POS-T9-01 范围与前序产出排查，源码前记录 2026-11-01T14:23:40Z
+- 目的：仅执行T9数据采集、发布对齐和仪表；先核现有免key FRED、T0接线和只读预览，不改研究角色/提示词。
+- 改动文件：本条仅追加 E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md；预定新建 packs/positioning/macro_release_rules.v1.yaml、packages/provider_adapters/macro_market/macro_history.py、packages/kernel/decision_hub_kernel/application/macro_liquidity.py、apps/hub_api/macro_liquidity_routes.py、tests/decision_product/test_macro_liquidity.py、tests/decision_product/test_macro_liquidity_routes.py、tests/market_risk/test_macro_history.py、apps/decision-desk/src/product/MacroLiquidity.tsx、MacroLiquidity.css、MacroLiquidity.test.tsx、macroLiquidityApi.ts；最小修改 apps/hub_api/decision_settings_routes.py 和 apps/decision-desk/src/product/ProductPages.tsx（前像SHA见baseline.json）；其余任务文件只读。
+- 命令：git status --short；按用户顺序读取AGENTS、方案指定节、DEVELOPMENT_WORKFLOW和最近POS/REVIEW；读取fred.py/fred_time.py及T0路由。
+- 退出码：0
+- 结果：PASS 0 / FAIL 0 / SKIP 0（排查非测试）；当前工作区已有T0/T1/T2未提交文件，不覆盖。FRED当前CSV不能证明历史vintage；时间规则只作按计划推定的available_at，保留该限制。未核事项：假日表、IORB规则、源单位、2026-10-28真实数据及API/Vite现场。
+- 证据：D:\DH-pos-T9-20261101T1422Z/baseline.json；用户预置git/protected before原件保留。
+- 偏离本方案之处及原因：用户明确将宏观研究角色留到T5。方案T9未给具体接口和测试路径，按T0新增只读owner路由惯例选上述最小文件；不另建分支/提交/全仓打包。
+- 下一步：先检查运行状态，再写发布防泄漏/单位/缺失与采集测试，留RED输出。
+
+### POS-T9-02 发布时刻及计算行为RED已实测 2026-11-01T14:25:29Z
+- 目的：证明周四边界、DST、单位、缺失、日期匹配和截止过滤由新实现承担。
+- 改动文件：新建两测试及两个仅NotImplementedError接口壳；完整SHA于后续source-manifest。
+- 命令：python evidence.py run backend-behavior-red E:/project/study/codex/dsh/decision-hub/.venv/Scripts/python.exe -B -X utf8 -m pytest tests/market_risk/test_macro_history.py tests/decision_product/test_macro_liquidity.py -q -p no:cacheprovider --basetemp D:/DH-pos-T9-20261101T1422Z/redtmp03 -o log_file=D:/DH-pos-T9-20261101T1422Z/pytest-red03.log
+- 退出码：1
+- 结果：PASS0 / FAIL8 / SKIP0；8项均因NotImplementedError失败，原始末40行如下：
+```text
+['>       assert Decimal(metric(macro_liquidity_dashboard(data, cutoff), "sofr_iorb")["value"]) == 6', '                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^', '', 'tests\\decision_product\\test_macro_liquidity.py:64: ', '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _', '', "history = {'IORB': [MacroObservation(observation_date=datetime.date(2026, 10, 28), available_at=datetime.datetime(2026, 10, 28, ...26, 10, 28), available_at=datetime.datetime(2026, 10, 28, 0, 0, tzinfo=datetime.timezone.utc), value=Decimal('3.71'))]}", 'as_of = datetime.datetime(2026, 10, 30, 0, 0, tzinfo=datetime.timezone.utc)', '', '    def macro_liquidity_dashboard(history: object, as_of: datetime) -> dict:', '>       raise NotImplementedError', 'E       NotImplementedError', '', 'packages\\kernel\\decision_hub_kernel\\application\\macro_liquidity.py:16: NotImplementedError', '_______________________ test_naive_query_clock_rejected _______________________', '', '    def test_naive_query_clock_rejected() -> None:', '        with pytest.raises(ValueError, match="timezone"):', '>           macro_liquidity_dashboard({}, datetime(2026, 10, 30))', '', 'tests\\decision_product\\test_macro_liquidity.py:71: ', '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _', '', 'history = {}, as_of = datetime.datetime(2026, 10, 30, 0, 0)', '', '    def macro_liquidity_dashboard(history: object, as_of: datetime) -> dict:', '>       raise NotImplementedError', 'E       NotImplementedError', '', 'packages\\kernel\\decision_hub_kernel\\application\\macro_liquidity.py:16: NotImplementedError', '=========================== short test summary info ===========================', 'FAILED tests/market_risk/test_macro_history.py::test_h41_is_not_visible_before_release_and_handles_dst', 'FAILED tests/market_risk/test_macro_history.py::test_business_day_and_holiday_roll_forward', 'FAILED tests/market_risk/test_macro_history.py::test_download_manifest_units_missing_and_partial_failure', 'FAILED tests/market_risk/test_macro_history.py::test_read_rejects_tampered_csv', 'FAILED tests/decision_product/test_macro_liquidity.py::test_units_weekly_change_and_no_lookahead', 'FAILED tests/decision_product/test_macro_liquidity.py::test_four_week_change_percentile_uses_only_past_year_and_missing_unknown', 'FAILED tests/decision_product/test_macro_liquidity.py::test_rate_spread_matches_dates_and_future_periods_excluded', 'FAILED tests/decision_product/test_macro_liquidity.py::test_naive_query_clock_rejected', '8 failed in 2.55s']
+```
+- 证据：D:\DH-pos-T9-20261101T1422Z/backend-behavior-red.log/.command.json；backend-red02.log（缺模块2收集错误，不算行为RED）。
+- 偏离本方案之处及原因：首次证据runner相对exe在Windows CreateProcess找不到，改绝对exe后已执行；未重试同一错误。发布规则按用户优先：日度T+1规则是估计，不冒真实PIT；IORB未指定，暂取次工作日08:00美东且与SOFR同日期匹配；假日无现成表，将配置美国联邦固定/星期规则，未覆盖临时闭市/SIFMA GoodFriday。
+- 下一步：实现配置、采集和纯函数。
+
+### POS-T9-03 计算与采集首轮8项GREEN，路由2项行为RED 2026-11-01T14:26:12Z
+- 目的：按配置实现发布日历、CSV采集manifest和纯函数，并验证owner只读路由尚未实现。
+- 改动文件：POS01列明新配置/两个后端模块与三个测试/路由壳；原文件尚未接线。
+- 命令：backend-green01.command.json：pytest两新模块；route-red.command.json：pytest tests/decision_product/test_macro_liquidity_routes.py -q -p no:cacheprovider --basetemp D:/DH-pos-T9-20261101T1422Z/routered -o log_file=D:/DH-pos-T9-20261101T1422Z/pytest-routered.log
+- 退出码：计算采集0；路由1
+- 结果：计算采集PASS8/FAIL0/SKIP0；路由PASS0/FAIL2/SKIP0（空APIRouter导致404，预期403和200）；RED实际末40行：
+```text
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________ test_requires_owner_and_only_reads ______________________
+
+tmp_path = WindowsPath('D:/DH-pos-T9-20261101T1422Z/routered/test_requires_owner_and_only_r0')
+
+    def test_requires_owner_and_only_reads(tmp_path: Path) -> None:
+        app = FastAPI()
+    
+        def owner(*args: Any) -> NoReturn:
+            raise HTTPException(403, "owner_required")
+    
+        app.include_router(macro_liquidity_router(owner=owner, data_root=tmp_path))
+        with TestClient(app) as client:
+>           assert client.get("/research/macro-liquidity").status_code == 403
+E           AssertionError: assert 404 == 403
+E            +  where 404 = <Response [404 Not Found]>.status_code
+E            +    where <Response [404 Not Found]> = get('/research/macro-liquidity')
+E            +      where get = <starlette.testclient.TestClient object at 0x0000014F9C11C410>.get
+
+tests\decision_product\test_macro_liquidity_routes.py:19: AssertionError
+______________ test_missing_data_returns_unknown_without_writes _______________
+
+tmp_path = WindowsPath('D:/DH-pos-T9-20261101T1422Z/routered/test_missing_data_returns_unkn0')
+
+    def test_missing_data_returns_unknown_without_writes(tmp_path: Path) -> None:
+        app = FastAPI()
+        app.include_router(macro_liquidity_router(owner=lambda *args: "owner", data_root=tmp_path,
+                           now=lambda: datetime(2026, 10, 30, tzinfo=UTC)))
+        with TestClient(app) as client:
+            result = client.get("/research/macro-liquidity")
+>           assert result.status_code == 200
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests\decision_product\test_macro_liquidity_routes.py:30: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/decision_product/test_macro_liquidity_routes.py::test_requires_owner_and_only_reads
+FAILED tests/decision_product/test_macro_liquidity_routes.py::test_missing_data_returns_unknown_without_writes
+2 failed in 0.24s
+```
+- 证据：D:\DH-pos-T9-20261101T1422Z/backend-green01.log、route-red.log及.command.json；release-review/findings.md（官方来源）
+- 偏离本方案之处及原因：无既有假日表，使用配置中美国联邦常规固定/星期规则；特殊停市未实现并明示。IORB采用次工作日08:00美东延后显示；未来有效日另过滤。净流动性按同一周三数据配对，TGA为WTREGEN周均；不拿不同日期拼周值。
+- 下一步：实现路由并最小接线；静态/独审后采集11序列和核对Oct28。
+
+### POS-T9-04 独审5项完整性RED与配置模式RED，修复前后证据保留 2026-11-01T14:27:46Z
+- 目的：防止配置漂移重标历史时间，异常manifest/数值影响整个接口。
+- 改动文件：仅本任务macro_history.py与新测试；前序文件保持。
+- 命令：integrity-red.command.json（5例）；mode-red.command.json（1例）；integrity-green.command.json（38例）；ruff01/02与pyright01/02完整argv见各.command.json。
+- 退出码：完整性RED1；modeRED1；38GREEN0；Ruff1/1；Pyright1→0
+- 结果：完整性RED PASS0/FAIL5/SKIP0；模式RED PASS0/FAIL1/SKIP0；整合38PASS/0FAIL/0SKIP（含23原FRED/分析记录回归）。Pyright首次3项（测试generic dict2与未用import1）→0；Ruff首次3项→剩1个新增长行，已只拆该行，待最终复核。5RED最后40行：
+```text
+            manifest["schema_version"] = "wrong"
+        elif change == "unit":
+            manifest["series"]["WALCL"]["source_unit"] = "billion_usd"
+        elif change == "count":
+            manifest["series"]["WALCL"]["row_count"] = 999
+        else:
+            manifest = None
+        (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+>       history, gaps = read_macro_history(tmp_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\market_risk\test_macro_history.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/DH-pos-T9-20261101T1422Z/intred/test_read_rejects_inconsistent4')
+
+    def read_macro_history(
+        root: Path = DEFAULT_DATA_ROOT,
+    ) -> tuple[dict[str, list[MacroObservation]], dict[str, str]]:
+        history: dict[str, list[MacroObservation]] = {}
+        gaps: dict[str, str] = {}
+        rules = load_release_rules()
+        try:
+            manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            return {}, {series: str(exc) for series in rules["series"]}
+        for series in rules["series"]:
+            try:
+>               item = manifest["series"][series]
+                       ^^^^^^^^^^^^^^^^^^
+E               TypeError: 'NoneType' object is not subscriptable
+
+packages\provider_adapters\macro_market\macro_history.py:134: TypeError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_macro_history.py::test_read_rejects_inconsistent_manifest[rules]
+FAILED tests/market_risk/test_macro_history.py::test_read_rejects_inconsistent_manifest[schema]
+FAILED tests/market_risk/test_macro_history.py::test_read_rejects_inconsistent_manifest[unit]
+FAILED tests/market_risk/test_macro_history.py::test_read_rejects_inconsistent_manifest[count]
+FAILED tests/market_risk/test_macro_history.py::test_read_rejects_inconsistent_manifest[structure]
+5 failed, 4 deselected in 3.05s
+```
+模式RED最后40行：
+```text
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_unknown_release_mode_is_not_guessed ___________________
+
+    def test_unknown_release_mode_is_not_guessed() -> None:
+        rules = load_release_rules()
+        rules["rules"]["h41"]["mode"] = "unknown"
+>       with pytest.raises(ValueError, match="release_mode"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\market_risk\test_macro_history.py:43: Failed
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_macro_history.py::test_unknown_release_mode_is_not_guessed
+1 failed, 9 deselected in 2.74s
+```
+- 证据：D:\DH-pos-T9-20261101T1422Z/integrity-red.log、mode-red.log、integrity-green.log、ruff01.log、ruff02.log、pyright01.log、pyright02.log；release-review/backend-review.md
+- 偏离本方案之处及原因：配置推定时刻和CSV时刻必须相等，规则SHA/单位/计数/原件SHA均校验；失败逐序列显示缺口，不静默替代。为保历史新增采集拒覆盖已有manifest/CSV；这是T9新目录约束的必要实现。未改已有测试断言。
+- 下一步：最终后端GREEN及静态，通过后冻结采集源码并执行11免费GET。
+
+### POS-T9-05 最终相关39项Python及27项Vitest通过，冻结采集源码 2026-11-01T14:28:19Z
+- 目的：代码、测试与真实验证分档，准备一次11序列免费采集。
+- 改动文件：13份任务源码/测试/配置SHA详 D:\DH-pos-T9-20261101T1422Z/source-manifest.json；新Python最大模块/函数见size-check.json；T0/T1/T2其余路径不改。
+- 命令：python-final.command.json：5文件pytest；ruff-final.command.json；pyright-final.command.json；ui-final.log/commands见ui-commands.jsonl；ui-tsc日志单独记录。
+- 退出码：Python0；Ruff0；Pyright0；Vitest0
+- 结果：PASS39/FAIL0/SKIP0（T9新增16、前序相关23）；Vitest PASS27/FAIL0/SKIP0（T9新增14、原13）；新6Python Ruff0/Pyright0。旧decision_settings_routes.py未全strict0声明。完整app tsc尚待终态，不算通过。真实采集/页面尚未执行。
+- 证据：D:\DH-pos-T9-20261101T1422Z/python-final.log、ruff-final.log、pyright-final.log、ui-final.log、ui-source-manifest-final.json、source-manifest.json
+- 偏离本方案之处及原因：未跑全仓测试：本次严格T9，已选现有FRED时间/T0后端及前端回归，避免无关重型发布/真实调用；按任务边界不拓T5。
+- 下一步：仅用公开proxy GET下载11序列，记录每个失败与源历史缺口。
+
+### POS-T9-06 十一序列真实采集及逐SHA核验通过，记录口径差异 2026-11-01T14:29:24Z
+- 目的：从2022起收集可得历史，保留缺值与源限制，不用外部引用数字补造。
+- 改动文件：D:/DH-positioning-data/macro/新增11CSV、11raw和manifest.json；E盘源码冻结SHA同，日志只追加。
+- 命令：real-download.command.json（download.py，11次GET无重试）；data-verification.command.json（verify_data.py，0HTTP）；ui-tsc.command.json：node --max-old-space-size=8192 apps/decision-desk/node_modules/typescript/bin/tsc --noEmit --incremental false -p apps/decision-desk/tsconfig.json
+- 退出码：全部0
+- 结果：测试仍39Python/27Vitest通过；完整app tsc0诊断。真实下载11HTTP200/0失败，共10868行、662886B（CSV+raw），290缺值单元保留不插值，22SHA与11行数/日期去重全部核验。BAMLH0A0HYM2仅2023-10-31起，2022-01-01至2023-10-30缺历史（官方三年限制）；IORB至2026-11-02含提前有效日，as_of过滤未来所属日期。真实10-28发布边界16:29不见、16:31可见通过。
+  - 10-28：净流动性5745.732十亿美元，相对5730差+0.27455%；周变-55.633十亿美元，相对-78.4差-29.03954%；TGA999.727十亿美元，相对1016差-1.60167%；准备金2893.770十亿美元，相对2894差-0.00795%。
+  - 超1%解释：指定WTREGEN为周均，官方H4.1 10-28周均TGA999727百万、周增47725百万；Wednesday-close为1015632百万（周增70479百万）。WALCL为周三水平，RRP同周三0.176十亿美元。指定组合混合WALCL周三/WTREGEN周均；改用仅比较用WDTGAL周三会得到5729.827十亿美元及约-78.387周变，与引用约值一致。生产严格保WTREGEN不换源。实际独立Decimal复算与页面DTO一致。
+- 证据：D:\DH-pos-T9-20261101T1422Z/macro-manifest.json、macro-http.json、real-download.log、data-verification.json/.log、oct28-dashboard.json；官方 https://www.federalreserve.gov/releases/h41/20261029/；https://fred.stlouisfed.org/series/BAMLH0A0HYM2
+- 偏离本方案之处及原因：公开HTTPS代理沿用OS urllib.getproxies只读选择，trust_env=False注入，不读模型key/正式env。新CSV记录available_at为配置推定，非实际历史首次可见证明；H.10/H.15指定T+1不总保守，UI/配置明示，不能计M2合格历史PIT；研究接入留T5。
+- 下一步：保存预览前Run全字段，复用T0只读API+Vite；实页截图后精确停止并核对原状。
+
+### POS-T9-07 补记前端行为RED与初轮静态原输出 2026-11-01T14:29:24Z
+- 目的：按日志格式保留前端失败和首轮静态失败最后40行。
+- 改动文件：仅追加本日志；源码不变。
+- 命令：ui-red-validation.command.json；ruff01.command.json；pyright01.command.json（记录既有实际执行，不重跑）
+- 退出码：1/1/1
+- 结果：前端行为RED PASS0/FAIL14/SKIP0（模块缺失另存ui-red-missing，不算行为）；静态首Ruff3诊断/Pyright3诊断，最终0。前端RED末40行：
+```text
+
+Expected: "macro_liquidity_owner_changed"
+Received: "not_implemented"
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  src/product/MacroLiquidity.test.tsx > 拒绝非法或越界分位 NaN
+ FAIL  src/product/MacroLiquidity.test.tsx > 拒绝非法或越界分位 Infinity
+ FAIL  src/product/MacroLiquidity.test.tsx > 拒绝非法或越界分位 1.01
+ FAIL  src/product/MacroLiquidity.test.tsx > 拒绝非法或越界分位 -0.01
+AssertionError: expected error to be instance of ZodError
+
+- Expected: 
+[Function ZodError]
+
++ Received: 
+[Error: not_implemented]
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  src/product/MacroLiquidity.test.tsx > 研究页的流动性卡片位于全部分析记录之前
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ src/product/MacroLiquidity.test.tsx:124:39
+    122|     await settle()
+    123|     const sections = Array.from(host.querySelectorAll('section[aria-la…
+    124|     expect(sections.indexOf('宏观流动性')).toBeGreaterThanOrEqual(0)
+       |                                       ^
+    125|     expect(sections.indexOf('宏观流动性')).toBeLessThan(sections.index…
+    126|   })
+ ❯ render src/product/MacroLiquidity.test.tsx:29:52
+ ❯ withQuery src/product/MacroLiquidity.test.tsx:34:9
+ ❯ src/product/MacroLiquidity.test.tsx:121:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+   Start at  22:25:23
+   Duration  9.50s (transform 6.84s, setup 0ms, collect 8.36s, tests 457ms, environment 347ms, prepare 90ms)
+
+```
+Ruff01：
+```text
+E501 Line too long (103 > 100)
+  --> packages\provider_adapters\macro_market\macro_history.py:34:101
+   |
+32 |             days.add(day + timedelta(days={5: -1, 6: 1}.get(day.weekday(), 0)))
+33 |         for month, weekday, nth in config["nth_weekday"]:
+34 |             candidates = [date(near, month, d) for d in range(1, calendar.monthrange(near, month)[1]+1)
+   |                                                                                                     ^^^
+35 |                           if date(near, month, d).weekday() == weekday]
+36 |             days.add(candidates[nth - 1 if nth > 0 else nth])
+   |
+
+E501 Line too long (101 > 100)
+  --> packages\provider_adapters\macro_market\macro_history.py:89:101
+   |
+87 |         output = root / f"{series}.csv"
+88 |         with output.open("w", encoding="utf-8", newline="") as stream:
+89 |             writer = csv.DictWriter(stream, fieldnames=["observation_date", "value", "available_at"])
+   |                                                                                                     ^
+90 |             writer.writeheader()
+91 |             writer.writerows(rows)
+   |
+
+F401 [*] `datetime.timedelta` imported but unused
+ --> tests\decision_product\test_macro_liquidity.py:1:43
+  |
+1 | from datetime import UTC, date, datetime, timedelta
+  |                                           ^^^^^^^^^
+2 | from decimal import Decimal
+  |
+help: Remove unused import: `datetime.timedelta`
+  |
+  - from datetime import UTC, date, datetime, timedelta
+1 + from datetime import UTC, date, datetime
+2 | from decimal import Decimal
+  |
+
+Found 3 errors.
+[*] 1 fixable with the `--fix` option.
+
+```
+Pyright01：
+```text
+e:\project\study\codex\dsh\decision-hub\tests\decision_product\test_macro_liquidity.py
+  e:\project\study\codex\dsh\decision-hub\tests\decision_product\test_macro_liquidity.py:1:43 - error: Import "timedelta" is not accessed (reportUnusedImport)
+  e:\project\study\codex\dsh\decision-hub\tests\decision_product\test_macro_liquidity.py:18:21 - error: Expected type arguments for generic class "dict" (reportMissingTypeArgument)
+  e:\project\study\codex\dsh\decision-hub\tests\decision_product\test_macro_liquidity.py:18:41 - error: Expected type arguments for generic class "dict" (reportMissingTypeArgument)
+3 errors, 0 warnings, 0 informations
+WARNING: there is a new pyright version available (v1.1.411 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+
+
+```
+补POS02实际末40行：
+```text
+>       assert Decimal(metric(macro_liquidity_dashboard(data, cutoff), "sofr_iorb")["value"]) == 6
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\decision_product\test_macro_liquidity.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+history = {'IORB': [MacroObservation(observation_date=datetime.date(2026, 10, 28), available_at=datetime.datetime(2026, 10, 28, ...26, 10, 28), available_at=datetime.datetime(2026, 10, 28, 0, 0, tzinfo=datetime.timezone.utc), value=Decimal('3.71'))]}
+as_of = datetime.datetime(2026, 10, 30, 0, 0, tzinfo=datetime.timezone.utc)
+
+    def macro_liquidity_dashboard(history: object, as_of: datetime) -> dict:
+>       raise NotImplementedError
+E       NotImplementedError
+
+packages\kernel\decision_hub_kernel\application\macro_liquidity.py:16: NotImplementedError
+_______________________ test_naive_query_clock_rejected _______________________
+
+    def test_naive_query_clock_rejected() -> None:
+        with pytest.raises(ValueError, match="timezone"):
+>           macro_liquidity_dashboard({}, datetime(2026, 10, 30))
+
+tests\decision_product\test_macro_liquidity.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+history = {}, as_of = datetime.datetime(2026, 10, 30, 0, 0)
+
+    def macro_liquidity_dashboard(history: object, as_of: datetime) -> dict:
+>       raise NotImplementedError
+E       NotImplementedError
+
+packages\kernel\decision_hub_kernel\application\macro_liquidity.py:16: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_macro_history.py::test_h41_is_not_visible_before_release_and_handles_dst
+FAILED tests/market_risk/test_macro_history.py::test_business_day_and_holiday_roll_forward
+FAILED tests/market_risk/test_macro_history.py::test_download_manifest_units_missing_and_partial_failure
+FAILED tests/market_risk/test_macro_history.py::test_read_rejects_tampered_csv
+FAILED tests/decision_product/test_macro_liquidity.py::test_units_weekly_change_and_no_lookahead
+FAILED tests/decision_product/test_macro_liquidity.py::test_four_week_change_percentile_uses_only_past_year_and_missing_unknown
+FAILED tests/decision_product/test_macro_liquidity.py::test_rate_spread_matches_dates_and_future_periods_excluded
+FAILED tests/decision_product/test_macro_liquidity.py::test_naive_query_clock_rejected
+8 failed in 2.55s
+```
+- 证据：D:\DH-pos-T9-20261101T1422Z/ui-red-validation.log、ruff01.log、pyright01.log、backend-behavior-red.log
+- 偏离本方案之处及原因：POS02最初末40行被repr成单行，此条追加原换行输出，不改写历史。POS05 ui命令索引应为同名ui-final.command.json和ui-tsc.command.json（不存在ui-commands.jsonl）。新增14前端行为RED已先测再实现，不以generic stub异常当解析验证通过。
+- 下一步：仅API+Vite只读预览，不启动worker/DSH。
+
+### POS-T9-08 只读预览前快照及唯一API加Vite启动 2026-11-01T14:29:46Z
+- 目的：用T0已经验证的无worker预览，页面验收不准入任何新研究。
+- 改动文件：仅D:/DH-pos-T9-20261101T1422Z/preview临时控制脚本/日志；源码13pin固定；E盘已有开发库仅原API正常启动，正式三目录不触。
+- 命令：preview-before.py（当前D脚本）：sqlite3.connect(file:.../data/development/default/data/db/decision_hub.sqlite3?mode=ro)+PRAGMA query_only=ON；复制T0 read-only-preview.ps1仅改证据路径/标签；将以PowerShell7 -NoProfile -File .../preview/read-only-preview.ps1启动。
+- 退出码：0
+- 结果：PASS0/FAIL0/SKIP0（启动前）；现场18047/5173及默认开发端口无监听，进程核查无worker/API。全部13Run/1544original metadata快照，total_changes0；原T0自动admitted pending保留不执行。
+- 证据：D:/DH-pos-T9-20261101T1422Z/preview-before.json；preview/read-only-preview.ps1；source-manifest.json
+- 偏离本方案之处及原因：无。只读预览只启API+Vite，禁LLM/Sources/Market/Risk/Action/skills，DSH/worker不启；仅owner配对POST，浏览器拦其余写请求。
+- 下一步：观测同controller ready，真实页面GET/截图，再写preview.stop精确清理。
+
+### POS-T9-09 页面11项通过并停止，完整性观察器junction边界纠正 2026-11-01T14:32:02Z
+- 目的：交付实页截图并核对未修改旧Run/正式目录。
+- 改动文件：仅D盘观察器/截图/日志；13任务源未变。
+- 命令：browser-acceptance.command.json；preview-controller02.command.json；创建preview/preview.stop；final-integrity.command.json；Get-Item data/dsh-live/profiles/node_modules/@deepseek-ai/cordis。
+- 退出码：浏览器0；controller0；完整性首次1
+- 结果：实页PASS11/FAIL0/SKIP0，其中10项真实API/页面、1项受控missing展示（不冒真实缺数）；真实macro200/no-store、匿名403，所有十指标值/时间/分位和周变可读，H41 API 16:29/16:31边界正确，写业务请求0，pageerror0；截图已人工目检。原controller同句柄exit0、cleanup residual=[]，18047/5173及原开发端口无监听。完整性首次在只读metadata扫描误跟随正式dsh-live中既有junction进入.cache的嵌套SDK路径导致Windows路径不存在，尚无完整保护目录核对结果；不是源/业务失败，停止扫描该链，改为只枚举根内普通文件、不穿越junction/symlink。失败末40行：
+```text
+Traceback (most recent call last):
+  File "D:\DH-pos-T9-20261101T1422Z\final_integrity.py", line 36, in <module>
+    st=p.stat();count_now+=1;bytes_now+=st.st_size
+       ^^^^^^^^
+  File "E:\project\study\codex\_shared\runtimes\uv-python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'E:\\project\\study\\codex\\dsh\\decision-hub\\data\\dsh-live\\profiles\\node_modules\\@deepseek-ai\\cordis\\node_modules\\@deepseek-ai\\cordis-plugin-include\\node_modules\\@deepseek-ai\\cordis\\node_modules\\@deepseek-ai\\cordis-plugin-include\\node_modules\\js-yaml\\bin\\js-yaml.js'
+```
+- 证据：D:\DH-pos-T9-20261101T1422Z/preview/page-acceptance.json、macro-liquidity-card.png、macro-controlled-missing.png、research-top.png；preview-stopped.json；browser-acceptance.log；final-integrity.log
+- 偏离本方案之处及原因：前置预览工具首次少import Path导致NameError，未生成控制脚本且pwsh退出64/未启动服务；补import后preview-before0、controller02真实启动并正常停。该失败preview-controller.log保留；未改产品绕过。保护核对用metadata聚合与用户before对照，不声称全文件SHA。
+- 下一步：最后一轮仅修观察器枚举边界核对现有证据，不重跑页面/源码测试或研究。
+
+### POS-T9-10 三档交接与保护目录巡检停止，T9结束待复核 2026-11-01T14:32:56Z
+- 目的：只交付T9授权范围，保留未验证项和所有失败证据。
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packs\positioning\macro_release_rules.v1.yaml（新建，absent→990cece3ab72506194788c4b4efb32efbdd2829c9b31ac0d82d8987628a9f15b）；E:\project\study\codex\dsh\decision-hub\packages\provider_adapters\macro_market\macro_history.py（新建，absent→f510e890ea036454f8fe96c51ef3a46ce9e24fa587a9eaecf9063a42ff30ff46）；E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\macro_liquidity.py（新建，absent→026bfcec1a6bb94ff389ccdf208ccd01c58f30853816aad72805bb0b43812feb）；E:\project\study\codex\dsh\decision-hub\apps\hub_api\macro_liquidity_routes.py（新建，absent→1baa225fc01b447acf7d742c545829d88e6e3a4b250f3f1a9e5c8991ecd35c72）；E:\project\study\codex\dsh\decision-hub\apps\hub_api\decision_settings_routes.py（修改，96e010239e2498d270f6593de7f5df574a68a859c7321b62a7080aebf7f32461→77f08fa0ab7f3008de20e73d145b972f56c4fadddeee6df00ffa98f491e91857）；E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_macro_history.py（新建，absent→28745e186df7b77b4791b3530fec46ec10cd894c54886fc21773fd340b1ee5e7）；E:\project\study\codex\dsh\decision-hub\tests\decision_product\test_macro_liquidity.py（新建，absent→05be8dc27c889e5d5e83e31c8f71ed3091354a6269e4e5f7e7a93e8f9b70a7c0）；E:\project\study\codex\dsh\decision-hub\tests\decision_product\test_macro_liquidity_routes.py（新建，absent→e9e36e2825e8543dc647865f9140c3d553bc491513cafd4381e98b0286a5b939）；E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\MacroLiquidity.tsx（新建，absent→548d894a78db90592d3cc21150d58b8d632dd22992bb0ffd325004b7ba891226）；E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\MacroLiquidity.css（新建，absent→f1834d059e40e8f65fff431a9212bd2a821e9f266246309393f9a20ccbd1ac24）；E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\MacroLiquidity.test.tsx（新建，absent→d37ae7dd11e119f85e29fd6916bdef2b8171af9299f96b4d54c685fbf4e6d588）；E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\macroLiquidityApi.ts（新建，absent→8fa334b7fbbce7528c7bfd6b9cdea8a78f39d3d477debf2c268728c5c96b2729）；E:\project\study\codex\dsh\decision-hub\apps\decision-desk\src\product\ProductPages.tsx（修改，7dca6cd89b52bd35cfbb77e9e6e1c632c561e2b242f79bb0059531002ac6270b→e72f4e5330cbcbb8cdcceef3bea260ffd89588417ab3d98db8c0d47e15f3670c）；E:\project\study\codex\dsh\decision-hub\docs\diagnosis-2026-10-23\CODEX_LOG.md仅追加POS-T9-01至10，原日志前缀SHA保持。
+- 命令：最终验证命令均见各同名.command.json：python-final、ui-final、ui-tsc、ruff-final、pyright-final、real-download、data-verification、browser-acceptance、preview-controller02；独立1例见final-review-pytest.log；最终listener库存见listeners-final.json；本脚本只核源码SHA/gitHEAD/日志前缀并追加交接，不再扫描保护目录。
+- 退出码：测试/数据/浏览器/停止均0；保护巡检final-integrity与final-integrity02均1，未通过。
+- 结果：代码完成（13源/配置/测试，2旧文件只必要接线）；测试通过（Python39PASS/0FAIL/0SKIP，其中T9 16；Vitest27PASS/0FAIL/0SKIP，其中T9 14；独立抽查1PASS；新6Python Ruff/Pyright0，app tsc0）；真实数据验证通过（11HTTP200，10868行，290缺值保留，BAML早期缺历史；源码pins固定、CSV/raw SHA/行数/时序已核）；真实页面通过（11项，其中10真实、1受控missing；截图已目检）。本任务不宣称预测有效/历史PIT/整个产品完成。API+Vite controller实际0、residual=[]、listeners-final.json为空；恢复启动前无实例状态。源码13pins/前序文件/HEAD/日志前缀最终独立核对全true。保护目录元数据核验未完成：第一次误跟junction到嵌套SDK报WinError3，纠正目录junction后第二次遇contracts-ts文件项既有reparse路径报WinError1920；停止本项，不第三次绕开，不写成目录未变通过。所有源码候选交Claude复核。
+- 证据：D:\DH-pos-T9-20261101T1422Z/delivery-receipt.json、source-manifest.json、preview/page-acceptance.json、preview/macro-liquidity-card.png、data-verification.json、final-integrity.log、final-integrity02.log、listeners-final.json；13文件完整绝对路径和before/afterSHA在本条。
+- 偏离本方案之处及原因：1. 宏观角色/提示词按用户留T5。2. 配置时间为用户指定估计，DTWEXBGS/H15与实际发布可能不一致，非合格历史PIT；IORB未指定，采用次工作日08美东延后规则且排未来有效日。3. 联邦常规日历不覆盖临时/SIFMA特殊闭市。4. WTREGEN周均导致周变和TGA与Wednesday-close引用差>1%，POS06已用官方原表解释。5. BAML三年源限制缺2022历史；不补造。6. 最终保护目录metadata巡检未完成，失败2次已停，交Claude用其原before独立复核。7. 不新增研究/worker，不运行完整打包，不提交/push/git config，不改旧Run/正式三目录；无全量保护文件SHA证明，未作该通过声明。8. 初次预览/runner/静态错误均原件保留，未改旧测试断言。
+- 下一步：结束本次T9；Claude复核源码差量、日志、受保护目录与时间政策限制。未经其后续任务授权不做T5或其它T任务。
+
+### POS-T9-11 2026-11-01T14:33:22Z 日志标题顺序更正索引，保留原始追加记录
+- 目的：更正本任务日志标题格式错误，不改写已有日志或虚构重执行。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/docs/diagnosis-2026-10-23/CODEX_LOG.md（仅追加本条）；产品源码/测试不变。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T9-20261101T1422Z/log-format-index.py（只读现有标题并追加索引、更新D交接收据）。
+- 退出码：0
+- 结果：测试仍Python39PASS/0FAIL/0SKIP、Vitest27PASS/0FAIL/0SKIP，非重新执行；三档及保护巡检未验证边界均保持。POS01至10的helper误将UTC放在标题末尾，标准要求UTC紧跟序号；以下只作为各原条的标准索引，不代表重执行，也不改原文：
+```text
+### POS-T9-01 2026-11-01T14:23:40Z 范围与前序产出排查，源码前记录
+### POS-T9-02 2026-11-01T14:25:29Z 发布时刻及计算行为RED已实测
+### POS-T9-03 2026-11-01T14:26:12Z 计算与采集首轮8项GREEN，路由2项行为RED
+### POS-T9-04 2026-11-01T14:27:46Z 独审5项完整性RED与配置模式RED，修复前后证据保留
+### POS-T9-05 2026-11-01T14:28:19Z 最终相关39项Python及27项Vitest通过，冻结采集源码
+### POS-T9-06 2026-11-01T14:29:24Z 十一序列真实采集及逐SHA核验通过，记录口径差异
+### POS-T9-07 2026-11-01T14:29:24Z 补记前端行为RED与初轮静态原输出
+### POS-T9-08 2026-11-01T14:29:46Z 只读预览前快照及唯一API加Vite启动
+### POS-T9-09 2026-11-01T14:32:02Z 页面11项通过并停止，完整性观察器junction边界纠正
+### POS-T9-10 2026-11-01T14:32:56Z 三档交接与保护目录巡检停止，T9结束待复核
+```
+- 证据：D:/DH-pos-T9-20261101T1422Z/log-entry-titles.txt、log-entry-canonical-index.txt、delivery-receipt.json；原10条完整正文和时间保留。
+- 偏离本方案之处及原因：早期日志标题顺序实现错误；按只追加约束用本条补标准索引，不能把已有错误标题改写为符合。最终回复将披露，交Claude复核。
+- 下一步：结束T9；不再进行代码、测试、数据或保护目录巡检。
+
+### REVIEW-POS-T9 2026-11-01T14:45Z Claude 复核：通过（附 2 项说明）
+- 新增 11 个文件和 2 处接线与日志一致；受保护目录用 Claude 自己的快照比对，前后一致（Codex 自查因 junction 中断，不影响结论）；无禁止操作。
+- 亲自重跑三个新测试文件：16 passed。
+- 原始数据核对：WALCL 2026-10-28 = 6,745,635 百万；WTREGEN（周均）= 999,727 百万；RRP = 0.176 十亿。净流动性 = 6,745.635 − 999.727 − 0.176 = 5,745.732 十亿，与页面一致。H.4.1 可见时间 10-29 20:30 UTC = 周四 16:30 美东，规则正确。
+- 与方案第 13 节外部数值 5.73 万亿 / 周降 784 亿的差异来自口径：本实现用 WTREGEN 周均，外部引用用周三收盘值。周均口径与 Au79 文中 weekly-average 数字（5,745.7 / −55.6）一致，接受。
+- 说明 1：FRED CSV 是当前修订值，不是历史当时值。T4 若用宏观特征，要在报告里注明"修订值，非严格 PIT"。
+- 说明 2：卡片里逆回购与 SOFR−IORB 两项是日度数据，观察日期为 10-29，可以接受。
+
+### POS-T3-01 2026-11-01T14:40:43Z 范围与输入核对，源码改动前登记
+- 目的：只执行T3标准库纯特征与离线验收；已按顺序读AGENTS、方案指定章节、开发手册、最近POS/REVIEW。T1-R2/T2/T9均经Claude通过；不启动页面/worker/开发实例。
+- 改动文件：拟新建 E:/project/study/codex/dsh/decision-hub/packages/kernel/decision_hub_kernel/application/positioning_features.py、packs/positioning/thresholds.v1.yaml、tests/market_risk/test_positioning_features.py（均absent）；仅追加本日志。辅助验收脚本与全部大输出放D:/DH-pos-T3-20261101T1438Z/。
+- 命令：Get-Content AGENTS.md；方案指定章节及DEVELOPMENT_WORKFLOW.md；rg最近POS/REVIEW；git status --short；只读T1 ports、T9计算及T2/T9 manifest/CSV表头。
+- 退出码：0。
+- 结果：PASS 0 / FAIL 0 / SKIP 0（排查，尚无测试）。代码未完成 / 测试未执行 / 真实数据验证未执行。
+- 证据：D:/DH-pos-T3-20261101T1438Z/log-before.json、git-status-codex-before.txt、既有protected-before.txt；输入实际为每币根manifest.json，非各子目录manifest。
+- 偏离本方案之处及原因：按Claude补充，资金费历史/实时均仅Binance，C不使用爆仓；F11排除。宏观available_at过滤且注明修订值非严格PIT。F8历史无mark/index，必须None。拟用midrank分位保证含重复值镜像、总体资金费标准差/对数小时收益的样本年化标准差；90天参考排除t本身；窗口缺桶或空值不插补。10行不足90天不缩小生产窗口，手算覆盖基础统计与冷窗口输出。未决：真实缺口对窗口覆盖、资金费真实毫秒时间、增量性能待测试。现有T0/T1/T2/T9改动保留，不建分支/提交或改git配置。
+- 下一步：先写防未来、镜像、缺段、手算及实时转换RED测试，再实现同一增量引擎；输出2026-10特征和2022–2026年度状态计数，不算未来涨跌。
+### POS-T3-02 2026-11-01T14:42:05Z 必需测试首轮RED已保留
+- 目的：在生产实现前观察防泄漏、镜像、冷窗口、真实缺段、C状态、转换与增量一致性失败。
+- 改动文件：E:/project/study/codex/dsh/decision-hub/tests/market_risk/test_positioning_features.py（新建）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-T3-20261101T1438Z/red-internal.log --basetemp D:/DH-pos-T3-20261101T1438Z/red-tmp tests/market_risk/test_positioning_features.py
+- 退出码：1。
+- 结果：PASS 0 / FAIL 11 / SKIP 0；新模块未实现，明确feature missing断言失败，非业务通过。最后40行：
+``text
+name = 'packages.kernel.decision_hub_kernel.application.positioning_features'
+import_ = <function _gcd_import at 0x00000195C4D080E0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'packages.kernel.decision_hub_kernel.application.positioning_features'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_naive_time_rejected() -> None:
+        with pytest.raises(ValueError):
+>           api().compute_features([], as_of=NOW.replace(tzinfo=None))
+            ^^^^^
+
+tests\market_risk\test_positioning_features.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def api() -> Any:
+        try:
+            return importlib.import_module(
+                "packages.kernel.decision_hub_kernel.application.positioning_features")
+        except ModuleNotFoundError:
+>           pytest.fail("T3 positioning feature implementation is missing")
+E           Failed: T3 positioning feature implementation is missing
+
+tests\market_risk\test_positioning_features.py:20: Failed
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_features.py::test_future_extremes_and_unavailable_rows_cannot_leak
+FAILED tests/market_risk/test_positioning_features.py::test_mirror_swaps_crowding_and_a_b_with_ties
+FAILED tests/market_risk/test_positioning_features.py::test_ten_rows_hand_calculated_cold_window_and_midrank
+FAILED tests/market_risk/test_positioning_features.py::test_missing_hour_in_window_is_unknown_without_interpolation[gap]
+FAILED tests/market_risk/test_positioning_features.py::test_missing_hour_in_window_is_unknown_without_interpolation[null]
+FAILED tests/market_risk/test_positioning_features.py::test_kline_gap_invalidates_returns_and_realized_volatility
+FAILED tests/market_risk/test_positioning_features.py::test_funding_sign_transition_and_oi_drop_select_c_without_liquidations
+FAILED tests/market_risk/test_positioning_features.py::test_incremental_output_equals_pure_queries
+FAILED tests/market_risk/test_positioning_features.py::test_snapshot_conversion_ignores_okx_and_liquidation_and_keeps_fetch_time
+FAILED tests/market_risk/test_positioning_features.py::test_history_conversion_preserves_funding_milliseconds_and_empty_metrics
+FAILED tests/market_risk/test_positioning_features.py::test_naive_time_rejected
+============================= 11 failed in 2.21s ==============================
+``
+- 证据：D:/DH-pos-T3-20261101T1438Z/red.log。
+- 偏离本方案之处及原因：数据manifest实际在每币根目录；资金费毫秒保留原时刻，覆盖允许配置30秒源发布时间抖动而不提前可见。输入数值以Decimal接入，在计算边界明确float，用标准库。继续保持既定90天与候选阈值，无阈值调优。
+- 下一步：实现唯一共享引擎及配置，修正代码使既有断言通过，不改RED断言。
+
+### POS-T3-03 2026-11-01T14:43:57Z 首轮GREEN与边界RED，修复缺失四象限和零主动比
+- 目的：保留11项GREEN、边界2RED和首次静态问题，按实际失败修复
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，absent → 8e07d30fdbfc42a9af5205f6bd0169cadd8bf49c567394c2421537296d411406）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，absent → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，absent → fc0201edbe9f9b1b3824744cb728d760e805cb1f2c8f8a6ad85ed5d59b9e3ea2）；本日志仅追加。
+- 命令：green01: pytest同原文件新basetemp；boundary-red: pytest -k missing_quadrant/zero_taker/d_state/reference_window；ruff01/pyright01限定两文件，完整命令见会话及日志
+- 退出码：见结果及对应命令证据。
+- 结果：green01 exit0 PASS11/FAIL0/SKIP0；boundary-red exit1 PASS2/FAIL2/SKIP0/11deselected；ruff01工具1(2诊断)、pyright01工具1(3诊断)，PowerShell尾Get-Content使外层0，不冒通过
+```text
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 15 items / 11 deselected / 4 selected
+
+tests\market_risk\test_positioning_features.py FF..                      [100%]
+
+================================== FAILURES ===================================
+_________ test_missing_quadrant_does_not_silently_omit_crowding_bonus _________
+
+    def test_missing_quadrant_does_not_silently_omit_crowding_bonus() -> None:
+        module = api()
+        rows = [row for row in history(crowded=True) if row.metric != "close"]
+        result = module.compute_features(rows, as_of=NOW)
+>       assert result.long_crowding is None
+E       AssertionError: assert 1.0 is None
+E        +  where 1.0 = PositioningFeaturesV1(as_of=datetime.datetime(2026, 10, 20, 0, 0, tzinfo=datetime.timezone.utc), values={'f1_4h': 0.63...h': 1, 'f2': 0, 'f6': 2160, 'f7': 1}, missing=('f10', 'rv_percentile', 'f2'), schema_version='positioning-features.v1').long_crowding
+
+tests\market_risk\test_positioning_features.py:180: AssertionError
+_________ test_zero_taker_observation_is_included_in_arithmetic_mean __________
+
+    def test_zero_taker_observation_is_included_in_arithmetic_mean() -> None:
+        module = api()
+        rows = [row for row in history() if row.metric != "taker_ratio"]
+        for i in range(93 * 24 * 2 + 1):
+            rows.append(module.PositioningRow(NOW - timedelta(minutes=30 * (93 * 48 - i)),
+                                              "taker_ratio", Decimal(1), 1800))
+        rows = [replace(row, value=Decimal(0)) if row.metric == "taker_ratio" and (
+            row.period_end == NOW - timedelta(minutes=30)) else row for row in rows]
+        result = module.compute_features(rows, as_of=NOW)
+>       assert result.values["f7"] == pytest.approx(-0.6931471805599453)
+E       assert None == -0.6931471805599453 ± 6.9e-07
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: -0.6931471805599453 ± 6.9e-07
+
+tests\market_risk\test_positioning_features.py:194: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_features.py::test_missing_quadrant_does_not_silently_omit_crowding_bonus
+FAILED tests/market_risk/test_positioning_features.py::test_zero_taker_observation_is_included_in_arithmetic_mean
+================= 2 failed, 2 passed, 11 deselected in 0.77s ==================
+```
+```text
+B905 `zip()` without an explicit `strict=` parameter
+   --> packages\kernel\decision_hub_kernel\application\positioning_features.py:181:56
+    |
+179 |             rv = None
+180 |             if prices and len(prices) == 25 and all(price > 0 for price in prices):
+181 |                 rv = stdev(math.log(b / a) for a, b in zip(prices, prices[1:])) * math.sqrt(
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^
+182 |                     _CFG["annual_hours"])
+183 |             self.series.setdefault("rv", _Series(series.cadence)).add(row.period_end, rv)
+    |
+help: Add explicit value for parameter `strict=`
+
+E501 Line too long (103 > 100)
+   --> packages\kernel\decision_hub_kernel\application\positioning_features.py:271:101
+    |
+269 |     funding, previous, oi = (v[key] for key in ("funding", "funding_previous_24h", "f1_24h"))
+270 |     c = (oi <= -_CFG["deleveraging_drop"] and funding < 0 <= previous) if (
+271 |         isinstance(oi, float) and isinstance(funding, float) and isinstance(previous, float)) else None
+    |                                                                                                     ^^^
+272 |     a = long >= _CFG["crowding_high"] and funding > 0 if (
+273 |         long is not None and isinstance(funding, float)) else None
+    |
+
+Found 2 errors.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).
+```
+```text
+e:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py
+  e:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py:277:9 - error: Operator "<" not supported for types "float | str | None" and "float"
+    Operator "<" not supported for types "str" and "float"
+    Operator "<" not supported for types "None" and "float" (reportOperatorIssue)
+  e:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py:277:42 - error: Operator "<" not supported for types "float | str | None" and "float"
+    Operator "<" not supported for types "str" and "float"
+    Operator "<" not supported for types "None" and "float" (reportOperatorIssue)
+  e:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py:277:75 - error: Operator ">" not supported for types "float | str | None" and "float"
+    Operator ">" not supported for types "str" and "float"
+    Operator ">" not supported for types "None" and "float" (reportOperatorIssue)
+3 errors, 0 warnings, 0 informations
+WARNING: there is a new pyright version available (v1.1.411 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/{green01,boundary-red,ruff01,pyright01}.log
+- 偏离本方案之处及原因：deque增量淘汰与bisect维护排序集，索引分批裁剪。首次日志helper读取PowerShell UTF16失败，追加前中止，已按BOM解码重试；原失败见会话，不删输出
+- 下一步：运行15项与静态；真实历史期间冻结源码
+
+
+### POS-T3-04 2026-11-01T14:45:09Z 15项及静态GREEN，独审复现资金费方差与轮询权重RED
+- 目的：冻结前关闭独审发现的两项实质数值口径问题
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，8e07d30fdbfc42a9af5205f6bd0169cadd8bf49c567394c2421537296d411406 → 8e07d30fdbfc42a9af5205f6bd0169cadd8bf49c567394c2421537296d411406）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，fc0201edbe9f9b1b3824744cb728d760e805cb1f2c8f8a6ad85ed5d59b9e3ea2 → 8bdf9168c8b398f2ea6b1a8efd6ade563210a81bf453364033d8c6dbec5af4db）；本日志仅追加。
+- 命令：green02 pytest本文件15项；ruff02与pyright02限定本任务两文件；review-red pytest -k constant_funding/realtime_funding
+- 退出码：见结果及对应命令证据。
+- 结果：green02 exit0 PASS15/FAIL0/SKIP0；Ruff02 exit0/Pyright02 exit0零诊断；review-red exit1 PASS0/FAIL2/SKIP0/15deselected，常量窗口虚假z=20778816.64799376、轮询参考数272应270
+```text
+tests\market_risk\test_positioning_features.py FF                        [100%]
+
+================================== FAILURES ===================================
+____ test_constant_funding_reference_does_not_manufacture_extreme_z_score _____
+
+    def test_constant_funding_reference_does_not_manufacture_extreme_z_score() -> None:
+        module = api()
+        rows = [module.PositioningRow(NOW - timedelta(hours=8 * (270 - i)), "funding_rate",
+                                      Decimal("0.0001") if i < 270 else Decimal("0.0002"),
+                                      28800) for i in range(271)]
+        result = module.compute_features(rows, as_of=NOW)
+>       assert result.values["f3"] is None
+E       assert 20778816.64799376 is None
+
+tests\market_risk\test_positioning_features.py:234: AssertionError
+______ test_realtime_funding_polls_do_not_reweight_settlement_reference _______
+
+    def test_realtime_funding_polls_do_not_reweight_settlement_reference() -> None:
+        from packages.kernel.decision_hub_kernel.ports.positioning import PositioningSnapshotV1
+    
+        module = api()
+        rows = [row for row in history() if row.period_end < NOW - timedelta(hours=1)]
+        samples = []
+        for minutes in (30, 15, 0):
+            t = NOW - timedelta(minutes=minutes)
+            snapshot = PositioningSnapshotV1(
+                symbol="BTCUSDT", venue="binance", metric="funding_rate", status="ok",
+                value=Decimal("0.0003"), unit="rate", period_end=t, fetched_at=t,
+                source_url="https://example.test", raw_sha256="b" * 64)
+            samples.append(module.row_from_snapshot(snapshot))
+        expected = module.compute_features([*rows, samples[-1]], as_of=NOW)
+        actual = module.compute_features([*rows, *samples], as_of=NOW)
+>       assert actual.sample_count["f3"] == expected.sample_count["f3"] == 270
+E       assert 272 == 270
+
+tests\market_risk\test_positioning_features.py:253: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_features.py::test_constant_funding_reference_does_not_manufacture_extreme_z_score
+FAILED tests/market_risk/test_positioning_features.py::test_realtime_funding_polls_do_not_reweight_settlement_reference
+====================== 2 failed, 15 deselected in 2.84s =======================
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/{green02,ruff02,pyright02,review-red}.log
+- 偏离本方案之处及原因：T1 premium.period_end是采样时间而非结算时间。实时Binance funding/DVOL作为当前查询值，不进入历史8h/1h参考分布；需与真实历史参考行一起构造输入，不伪造结算时间。稳定pstdev替代相减方差以消除消去误差；排序仍增量维护
+- 下一步：修复后相关回归、长度/静态/peer复查，源码冻结再执行全量
+
+
+### POS-T3-05 2026-11-01T14:46:35Z 17项GREEN及静态零诊断，UTC归一化反例已修复
+- 目的：完成数值口径修复并记录UTC存储边界
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，8e07d30fdbfc42a9af5205f6bd0169cadd8bf49c567394c2421537296d411406 → 18566e8dbcec7a48176027f41da35838bc22d555b02a4e80a798ef9b3bc99dad）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，8bdf9168c8b398f2ea6b1a8efd6ade563210a81bf453364033d8c6dbec5af4db → 6b5df0d03e3fb2efab8b847cd1cc927b523a38bf65aa190f0d9adacc10af3083）；本日志仅追加。
+- 命令：green03 pytest本文件17项；ruff03/pyright03两owned文件；AST长度检查；utc-red pytest -k aware_offsets/macro_available
+- 退出码：见结果及对应命令证据。
+- 结果：green03 exit0 PASS17/FAIL0/SKIP0；ruff03/pyright03 exit0零诊断；长度源码316行/最大39，测试255行/最大21；UTC-red exit1 PASS1/FAIL1/SKIP0/17deselected
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: E:\project\study\codex\dsh\decision-hub
+configfile: pyproject.toml
+plugins: anyio-4.14.2, langsmith-0.11.1, asyncio-0.26.0, typeguard-4.6.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 19 items / 17 deselected / 2 selected
+
+tests\market_risk\test_positioning_features.py F.                        [100%]
+
+================================== FAILURES ===================================
+__________________ test_aware_offsets_are_normalized_to_utc ___________________
+
+    def test_aware_offsets_are_normalized_to_utc() -> None:
+        from datetime import timezone
+    
+        module = api()
+        local = NOW.astimezone(timezone(timedelta(hours=8)))
+        row = module.PositioningRow(local, "oi_value", Decimal(1))
+        result = module.compute_features([row], as_of=local)
+>       assert row.period_end.tzinfo == UTC
+E       AssertionError: assert datetime.timezone(datetime.timedelta(seconds=28800)) == datetime.timezone.utc
+E        +  where datetime.timezone(datetime.timedelta(seconds=28800)) = datetime.datetime(2026, 10, 20, 8, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800))).tzinfo
+E        +    where datetime.datetime(2026, 10, 20, 8, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800))) = PositioningRow(period_end=datetime.datetime(2026, 10, 20, 8, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800))), metric='oi_value', value=Decimal('1'), cadence_seconds=300, available_at=None, reference=True).period_end
+
+tests\market_risk\test_positioning_features.py:265: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_features.py::test_aware_offsets_are_normalized_to_utc
+================= 1 failed, 1 passed, 17 deselected in 0.53s ==================
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/{green03,ruff03,pyright03,utc-red}.log、feature-review.md
+- 偏离本方案之处及原因：纯特征接口接受带时区输入且归一UTC。midrank=(left+right)/(2n)以保证倒数/取反时含tie镜像；F3百分位与同一窗口z的百分位单调等价，不对不同时点的z混排。F10为24个小时对数收益样本std*sqrt8760。状态C资金费转负解释为当前<0且24h前>=0，优先C/A/B/D；均未看未来涨跌调参
+- 下一步：最终相关单测/静态与开发状态只读核对；冻结源码进行唯一全量验收
+
+
+### POS-T3-06 2026-11-01T14:47:02Z 相关99项及静态通过，冻结源码开始真实历史验收
+- 目的：分离代码完成/测试通过与待执行真实数据验证
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，18566e8dbcec7a48176027f41da35838bc22d555b02a4e80a798ef9b3bc99dad → 18566e8dbcec7a48176027f41da35838bc22d555b02a4e80a798ef9b3bc99dad）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，6b5df0d03e3fb2efab8b847cd1cc927b523a38bf65aa190f0d9adacc10af3083 → 6b5df0d03e3fb2efab8b847cd1cc927b523a38bf65aa190f0d9adacc10af3083）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-T3-20261101T1438Z/final-tests-internal.log --basetemp D:/DH-pos-T3-20261101T1438Z/final-tests-tmp tests/market_risk/test_positioning_features.py tests/market_risk/test_positioning_adapter.py tests/historical/test_binance_vision_metrics.py tests/decision_product/test_macro_liquidity.py；ruff/pyright check限定新两文件；pwsh -NoProfile -File infra/dsh/status-dev.ps1 -DevelopmentRoot data/development/default；下一唯一真实命令 .venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/validate_history.py
+- 退出码：见结果及对应命令证据。
+- 结果：代码完成；测试通过：exit0 PASS99/FAIL0/SKIP0（T3 19+T1 58+T2 18+macro4），7.43s；Ruff/Pyright exit0零诊断。官方status exit0 stopped/absent/listeners=[]；复用PID未操作。真实历史尚未执行，下一运行期间源码冻结
+- 证据：D:/DH-pos-T3-20261101T1438Z/{final-tests,ruff-final,pyright-final,status-dev}.log；validate_history.py
+- 偏离本方案之处及原因：T3无需页面或worker，不启动实例、不跑全仓/完整发布、不调用网络或模型；参考集采用严格时间与缺段验证。源模块320行内、函数最大39；不把既有代码的测试通过外推项目完成
+- 下一步：同一进程观测离线历史终态，记录时长/缺口/最大值及年度状态；失败保留原件不盲重跑
+
+
+### POS-T3-07 2026-11-01T14:50:37Z 首轮真实计算终态，两个边界RED阻止交付并保留原件
+- 目的：明确机械数据PASS不等于最终特征验收，保留首轮而不覆盖历史
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，18566e8dbcec7a48176027f41da35838bc22d555b02a4e80a798ef9b3bc99dad → 18566e8dbcec7a48176027f41da35838bc22d555b02a4e80a798ef9b3bc99dad）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，6b5df0d03e3fb2efab8b847cd1cc927b523a38bf65aa190f0d9adacc10af3083 → 6b5df0d03e3fb2efab8b847cd1cc927b523a38bf65aa190f0d9adacc10af3083）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/validate_history.py；pytest D:/DH-pos-T3-20261101T1438Z/test_final_boundaries.py，原命令/输出见final-boundary-red.log；下一 archive_initial.py 仅将五份首轮D产物移入全新initial-history并逐SHA核对
+- 退出码：见结果及对应命令证据。
+- 结果：真实计算exit0：21180点/14129输入文件逐SHA/185.289s，工具status=passed；但最终边界PASS0/FAIL2/SKIP0，整体特征验收未通过。全部真实计算期间源码pins不变，未查看未来结果
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: E:\project\study\codex\dsh\decision-hub
+plugins: anyio-4.14.2, langsmith-0.11.1, asyncio-0.26.0, typeguard-4.6.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 2 items
+
+. FF                                                                     [100%]
+
+================================== FAILURES ===================================
+_________ test_current_metrics_bucket_missing_is_not_carried_forward __________
+
+    def test_current_metrics_bucket_missing_is_not_carried_forward():
+        rows = [PositioningRow(NOW - timedelta(minutes=5 * (25920 - i)),
+                               'global_ls_ratio', Decimal('1.2')) for i in range(25920)]
+        result = compute_features(rows, as_of=NOW)
+>       assert result.values['f4'] is None
+E       assert 0.5 is None
+
+D:\DH-pos-T3-20261101T1438Z\test_final_boundaries.py:17: AssertionError
+___________ test_exact_eight_percent_drop_is_inclusive_for_state_c ____________
+
+    def test_exact_eight_percent_drop_is_inclusive_for_state_c():
+        rows = [PositioningRow(NOW - timedelta(hours=2208 - i), 'oi_value',
+                               Decimal(10000) if i < 2208 else Decimal(9200), 3600)
+                for i in range(2209)]
+        rows.extend(PositioningRow(NOW - timedelta(hours=8 * (276 - i)), 'funding_rate',
+                                   Decimal('0.0001') if i < 276 else Decimal('-0.0001'), 28800)
+                    for i in range(277))
+        result = compute_features(rows, as_of=NOW)
+>       assert result.values['f1_24h'] == -0.08
+E       assert -0.07999999999999996 == -0.08
+
+D:\DH-pos-T3-20261101T1438Z\test_final_boundaries.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED ::test_current_metrics_bucket_missing_is_not_carried_forward - assert ...
+FAILED ::test_exact_eight_percent_drop_is_inclusive_for_state_c - assert -0.0...
+============================== 2 failed in 2.83s ==============================
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/real-history.log、final-boundary-red.log、initial-history/（下一归档）、initial-history-archive-receipt.json
+- 偏离本方案之处及原因：发现并补充当前缺桶前向沿用及精确8%浮点边界。修复采用age<cadence、差值后除以前值；30s仅保留源间gap抖动，阈值0.08不变。因明确新反例而允许修复后重算，非盲重试/调留出集，无之后涨跌标签
+- 下一步：首轮原件保全后将两条原断言加入本任务测试，最小修复→GREEN，再冻结源重算根目录最终产物
+
+
+### POS-T3-08 2026-11-01T14:51:28Z 边界扩展RED确认，保留Decimal精确计算而不调整阈值
+- 目的：阻止局部浮点公式只修特例，覆盖三种精确8%下降
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，18566e8dbcec7a48176027f41da35838bc22d555b02a4e80a798ef9b3bc99dad → a79530397e0a1000a79037203d415a40a7dadcca1e5e77301ba4a2839925cd39）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，6b5df0d03e3fb2efab8b847cd1cc927b523a38bf65aa190f0d9adacc10af3083 → ac1144844d106a2e09b720cbe6c015d2ddb0a2ea651fe07fb33688e419b4d1d8）；本日志仅追加。
+- 命令：decimal-boundary-red：pytest本任务文件 -k exact_eight，完整命令与输出见日志；两条原始边界断言已加入正式测试，旧断言未改
+- 退出码：见结果及对应命令证据。
+- 结果：decimal-boundary-red exit1 PASS1/FAIL2/SKIP0/20deselected；9200.92/10001及92.0092/100.01均复现浮点漏判。未重复真实全量，仍在单测修复阶段
+```text
+prior = '10001', current = '9200.92'
+
+    @pytest.mark.parametrize("prior,current", [("10000", "9200"), ("10001", "9200.92"),
+                                               ("100.01", "92.0092")])
+    def test_exact_eight_percent_drop_is_inclusive_for_state_c(prior: str, current: str) -> None:
+        module = api()
+        rows = [module.PositioningRow(NOW - timedelta(hours=2208 - i), "oi_value",
+                                      Decimal(prior) if i < 2208 else Decimal(current), 3600)
+                for i in range(2209)]
+        rows.extend(module.PositioningRow(NOW - timedelta(hours=8 * (276 - i)), "funding_rate",
+                                          Decimal("0.0001") if i < 276 else Decimal("-0.0001"), 28800)
+                    for i in range(277))
+        result = module.compute_features(rows, as_of=NOW)
+>       assert result.values["f1_24h"] == -0.08
+E       assert -0.07999999999999999 == -0.08
+
+tests\market_risk\test_positioning_features.py:303: AssertionError
+___ test_exact_eight_percent_drop_is_inclusive_for_state_c[100.01-92.0092] ____
+
+prior = '100.01', current = '92.0092'
+
+    @pytest.mark.parametrize("prior,current", [("10000", "9200"), ("10001", "9200.92"),
+                                               ("100.01", "92.0092")])
+    def test_exact_eight_percent_drop_is_inclusive_for_state_c(prior: str, current: str) -> None:
+        module = api()
+        rows = [module.PositioningRow(NOW - timedelta(hours=2208 - i), "oi_value",
+                                      Decimal(prior) if i < 2208 else Decimal(current), 3600)
+                for i in range(2209)]
+        rows.extend(module.PositioningRow(NOW - timedelta(hours=8 * (276 - i)), "funding_rate",
+                                          Decimal("0.0001") if i < 276 else Decimal("-0.0001"), 28800)
+                    for i in range(277))
+        result = module.compute_features(rows, as_of=NOW)
+>       assert result.values["f1_24h"] == -0.08
+E       assert -0.07999999999999997 == -0.08
+
+tests\market_risk\test_positioning_features.py:303: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_features.py::test_exact_eight_percent_drop_is_inclusive_for_state_c[10001-9200.92]
+FAILED tests/market_risk/test_positioning_features.py::test_exact_eight_percent_drop_is_inclusive_for_state_c[100.01-92.0092]
+================= 2 failed, 1 passed, 20 deselected in 0.20s ==================
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/decimal-boundary-red.log、initial-history-archive-receipt.json
+- 偏离本方案之处及原因：POS07拟差值除以前值仍有精度误差，按独审新反例改为保留原始Decimal端点计算F1/变化，再转float输出。历史窗口完整与当前值新鲜度分离：参考窗口无需含t，当前指标单独age<cadence，不伪造结算点。阈值仍0.08且不加isclose
+- 下一步：23项及相关回归/静态通过后，冻结源进行最终唯一新候选全量
+
+
+### POS-T3-09 2026-11-01T14:52:04Z 精确边界103项GREEN，实时过期快照反例RED后统一新鲜度
+- 目的：把相同缺桶规则同时应用历史行与query-only快照，准备最终冻结
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，a79530397e0a1000a79037203d415a40a7dadcca1e5e77301ba4a2839925cd39 → 25fb80f981754df629ea5745c97f7ffba7dd6e51bd3650fc8665a86c893d587e）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，ac1144844d106a2e09b720cbe6c015d2ddb0a2ea651fe07fb33688e419b4d1d8 → 564974b5b6e8ca9e0d7bfc283fa08f7917078445332e1835d87013a74493759f）；本日志仅追加。
+- 命令：final02-tests pytest同四文件；ruff-final02/pyright-final02限定两文件；expiry-red pytest本文件 -k expired_query
+- 退出码：见结果及对应命令证据。
+- 结果：final02 exit0 PASS103/FAIL0/SKIP0，7.35s；Ruff/Pyright exit0零诊断。expiry-red exit1 PASS0/FAIL1/SKIP0/23deselected；过期DVOL快照从f9=1.0修为None，最终回归待执行
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: E:\project\study\codex\dsh\decision-hub
+configfile: pyproject.toml
+plugins: anyio-4.14.2, langsmith-0.11.1, asyncio-0.26.0, typeguard-4.6.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 24 items / 23 deselected / 1 selected
+
+tests\market_risk\test_positioning_features.py F                         [100%]
+
+================================== FAILURES ===================================
+____ test_expired_query_only_snapshot_cannot_replace_missing_current_dvol _____
+
+    def test_expired_query_only_snapshot_cannot_replace_missing_current_dvol() -> None:
+        module = api()
+        rows = [row for row in history() if not (row.metric == "dvol" and row.period_end == NOW)]
+        rows.append(module.PositioningRow(NOW - timedelta(hours=1), "dvol", Decimal(999), 3600,
+                                          available_at=NOW - timedelta(hours=1), reference=False))
+        result = module.compute_features(rows, as_of=NOW)
+>       assert result.values["f9"] is None
+E       assert 1.0 is None
+
+tests\market_risk\test_positioning_features.py:313: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/market_risk/test_positioning_features.py::test_expired_query_only_snapshot_cannot_replace_missing_current_dvol
+====================== 1 failed, 23 deselected in 0.36s =======================
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/{final02-tests,ruff-final02,pyright-final02,expiry-red}.log
+- 偏离本方案之处及原因：历史和实时当前值均age<cadence；参考窗口排除t，完整性不依赖t是否存在，由当前值检查独立拒绝缺桶。配置source_jitter_seconds仅允许实际观测间发布时间抖动，不给缺桶补值。原始Decimal端点已保留，未放宽8%条件
+- 下一步：最终104项/静态及非作者窄审后，冻结源码执行最终历史候选，不再加功能
+
+
+### POS-T3-10 2026-11-01T14:52:25Z 最终104项及静态通过，启动最终冻结数据候选
+- 目的：对最终源码执行真实数据验证，首次候选全部原件保留
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，25fb80f981754df629ea5745c97f7ffba7dd6e51bd3650fc8665a86c893d587e → 25fb80f981754df629ea5745c97f7ffba7dd6e51bd3650fc8665a86c893d587e）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，564974b5b6e8ca9e0d7bfc283fa08f7917078445332e1835d87013a74493759f → 564974b5b6e8ca9e0d7bfc283fa08f7917078445332e1835d87013a74493759f）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-T3-20261101T1438Z/final03-tests-internal.log --basetemp D:/DH-pos-T3-20261101T1438Z/final03-tests-tmp tests/market_risk/test_positioning_features.py tests/market_risk/test_positioning_adapter.py tests/historical/test_binance_vision_metrics.py tests/decision_product/test_macro_liquidity.py；.venv/Scripts/python.exe -B -X utf8 -m ruff check packages/kernel/decision_hub_kernel/application/positioning_features.py tests/market_risk/test_positioning_features.py；.venv/Scripts/python.exe -B -X utf8 -m pyright packages/kernel/decision_hub_kernel/application/positioning_features.py tests/market_risk/test_positioning_features.py；下一 .venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/validate_history.py
+- 退出码：见结果及对应命令证据。
+- 结果：代码完成；测试通过 exit0 PASS104/FAIL0/SKIP0，7.50s（T3 24/T1 58/T2 18/macro4）；Ruff0/Pyright0。最终真实数据待终态。初次21180点/185.289s仅先前候选，不冒最终通过
+- 证据：D:/DH-pos-T3-20261101T1438Z/{final03-tests,ruff-final03,pyright-final03}.log；initial-history/；下一 real-history-final.log
+- 偏离本方案之处及原因：最终来源与先前候选不同，只重算变更后候选；不修改任何T4结果或标签，阈值配置SHA始终不变。所有历史/F3/宏观限制仍保留，页面不适用
+- 下一步：持续观测最终数据计算同一进程终态，核验最大值/缺口/年度计数及最终工作区差量后交Claude复核
+
+
+### POS-T3-11 2026-11-01T14:55:10Z 独审参考尾桶缺失RED，当前冻结批次保留待最小修复
+- 目的：补齐实时当前值与真实90天参考完整性的独立守门
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，25fb80f981754df629ea5745c97f7ffba7dd6e51bd3650fc8665a86c893d587e → 25fb80f981754df629ea5745c97f7ffba7dd6e51bd3650fc8665a86c893d587e）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，564974b5b6e8ca9e0d7bfc283fa08f7917078445332e1835d87013a74493759f → 564974b5b6e8ca9e0d7bfc283fa08f7917078445332e1835d87013a74493759f）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-T3-20261101T1438Z/reference-tail-red-internal.log --basetemp D:/DH-pos-T3-20261101T1438Z/reference-tail-red-tmp D:/DH-pos-T3-20261101T1438Z/test_final_boundaries.py -k missing_last_reference；独审240天裁剪探针见final-feature-review-probes.json
+- 退出码：见结果及对应命令证据。
+- 结果：reference-tail-red exit1 PASS0/FAIL1/SKIP0/2deselected；缺末参考桶2159/2160点却输出f9=1.0。独审Decimal裁剪240天/1441查询/6次裁剪通过。真实计算session99822仍运行，未改E源码，不冒交付通过
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: E:\project\study\codex\dsh\decision-hub
+plugins: anyio-4.14.2, langsmith-0.11.1, asyncio-0.26.0, typeguard-4.6.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items / 2 deselected / 1 selected
+
+. F                                                                      [100%]
+
+================================== FAILURES ===================================
+______ test_missing_last_reference_bucket_is_not_replaced_by_fresh_query ______
+
+    def test_missing_last_reference_bucket_is_not_replaced_by_fresh_query():
+        rows = [PositioningRow(NOW - timedelta(hours=2160 - i), 'dvol', Decimal(30), 3600)
+                for i in range(2159)]
+        rows.append(PositioningRow(NOW, 'dvol', Decimal(40), 3600,
+                                   available_at=NOW, reference=False))
+        result = compute_features(rows, as_of=NOW)
+>       assert result.values['f9'] is None
+E       assert 1.0 is None
+
+D:\DH-pos-T3-20261101T1438Z\test_final_boundaries.py:38: AssertionError
+=========================== short test summary info ===========================
+FAILED ::test_missing_last_reference_bucket_is_not_replaced_by_fresh_query - ...
+======================= 1 failed, 2 deselected in 0.18s =======================
+```
+- 证据：D:/DH-pos-T3-20261101T1438Z/reference-tail-red.log、final-feature-review.md、final-feature-review-probes.json
+- 偏离本方案之处及原因：参考完整性再要求N个实际参考样本及尾点age<=cadence+jitter；当前值仍age<cadence。任意正负timestamp jitter导致N-1时将保守unknown，不默认补值。该缺失处理属于T3，未改变阈值或研究/标签
+- 下一步：同进程终态后保留第二候选原件，再精确修复/105项GREEN/冻结并计算交付产物
+
+
+### POS-T3-12 2026-11-01T14:56:19Z 参考尾桶缺口已闭合，105项GREEN后冻结交付候选
+- 目的：交付候选完整性检查与最终历史计算，保留两次先前候选
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，25fb80f981754df629ea5745c97f7ffba7dd6e51bd3650fc8665a86c893d587e → 191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，564974b5b6e8ca9e0d7bfc283fa08f7917078445332e1835d87013a74493759f → 9d001eac6aea509a59a1a54c714e6e000c6c021f66d9cde4e99d7c96f3ddf454）；本日志仅追加。
+- 命令：第二候选validate_history.py同句柄终态exit0后archive_pending.py reference-tail-candidate逐SHA保全；.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-T3-20261101T1438Z/acceptance-tests-internal.log --basetemp D:/DH-pos-T3-20261101T1438Z/acceptance-tests-tmp tests/market_risk/test_positioning_features.py tests/market_risk/test_positioning_adapter.py tests/historical/test_binance_vision_metrics.py tests/decision_product/test_macro_liquidity.py；ruff check/pyright两owned文件见acceptance日志；下一 .venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/validate_history.py
+- 退出码：见结果及对应命令证据。
+- 结果：第二候选机械数据exit0：21180点/14129输入/189.874s，因参考尾桶RED不交付。当前代码完成；测试通过 exit0 PASS105/FAIL0/SKIP0，7.48s（T3 25/T1 58/T2 18/macro4）；Ruff0/Pyright0。交付候选真实数据等待终态
+- 证据：D:/DH-pos-T3-20261101T1438Z/{acceptance-tests,acceptance-ruff,acceptance-pyright}.log；reference-tail-candidate/；reference-tail-archive-receipt.json；下一 acceptance-history.log
+- 偏离本方案之处及原因：修复明确测试缺陷而重算候选；两旧冻结批次不删除/改写。N参考样本/尾覆盖/空值/内部gap独立验证；当前值不参与参考完整性。不算任何状态之后涨跌，不调候选阈值
+- 下一步：只观测交付候选数据进程，终态后读CSV/计数/最大值与最终差量，结束T3
+
+
+### POS-T3-13 2026-11-01T15:00:09Z 真实数据与最终105项通过，记录十月最大值及限制
+- 目的：按三档交付T3，保持候选阈值和前序数据，不外推预测效果
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f → 191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，9d001eac6aea509a59a1a54c714e6e000c6c021f66d9cde4e99d7c96f3ddf454 → 7c36bc1dc4966345c7bde189af79030e4c64e123c5ad4965a7781e84628cd27e）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/validate_history.py（同session13969真实终态）；.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/final_readback.py；.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-T3-20261101T1438Z/delivery-tests-internal.log --basetemp D:/DH-pos-T3-20261101T1438Z/delivery-tests-tmp tests/market_risk/test_positioning_features.py tests/market_risk/test_positioning_adapter.py tests/historical/test_binance_vision_metrics.py tests/decision_product/test_macro_liquidity.py；ruff check/pyright两新文件见delivery日志
+- 退出码：见结果及对应命令证据。
+- 结果：代码完成；测试通过：exit0 PASS105/FAIL0/SKIP0，7.60s（T3 25），Ruff/Pyright零诊断。真实数据验证通过：exit0 status=passed，21180点，14129输入逐SHA/bytes/行数核验，189.004906s；oct-features.csv372行，state-counts.json与CSV逐年逐状态一致，已知缺口检查通过；源码/配置及三manifest前后SHA一致。BTC 2026-10-12T00Z至10-29T20Z long_crowding最大0.77119341563786，唯一时刻2026-10-16T12:00:00+00:00。非预测有效/交易资格或项目完成
+- 证据：D:/DH-pos-T3-20261101T1438Z/{acceptance-history,readback,delivery-tests,delivery-ruff,delivery-pyright}.log；features.csv、oct-features.csv、state-counts.json、validation.json、input-manifest.json、readback-receipt.json、review-closed.json
+- 偏离本方案之处及原因：Binance单源资金费及C不使用爆仓按Claude补充；转负定义为当前负/24h前非负。F8历史缺mark/index保留None；F2零变动记flat。F10用小时对数收益样本std年化8760；资金费总体std，midrank含tie镜像。10行按真实90天冷窗口逐项None/计数核对，另手算均值5/总体std sqrt20/3/分位0.5；不缩短90天以制造数值。宏观11原始序列只附列，available_at过滤，修订值非严格PIT。最后真实计算结束后只补全10行测试对所有输出的断言，生产源/配置未变，105项已重新通过。两个旧候选原件保留，不计算任何未来收益，不commit/push/build-product/模型或保护目录写入
+- 下一步：执行有限源/日志前缀/gitHEAD/前序源码/产物核对，追加交接并结束T3，交Claude复核
+
+
+### POS-T3-14 2026-11-01T15:00:41Z 有限差量核对通过并结束T3，交Claude复核
+- 目的：交接最终文件、日志和未外推边界，不开始T4或其他任务
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f → 191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，7c36bc1dc4966345c7bde189af79030e4c64e123c5ad4965a7781e84628cd27e → 7c36bc1dc4966345c7bde189af79030e4c64e123c5ad4965a7781e84628cd27e）；本日志仅追加。
+- 命令：.venv/Scripts/python.exe -B -X utf8 D:/DH-pos-T3-20261101T1438Z/audit_delivery.py；读取delivery-receipt.json核对源码/19份前序文件/HEAD/日志前缀/产物；git diff --check限定三新文件（未跟踪文件不冒空diff为代码审阅）；下一只生成source-manifest.json与log-index.json小索引并再次核日志追加性
+- 退出码：见结果及对应命令证据。
+- 结果：audit exit0 checks_passed=true：生产331行/最大函数39，测试330行/最大函数26，均符合限额；T1/T2/T9共19份前序源码SHA匹配；HEAD未变、原日志字节前缀未变；git新增状态只见两新Python，配置位于此前已untracked的packs目录，已单独逐SHA记录。代码完成 / 测试通过（105PASS/0FAIL/0SKIP）/ 真实数据验证通过（21180点/372十月行/189.004906s）。保护目录未执行全量树扫描，不作全量SHA未变声明，交Claude现有快照复核
+- 证据：D:/DH-pos-T3-20261101T1438Z/delivery-receipt.json、delivery-audit.log、readback-receipt.json、git-status-final.txt、review-closed.json、validation.json；完整执行器/测试日志及两个先前候选原件均保留
+- 偏离本方案之处及原因：没有启动开发实例/worker，官方只读状态为stopped/absent、无监听，原状保留；没有提交/推送/git config/build-product/真实研究/旧Run或正式三目录写入。POS13手算标准差表达明确为sqrt(20/3)，非sqrt(20)/3。保护目录完整比对由Claude复核，本任务未遍历其junction。宏观修订值非严格PIT、历史F8缺失、历史实时单Binance资金费/C排除爆仓及C转负24h解释均保留；未运行页面与T4未来收益评估
+- 下一步：T3执行结束，等待Claude复核；不自动执行其他任务
+
+
+### POS-T3-15 2026-11-01T15:01:10Z 追加更正测试函数长度并形成最终交接索引
+- 目的：更正POS14手写长度数字，保留原条目不改写
+- 改动文件：E:\project\study\codex\dsh\decision-hub\packages\kernel\decision_hub_kernel\application\positioning_features.py（新建/本任务修改，191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f → 191e4a9873db806362398ad5b90c4cb15f48e915714501887548be98e7e3b83f）; E:\project\study\codex\dsh\decision-hub\packs\positioning\thresholds.v1.yaml（新建/本任务修改，3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6 → 3e26cc69d89739c7dc314c0b145d1e04a1c8f483a0e111b088f699d2fb319cd6）; E:\project\study\codex\dsh\decision-hub\tests\market_risk\test_positioning_features.py（新建/本任务修改，7c36bc1dc4966345c7bde189af79030e4c64e123c5ad4965a7781e84628cd27e → 7c36bc1dc4966345c7bde189af79030e4c64e123c5ad4965a7781e84628cd27e）；本日志仅追加。
+- 命令：读取delivery-receipt.json实际AST摘要；随后finalize_index.py验证同源SHA/日志前缀，写source-manifest.json、log-index.json、closure-receipt.json小索引
+- 退出码：见结果及对应命令证据。
+- 结果：既有audit exit0；POS14测试最大函数26为手写误记，实际AST为25行（测试330行，生产331行/最大39），均未越限。105项PASS/0FAIL/0SKIP与真实数据验证结果不受影响；源代码没有修改
+- 证据：D:/DH-pos-T3-20261101T1438Z/delivery-receipt.json；source-manifest.json；log-index.json；closure-receipt.json
+- 偏离本方案之处及原因：仅追加纠正一个文案数字，不改既有记录。delivery-receipt捕获日志截至POS13，最终log-index记录本轮全部15条；末次索引只核对文件，不重跑数据或测试
+- 下一步：完成只读索引核对后返回T3结果，不继续其他任务
+
+
+### POS-ALL-01 2026-11-01T15:52:08.406081+00:00 用户完整执行授权与新目标登记
+- 目的：完成11-01方案T0–T9，实现、自测、真实数据/页面验收，重要数据固定位置展示，后续用户统一复核。
+- 改动文件：新执行计划 docs/diagnosis-2026-10-23/POSITIONING_EXECUTION_2026-11-01.md；本日志仅追加。下一步T4新增research/positioning_model各单责模块、application/positioning_probability.py及tests/research/test_positioning_walk_forward.py；先写RED，未开始生产修改。
+- 命令：只读会话/文档/产物；官方status-dev；git status/rev-parse/log；43份现有整改前像和Git差异保存至D:/DH-pos-complete-20261101T155045Z/baseline。
+- 退出码：现场status0、基线保存0；此前错误rg通配路径已识别为命令用法问题，未据此判产品失败。
+- 结果：目标active；开发实例stopped/absent/listeners=[]；未启动模型/worker，T3原105项与真实21180点证据核实存在，新的独立源码审查待执行。
+- 证据：D:/DH-pos-complete-20261101T155045Z/baseline.json、git-status-before.txt、diff-before.patch；执行计划。
+- 偏离本方案之处及原因：用户最新要求连续完成并之后统一复核，覆盖旧逐任务等Claude和不commit。本轮允许按精确整改路径本地提交，仍不push。复用权威Main现有源码，不新建缺失43份改动的旧基点worktree。T9宏观修订值不用于合格方向模型，F8缺失原样保留。
+- 下一步：独立核T3后保存今日基线；T4先RED，前端固定四区设计只读并行。所有失败/未执行/SKIP单独记账。
+
+
+### POS-ALL-02 2026-11-01T15:54:45.118108+00:00 T8独立范围与固定首页布局登记
+- 目的：T4回测实现期间并行推进独立的事件目录/官方日历/波动测量和通用事件卡，避免串行空等。
+- 改动文件：拟新建packs/events/catalog.v1.yaml、research/positioning_events/、kernel事件目录/卡片模块、owner只读路由及通用前端组件；必要修改packages/query_views/event_prevision.py和EventPrevisionPanel及测试。T8不改T4目录、ProductPages或主日志。
+- 命令：根代理只读现有事件投影/路由/组件；检索并读BLS/BEA/Fed官方日历；生成T8-brief.md。
+- 退出码：只读成功；两个计划中query_views旧路径不存在的查询失败已更正至packages/query_views，无产品改动。
+- 结果：前端设计确定#/home四个稳定区块；#/research留完整历史。旧forecast_basis.model_probabilities仍代表最终研究值，新条件模型独立字段。未开始T8生产修改/未运行新研究。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T8-brief.md；官方源https://www.bls.gov/schedule/2026/home.htm、https://www.bea.gov/news/schedule、https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm。
+- 偏离本方案之处及原因：并行仅限无共享源码的T4/T8，根代理串行写日志/提交；通用事件卡单独版本，不冒旧CPI九格。测量资料缺失时不编造等级或一致预期。
+- 下一步：T8先RED，再实现/真实核验。T3独审已发现多桶F7镜像疑点，等原始探针确认后定向修复，不把T3称独审通过；T4暂不进入最终留出集。
+
+
+### POS-ALL-03 2026-11-01T15:57:05.730234+00:00 既有整改基线128Python及26页面测试通过
+- 目的：新授权下验证并保存T0/T1/T2/T3/T9基线，衔接T4，不将技术通过当预测有效。
+- 改动文件：本日志仅追加；原43份整改文件逐SHA与新目标开始前像相同（本日志仅前缀保持）；新执行计划。
+- 命令：run_task.py baseline-python（7文件128项）；run_task.py baseline-ui（AnalysisRecords/MacroLiquidity 2文件26项）；T3独立源码审查和D-only有序流/F7探针。
+- 退出码：pytest0、Vitest0、基线SHA检查0。
+- 结果：128PASS0FAIL0SKIP/17.75s；26PASS0FAIL0SKIP/9.93s。T3按已披露单源/C口径独审spec有条件通过、quality通过；两P3为有序流契约和F7单桶测试不可泛化，不违反规定compute_features或拥挤度/A↔B要求。原T3数据不需重算。
+- 证据：D:/DH-pos-complete-20261101T155045Z/baseline-python/、baseline-ui/、T3/review.md与probe-result.json。T3 features.csv SHA69c809af3cbf9618d4044238be9c820a7b321129a44cedf5b014b69b191860a8。
+- 偏离本方案之处及原因：T4不能假定固定θ：现有target阈值按24h1m已实现波动逐次冻结；裁决M1保存训练cell原始4h收益分布，按每次当前合法targetθ分类，M0也用该θ重分类90d已到期收益，保证目标同口径。新增实施选择，代价为更大冻结参数且需额外动态阈值测试。缺特征必须回退并报覆盖率；宏观修订值排除合格模型。
+- 下一步：仅精确基线路径本地commit；T4合成/静态锁定后再核定一次最终留出集。T8独立实现继续，旧pending研究不消费。
+
+
+### POS-ALL-04 2026-11-01T15:57:37.754195+00:00 Git署名失败与既有身份复用
+- 目的：完成用户授权的本地整改基线提交，保留第一次失败。
+- 改动文件：只追加本日志；44个已暂存整改路径不扩展。
+- 命令：首次git commit返回Author identity unknown/exit128；随后git log -5读取既有作者/提交者，五次均为luguochang <luguochang@users.noreply.github.com>。
+- 退出码：首commit失败；后续用本次子进程GIT_AUTHOR/COMMITTER环境复用既有署名，不写持久git config。
+- 结果：128Python/26Vitest实际通过证据不变，待下述唯一修正署名commit结果。
+- 证据：D:/DH-pos-complete-20261101T155045Z/baseline-commit.log及下一baseline-commit-identity.log。
+- 偏离本方案之处及原因：用户允许gitcommit，现有仓库署名可直接沿用；不修改全局/仓库配置，不发远端。
+- 下一步：记录实际commit SHA后继续T4/T8与固定首页实现。

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "binance_oi",
+    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=5m&limit=2",
+    "started_at": "2026-11-01T13:36:21.324086+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:21.926844+00:00",
+    "raw_sha256": "a6868b56096d0c14ac24d1bfb5b5315ebe1d8cc83f40126053a24be79f7001a9",
+    "bytes": 341,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "binance_global",
+    "source_url": "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=5m&limit=2",
+    "started_at": "2026-11-01T13:36:21.394589+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.176928+00:00",
+    "raw_sha256": "07f73186639c1175a25f3d946b4fd472c12cde895f30d2c97923179feaab821a",
+    "bytes": 241,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "binance_top",
+    "source_url": "https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=5m&limit=2",
+    "started_at": "2026-11-01T13:36:21.413107+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.373652+00:00",
+    "raw_sha256": "0fa4875d7bb997d7172046ba94f10eb925c63625f52c27302646c7f3ecaf4024",
+    "bytes": 241,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "binance_taker",
+    "source_url": "https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=BTCUSDT&period=5m&limit=2",
+    "started_at": "2026-11-01T13:36:21.437636+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.182855+00:00",
+    "raw_sha256": "b6003d6ce61763ed424818ef0d61c13c5e8b88b7f950f669d3ac13d11bee49bb",
+    "bytes": 183,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "binance_premium",
+    "source_url": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
+    "started_at": "2026-11-01T13:36:21.463636+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.181464+00:00",
+    "raw_sha256": "e6b39dd75d0d2afd39ca9a5aa7886b6eacdbdf6481d5baca189c147390d55c93",
+    "bytes": 231,
+    "content_type": "application/json"
+  },
+  {
+    "name": "okx_oi",
+    "source_url": "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP",
+    "started_at": "2026-11-01T13:36:21.480731+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.206924+00:00",
+    "raw_sha256": "88f8f63a47c8e226aeb58cf1335a5dd7f90054bb878ad9f9b4f2333d618a6bec",
+    "bytes": 189,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "okx_global",
+    "source_url": "https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m",
+    "started_at": "2026-11-01T13:36:21.498807+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.201536+00:00",
+    "raw_sha256": "64087bd7326843d39bba381c634fd1e15316288df8426b8b3099e403ca8c7668",
+    "bytes": 14382,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "okx_taker",
+    "source_url": "https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy=BTC&instType=CONTRACTS&period=5m",
+    "started_at": "2026-11-01T13:36:21.517323+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.232512+00:00",
+    "raw_sha256": "e266b163df671f69b65e959d38be86a4418e15c408b7c32974a8b0fcf9a0d83a",
+    "bytes": 3486,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "okx_funding",
+    "source_url": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
+    "started_at": "2026-11-01T13:36:21.534590+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.204542+00:00",
+    "raw_sha256": "3b9e39b26666da44234251a7ddb56676e1605abdc98b3132df27533bd4c256a4",
+    "bytes": 524,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "okx_liquidation",
+    "source_url": "https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&mgnMode=cross&ctType=linear&uly=BTC-USDT&state=filled&limit=100",
+    "started_at": "2026-11-01T13:36:21.552550+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.264218+00:00",
+    "raw_sha256": "3faaea9b90a8a3ffa6a66fb31c397d5cc53842f382df587412332762a8b5c98d",
+    "bytes": 12724,
+    "content_type": "application/json;charset=UTF-8"
+  },
+  {
+    "name": "bybit_global",
+    "source_url": "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=5min&limit=2",
+    "started_at": "2026-11-01T13:36:21.570953+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.326951+00:00",
+    "raw_sha256": "64d8c850ff23e48241de4e75191a145ca9d57fc466831bb0bf4f1087232efafe",
+    "bytes": 316,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "name": "deribit_dvol",
+    "source_url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1793529381323&end_timestamp=1793540181323&resolution=3600",
+    "started_at": "2026-11-01T13:36:21.588962+00:00",
+    "status_code": 200,
+    "fetched_at": "2026-11-01T13:36:22.431530+00:00",
+    "raw_sha256": "e9c0b21b782c03b39ee1ed17ca29082ad5d788fe3da72730d93c4dbe2b61d6c5",
+    "bytes": 295,
+    "content_type": "application/json"
+  }
+]

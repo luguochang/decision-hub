@@ -1,0 +1,39 @@
+import { z } from 'zod'
+import { api, requestResponse } from '../api/client'
+import type { ResearchRunView } from '../api/types'
+import { settingsApi } from '../api/decisionSettings'
+const probabilities = z.array(z.object({ outcome_id: z.enum(['up', 'neutral', 'down']), value: z.string() }).strict()).length(3).nullable()
+const resultSchema = z.object({ actual_category: z.enum(['up', 'neutral', 'down']), actual_return_fraction: z.string(),
+  multiclass_brier: z.string().nullable(), log_loss: z.object({ status: z.enum(['finite', 'infinite', 'unavailable']),
+    value: z.string().nullable(), reason: z.string().nullable() }).optional(),
+  base_rate_comparison: z.object({ base_rate_brier: z.string().nullable(), brier_skill: z.string().nullable() }).passthrough().nullable().optional(),
+}).passthrough()
+const schema = z.object({ owner_id: z.string(), run_id: z.string(), run_status: z.string().optional(),
+  instrument_id: z.string().nullable(), horizon: z.string().nullable(),
+  admission_ref: z.object({ ref: z.string(), hash: z.string() }).strict().nullable(), baseline_probabilities: probabilities,
+  final_probabilities: probabilities, action: z.object({ action: z.string(), target_side: z.string() }).strict().nullable(),
+  reason: z.string().nullable(), valid_until: z.string().datetime({ offset: true }).nullable(), gaps: z.array(z.string()),
+  error_code: z.string().nullable(), report_error: z.string().nullable(), score_error: z.string().nullable(),
+  score: z.object({ status: z.enum(['not_due', 'pending', 'unsupported', 'observed']), result: resultSchema.nullable() }).passthrough().nullable(),
+}).strict()
+export type AnalysisRecord = z.infer<typeof schema>
+export const analysisRecordsApi = {
+  runs: async (): Promise<ResearchRunView[]> => {
+    const rows: ResearchRunView[] = []
+    for (;;) {
+      const page = await api.researchRunsPage({ limit: 100, offset: rows.length })
+      rows.push(...page.items)
+      if (!page.items.length || page.total !== null && rows.length >= page.total) return rows
+    }
+  },
+  read: async (run: string, signal?: AbortSignal): Promise<AnalysisRecord> => {
+    const owner = settingsApi.session()?.owner_id
+    if (!owner) throw new Error('decision_settings_session_required')
+    const raw = await requestResponse(`/v1/decision-settings/research/analysis/${encodeURIComponent(run)}`,
+      response => response.json(), { credentials: 'include', signal }, undefined, { timeoutMs: null })
+    const row = schema.parse(raw)
+    if (row.owner_id !== owner || settingsApi.session()?.owner_id !== owner) throw new Error('perpetual_analysis_owner_changed')
+    if (row.run_id !== run) throw new Error('perpetual_analysis_run_mismatch')
+    return row
+  },
+}

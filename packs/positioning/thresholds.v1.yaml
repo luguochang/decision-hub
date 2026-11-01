@@ -1,0 +1,14 @@
+# Flat numeric YAML, read with the standard library; candidate thresholds, not validated signals.
+window_days: 90
+source_jitter_seconds: 30
+crowding_high: 0.85
+crowding_extreme: 0.95
+quadrant_bonus: 0.1
+deleveraging_drop: 0.08
+compression_low: 0.2
+compression_oi_high: 0.8
+annual_hours: 8760
+# F3 and its percentile use Binance only, including when OKX realtime rates are available.
+# C uses 24h OI drop and funding now negative versus nonnegative 24h ago.
+# Liquidations (including partial realtime data) are excluded from both paths.
+# Overlap priority: C, A, B, D. Missing rule inputs yield unknown unless a rule is proven true.

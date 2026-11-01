@@ -1,0 +1,14 @@
+.macro-liquidity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.macro-liquidity-metric { padding: 16px; border: 1px solid var(--border, #dfe4eb); border-radius: 10px; min-width: 0; }
+.macro-liquidity-metric h3 { margin: 0; font-size: 14px; }
+.macro-liquidity-value { margin: 12px 0; font-size: 23px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.macro-liquidity-value small { margin-left: 6px; font-size: 12px; color: var(--text-secondary, #667085); }
+.macro-liquidity-metric dl { margin: 0; font-size: 12px; line-height: 1.6; }
+.macro-liquidity-metric dl > div { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.macro-liquidity-metric dt { color: var(--text-secondary, #667085); }
+.macro-liquidity-metric dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.macro-liquidity-percentile { height: 4px; margin-top: 14px; border-radius: 3px; background: var(--surface-alt, #edf0f5); overflow: hidden; }
+.macro-liquidity-percentile span { display: block; height: 100%; background: var(--text-secondary, #667085); }
+.macro-liquidity-gaps { margin-top: 16px; font-size: 12px; overflow-wrap: anywhere; }
+.macro-liquidity-gaps summary { cursor: pointer; }
+.macro-liquidity-timing { line-height: 1.65; }

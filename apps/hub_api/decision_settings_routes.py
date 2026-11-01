@@ -176,6 +176,18 @@ def decision_settings_router(
         owner=owner,
         result_query=PerpetualForecastResultQuery(database, now=clock),
     ))
+    from apps.hub_api.perpetual_analysis_routes import perpetual_analysis_router
+    from packages.kernel.decision_hub_kernel.application.perpetual_analysis import (
+        PerpetualAnalysisQuery,
+    )
+    router.include_router(perpetual_analysis_router(PerpetualAnalysisQuery(
+        database,
+        PerpetualSavedReportQuery(database, now=clock, historical_reader=historical_reader),
+        PerpetualForecastResultQuery(database, now=clock),
+    ), owner=owner))
+
+    from apps.hub_api.macro_liquidity_routes import macro_liquidity_router
+    router.include_router(macro_liquidity_router(owner=owner, now=clock))
 
     def option(session, instrument_id, reference):
         contract = source.read_contract_in_session(session, reference)

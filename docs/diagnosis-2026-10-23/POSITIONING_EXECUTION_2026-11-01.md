@@ -1,0 +1,122 @@
+# 多空信号整改完整执行与验收计划
+
+> For agentic workers: use subagent-driven-development or executing-plans; preserve the checklist and append actual results to CODEX_LOG.md.
+
+**Goal:** 完成 POSITIONING_SIGNAL_PLAN_2026-11-01.md 的 T0–T9，实现、自测、真实数据核验与固定位置前端展示，供用户统一复核。
+
+**Architecture:** 沿用原 Python API/worker、DSH 研究和 React Decision Desk。程序计算特征、概率和验证资格；模型解释并找反证。新材料和投影保持可选，旧报告身份与读取规则保留。
+
+**Tech Stack:** Python 3.12、现有 Pydantic/SQLAlchemy/httpx/PyYAML、TypeScript/React/Vitest；不新增依赖。
+
+**Spec:** `POSITIONING_SIGNAL_PLAN_2026-11-01.md`，尤其 §§5–12；本页只补执行顺序、前端固定布局和最新授权。
+
+## 最新授权与执行裁决
+
+- 用户于北京时间2026-11-01要求“把任务里列的所有内容实现和自测完”，重要数据前端固定位置展示，记录全部执行情况，可以本地 Git commit，后续统一复核。
+- 该授权覆盖旧的每任务结束等待 Claude 派发、旧不commit规定；由独立任务审查与最终统一用户复核替代逐步停等。原有 Claude 复核记录保留，新的审查不得冒称 Claude 所作。
+- 复用当前权威 checkout `E:/project/study/codex/dsh/decision-hub`：现有未提交内容全部属于今天的整改，已另存逐文件前像与Git差异；另建空worktree会缺这些实现。先保存可复核基线，再按任务提交。本轮不push。
+- 证据根：`D:/DH-pos-complete-20261101T155045Z/`；历史源仍在 `D:/DH-positioning-data/`，已有原件不覆盖、不重复下载。
+- T3既有三档结果已核实，另作源代码/验收审查后衔接T4。T4的未通过是有效实验结果，不能为“全部实现”改写为模型合格。
+
+## Global Constraints
+
+- 不改正式 `core-live-20260913`、`dsh-live`、`product-local` 数据、旧Run状态/时间/哈希，不删历史。
+- 不运行 `infra/dsh/build-product.ps1`，不push、不改git配置，不新增依赖。
+- 新Python模块≤400行，函数≤60行；新代码相关Ruff和类型检查通过。
+- 真实研究运行期间冻结源码；先现场检查，无活动研究才修改/源码重启。
+- 测试先RED再GREEN，实际命令、退出码、失败和SKIP均留存；SKIP不算PASS。
+- 数据不足90天、源缺失、历史缺桶保留None/unknown；不能补零、插值或制造成功。
+- 特征只用决策时刻已公开的数据；标签只用于已到期训练，训练截止严格早于验证月份。
+- M1资格严格按原方案§6.4五条；1000次按月块bootstrap，BTC/ETH分别检查；2026-10留出集最终一次，调参不可窥看。
+- 免费数据；爆仓只作实时风险输入，不进概率模型；不收集真实仓位/杠杆、不做爆仓距离、不自动下单。邮件留到效果验证后。
+- 历史F8缺mark/index，宏观当前修订值非严格PIT，资金费单Binance口径必须保留披露，宏观修订值不进入合格方向模型。
+
+## Review Focus
+
+- 月边界尚未到期标签不得进入训练；随机数据不能被资格流程错误认证。
+- 缺失特征和冷启动应回退到有身份的基准率并说明原因，不能默认制造条件优势。
+- 旧报告无新增字段仍可读；材料SHA或模型参数遭篡改必须拒绝。
+- 告警冷却期间波动不重复发，A→B反转及时记录；过期源发stale而非无风险。
+- 页面固定位置在空数据、请求失败和窄屏中保持可见，失败研究、模型不合格、未知概率不隐藏。
+
+## 固定页面布局（执行者设计）
+
+保留原导航、设置和报告路径。在原研究页面使用稳定section id和锚点导航：
+
+1. **最新判断与建议**：固定页面顶部，BTC/ETH切换；基准/条件模型/最终三列，期限、有效期、建议及理由、模型资格。未知显示“未接入/不可用”，绝不示例填数。
+2. **市场与风险**：紧接其后，两条多空拥挤度、A–D状态、尾部概率、主要持仓指标、来源/更新时间/缺失状态。宏观仪表同区域固定右列；窄屏按同一顺序单列。
+3. **重要事件**：固定独立区域，事件族、测量分级、真实发布时间、72h卡片、预期缺失提示和情景建议。
+4. **分析历史与效果**：固定底部区域，复用T0的全部研究及到期评分；保留失败原因，评分4位小数，内部英文说明放详情。
+
+固定位置指稳定的信息结构和锚点，不能把内容塞进临时弹窗或只在某次报告中出现；无需把全部数据做成遮挡内容的屏幕fixed浮层。
+
+## 执行清单与接口
+
+### Task 1: 核验并保存T0/T1/T2/T3/T9现有基线
+
+- [ ] 审查T3防未来、镜像、缺失和真实输入完整性，记录独立审查结果及原有边界。
+- [ ] 保存逐文件前像、HEAD、现有测试证据、官方开发状态；不重跑已通过且未变的整个历史库存。
+- [ ] 只提交已核验的今日整改路径，提交说明标明其预测资格仍未验证。
+
+### Task 2: T4条件模型、回测与冻结推理
+
+Files: 新建 `research/positioning_model/{dataset,models,walk_forward,report}.py` 及必要单责模块；新建 `packages/kernel/decision_hub_kernel/application/positioning_probability.py`；测试 `tests/research/test_positioning_walk_forward.py`。
+
+Interfaces: T2 manifest/CSV + T3 `PositioningFeaturesV1` → 带as_of、label_end、原件身份的样本；冻结model JSON → 概率、尾部概率、资格、基准和回退理由。
+
+- [ ] RED：已知合成信号能学到、随机数据不合格、未来标签隔离、缺失回退、冻结模型篡改拒绝。
+- [ ] 实现M0/M1、按月walk-forward、五条资格门、A–D统计、含成本的0.05/0.10/0.15纸面结果。M2仅在M1通过后进入；否则记录未执行与前置原因。
+- [ ] 用现有数据计算，实验运行前登记，最终留出集仅一次；失败实验也保留。
+- [ ] 输出原方案规定的walk_forward.json、states.json、paper.json、REPORT.md和冻结模型及原件SHA；定向静态与测试、独立审查、提交。
+
+### Task 3: T8事件目录与事件卡
+
+Files: 新建 `packs/events/catalog.v1.yaml`、必要事件目录/测量模块；修改现有 `query_views/event_prevision.py` 及原事件面板/接线；相关Python/Vitest测试。
+
+Interfaces: 官方事件日期与历史时点 + T2一分钟K线 → 实测波动比/分级；事件目录/时刻/预期 + 有身份统计 → S/A卡片，预期缺失仅波动预测。
+
+- [ ] RED：目录校验、四个S族卡片、未知预期不给方向、动态标题、72h边界、缺失历史不编分级。
+- [ ] 查官方日历，保存源与时间；测量历史波动比并记录样本/缺口。公开源拿不到的信息明确unknown。
+- [ ] 测试、真实源核验、独立审查、提交。
+
+### Task 4: T5接入真实研究及宏观独立角色
+
+Files: 新建 `perpetual_positioning_source.py`，修改 `perpetual_research_binding.py`、`perpetual_profile.py` 及必要研究角色接线；相关decision_product测试。
+
+Interfaces: T1快照 + T3特征 + T4冻结参数/资格 → 可选 `positioning_conditional` 冻结材料，结构严格遵循原方案T5。
+
+- [ ] RED：qualified/not_qualified/unavailable三态、旧报告读取、材料篡改拒绝、不同期限不能误用4h模型、宏观角色先独立后互查。
+- [ ] 实现模型材料和现有研究装配；不删旧提示段，不给未通过模型执行资格。
+- [ ] 相关测试、类型、旧报告owner只读回读；真实模型研究必要时在源码冻结后各做一次，有失败先回放归因；独立审查、提交。
+
+### Task 5: T6风险哨兵与持续调度
+
+Files: 新建 `ports/positioning_risk.py`、`application/positioning_risk_monitor.py`，修改现有worker realtime接线；测试 `tests/market_risk/test_positioning_risk_monitor.py`。
+
+Interfaces: T3特征/新鲜度 + T4状态验证 → 风险规则，复用现有plan/claim/complete与Outbox去重。
+
+- [ ] RED：阈值抖动/冷却/退出、A→B反转、stale、镜像、Outbox幂等、爆仓历史不足7天不触发。
+- [ ] 实现原方案六类规则、5分钟调度和保护性建议；状态统计未通过时不得冒称该规则已验证。
+- [ ] 开发实例观察1小时，每5分钟实评估；受控stale演练单独标注。测试、独立审查、提交。
+
+### Task 6: T7事前回放与完整前端固定布局
+
+Files: 新建 `research/positioning_model/replay.py`；修改 `perpetual_forecast_basis.py`、`perpetualAdvice.ts`、原建议面板、ProductPages以及必要新组件/只读API。
+
+Interfaces: 逐5分钟可见数据 → T3/T4/T5/T6同生产判断 → 提前量、误报、概率/建议原件；API投影 → 固定页面四区。
+
+- [ ] RED：回放不可见未来、全部窗口结果结构、前端有/无字段与模型资格、空/错误/过期源保持区域、四位评分。
+- [ ] 回放原方案六类窗口，真实缺口记录unknown；没有提前告警就如实写没有，不挑选或省略失败窗口。
+- [ ] 固定布局实现，用户重要数据、事件和历史均有稳定位置；桌面/窄屏真实浏览器逐区验收及截图。
+- [ ] 相关回归、静态、页面验收和独立审查、提交。
+
+### Task 7: 全部任务统一验收与交接
+
+- [ ] 逐项对照T0–T9的代码/测试/真实验证三档账本，所有FAIL/SKIP/未执行附原因和路径。
+- [ ] 核验源身份、真实研究无活动后再修改；受影响项目检查完成后不重复无变更旧库存。
+- [ ] 最终全分支审查，修复实质问题；检查git提交范围与用户原有改动保全。
+- [ ] 提供页面入口、固定位置说明、回测结论、回放误报/提前量、已知数据边界、测试及提交列表，供用户统一复核。
+
+## 初始状态
+
+T0/T1-R2/T2/T9授权数据层已有Claude通过记录；T3三档结果待新的独立审查；T4–T8未开始。默认开发实例现场stopped/absent、listeners=[]。原启动副作用的一条admitted/pending研究留存，后续启动worker必须先只读核对，不盲目消费旧队列。
