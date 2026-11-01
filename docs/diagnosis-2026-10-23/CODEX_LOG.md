@@ -3665,3 +3665,23 @@ FAILED ::test_missing_last_reference_bucket_is_not_replaced_by_fresh_query - ...
 - app默认4GiB tsc OOM exit134；命令级8GiB检查定位1条测试夹具类型收窄诊断并修正；最终8GiB全app tsc实际exit0/零诊断。日志与具名结果已保留。
 - 本子任务未启动实例/浏览器/模型，未改后端/T4/T8、正式数据、CODEX_LOG或commit。Root负责真实数据/旧读链整合、独立review、桌面/窄屏截图和本地提交。
 
+
+### POS-INTEGRATION-01 2026-11-01T16:28:42.586078+00:00 事件当前监测上下文与固定布局补全前记录
+- 目的：T8已有真实日程/测量，但卡片DVOL和拥挤度尚未接线；64远期完整卡片铺开影响固定首页。补只读当前context（非事件历史冻结预测）、默认D盘材料小索引及SHA验证，未进入72h日程放可展开区。
+- 拟改：新application/positioning_event_material.py、positioning_event_context.py，event_cards/read路由最小接线，packs/events/material.v1.json，相关离线测试；前端agent负责约定market_context可选字段和stale gap展示。不会改事件测量公式/门槛或重算留出。
+- 先RED覆盖fresh/stale/future/坏SHA、GET无写；完整命令/失败/绿色结果保存在本轮D根下。T5 source_guard首批63PASS/1测试读取时点FAIL，三分钟静默窗口已结束；该fixture单项后修，真实研究仍未启动。
+
+### POS-T6-04 2026-11-01T16:33:05.290867+00:00 独审发现完整runtime反转顺序P2，修前记录
+- 独审frontend_design在独立D fixture按真实runtime做A两tick后切B，RED：只有closed long一条，未及时B。服务单项反转测试此前通过，遗漏全runtime调度顺序，不能计该集成为通过。
+- 原因：固定long先评false关闭A，再评short查不到活跃对向episode，错误再等两次确认。计划按当前B优先short，其余顺序不变；新增完整runtime双向三tick行为回归。
+- 证据D:/DH-pos-complete-20261101T155045Z/T6-independent-probes/。正在运行hour旧进程记录为原排序版本，实际模型资格全false、state unknown，排序修复对该实际数据路径无触发；不能冒称真实hour触发了合格反转。最终新版本另有回归和真实tick验收。
+
+### POS-T6-05 2026-11-01T16:35:38.679274+00:00 实时爆仓参考累积功能补全前记录
+- 复核发现sampler虽正确保护性冷启动unknown，但固定reference_hours=0/complete=False，没有真正的持久小时累积器，不能把这部分算已实现。委派T6补独立模块及RED测试：真实status/coverage不完整仍partial，完整独立小时最多一次、最近30d且排除当前小时，>=168才可用99分位，重启幂等/未来拒绝/源身份冻结。
+- 拟新application/positioning_liquidation.py及tests；T7正在回放pin住positioning_live.py，先不hook该文件，回放结束再最小接线。不会放宽T1 partial或造7天历史，当前免费源若一直partial则真实资格仍unknown。hour原进程未加载此功能，最终新版本实际tick另验。
+
+### POS-T6-06 2026-11-01T16:36:11.219425+00:00 持久风险与实时采样核心检查点提交前验真
+- 新ports/rules/monitor/runtime/history/live/tick/API及7测试共17路径见D:/DH-pos-complete-20261101T155045Z/T6-root-commit-manifest.json。保留旧spot规则，只过滤positioning前缀避免旧解码器误领。
+- 结果：root集成22PASS；反转缺陷RED1FAIL/1PASS后双向+原回归20PASS，最终重排测试2PASS/4.87s；独立D探针由FAIL变1PASS/3.90s。root runtime/API strict0/Ruff0，T6-live报告8文件123PASS/新3实现strict0/Ruff0。T6-independent-review.md确认P2已关闭。所有新文件<=400/函数<=60。
+- 真实采样：首次BTC/ETH排序衔接失败留痕，修正后原48个HTTP200原件离线replay成功；真实1小时session94482进行中，每tick12评估，partial与特征缺口保留，未声称已满1h或预测有效。运行时为旧排序，修后行为单独回归。
+- 尚未完成：爆仓参考持久累积正在独立补；真实小时终态/最终新版本tick、页面和研究验收待后续，不把此核心检查点称T6全完成。

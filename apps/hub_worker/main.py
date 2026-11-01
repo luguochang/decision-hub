@@ -246,6 +246,8 @@ async def _run_loop(
             install_history_cadence48_on_realtime(realtime, enhancement_tick=base_enhancement_tick)
         from apps.hub_worker.event_scenario_tick import install_event_scenario_on_realtime
         install_event_scenario_on_realtime(realtime, database)
+        from apps.hub_worker.positioning_tick import install_positioning_on_realtime
+        install_positioning_on_realtime(realtime, database)
         if not once:
             await realtime.run_forever(interval)
             return 0

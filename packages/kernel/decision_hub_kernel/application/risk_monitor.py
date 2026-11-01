@@ -161,7 +161,8 @@ class RiskMonitorService:
         with self.database.session() as session:
             _writer(session)
             row = session.get(RiskMonitorPlanRecord, plan_id)
-            if row is None or row.state not in ("active", "degraded"):
+            if (row is None or row.rule_version.startswith("positioning.")
+                    or row.state not in ("active", "degraded")):
                 return None
             if as_utc(row.next_due_at) > now:
                 return None
@@ -381,6 +382,7 @@ class RiskMonitorService:
                 item[0]
                 for item in session.query(RiskMonitorPlanRecord.plan_id)
                 .filter(
+                    ~RiskMonitorPlanRecord.rule_version.startswith("positioning."),
                     RiskMonitorPlanRecord.state.in_(("active", "degraded")),
                     RiskMonitorPlanRecord.next_due_at <= now,
                     or_(
