@@ -176,7 +176,7 @@ export function validatePerpetualReviewOriginals(candidate: PerpetualSynthesis, 
   }
   const server = value.originals.filter(row => row.source_kind === 'server_material').map(row => row.role)
   if (new Set(server).size !== server.length || PERPETUAL_REVIEW_SERVER_ROLES.some(role => !server.includes(role))
-    || server.some(role => !PERPETUAL_REVIEW_SERVER_ROLES.includes(role) && role !== 'event_agenda' && role !== 'input_binding' && role !== 'direction_base_rate' && role !== 'event_scenario_source_rules' && !(event && EVENT_SERVER_ROLES.includes(role)))
+    || server.some(role => !PERPETUAL_REVIEW_SERVER_ROLES.includes(role) && role !== 'event_agenda' && role !== 'input_binding' && role !== 'direction_base_rate' && role !== 'positioning_conditional' && role !== 'macro_liquidity_context' && role !== 'event_scenario_source_rules' && !(event && EVENT_SERVER_ROLES.includes(role)))
     || expectsInputBinding !== server.includes('input_binding')) throw new Error('decision_hub_perpetual_review_required_original_missing')
   if (event) {
     if (EVENT_SERVER_ROLES.some(role => !server.includes(role))) throw new Error('decision_hub_perpetual_event_plan_original_missing')

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { settingsApi, readSettingsSelection } from '../api/decisionSettings'
 import { perpetualAdviceApi, perpetualAdviceSelection } from '../api/perpetualAdvice'
 import { positioningOverviewApi, type PositioningOverview } from '../api/positioningOverview'
-import { AnalysisRecordsView, useAnalysisRecords, type AnalysisRowValue } from './AnalysisRecords'
+import { AnalysisRecordsView, useAnalysisRecords, useSharedAnalysisRecords, type AnalysisRecordsState, type AnalysisRowValue } from './AnalysisRecords'
 import { MacroLiquidity } from './MacroLiquidity'
 import { EventPrevisionPanel } from './EventPrevisionPanel'
 import { PositioningSummary, ProbabilityComparison, signalPercent, signalTime } from './PositioningSummary'
@@ -109,8 +109,16 @@ function MonitoringAlerts({ alerts }: { alerts: PositioningOverview['instruments
     </>}
   </section>
 }
-export function ResearchSignalBoard({ focus, events }: { focus?: string | null; events?: ReactNode }) {
+type SignalBoardProps = { focus?: string | null; events?: ReactNode }
+export function ResearchSignalBoard(props: SignalBoardProps) {
+  const records = useSharedAnalysisRecords()
+  return records ? <ResearchSignalBoardView {...props} records={records} /> : <StandaloneSignalBoard {...props} />
+}
+function StandaloneSignalBoard(props: SignalBoardProps) {
   const records = useAnalysisRecords()
+  return <ResearchSignalBoardView {...props} records={records} />
+}
+function ResearchSignalBoardView({ focus, events, records }: SignalBoardProps & { records: AnalysisRecordsState }) {
   const [symbol, setSymbol] = useState<'BTCUSDT' | 'ETHUSDT'>('BTCUSDT')
   const overview = useQuery({ queryKey: ['positioning-overview', records.owner, records.epoch], queryFn: ({ signal }) => positioningOverviewApi.read(signal),
     enabled: Boolean(records.owner), retry: false, refetchInterval: 60_000, refetchOnWindowFocus: false })

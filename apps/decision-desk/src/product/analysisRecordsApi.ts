@@ -31,6 +31,8 @@ export const analysisRecordsApi = {
   read: async (run: string, signal?: AbortSignal): Promise<AnalysisRecord> => {
     const owner = settingsApi.session()?.owner_id
     if (!owner) throw new Error('decision_settings_session_required')
+    await Promise.resolve()
+    signal?.throwIfAborted()
     const raw = await requestResponse(`/v1/decision-settings/research/analysis/${encodeURIComponent(run)}`,
       response => response.json(), { credentials: 'include', signal }, undefined, { timeoutMs: null })
     const row = schema.parse(raw)

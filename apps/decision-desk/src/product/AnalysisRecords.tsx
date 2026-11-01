@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react'
 import type { ResearchRunView } from '../api/types'
 import { settingsApi } from '../api/decisionSettings'
 import { analysisRecordsApi, type AnalysisRecord } from './analysisRecordsApi'
@@ -60,6 +60,7 @@ export function AnalysisRecordsTable({ rows }: { rows: Row[] }) {
   </tr></thead><tbody>{rows.map(row => <AnalysisRow key={row.run.run_id} {...row} />)}</tbody></table></div>
 }
 export function useAnalysisRecords() {
+  const mountId = useId()
   const signedOwner = () => { try { return settingsApi.session()?.owner_id ?? null } catch { return null } }
   const [session, setSession] = useState(() => ({ owner: signedOwner(), epoch: 0 }))
   useEffect(() => {
@@ -70,7 +71,7 @@ export function useAnalysisRecords() {
   const owner = signedOwner() === session.owner ? session.owner : null
   const runs = useQuery({ queryKey: ['analysis-records'], queryFn: analysisRecordsApi.runs, retry: false, staleTime: 30_000, refetchInterval: 30_000, refetchIntervalInBackground: false })
   const details = useQueries({ queries: (runs.data ?? []).map(run => ({
-    queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.status === 'researching' ? null : run.updated_at, run.status, run.artifact_id],
+    queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.status === 'researching' ? null : run.updated_at, run.status, run.artifact_id, mountId],
     queryFn: ({ signal }: { signal: AbortSignal }) => analysisRecordsApi.read(run.run_id, signal), enabled: Boolean(owner),
     retry: false, staleTime: Infinity, refetchOnWindowFocus: false })) })
   const refresh = () => { void runs.refetch(); for (const query of details) if (owner) void query.refetch() }
@@ -80,6 +81,16 @@ export function useAnalysisRecords() {
   return { rows, owner, epoch: session.epoch, runs, refresh }
 }
 export type AnalysisRecordsState = ReturnType<typeof useAnalysisRecords>
+const AnalysisRecordsContext = createContext<AnalysisRecordsState | null>(null)
+export function useSharedAnalysisRecords() { return useContext(AnalysisRecordsContext) }
+function SharedAnalysisRecords({ children }: { children: ReactNode }) {
+  const records = useAnalysisRecords()
+  return <AnalysisRecordsContext.Provider value={records}>{children}</AnalysisRecordsContext.Provider>
+}
+export function AnalysisRecordsScope({ active, children }: { active: boolean; children: ReactNode }) {
+  return active ? <SharedAnalysisRecords>{children}</SharedAnalysisRecords> : <>{children}</>
+}
+
 export function AnalysisRecordsView({ records, limit }: { records: AnalysisRecordsState; limit?: number }) {
   const { rows, owner, runs, refresh } = records
   const sorted = [...rows].sort((a, b) => b.run.created_at.localeCompare(a.run.created_at) || b.run.run_id.localeCompare(a.run.run_id))
@@ -100,4 +111,8 @@ export function AnalysisRecordsView({ records, limit }: { records: AnalysisRecor
     {runs.data?.length === 0 && <p>暂无研究记录。</p>}
   </section>
 }
-export function AnalysisRecords({ limit }: { limit?: number }) { return <AnalysisRecordsView records={useAnalysisRecords()} limit={limit} /> }
+function StandaloneAnalysisRecords({ limit }: { limit?: number }) { return <AnalysisRecordsView records={useAnalysisRecords()} limit={limit} /> }
+export function AnalysisRecords({ limit }: { limit?: number }) {
+  const records = useSharedAnalysisRecords()
+  return records ? <AnalysisRecordsView records={records} limit={limit} /> : <StandaloneAnalysisRecords limit={limit} />
+}
