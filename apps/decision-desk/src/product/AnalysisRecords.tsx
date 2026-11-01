@@ -70,7 +70,7 @@ export function useAnalysisRecords() {
   const owner = signedOwner() === session.owner ? session.owner : null
   const runs = useQuery({ queryKey: ['analysis-records'], queryFn: analysisRecordsApi.runs, retry: false, staleTime: 30_000, refetchInterval: 30_000, refetchIntervalInBackground: false })
   const details = useQueries({ queries: (runs.data ?? []).map(run => ({
-    queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.updated_at, run.status, run.artifact_id],
+    queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.status === 'researching' ? null : run.updated_at, run.status, run.artifact_id],
     queryFn: ({ signal }: { signal: AbortSignal }) => analysisRecordsApi.read(run.run_id, signal), enabled: Boolean(owner),
     retry: false, staleTime: Infinity, refetchOnWindowFocus: false })) })
   const refresh = () => { void runs.refetch(); for (const query of details) if (owner) void query.refetch() }

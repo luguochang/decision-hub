@@ -140,3 +140,14 @@ T4实现、回测与唯一留出完成，五门F/F/F/F/T，不合格是有效实
 T5准备/提交时点、T6真实clock补等与独立300秒owner、前端告警状态均完成RED→GREEN；非作者复核无确认未关闭问题。必要回归37pure/46affected、真实绑定整文件7PASS、UI状态34PASS、真实Python投影桥8PASS0SKIP、全应用tsc exit0，各范围不合并重复计数。T6早期pytest临时路径遗漏落E共享私有cache的偏离已如实记录，后续均新D临时根。
 
 本批提交只代表实现/自测修复；旧R2两Run仍failed，原正常两轮仍中断。新源码freeze-r3下的实际native研究、连续一小时正常worker和最终页面截图依然待执行，前面的未勾选项保持待验收。详见CODEX_LOG的POS-LIVE-FIX-01及D三份修复报告/两份独审。
+
+## R3终态与下一轮修复前实况
+
+R3双币真实模型均failed/dsh_model_step_timeout，材料容量/完整原件链通过但无tool/child/reviewer发表回执；本地同步原件回执实际占600秒窗口约98.8%，仍需后续实际验证。正常监测最终8轮96评估/2395.30秒，slot6漏轮，已停止并明确FAIL_CADENCE，不能补凑1小时。GUI四固定区14检查与截图通过，但全历史240秒超时；独立RO完整旧BTC读取57.30秒/13项认证通过，原身份数值同。
+
+准备集成两UI P2（raw running中文、researching心跳稳定key）和短暂零UTC进展的有界补等；额外移除signal试验未通过完整刷新隔离测试，已弃用。所有真实失败与D试验都保留，17旧Runs/1598roles已再存只读前像；原M1不合格/M2前置未满足、strictquiet0与数据unknown边界不变。T5/T6/最终GUI及统一交付清单继续未勾选。精确证据见CODEX_LOG POS-R3-FAIL-01与D各报告。
+
+
+## R4自测修复与实测前冻结（2026-11-01T19:07:43.070171+00:00）
+
+短暂零UTC进展的有界补等与两项UI安全修复已完成Main RED→GREEN、独立复核、完整绑定7PASS、真实Python投影桥接6文件69PASS0SKIP，targeted strict tsc零诊断。原600秒/100工具/原件权限门保留；第三行移除abort实验未采用。R3所有失败不可覆盖，T5实际native角色、T6正常连续一小时和最终原全历史GUI验收仍未完成。详见CODEX_LOG POS-R4-FIX-01与D证据。

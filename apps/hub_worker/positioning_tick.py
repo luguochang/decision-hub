@@ -13,6 +13,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from packages.kernel.decision_hub_kernel.application.positioning_clock import (
+    PositioningClockDueError,
+)
 from packages.kernel.decision_hub_kernel.application.positioning_live import PositioningLiveSampler
 from packages.kernel.decision_hub_kernel.application.positioning_runtime import (
     PositioningMonitorRuntime,
@@ -59,7 +62,10 @@ async def _cycle(scheduler: Any, runtime: Any, *, scheduled: bool = False) -> in
         scheduler._positioning_last_report = tick_report(runtime, count)
         return count
     except Exception as error:
-        scheduler._positioning_last_report = dict(status="failed", error=type(error).__name__)
+        report: dict[str, Any] = dict(status="failed", error=type(error).__name__)
+        if isinstance(error, PositioningClockDueError):
+            report["clock_wait_details"] = getattr(error, "clock_wait_details", None)
+        scheduler._positioning_last_report = report
         log.exception("positioning_tick_failed")
         return 0
 

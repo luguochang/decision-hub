@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import datetime
 from time import monotonic as _monotonic
@@ -46,6 +47,31 @@ def _targets(
     return targets, originals, gaps
 
 
+class PositioningClockDueError(ValueError):
+    def __init__(
+        self,
+        *,
+        target: datetime,
+        before: datetime,
+        after: datetime,
+        gaps: list[str],
+        waits: list[float],
+        limit: float = 300,
+    ) -> None:
+        self.clock_wait_details = dict(
+            target=target.isoformat(),
+            before=before.isoformat(),
+            after=after.isoformat(),
+            gaps=list(gaps),
+            wait_requests_seconds=list(waits),
+            wait_limit_seconds=limit,
+        )
+        super().__init__(
+            "positioning_runtime_clock_not_due:"
+            + json.dumps(self.clock_wait_details, sort_keys=True, separators=(",", ":"))
+        )
+
+
 async def wait_until_clock(
     target: datetime,
     *,
@@ -55,6 +81,7 @@ async def wait_until_clock(
     monotonic: Callable[[], float] = _monotonic,
 ) -> tuple[datetime, list[str], list[float]]:
     after, waits, gaps = clock(), [], []
+    stagnant, minimum = 0, 0.001
     deadline = monotonic() + max_wait_seconds
     for _ in range(64):
         if after.utcoffset() is None or target.utcoffset() is None:
@@ -69,7 +96,7 @@ async def wait_until_clock(
         if remaining <= 0:
             gaps.append("positioning_clock_wait_budget_exhausted")
             break
-        delay = min(max((target - after).total_seconds(), 0.001), remaining)
+        delay = min(max((target - after).total_seconds(), minimum), remaining)
         waits.append(delay)
         try:
             await asyncio.wait_for(sleep(delay), timeout=remaining)
@@ -78,14 +105,18 @@ async def wait_until_clock(
             after = clock()
             break
         observed = clock()
-        if observed <= after:
-            gaps.append(
-                "positioning_clock_wait_no_progress"
-                if observed == after
-                else "positioning_clock_regressed"
-            )
+        if observed < after:
+            gaps.append("positioning_clock_regressed")
             after = observed
             break
+        if observed == after:
+            stagnant += 1
+            if delay <= 0.05 and stagnant <= 3:
+                minimum = min(0.02, 0.005 * (2 ** (stagnant - 1)))
+                continue
+            gaps.append("positioning_clock_wait_no_progress")
+            break
+        stagnant, minimum = 0, 0.001
         after = observed
     else:
         gaps.append("positioning_clock_wait_recheck_limit")

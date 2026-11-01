@@ -76,6 +76,19 @@ it('最近一次失败不会被上一份完成研究替换，owner切换立即�
     expect(host.textContent).not.toContain('旧owner私有依据')
   })
 })
+it('分析详情的原始running状态在首页与桌面窄屏历史均显示研究中', async () => {
+  owner = 'owner'
+  vi.mocked(analysisRecordsApi.runs).mockResolvedValue([{ ...run('inflight', 'researching'), artifact_id: null }])
+  vi.spyOn(analysisRecordsApi, 'read').mockResolvedValue({ ...record('inflight'), run_status: 'running',
+    baseline_probabilities: null, final_probabilities: null, action: null, reason: null, valid_until: null })
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const latest = host.querySelector('[data-latest-run="inflight"]')!
+    expect(latest.querySelector('strong')?.textContent).toBe('研究中')
+    expect(latest.textContent).not.toContain('状态待核对')
+    expect(host.querySelector('[data-run-id="inflight"]')?.textContent).toContain('研究中')
+    expect(host.querySelector('.analysis-mobile-card h3')?.textContent).toContain('研究中')
+  })
+})
 it('首页评分显示四位小数并可查看原精度', async () => {
   const value = record('scored'); value.score = { status: 'observed', result: { actual_category: 'down', actual_return_fraction: '-0.005',
     multiclass_brier: '0.56', log_loss: { status: 'finite', value: '0.916290731874', reason: null },

@@ -11,7 +11,7 @@ import './ResearchSignalBoard.css'
 
 const sections = [['signal-latest', '最新判断与建议'], ['signal-market', '市场风险与宏观'], ['signal-events', '重要事件'], ['signal-history', '分析历史与效果']] as const
 const statuses: Record<string, string> = { failed: '研究失败', degraded: '降级研究', rejected: '未通过审核', cancelled: '研究已取消',
-  completed: '研究完成', research_only: '仅供研究', admitted: '已接收', queued: '排队中', researching: '研究中', retry_wait: '等待重试' }
+  completed: '研究完成', research_only: '仅供研究', admitted: '已接收', queued: '排队中', running: '研究中', researching: '研究中', retry_wait: '等待重试' }
 const actions: Record<string, string> = { open: '开仓', add: '加仓', reduce: '减仓', close: '平仓', no_change: '维持', conditional: '条件动作' }
 const sides: Record<string, string> = { long: '多仓', short: '空头仓位', flat: '空仓' }
 const metricNames: Record<string, string> = { oi_value: '未平仓名义金额', funding_rate: '资金费率', global_ls_ratio: '全体账户多空比',

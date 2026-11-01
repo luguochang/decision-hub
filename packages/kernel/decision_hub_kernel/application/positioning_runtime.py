@@ -15,7 +15,7 @@ from typing import Any
 from ..persistence.db import Database, as_utc
 from ..persistence.risk_records import RiskAlertRecord, RiskMonitorPlanRecord
 from ..ports.positioning_risk import PositioningRiskConditionV1, PositioningRiskInputV1
-from .positioning_clock import wait_until_clock
+from .positioning_clock import PositioningClockDueError, wait_until_clock
 from .positioning_risk_monitor import PositioningRiskMonitorService
 from .risk_monitor import canonical_json, content_hash
 
@@ -239,11 +239,14 @@ class PositioningMonitorRuntime:
     async def _wait_due(self, target: datetime | None) -> None:
         if target is None:
             return
-        after, gaps, _ = await wait_until_clock(
+        before = self.clock()
+        after, gaps, waits = await wait_until_clock(
             target, clock=self.clock, sleep=self.sleep, max_wait_seconds=300
         )
         if gaps or after < target:
-            raise ValueError("positioning_runtime_clock_not_due")
+            raise PositioningClockDueError(
+                target=target, before=before, after=after, gaps=gaps, waits=waits
+            )
 
     async def scheduled_tick(self) -> int:
         await self._wait_due(self._collection_due())
