@@ -3827,3 +3827,28 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - source/display11个字段两侧own-presence/逐值一致，补参考/features/reason篡改和无源字段注入；不把隐藏原件metadata形状作全等门。none正常态中文映射修正。正式RED3FAIL14PASS1SKIP→真实Python夹具启用29PASS0SKIP12.45s，targeted strict tsc exit0/零诊断。
 - t4_probability原漏洞复现文件/JSON保留，新的独立closure2PASS8.48s，P2/P3已关闭；最终跨审当前无确认未关闭缺陷，native/normal1h尚待不可冒通过。
 - 首次官方失败已stop0，下面第二官方启动将用新独立D标签日志/profile/source-freeze-r2，不覆盖前一证据；API备用LLM0，实际worker DSH/live及原双lane预算不变。
+
+### POS-LIVE-02 2026-11-01T17:28:29.238069+00:00 两真实准入pre-model失败与正常监测时序问题，修前记录
+- 官方attempt02恢复API备用LLM0后7/7online/running/ownershipverified；source HEAD a93f51，旧BTC/ETH正常owner HTTP各13/13与原hash/prob/资格字段逐值同。
+- 新BTC run_ba391abf831949fdb46e71e6f54c3a03、ETH run_8bd9b78be7634febbce06e71ea0922aa各一次POST，无settings写，manual priority100。两者17:21:25/30快速research_worker_failed。原Role仅admission、无task/requestpack/DSHlink/prompt/model/child；不能算真实模型/角色验收，未重试、未改Run。live-native-audit/final-report.md与stage01–05保存安全原件核验。
+- P1实因：position.context.cutoff/macro.as_of准备时冻结，entry在commit更新admitted_at，时间前进14.713841/19.117755s；两个原件hash都正确，验证错误地要求prepare==commit。内存单因素恢复预期prepare时点两验证均过，不写DB。计划明确认证准备时点/提交时点顺序，不降低hash/未来/鲜度约束，增加真实变化clock RED。
+- 正常主DB已2轮24eval，首17:16:43，后17:22:43，实际360.14s非配置300；第二轮BTC等待4.429932s实际clock仅走4.427833s，差2.099ms，严格PIT保留unknown并产生1个data.stale local alert+原子Outbox已accepted，非价格预测命中。正常观察尚未满1h，按中断/失败样本保留，不能用旧CLI补成通过。
+- 两新Run均terminalfailed、旧50待办admitted未动，无真实研究活动；先官方stop再修改。拟T5修prepare→commit认证、T6修有界等待循环和正常调度5min节奏，前端保留历史alert并明确active/resolved；修前RED与新D报告保留，完成后独立复核再新版本source restart/真实selftest。
+
+### POS-LIVE-03 2026-11-01T17:32:51.194973+00:00 官方停止确认与旧隔离hour终态
+- 官方stop-dev持有session69589实际exit0，Managed development processes stopped; data and logs were preserved；随后status-dev exit0/listeners=[]，安全白名单见live/official-stop-status-safe.json。两新Run已terminalfailed，无模型活动，之后才允许T5/T6/UI owned路径修复。
+- 旧隔离CLI session94482已同handle exit0，16:23:42→17:25:37，13ticks/3711.5秒；命令/原日志在t6-hour-observation01，版本早于最后clock/liquidation/cadence，不能替正式DEV小时。正常观察负面报告已由T6写live-monitor-normal/task-report.md，仅两轮24eval/360.196965秒。
+- progress.json修正实际失败/中断状态；执行清单追加阶段事实。未重提旧Run、未改设置/旧记录、未开启模型；后续修复各自RED先行，独立复核并提交后重新冻结。
+
+### POS-LIVE-FIX-01 2026-11-01T17:45:15.259968+00:00 真实时序故障修复与独立复核通过，仍待新版本实测
+- 目的：关闭真实R2 pre-model cutoff P1、正常监测360s节奏与2.099ms提前醒来问题，准确区分当前/历史告警。官方stop0/stopped/absent/listeners=[]后修改；没有改旧Run/原件/设置/正式数据、没有模型中热改。原attempt02 supervisor held6764在主动stop后回收exit-1另存live/attempt02-supervisor-handle-terminal.json，官方受管stop本身exit0。
+- 改动文件：本批14个精确路径、前后SHA及新增标记见D:/DH-pos-complete-20261101T155045Z/integrated-timing-source-manifest.json；T5只改两verifier+两测试，T6三生产+两测试，UI三路径，另两份root执行文档。源/函数上限均核验，不改RealtimeScheduler/原spot通道配置。
+- T5：准备cutoff由原件自身SHA绑定且<=actual admitted，所有target/base/source/model/body及known/as_of<=prepare门保留。真实R2原件4RED→4GREEN；small移动时间12PASS、纯回归37PASS；真实service.prepare→时钟+20s→commit→frozen_read 1PASS20.60s，两个body逐值同。新fixture首跑仅ISO微秒文本精度1FAIL22.22s，改期望符合现有格式后通过，不改生产时间。mode=ro真实两R2完整认证通过、Run仍failed；不追认研究成功。
+- T6：5FAIL/9PASS RED与完整采集窗口倒退1FAIL新增RED保留，随后25PASS3.88s；root指定受影响46PASS8.80s（显式D basetemp）。真实clock反复观察至目标且总预算有限、无进展/取消/倒退仍fail-closed；TaskGroup独立300s owner保原60s lane、不双跑、异常隔离/取消join；真实collection_started_at与完成as_of分离，等真实plan due而不回填计划。最初若干pytest遗漏basetemp实际用了E共享私有pytest cache，报告明确偏离、非正式/DEV库，未删除；后续全部D。
+- UI：新增state测试4FAIL/11PASS RED→3文件34PASS/0SKIP14.91s；active/resolved/unknown使用已有state，历史灰显保留原文/原observed_at，不编解除时间、不移动固定四区。
+- 非作者：T5-timing-independent-review.md SHA c5a875bd3f37a219e210a9366726f0561fd5de42d824f10ddf2c70a9d691ca2f，44项独立D检查PASS，原录制/篡改/绑定/PIT/未知资格反例均闭合；首次D mutator可选base字段KeyError仅修D并保留。T6-timing-independent-review.md SHA 6008a5ab61da6674a28cf8207a6771426fd31de5b7ce0f899e6ed8224bce6801，两独立probe exit0/5.125s+4.078s，旧同输入unknown/新caught_up；300s starts、原60s lane、12评估、故障隔离和return/error/cancel join均闭合。两审无确认开放P1/P2/P3，不当真1h。
+- root最后必要回归：run_task.py final-timing-binding01 .venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider -o log_file=D:/DH-pos-complete-20261101T155045Z/final-timing-binding01-internal.log --basetemp D:/DH-pos-complete-20261101T155045Z/final-timing-binding01-tmp tests/decision_product/test_perpetual_positioning_binding.py -q --tb=short，exit0，7PASS144.03s，实际wrapper146.5s；含新clock推进与完整认证投影。
+- root TS：final-timing-ui-tsc01精确argv在command.json，node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit，exit0/122.266s零诊断。DH_FORECAST_BASIS_FIXTURE指上述实际Python认证advice（synthetic市场条件）→final-timing-bridge-ui01，8PASS0SKIP/7.97s，非手写JSON。测试范围有重叠，不相加假总数。
+- 格式：原git diff --check exit2把既有CRLF当尾部空白（tick HEAD169/当前226行均CRLF，实际space/tab尾0；CODEX_LOG原混合格式保留）。Windows按单命令-c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol检查exit0；两原输出timing-diff-check-default/windows保留，未改持久git配置或为格式重写已审源码/append-only历史。root两次rg查询猜文件路径/Windows glob错误仅只读查询失败，随后用实际文件名纠正，不计测试PASS。
+- 证据：live-timing-fix/task-report.md、live-clock-cadence-fix/task-report.md、live-alert-state-fix/task-report.md及上述审查/命令目录；新启动前15Runs/1546roles只读保护快照live/pre-r3-preservation.json（changes0），旧priority50仍admitted。
+- 下一步：按用户授权本地明确提交（不push、不改git配置），新source-freeze-r3与officialattempt03，API LLM0/DSH worker原live、旧两lane容量预算不变、minpriority100保护旧50、通知local；新唯一BTC/ETH准入完整prompt容量/native双首轮同session互查/reviewer、最终正常1h与GUI仍未执行，不预报通过。

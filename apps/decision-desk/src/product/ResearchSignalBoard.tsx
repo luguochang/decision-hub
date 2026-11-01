@@ -96,6 +96,19 @@ function MarketMetrics({ value }: { value: PositioningOverview['instruments'][nu
     {missing.length > 0 && <p>未知指标：{missing.map(metric => metricNames[metric]).join('、')}。</p>}
     {value?.metrics.filter(row => row.metric.startsWith('liq_')).map(row => <details key={`${row.venue}:${row.metric}`}><summary>{metricNames[row.metric]} · {row.value ?? '未知'}{row.status === 'partial' ? '（窗口覆盖不完整）' : ''}</summary><p>仅实时风险参考，不进入方向模型；未覆盖时不能当零。</p><p>观测 {signalTime(row.period_end)}；收到 {signalTime(row.fetched_at)}</p><pre>{JSON.stringify(row.coverage ?? null, null, 2)}</pre></details>)}</>
 }
+function MonitoringAlerts({ alerts }: { alerts: PositioningOverview['instruments'][number]['alerts'] | undefined }) {
+  return <section aria-label="监测告警与历史"><h4>监测告警与历史</h4>
+    {!alerts?.length ? <p className="product-muted">暂无可显示的已保存告警记录；不代表当前无风险。</p> : <>
+      <p className="product-muted">告警状态以上方监测时点为准；已解除记录仍保留为历史。</p>
+      {alerts.map(alert => <article className={`signal-alert${alert.state === 'resolved' ? ' signal-alert-resolved' : ''}`} data-alert-state={alert.state} key={`${alert.rule_id}:${alert.observed_at}`}>
+        <strong>{alert.state === 'active' ? '当前告警（未解除）' : alert.state === 'resolved' ? '已解除（历史告警）' : '告警状态未知'}</strong>
+        <p>{/[\u3400-\u9fff]/.test(alert.message) ? alert.message : '已记录风险条件变化，详情见评估原件。'}</p>
+        <small>原告警观测时间（北京时间）：<time dateTime={alert.observed_at}>{signalTime(alert.observed_at)}</time>。</small>
+        {alert.state === 'resolved' && <p className="product-muted">此处保留当时的提醒，不表示这项告警当前仍在触发。</p>}
+      </article>)}
+    </>}
+  </section>
+}
 export function ResearchSignalBoard({ focus, events }: { focus?: string | null; events?: ReactNode }) {
   const records = useAnalysisRecords()
   const [symbol, setSymbol] = useState<'BTCUSDT' | 'ETHUSDT'>('BTCUSDT')
@@ -120,7 +133,7 @@ export function ResearchSignalBoard({ focus, events }: { focus?: string | null; 
       <p>{snapshot?.model.status === 'qualified' ? '条件模型已通过验证' : snapshot?.model.status === 'not_qualified' ? '条件模型未通过验证，方向概率回退基准率' : '模型资格未知或不可用'} · 训练截止：{signalTime(snapshot?.model.training_cutoff)}。</p>
       <ModelReference value={instrument} model={snapshot?.model} />
       <PositioningSummary value={instrument} /><MarketMetrics value={instrument} />
-      {instrument?.alerts.map(alert => <p className="signal-alert" key={`${alert.rule_id}:${alert.observed_at}`}>{/[\u3400-\u9fff]/.test(alert.message) ? alert.message : '已记录风险条件变化，详情见评估原件。'} · {signalTime(alert.observed_at)}</p>)}
+      <MonitoringAlerts alerts={instrument?.alerts} />
       {(instrument?.gaps.length || snapshot?.model.reasons.length) ? <><p className="signal-reference">数据或模型存在缺口，当前记录不能证明无风险。</p><details><summary>数据缺口与模型原码</summary><pre>{JSON.stringify({ status: instrument?.status, gaps: instrument?.gaps, model: snapshot?.model }, null, 2)}</pre></details></> : null}
     </section><MacroLiquidity /></div></section>
     <section id="signal-events" className="signal-section" aria-label="重要事件"><div className="product-card-head"><h2>重要事件</h2><a href="#/market">完整事件与日历</a></div>{events ?? <EventPrevisionPanel />}</section>

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import datetime
+from time import monotonic as _monotonic
 from typing import Any
 
 from ..ports.positioning import SOURCE_TIME_LEAD_TOLERANCE_SECONDS, PositioningSnapshotV1
@@ -45,11 +46,58 @@ def _targets(
     return targets, originals, gaps
 
 
+async def wait_until_clock(
+    target: datetime,
+    *,
+    clock: Callable[[], datetime],
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    max_wait_seconds: float = 30,
+    monotonic: Callable[[], float] = _monotonic,
+) -> tuple[datetime, list[str], list[float]]:
+    after, waits, gaps = clock(), [], []
+    deadline = monotonic() + max_wait_seconds
+    for _ in range(64):
+        if after.utcoffset() is None or target.utcoffset() is None:
+            raise ValueError("positioning_clock_timezone_required")
+        if after >= target:
+            break
+        remaining = (
+            min(max_wait_seconds - sum(waits), deadline - monotonic())
+            if waits
+            else (max_wait_seconds)
+        )
+        if remaining <= 0:
+            gaps.append("positioning_clock_wait_budget_exhausted")
+            break
+        delay = min(max((target - after).total_seconds(), 0.001), remaining)
+        waits.append(delay)
+        try:
+            await asyncio.wait_for(sleep(delay), timeout=remaining)
+        except Exception as error:
+            gaps.append("positioning_clock_wait_failed:" + type(error).__name__)
+            after = clock()
+            break
+        observed = clock()
+        if observed <= after:
+            gaps.append(
+                "positioning_clock_wait_no_progress"
+                if observed == after
+                else "positioning_clock_regressed"
+            )
+            after = observed
+            break
+        after = observed
+    else:
+        gaps.append("positioning_clock_wait_recheck_limit")
+    return after, gaps, waits
+
+
 async def observe_source_clock(
     snapshots: Sequence[PositioningSnapshotV1],
     *,
     clock: Callable[[], datetime],
     sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    monotonic: Callable[[], float] = _monotonic,
 ) -> dict[str, Any]:
     before = clock()
     if before.utcoffset() is None:
@@ -57,13 +105,17 @@ async def observe_source_clock(
     targets, originals, gaps = _targets(snapshots, before)
     target = max(targets) if targets else None
     requested = (target - before).total_seconds() if target is not None else 0.0
-    if requested:
-        try:
-            await asyncio.wait_for(sleep(requested), timeout=SOURCE_TIME_LEAD_TOLERANCE_SECONDS)
-        except Exception as error:
-            # Caller cancellation propagates; ordinary wait failures remain explicit unknown.
-            gaps.append("positioning_source_clock_wait_failed:" + type(error).__name__)
+    waits: list[float] = []
     after = clock()
+    if target is not None:
+        after, errors, waits = await wait_until_clock(
+            target,
+            clock=clock,
+            sleep=sleep,
+            max_wait_seconds=SOURCE_TIME_LEAD_TOLERANCE_SECONDS,
+            monotonic=monotonic,
+        )
+        gaps.extend(errors)
     if after.utcoffset() is None:
         raise ValueError("positioning_source_clock_timezone_required")
     if after < before:
@@ -77,6 +129,7 @@ async def observe_source_clock(
         before=before.isoformat(),
         target=target.isoformat() if target else None,
         requested_wait_seconds=requested,
+        wait_requests_seconds=waits,
         clock_advanced_seconds=(after - before).total_seconds(),
         wait_limit_seconds=SOURCE_TIME_LEAD_TOLERANCE_SECONDS,
         sources=originals,

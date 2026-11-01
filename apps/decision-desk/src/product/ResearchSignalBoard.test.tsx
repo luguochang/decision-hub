@@ -149,3 +149,43 @@ it('推理状态仍为not_qualified但带snapshot_stale缺口时明确显示数�
     expect(host.querySelector('#signal-market')?.textContent).toContain('条件模型未通过验证')
   })
 })
+
+const alertSnapshot = (state: string) => ({ schema_version: 'positioning-overview.v1', owner_id: 'owner', as_of: '2026-11-01T01:00:00Z',
+  model: { status: 'not_qualified', model_version: 'm1', training_cutoff: null, reasons: [] },
+  instruments: [{ instrument_id: 'okx:BTC-USDT-SWAP', symbol: 'BTCUSDT', as_of: '2026-11-01T01:00:00Z', status: 'not_qualified', model_version: 'm1',
+    probabilities: null, reference_probabilities: null, tail: positioning.tail, crowding: positioning.crowding, state: 'unknown', metrics: [], gaps: [],
+    alerts: [{ rule_id: 'data.stale', state, observed_at: '2026-11-01T00:00:00Z', message: '主要交易所数据曾超时，请核对采集。' }] }] })
+it.each([['active', '当前告警'], ['resolved', '已解除'], ['unrecognized', '状态未知']])('告警%s显示中文状态及原观测时间，解除记录明确标为历史', async (state, label) => {
+  owner = 'owner'
+  vi.stubGlobal('fetch', vi.fn(async input => new Response(JSON.stringify(String(input).endsWith('/positioning') ? alertSnapshot(state) : {}), { status: String(input).endsWith('/positioning') ? 200 : 503 })))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const region = host.querySelector('#signal-market [aria-label="监测告警与历史"]')
+    expect(region).not.toBeNull()
+    const alert = region!.querySelector(`[data-alert-state="${state}"]`)
+    expect(alert).not.toBeNull(); expect(alert!.querySelector('strong')?.textContent).toContain(label)
+    expect(alert!.textContent).toContain('主要交易所数据曾超时')
+    expect(alert!.textContent).toContain('原告警观测时间')
+    expect(alert!.querySelector('time')?.dateTime).toBe('2026-11-01T00:00:00Z')
+    if (state === 'resolved') expect(alert!.textContent).toContain('历史')
+    if (state === 'unrecognized') expect(alert!.textContent).not.toContain('已解除')
+  })
+})
+it('告警刷新为resolved后保留历史原文和时间，不再冒充active', async () => {
+  owner = 'owner'
+  let reads = 0
+  vi.stubGlobal('fetch', vi.fn(async input => {
+    const matched = String(input).endsWith('/positioning')
+    return new Response(JSON.stringify(matched ? alertSnapshot(reads++ === 0 ? 'active' : 'resolved') : {}), { status: matched ? 200 : 503 })
+  }))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, async host => {
+    expect(host.querySelector('[data-alert-state="active"]')).not.toBeNull()
+    const refresh = Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(button => button.textContent === '刷新监测')!
+    await act(async () => refresh.click())
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 70)) })
+    expect(host.querySelector('[data-alert-state="active"]')).toBeNull()
+    const alert = host.querySelector('[data-alert-state="resolved"]')!
+    expect(alert.textContent).toContain('已解除'); expect(alert.textContent).toContain('历史')
+    expect(alert.textContent).toContain('主要交易所数据曾超时')
+    expect(alert.querySelector('time')?.dateTime).toBe('2026-11-01T00:00:00Z')
+  })
+})

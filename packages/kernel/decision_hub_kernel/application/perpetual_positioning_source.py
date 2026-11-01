@@ -63,7 +63,7 @@ def positioning_projection(original: dict[str, Any]) -> dict[str, Any]:
     return value
 
 
-def _context(admission: dict[str, Any]) -> dict[str, Any]:
+def _context(admission: dict[str, Any], *, cutoff: str | None = None) -> dict[str, Any]:
     horizon = admission['context']['horizon']
     threshold = next(row['fraction'] for row in admission['close_window']['thresholds']
                      if row['horizon'] == horizon)
@@ -74,7 +74,8 @@ def _context(admission: dict[str, Any]) -> dict[str, Any]:
     _vector(base)
     return dict(symbol=admission['partition']['instrument_id'].removeprefix('okx:').split('-')[0]
                 + 'USDT', horizon=horizon, threshold_fraction=threshold,
-                cutoff=admission['admitted_at'], base_probabilities=base)
+                cutoff=admission['admitted_at'] if cutoff is None else cutoff,
+                base_probabilities=base)
 
 
 def _ref(path: Path, digest: str | None = None) -> dict[str, str]:
@@ -192,8 +193,15 @@ def freeze_positioning(admission: dict[str, Any], *, snapshot_root: Path | None 
 def verify_positioning(original: dict[str, Any], admission: dict[str, Any]) -> None:
     """Verify frozen identities only; advancing current pointer/index cannot alter history."""
     body = {key: value for key, value in original.items() if key != 'material_sha256'}
+    # Commit advances admitted_at; the hash-bound preparation cutoff remains immutable.
+    cutoff = body['context']['cutoff']
+    times = [body['as_of'], *(admission.get(role, {})['as_of']
+        for role in ('close_window', 'direction_base_rate')
+        if admission.get(role, {}).get('as_of') is not None)]
     if (canonical_hash(body) != original['material_sha256']
-            or body['context'] != _context(admission)):
+            or body['context'] != _context(admission, cutoff=cutoff)
+            or _time(cutoff) > _time(admission['admitted_at'])
+            or any(_time(value) > _time(cutoff) for value in times)):
         raise ValueError('perpetual_positioning_binding_mismatch')
     for reference in body['provenance'].values():
         _read(reference)

@@ -172,3 +172,39 @@ def test_frozen_positioning_reaches_actual_forecast_basis_without_replacing_fina
         json.dumps(basis, ensure_ascii=False), encoding='utf-8')
     tmp_path.joinpath('authenticated-advice-view.json').write_text(
         json.dumps(advice, ensure_ascii=False), encoding='utf-8')
+
+
+def test_actual_prepare_commit_keeps_frozen_cutoffs_with_a_moving_clock(
+    binding_case, monkeypatch, tmp_path,
+):
+    from packages.kernel.decision_hub_kernel.application.perpetual_close_source import (
+        CollectedPerpetualCloseWindow,
+    )
+    from packages.kernel.decision_hub_kernel.application.perpetual_research_binding import (
+        _authenticate_admission,
+        read_perpetual_admission_identity_in_session,
+    )
+    from packages.kernel.decision_hub_kernel.application.perpetual_research_inputs import (
+        prepared_admission_body,
+    )
+    from tests.decision_product.test_okx_perpetual_original import NOW
+    from tests.decision_product.test_perpetual_research_binding import OWNER
+    from tests.decision_product.test_perpetual_research_entry import client_for, command
+
+    clock = [AT]
+    monkeypatch.setenv('DECISION_HUB_POSITIONING_ROOT', str(tmp_path/'missing-runtime'))
+    _, service, _ = client_for(binding_case, clock=lambda: clock[0])
+    intent = command(binding_case)
+    issued = service.prepare(OWNER, intent, CollectedPerpetualCloseWindow(
+        binding_case['ids'], NOW, AT))
+    before = deepcopy(prepared_admission_body(issued.inputs.value))
+    clock[0] = AT+timedelta(seconds=20)
+    receipt = service.commit(OWNER, intent, issued)
+    with binding_case['db'].session() as session:
+        saved, _ = read_perpetual_admission_identity_in_session(session, receipt.run_id)
+        assert saved['admitted_at'] != before['admitted_at']
+        assert saved['admitted_at'] == clock[0].isoformat(
+            timespec='microseconds').replace('+00:00', 'Z')
+        for role in ('positioning_conditional', 'macro_liquidity_context'):
+            assert saved[role] == before[role]
+        _authenticate_admission(session, saved, purpose='frozen_read')

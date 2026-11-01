@@ -8,13 +8,14 @@ import json
 import os
 import uuid
 from collections.abc import Awaitable, Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from ..persistence.db import Database, as_utc
-from ..persistence.risk_records import RiskAlertRecord
+from ..persistence.risk_records import RiskAlertRecord, RiskMonitorPlanRecord
 from ..ports.positioning_risk import PositioningRiskConditionV1, PositioningRiskInputV1
+from .positioning_clock import wait_until_clock
 from .positioning_risk_monitor import PositioningRiskMonitorService
 from .risk_monitor import canonical_json, content_hash
 
@@ -78,7 +79,12 @@ class PositioningRuntimeStore:
         return value
 
     def save(
-        self, rows: list[dict[str, Any]], *, as_of: datetime, model: dict[str, Any] | None = None
+        self,
+        rows: list[dict[str, Any]],
+        *,
+        as_of: datetime,
+        model: dict[str, Any] | None = None,
+        collection_started_at: datetime | None = None,
     ) -> None:
         if as_of.utcoffset() is None:
             raise ValueError("positioning_snapshot_timezone_required")
@@ -90,6 +96,10 @@ class PositioningRuntimeStore:
             instruments=rows,
             model=model or _model_unknown(),
         )
+        if collection_started_at is not None:
+            if collection_started_at.utcoffset() is None or collection_started_at > as_of:
+                raise ValueError("positioning_collection_start_invalid")
+            value["collection_started_at"] = collection_started_at.isoformat()
         data = canonical_json(value).encode("utf-8")
         digest = hashlib.sha256(data).hexdigest()
         self.root.mkdir(parents=True, exist_ok=True)
@@ -140,10 +150,12 @@ class PositioningMonitorRuntime:
         *,
         clock: Callable[[], datetime] | None = None,
         model_info: Callable[[], dict[str, Any]] | None = None,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         self.database, self.store, self.sampler = database, store, sampler
         self.clock = clock or (lambda: datetime.now(UTC))
         self.model_info = model_info or _model_unknown
+        self.sleep = sleep
         self.monitor = PositioningRiskMonitorService(database, clock=self.clock)
         self.lock = asyncio.Lock()
 
@@ -210,17 +222,59 @@ class PositioningMonitorRuntime:
             ]
         return count
 
+    def _collection_due(self) -> datetime | None:
+        previous = self.store.record()
+        if previous is None:
+            return None
+        started = datetime.fromisoformat(previous.get("collection_started_at", previous["as_of"]))
+        now = self.clock()
+        if started > now or datetime.fromisoformat(previous["as_of"]) > now:
+            raise ValueError("positioning_clock_regressed")
+        return started + timedelta(seconds=300)
+
+    def collection_delay(self) -> float:
+        due = self._collection_due()
+        return max(0.0, (due - self.clock()).total_seconds()) if due else 0.0
+
+    async def _wait_due(self, target: datetime | None) -> None:
+        if target is None:
+            return
+        after, gaps, _ = await wait_until_clock(
+            target, clock=self.clock, sleep=self.sleep, max_wait_seconds=300
+        )
+        if gaps or after < target:
+            raise ValueError("positioning_runtime_clock_not_due")
+
+    async def scheduled_tick(self) -> int:
+        await self._wait_due(self._collection_due())
+        return await self.tick()
+
+    async def _wait_plans(self) -> None:
+        with self.database.session() as session:
+            due = [
+                as_utc(row.next_due_at)
+                for row in session.query(RiskMonitorPlanRecord)
+                .filter(
+                    RiskMonitorPlanRecord.rule_version.like("positioning.%"),
+                    RiskMonitorPlanRecord.scope_id.in_(
+                        ["positioning:" + symbol for symbol in SYMBOLS]
+                    ),
+                    RiskMonitorPlanRecord.state.in_(["active", "degraded"]),
+                )
+                .all()
+            ]
+        await self._wait_due(max(due) if due else None)
+
     async def tick(self) -> int:
         async with self.lock:
-            previous = self.store.record()
             now = self.clock()
-            if previous:
-                elapsed = (now - datetime.fromisoformat(previous["as_of"])).total_seconds()
-                if elapsed < 0:
-                    raise ValueError("positioning_clock_regressed")
-                if elapsed < 300:
-                    return 0
+            due = self._collection_due()
+            if due is not None and now < due:
+                return 0
             rows = [await self._sample(symbol) for symbol in SYMBOLS]
+            await self._wait_plans()
             count = sum(self._evaluate(value) for value in rows)
-            self.store.save(rows, as_of=self.clock(), model=self.model_info())
+            self.store.save(
+                rows, as_of=self.clock(), model=self.model_info(), collection_started_at=now
+            )
             return count

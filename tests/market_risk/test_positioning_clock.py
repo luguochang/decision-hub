@@ -139,3 +139,45 @@ def test_actual_wait_has_thirty_second_timeout(monkeypatch: Any) -> None:
     assert timeouts == [30]
     assert result["status"] == "unknown" and result["as_of"] == NOW.isoformat()
     assert result["gaps"]
+
+
+def test_real_early_wake_rechecks_remaining_time_without_future_cutoff() -> None:
+    module = api()
+    clock = [NOW]
+    waits = []
+
+    async def sleep(seconds: float) -> None:
+        waits.append(seconds)
+        advance = seconds - 0.002099 if len(waits) == 1 else seconds
+        clock[0] += timedelta(seconds=advance)
+
+    result = asyncio.run(
+        module.observe_source_clock(primary(4.429932), clock=lambda: clock[0], sleep=sleep)
+    )
+    assert len(waits) == 2
+    assert waits[1] == pytest.approx(0.002099)
+    assert result["status"] == "caught_up"
+    assert result["as_of"] == clock[0].isoformat()
+    assert clock[0] == NOW + timedelta(seconds=4.429932)
+    assert source_times(primary(4.429932), as_of=clock[0])["binance"] == NOW.isoformat()
+
+
+def test_all_clock_rechecks_share_one_thirty_second_budget() -> None:
+    module = api()
+    clock = [NOW]
+    elapsed = [0.0]
+    waits = []
+
+    async def sleep(seconds: float) -> None:
+        waits.append(seconds)
+        elapsed[0] += seconds
+        clock[0] += timedelta(seconds=max(0, seconds - 0.001))
+
+    result = asyncio.run(
+        module.observe_source_clock(
+            primary(30), clock=lambda: clock[0], sleep=sleep, monotonic=lambda: elapsed[0]
+        )
+    )
+    assert sum(waits) <= 30 and elapsed[0] <= 30
+    assert result["status"] == "unknown" and result["as_of"] == clock[0].isoformat()
+    assert any("budget" in gap for gap in result["gaps"])

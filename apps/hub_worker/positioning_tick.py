@@ -8,7 +8,7 @@ import json
 import logging
 import os
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -52,12 +52,76 @@ def build_runtime(database: Database, root: Path) -> PositioningMonitorRuntime:
     )
 
 
+async def _cycle(scheduler: Any, runtime: Any, *, scheduled: bool = False) -> int:
+    try:
+        callback = getattr(runtime, "scheduled_tick", runtime.tick) if scheduled else runtime.tick
+        count = await callback()
+        scheduler._positioning_last_report = tick_report(runtime, count)
+        return count
+    except Exception as error:
+        scheduler._positioning_last_report = dict(status="failed", error=type(error).__name__)
+        log.exception("positioning_tick_failed")
+        return 0
+
+
+async def _periodic(
+    scheduler: Any,
+    runtime: Any,
+    monotonic: Callable[[], float],
+    sleep: Callable[[float], Awaitable[None]],
+) -> None:
+    try:
+        delay = runtime.collection_delay() if hasattr(runtime, "collection_delay") else 0.0
+    except Exception:
+        delay = 0.0  # The first owned cycle records the original runtime failure.
+    due = monotonic() + delay
+    while True:
+        delay = max(0.0, due - monotonic())
+        if delay:
+            await sleep(delay)
+        await _cycle(scheduler, runtime, scheduled=True)
+        due += 300
+        if due <= monotonic():
+            due += (int((monotonic() - due) // 300) + 1) * 300
+
+
+def _install_owner(
+    realtime: Any,
+    scheduler: Any,
+    runtime: Any,
+    monotonic: Callable[[], float],
+    sleep: Callable[[float], Awaitable[None]],
+    running: list[bool],
+) -> None:
+    original = getattr(realtime, "run_forever", None)
+    if original is None:
+        return
+
+    async def continuous(interval_seconds: float) -> None:
+        if running[0]:
+            raise ValueError("positioning_continuous_already_running")
+        running[0] = True
+        try:
+            async with asyncio.TaskGroup() as group:
+                predecessor = group.create_task(original(interval_seconds))
+                positioning = group.create_task(_periodic(scheduler, runtime, monotonic, sleep))
+                try:
+                    await predecessor
+                finally:
+                    positioning.cancel()
+        finally:
+            running[0] = False
+
+    realtime.run_forever = continuous
+
+
 def install_positioning_on_realtime(
     realtime: Any,
     database: Database,
     *,
     runtime: Any = None,
     monotonic: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> Any:
     if os.getenv("DECISION_HUB_POSITIONING_ENABLED") != "1":
         return None
@@ -70,28 +134,21 @@ def install_positioning_on_realtime(
     original = scheduler.risk_enhancement_tick
     last_started: float | None = None
     lock = asyncio.Lock()
+    running = [False]
 
     async def combined() -> int:
         nonlocal last_started
         count = 0
         async with lock:
             now = monotonic()
-            if last_started is None or now - last_started >= 300:
+            if not running[0] and (last_started is None or now - last_started >= 300):
                 last_started = now
-                try:
-                    count = await owned.tick()
-                    scheduler._positioning_last_report = tick_report(owned, count)
-                except Exception as error:
-                    scheduler._positioning_last_report = dict(
-                        status="failed", error=type(error).__name__
-                    )
-                    log.exception("positioning_tick_failed")
-                finally:
-                    last_started = monotonic()
+                count = await _cycle(scheduler, owned)
         return count + (await original() if original is not None else 0)
 
     scheduler.risk_enhancement_tick = combined
     scheduler._positioning_runtime = owned
+    _install_owner(realtime, scheduler, owned, monotonic, sleep, running)
     return owned
 
 

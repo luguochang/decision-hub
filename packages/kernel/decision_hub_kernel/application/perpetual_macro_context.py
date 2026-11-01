@@ -160,12 +160,17 @@ def freeze_macro_context(cutoff: datetime, *, macro_root: Path | None = None,
 def verify_macro_context(original: dict[str, Any], cutoff: datetime) -> None:
     """The admission retains the complete small body; mutable catalogs are not reread."""
     body = {key: value for key, value in original.items() if key != 'material_sha256'}
+    # The body fixes preparation time; later admission is only its upper bound.
+    prepared = aware_utc(datetime.fromisoformat(body['as_of']))
     if (canonical_hash(body) != original['material_sha256']
-        or aware_utc(datetime.fromisoformat(body['as_of'])) != aware_utc(cutoff)
-        or any(aware_utc(datetime.fromisoformat(at)) > cutoff
+        or prepared > aware_utc(cutoff)
+        or aware_utc(datetime.fromisoformat(body['macro_liquidity']['as_of'])) != prepared
+        or any(aware_utc(datetime.fromisoformat(at)) > prepared
                for at in body['series_known_at'].values())
-        or any(aware_utc(datetime.fromisoformat(at)) > cutoff
+        or any(aware_utc(datetime.fromisoformat(at)) > prepared
                for at in _event_times(body['event_catalog']))
+        or any(row.get('known_at') is not None and aware_utc(datetime.fromisoformat(
+            row['known_at'])) > prepared for row in body.get('event_sources', {}).values())
         or any(row['available_at'] is not None and aware_utc(datetime.fromisoformat(
-            row['available_at'])) > cutoff for row in body['macro_liquidity']['metrics'])):
+            row['available_at'])) > prepared for row in body['macro_liquidity']['metrics'])):
         raise ValueError('perpetual_macro_context_original_changed')

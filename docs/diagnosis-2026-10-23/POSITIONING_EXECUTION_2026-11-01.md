@@ -126,3 +126,17 @@ T0/T1-R2/T2/T9授权数据层已有Claude通过记录；T3三档结果待新的�
 T4实现、回测与唯一留出完成，五门F/F/F/F/T，不合格是有效实验结论，M2因前置失败未执行。T5代码/原件与可选接口、宏观双角色指令已实现，最新生产认证Query及桥接通过；实际native执行仍待。T6核心、累积器、时钟与数值说明已自测，最终真实tick两币12评估完成；正式开发实例最终源码1小时观察待启动，旧隔离hour版本另存不可混称。T7桌面/窄屏真实20项检查PASS，视觉修复后待最终截图；全部6槽双币29376tick重放完成，市场预警0，strict quiet0（1025完整+4unknown），两静默槽没有符合数据，不冒效果门通过。T8已19族/64未来日程，当前DVOL/拥挤度背景接线，初请未来/BOJ决议时刻、历史一致预期缺口保留。
 
 复核材料根为D:/DH-pos-complete-20261101T155045Z；精确FAIL/SKIP/运行命令/时间/原件SHA与提交请看CODEX_LOG及各任务报告。测试数为各范围，不把多次重叠回归相加成独立总数。
+
+## 2026-11-02 真实链路首次验证后的修复阶段
+
+两次新BTC/ETH真实准入均已失败在模型执行前，原Run与原件保留；当前没有实际native/child互查通过证据。问题为准备材料cutoff和提交admitted_at相差14.71/19.12秒，却被要求相等。旧报告owner HTTP仍各13/13通过、身份和数值与基线一致。
+
+正常worker观察只完成两轮24评估，实测间隔360.14秒，且第二轮BTC等待早醒2.099毫秒产生数据陈旧告警。该观察标为中断，不能算1小时验收。旧隔离版本的13轮/3711.5秒exit0单独保留，不能替代最终源码的正式实例观察。官方stop-dev已exit0、listeners为空，修复后需重新冻结源码并启动验收。前端同时补齐active/resolved告警状态，保留历史。
+
+详细失败、RED/GREEN和源码身份见CODEX_LOG、D:/DH-pos-complete-20261101T155045Z/live-native-audit/final-report.md、live-monitor-normal/task-report.md与后续live-timing-fix/live-clock-cadence-fix/live-alert-state-fix目录。上述T5/T6及统一终验仍未勾选，不预报通过。
+
+## 2026-11-02 时序故障修复冻结候选
+
+T5准备/提交时点、T6真实clock补等与独立300秒owner、前端告警状态均完成RED→GREEN；非作者复核无确认未关闭问题。必要回归37pure/46affected、真实绑定整文件7PASS、UI状态34PASS、真实Python投影桥8PASS0SKIP、全应用tsc exit0，各范围不合并重复计数。T6早期pytest临时路径遗漏落E共享私有cache的偏离已如实记录，后续均新D临时根。
+
+本批提交只代表实现/自测修复；旧R2两Run仍failed，原正常两轮仍中断。新源码freeze-r3下的实际native研究、连续一小时正常worker和最终页面截图依然待执行，前面的未勾选项保持待验收。详见CODEX_LOG的POS-LIVE-FIX-01及D三份修复报告/两份独审。
