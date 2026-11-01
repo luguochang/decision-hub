@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import AwareDatetime, Field, model_validator
 from packages.kernel.decision_hub_kernel.persistence.db import utcnow
 from packages.kernel.decision_hub_kernel.ports.market_path import FrozenContract, aware_utc
+from packages.kernel.decision_hub_kernel.application.positioning_event_catalog import event_title, load_catalog
 
 
 class EventPrevisionItem(FrozenContract):
@@ -25,7 +26,7 @@ class EventPrevisionList(FrozenContract):
     schema_version: Literal['event-prevision-list.v1'] = 'event-prevision-list.v1'
     as_of: AwareDatetime
     events: tuple[EventPrevisionItem, ...]
-    uncovered_families: tuple[str, ...] = ('fomc',)
+    uncovered_families: tuple[str, ...] = ()
 
 
 class ScenarioProbabilityView(FrozenContract):
@@ -157,7 +158,7 @@ class EventPrevisionDetail(FrozenContract):
 def _event(value):
     status = value.status
     return EventPrevisionItem(
-        event_key=value.event_key, title='美国 CPI', reference_period=value.reference_period,
+        event_key=value.event_key, title=event_title(getattr(value, 'family', None) or value.event_key.split(':')[0]), reference_period=value.reference_period,
         scheduled_at=value.scheduled_at, state=status.state if status else 'not_scheduled',
         forecast_id=value.forecast_id,
         last_error_code=status.last_error_code if status else None,
@@ -255,7 +256,10 @@ class EventPrevisionQueryService:
         now = aware_utc(self.clock())
         with self.database.session() as session:
             events = read_event_scenario_events_in_session(session, cutoff_at=now, limit=12)
-            return EventPrevisionList(as_of=now, events=tuple(_event(e) for e in events))
+            projected = tuple(_event(e) for e in events)
+            covered = {e.title for e in projected}
+            return EventPrevisionList(as_of=now, events=projected,
+                uncovered_families=tuple(c.family for c in load_catalog() if c.title not in covered))
 
     def detail(self, event_key):
         from packages.kernel.decision_hub_kernel.application.event_scenario_autoproduction import (

@@ -1,0 +1,136 @@
+schema_version: event-catalog.v1
+measurement_method: "BTC 1m sqrt(sum(log returns^2)) [-4h,+4h] / matched UTC weekday controls; min12 events, min3 controls; S>=1.50 A>=1.15 else B; executor choice, not causal. Frozen measured results live in configured D material."
+catalog:
+  - family: fomc
+    title: 美联储 FOMC 决议与发布会
+    publisher: Federal Reserve
+    frequency: 每年八次例会
+    beijing_time: 决议次日02:00或03:00，发布会晚30分钟，随美国夏令时
+    requested_grade: S
+    source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  - family: cpi
+    title: 美国 CPI
+    publisher: BLS
+    frequency: 月度
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: S
+    source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  - family: nfp
+    title: 美国非农就业报告
+    publisher: BLS
+    frequency: 月度
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: S
+    source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  - family: pce
+    title: 美国 PCE 与个人收支
+    publisher: BEA
+    frequency: 月度
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: S
+    source_url: https://www.bea.gov/news/schedule
+  - family: ppi
+    title: 美国 PPI
+    publisher: BLS
+    frequency: 月度
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: A
+    source_url: https://www.bls.gov/schedule/news_release/ppi.htm
+  - family: retail_sales
+    title: 美国零售销售
+    publisher: US Census Bureau
+    frequency: 月度
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: A
+    source_url: https://www.census.gov/retail/release_schedule.html
+  - family: gdp
+    title: 美国 GDP
+    publisher: BEA
+    frequency: 季度及修订
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: A
+    source_url: https://www.bea.gov/news/schedule
+  - family: jolts
+    title: 美国 JOLTS 职位空缺
+    publisher: BLS
+    frequency: 月度
+    beijing_time: 22:00或23:00，随美国夏令时
+    requested_grade: A
+    source_url: https://www.bls.gov/schedule/news_release/jolts.htm
+  - family: ism_manufacturing
+    title: 美国 ISM 制造业
+    publisher: Institute for Supply Management
+    frequency: 月度
+    beijing_time: 22:00或23:00，随美国夏令时
+    requested_grade: A
+    source_url: https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/
+  - family: ism_services
+    title: 美国 ISM 服务业
+    publisher: Institute for Supply Management
+    frequency: 月度
+    beijing_time: 22:00或23:00，随美国夏令时
+    requested_grade: A
+    source_url: https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/
+  - family: treasury_refunding
+    title: 美国财政部季度再融资与借款预估
+    publisher: US Treasury
+    frequency: 季度
+    beijing_time: 按官方单次公告核对
+    requested_grade: A
+    source_url: https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding
+  - family: mega_earnings
+    title: NVDA 等科技巨头财报
+    publisher: 公司投资者关系部门
+    frequency: 季度
+    beijing_time: 按公司确认的发布时刻核对
+    requested_grade: A
+    source_url: https://investor.nvidia.com/events-and-presentations/default.aspx
+  - family: crypto_options_expiry
+    title: BTC/ETH 期权季度到期
+    publisher: Deribit
+    frequency: 季度
+    beijing_time: 16:00，按合约原件核对
+    requested_grade: A
+    source_url: https://www.deribit.com/pages/docs/options
+  - family: initial_claims
+    title: 美国初请失业金
+    publisher: US Department of Labor
+    frequency: 每周
+    beijing_time: 20:30或21:30，随美国夏令时
+    requested_grade: B
+    source_url: https://www.dol.gov/ui/data.pdf
+  - family: michigan_sentiment
+    title: 密歇根大学消费者信心
+    publisher: University of Michigan
+    frequency: 月度初值与终值
+    beijing_time: 22:00或23:00，随美国夏令时
+    requested_grade: B
+    source_url: https://www.sca.isr.umich.edu/
+  - family: fed_speech
+    title: 美联储官员讲话
+    publisher: Federal Reserve
+    frequency: 不定期
+    beijing_time: 按官方日程核对
+    requested_grade: B
+    source_url: https://www.federalreserve.gov/newsevents/calendar.htm
+  - family: fomc_minutes
+    title: FOMC 会议纪要
+    publisher: Federal Reserve
+    frequency: 例会后约三周
+    beijing_time: 次日02:00或03:00，随美国夏令时
+    requested_grade: B
+    source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  - family: ecb
+    title: 欧洲央行决议
+    publisher: European Central Bank
+    frequency: 定期议息
+    beijing_time: 随欧洲夏令时，按官方时刻核对
+    requested_grade: B
+    source_url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+  - family: boj
+    title: 日本央行决议
+    publisher: Bank of Japan
+    frequency: 定期议息
+    beijing_time: 公告时刻不固定
+    requested_grade: B
+    source_url: https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm

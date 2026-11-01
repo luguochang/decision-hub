@@ -1,0 +1,61 @@
+import { useQuery } from '@tanstack/react-query'
+import { positioningEventsApi, type PositioningEvent } from '../api/positioningEvents'
+import { signalPercent } from './PositioningSummary'
+
+const time = (value: string) => new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
+const names = { above: '高于预期', in_line: '符合预期', below: '低于预期' }
+const phases: Record<string, string> = { announcement: '利率决议', press_conference: '新闻发布会', borrowing_estimate: '借款预估', refunding: '再融资公告', earnings_call: '财报电话会', rule_derived_expiry: '季度到期（按官网规则推导）' }
+const states = { not_due: '尚未进入公布前72小时', released: '已到公布时间', volatility_only: '仅提供波动与保护指引', scenario_estimate: '历史情景频率，尚未校准' }
+const pct = (value: number) => `${(value * 100).toFixed(1)}%`
+
+function EventMarketContext({ event }: { event: PositioningEvent }) {
+  const context = event.market_context
+  return <section data-event-market-context aria-label="当前BTC市场监测背景">
+    <h4>当前BTC市场监测（非事件冻结预测）</h4>
+    <p>{context?.status === 'available' ? '当前背景有已保存观测。' : context?.status === 'stale' ? '监测背景已陈旧，当前状态未知；下方保留最近保存值。' : '当前监测背景未知。'}</p>
+    <p>{context ? '当前DVOL' : '旧版DVOL（时点未知）'}：{(context ? context.dvol : event.dvol) ?? '未知'}；多头拥挤度分位：{signalPercent(context?.crowding.long)}；空头拥挤度分位：{signalPercent(context?.crowding.short)}。</p>
+    <p>监测时间：{context?.as_of ? <time dateTime={context.as_of}>{time(context.as_of)}</time> : '未知'}。此处是查看时可用的市场背景，不能证明事件事前已使用这些数据。</p>
+    {!context && <p className="product-muted">旧响应未保存分侧拥挤度；旧版综合拥挤度：{event.crowding ?? '未知'}。</p>}
+    {context?.source_url && <a href={context.source_url} target="_blank" rel="noreferrer">当前监测来源</a>}
+    {Boolean(context?.gaps.length) && <details><summary>当前背景数据缺口（{context!.gaps.length}项）</summary><ul>{context!.gaps.map((gap, index) => <li key={`${index}:${gap}`}>{gap}</li>)}</ul></details>}
+  </section>
+}
+
+function EventCard({ event: e }: { event: PositioningEvent }) {
+  return <article className="product-card" aria-label={e.title}>
+    <h3>{e.title}{e.phase && ` · ${phases[e.phase] ?? e.phase}`}</h3>
+    <p>{time(e.scheduled_at)}（北京时间） · {states[e.card_state]}</p>
+    <p>目录优先级 {e.requested_grade}；实测等级 {e.grade ?? '未知'}。{e.volatility_context.sample_count} 个可用历史样本。</p>
+    <p>市场一致预期：{e.consensus_status === 'expected_unknown' ? '预期未知' : String(e.consensus_value)}。{e.consensus_status === 'expected_unknown' && '当前不给出方向概率。'}{e.consensus_source_url && <a href={e.consensus_source_url} target="_blank" rel="noreferrer">公开预期来源</a>}{e.consensus_known_at && `（材料截至${time(e.consensus_known_at)}）`}</p>
+    <p>历史波动相对同时段：{e.volatility_context.measured_vol_ratio === null ? '尚无足够数据' : `${e.volatility_context.measured_vol_ratio.toFixed(2)} 倍`}。</p>
+    <EventMarketContext event={e} />
+    {e.card_state !== 'not_due' && <><ul>{e.scenarios.map(s => <li key={s.scenario}><strong>{names[s.scenario]}</strong>：{s.probabilities ? `BTC 4h 上涨 ${pct(s.probabilities.up)} / 中性 ${pct(s.probabilities.neutral)} / 下跌 ${pct(s.probabilities.down)}` : '样本不足，方向未知'}；{s.action}</li>)}</ul><p>{e.protective_guidance}</p></>}
+    <a href={e.source_url} target="_blank" rel="noreferrer">官方日程来源</a>
+    {e.gaps.length > 0 && <><p className="product-muted">本事件有{e.gaps.length}项数据或预测缺口{e.gaps.some(gap => /failed|error|rejected/.test(gap)) ? '，包含失败记录' : ''}。</p><details><summary>事件缺口与失败原码</summary><ul>{e.gaps.map((gap, index) => <li key={`${index}:${gap}`}>{gap}</li>)}</ul></details></>}
+  </article>
+}
+
+export function PositioningEventCards() {
+  const query = useQuery({ queryKey: ['positioning-events'], queryFn: ({ signal }) => positioningEventsApi.read(signal), retry: false, refetchInterval: 60_000 })
+  const events = [...(query.data?.events ?? [])].sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at))
+  const active = events.filter(event => event.card_state !== 'not_due' && event.card_state !== 'released')
+  const future = events.filter(event => event.card_state === 'not_due')
+  const released = events.filter(event => event.card_state === 'released')
+  const gaps = events.filter(event => event.gaps.length > 0)
+  return <section aria-label="多事件事前卡片">
+    <h2>重要事件日程与事前预案</h2>
+    {query.isLoading && <p role="status">正在核对事件日程…</p>}
+    {query.isError && <p role="alert">事件材料暂时无法读取，请核对登录与来源材料。</p>}
+    {query.data && <>
+      <p className="product-muted">公布前72小时自动展示预案。缺少公开预期或同类历史样本时，只提供保护指引。</p>
+      {query.data.events.length === 0 && <p>暂无可核对的未来官方日程。</p>}
+      <p data-event-coverage-summary>共{events.length}项官方日程：72小时内{active.length}项，远期{future.length}项，已公布{released.length}项。{gaps.length > 0 && <strong>{gaps.length}项事件存在数据或预测缺口，展开对应日程可核对全部记录。</strong>}</p>
+      <section data-event-window="72h" aria-label="72小时内重要事件"><h3>72小时内需关注（{active.length}项）</h3>
+        {active.length ? active.map(event => <EventCard key={event.event_key} event={event} />) : <p className="product-muted">当前没有进入72小时窗口的预案；远期日程仍可在下方查看。</p>}</section>
+      {future.length > 0 && <details data-event-window="future"><summary>远期官方日程（{future.length}项，尚未进入72小时窗口）</summary>
+        <p className="product-muted">保留全部远期日程和缺口；进入72小时窗口后自动移至上方展开区域。</p>{future.map(event => <EventCard key={event.event_key} event={event} />)}</details>}
+      {released.length > 0 && <details data-event-window="released"><summary>已公布事件记录（{released.length}项）</summary>{released.map(event => <EventCard key={event.event_key} event={event} />)}</details>}
+      {query.data.uncovered_families.length > 0 && <details><summary>日程覆盖缺口（{query.data.uncovered_families.length} 类）</summary><ul>{query.data.uncovered_families.map(family => <li key={family}>{query.data!.catalog.find(c => c.family === family)?.title ?? family}：未来官方日程尚未取得。</li>)}</ul></details>}
+    </>}
+  </section>
+}

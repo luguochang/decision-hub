@@ -77,7 +77,7 @@ function ForecastBody({ value }: { value: EventPrevisionDetail }) {
     <p className="product-muted">总体前值 {number(value.headline_baseline)}%、核心前值 {number(value.core_baseline)}%；接近前值范围为 ±{number(value.tolerance_pp)} 个百分点。使用指数计算的连续环比，未先四舍五入成公告显示值。</p>
     <h3>可能公布什么结果</h3>
     <p className="product-muted">{value.sample_count} 组历史同期误差比较形成的未校准估计。点击情景查看传导与机会；九格合计 100%，显示值可能有舍入差异。</p>
-    <table className="data-table" aria-label="CPI 事前联合情景概率"><caption>行：总体通胀；列：核心通胀（均相对上月）</caption><thead><tr><th scope="col">总体 / 核心</th>{(['cooler', 'near', 'hotter'] as const).map(b => <th scope="col" key={b}>{band[b]}</th>)}</tr></thead><tbody>{(['cooler', 'near', 'hotter'] as const).map(h => <tr key={h}><th scope="row">{band[h]}</th>{(['cooler', 'near', 'hotter'] as const).map(c => {
+    <table className="data-table" aria-label={`${value.event.title.replace(/^美国 /, '')} 事前联合情景概率`}><caption>行：总体通胀；列：核心通胀（均相对上月）</caption><thead><tr><th scope="col">总体 / 核心</th>{(['cooler', 'near', 'hotter'] as const).map(b => <th scope="col" key={b}>{band[b]}</th>)}</tr></thead><tbody>{(['cooler', 'near', 'hotter'] as const).map(h => <tr key={h}><th scope="row">{band[h]}</th>{(['cooler', 'near', 'hotter'] as const).map(c => {
       const cell = value.scenarios.find(s => s.headline_band === h && s.core_band === c)
       return <td key={c}>{cell ? <button type="button" className="button secondary" aria-pressed={scenario?.scenario_id === cell.scenario_id} aria-label={`${scenarioName(cell.scenario_id)} ${pct(cell.probability)}`} onClick={() => setSelected(cell.scenario_id)}>{pct(cell.probability)}</button> : '缺失'}</td>
     })}</tr>)}</tbody></table>

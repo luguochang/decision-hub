@@ -39,3 +39,10 @@ it('已合格材料的ok原因不会被翻译成条件不足', async () => {
     expect(host.textContent).toContain('已通过验证'); expect(host.textContent).not.toContain('条件不足')
   })
 })
+it('中文reason直接可读，不被当作内部英文错误隐藏', async () => {
+  const reason = '训练月份不足，不能使用条件模型'
+  await render(<ProbabilityComparison positioning={{ ...value, status: 'unavailable', reason }} />, host => {
+    expect(Array.from(host.querySelectorAll('p')).some(node => node.textContent === reason)).toBe(true)
+    expect(host.textContent).not.toContain('资格或输入条件不足，具体原因见原件')
+  })
+})

@@ -116,7 +116,7 @@ export function ResearchSignalBoard({ focus, events }: { focus?: string | null; 
       {overview.isFetching && <p role="status">正在读取已保存监测记录…</p>}
       {overview.isError && <p role="alert">持仓监测读取失败，当前风险未确认。{snapshot && '下方保留上次已读取版本。'}</p>}
       <p>当前监测数据时点：{signalTime(instrument?.as_of)} · 页面读取时点：{signalTime(snapshot?.as_of)}。</p>
-      {instrument?.status === 'stale' && <p role="alert">数据已陈旧，当前风险未知；下方保留最近保存值。</p>}
+      {(instrument?.status === 'stale' || instrument?.gaps.includes('positioning_snapshot_stale')) && <p role="alert">数据已陈旧，当前风险未知；下方保留最近保存值。</p>}
       <p>{snapshot?.model.status === 'qualified' ? '条件模型已通过验证' : snapshot?.model.status === 'not_qualified' ? '条件模型未通过验证，方向概率回退基准率' : '模型资格未知或不可用'} · 训练截止：{signalTime(snapshot?.model.training_cutoff)}。</p>
       <ModelReference value={instrument} model={snapshot?.model} />
       <PositioningSummary value={instrument} /><MarketMetrics value={instrument} />

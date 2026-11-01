@@ -3685,3 +3685,32 @@ FAILED ::test_missing_last_reference_bucket_is_not_replaced_by_fresh_query - ...
 - 结果：root集成22PASS；反转缺陷RED1FAIL/1PASS后双向+原回归20PASS，最终重排测试2PASS/4.87s；独立D探针由FAIL变1PASS/3.90s。root runtime/API strict0/Ruff0，T6-live报告8文件123PASS/新3实现strict0/Ruff0。T6-independent-review.md确认P2已关闭。所有新文件<=400/函数<=60。
 - 真实采样：首次BTC/ETH排序衔接失败留痕，修正后原48个HTTP200原件离线replay成功；真实1小时session94482进行中，每tick12评估，partial与特征缺口保留，未声称已满1h或预测有效。运行时为旧排序，修后行为单独回归。
 - 尚未完成：爆仓参考持久累积正在独立补；真实小时终态/最终新版本tick、页面和研究验收待后续，不把此核心检查点称T6全完成。
+
+### POS-T8-02 2026-11-01T16:09:03Z 目录、通用卡片与真实事件RV验证
+- 目的：按所有重要事件族扩展独立版本卡片，保留旧CPI九格，实测与请求等级分离，缺共识不输出方向。
+- 改动文件：18个精确绝对路径与前后SHA见 D:/DH-pos-complete-20261101T155045Z/T8/changed-files.json；无ProductPages/CODEX_LOG/T4修改、无commit。
+- 命令：原样命令数组在 D:/DH-pos-complete-20261101T155045Z/T8-*/command.json；真实测量 `.venv/Scripts/python.exe -m research.positioning_events.freeze --raw D:/DH-pos-complete-20261101T155045Z/T8/raw --prices D:/DH-positioning-data/BTCUSDT/klines_1m --output D:/DH-pos-complete-20261101T155045Z/T8/material.json`。
+- 退出码：Python22项0、UI3项0、Ruff0/Pyright0、真实测量0、只读回读0；全量tsc默认4GiB堆OOM134，未标通过。全部RED和D harness失败输出保留。
+- 结果：先RED后GREEN；真实11族408事件/阶段，7族>=12有效样本。CPI/FOMC实测A、NFP/PCE实测B，未修改1.50/1.15门槛；重点requested S仍显示。真实31未来事件，3个72h卡片、28个not_due，未知一致预期均方向null。8族日程与方向历史仍缺；DVOL/拥挤度未知。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T8/task-report.md；material.json SHA6433e1e9b67ccf895e0c78d01f615c41613a9ef8a8bdaa377b2e889d30b76204，GET前后相同。真实测量12.766秒期间T8源码冻结。
+- 偏离本方案之处及原因：源catalog保留unknown基线，真实测量写D/catalog.measured.yaml并按known_at读时联接；BLS403后保留官方web提取原文并标明非HTML原件。BEA2022–24空页、部分族无官方材料不伪造。全量TypeScript由root/T7统一8GiB复核。本代理不追加共享registry，交root统一记录描述性事件研究，log-loss=N/A。
+- 下一步：root挂载PositioningEventCards并配置DECISION_HUB_POSITIONING_EVENTS，统一独立复核/全量TypeScript/签名owner与GUI验收；不把上述局部结果视为19族全测量或真实方向校准。
+
+### POS-T8-03 2026-11-01T16:21:36Z 补齐8族官方连接与研究目标阈值修正
+- 目的：按续做指令补齐8族空索引；关闭固定0.001 log-return不符合研究target方法的问题。
+- 改动文件：D:/DH-pos-complete-20261101T155045Z/T8/supplement/changed-files.json 精确8文件与第一阶段→本次SHA；新calendar_extensions.py/supplement.py/日历测试。共享routes未改，root新增overview两行属于root自有修改。T8累计21文件。
+- 命令：外层T8-threshold-red/green、T8-target-return-red、T8-consensus-provenance-red、T8-supplement-*的command.json保存原样命令；补充真实测量 `.venv/Scripts/python.exe -m research.positioning_events.supplement --base-material D:/DH-pos-complete-20261101T155045Z/T8/material.json --raw D:/DH-pos-complete-20261101T155045Z/T8/supplement/raw --prices D:/DH-positioning-data/BTCUSDT/klines_1m --output D:/DH-pos-complete-20261101T155045Z/T8/supplement/frozen/material.json`。
+- 退出码：RED阈值8失败/13通过exit1；simple-return/阈值字符串1失败exit1；最终Python40通过0、UI3通过0、Ruff0、Pyright0；实际补充测量0/10.422s、只读回读0。整体tsc未重跑，留T7统一。
+- 结果：19族511条官方/明确规则日程，不再8族空索引；64未来事件，5张72h卡、59not_due。实际公开ISM制造预期54.7已按官网日期绑定；无可认证历史一致预期和当时target阈值，全部真实方向仍null。每历史方向样本现必须policy=perp-close-target-method.v1与正finite threshold，log经expm1换simple return，无默认阈值。缺失/错误增加gap。原输入fixture仅补政策和阈值，旧断言不放宽。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T8/task-report.md 追加节；新material SHA b6c478c6e15864faa78967788e2fc2e37d655b1b3acb37a4a689dfe916a2f21e；8研究源码before/after pins一致；旧material仍6433e1e9...76204。新RV排除加入的新事件，CPI54/A、FOMC36/A、NFP55/A（1.1513685自然跨原1.15边）、PCE19/B、季度期权19/B，算法/门槛未改。
+- 偏离本方案之处及原因：Deribit季度日程明确rule-derived、非单次公告；BOJ只给已确认发布会，决议时刻未知；Michigan计划历史不冒实际发布并排除23条；初请HTTP多个官方格式失败，仅web获得10月29日08:30ET实际原文，未来日期仍缺。DVOL/crowding未知、历史一致预期PIT未取到，不冒真实方向验收。报告所列新增预期source_url/known_at为向后兼容可选字段。
+- 下一步：root改env指向新supplement/frozen/material.json，统一独立复核、签名owner/GUI与T7全量检查；registry按POS-T8-calendar-supplement-20261101T162028Z登记描述性RV（log-loss=N/A）。本代理结束，不继续扩展/重复测量。
+
+
+### POS-INTEGRATION-02 2026-11-01T16:42:46.616919+00:00 事件默认材料与当前背景、前端收口
+- Root新增context/material两小模块76/31行（函数最大51/20），真实日程默认小索引固定D原件SHA；GET只读，stale/future/损坏不冒当前值，旧dvol/crowding字段保持原样，当前背景独立market_context。
+- RED6FAIL缺模块→7PASS；最终含目录/来源/日历/owner API/context共44PASS/3.30s，新增生产strict0/Ruff0。真实只读背景16:31获取64未来卡，BTC DVOL39.91，两侧crowding均null，缺口不填零；D/T8-integrated-current-readback.json。
+- UI补充先5FAIL/19PASS→24PASS/0SKIP；targeted tsc初D配置缺vite-env声明失败，修D配置后零诊断。远期59默认折叠但全部可查，近72h5卡固定展示；当前监测非事件冻结预测；stale gap可见；中文reason原regex正确，仅补表征测试。报告D/T7-ui-integration/task-report.md。
+- 累计28个精确路径/SHA见D/T8-integrated-source-manifest.json；共享decision_settings_routes本提交同时包含root overview两行接线，核心模块已在195a4fe提交。原测量输入/统计公式/阈值未改，cards默认reader是接口补全；原两份material SHA未变，不重测统计。
+- 实验登记由root串行后补2条描述性RV行至D:/DH-positioning-experiments/registry.csv，注册时机并非事前，事前方法已D冻结；N/A明确事件价格含October但非M1留出建模，不冒log-loss。具体登记收据D/T8-registry-append.json。
+- 真实浏览器验收进行中，尚未宣称全页面PASS；历史一致预期PIT/初请未来时刻/BOJ决议时刻缺口保留。

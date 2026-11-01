@@ -135,3 +135,17 @@ it('模型未通过仍完整显示回退基准、条件参考、百分点差距�
     expect(market.querySelector('[data-model-comparison]')?.textContent).toContain('40%')
   })
 })
+it('推理状态仍为not_qualified但带snapshot_stale缺口时明确显示数据陈旧', async () => {
+  owner = 'owner'
+  const snapshot = { schema_version: 'positioning-overview.v1', owner_id: owner, as_of: '2026-11-01T00:00:00Z',
+    model: { status: 'not_qualified', model_version: 'm1', training_cutoff: null, reasons: [] },
+    instruments: [{ instrument_id: 'okx:BTC-USDT-SWAP', symbol: 'BTCUSDT', as_of: '2026-10-30T00:00:00Z', status: 'not_qualified', model_version: 'm1',
+      probabilities: { up: 0.4, neutral: 0.2, down: 0.4 }, reference_probabilities: null, tail: positioning.tail,
+      crowding: positioning.crowding, state: 'A', metrics: [], alerts: [], gaps: ['positioning_snapshot_stale'] }] }
+  vi.stubGlobal('fetch', vi.fn(async input => new Response(JSON.stringify(String(input).endsWith('/positioning') ? snapshot : {}), { status: String(input).endsWith('/positioning') ? 200 : 503 })))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const alerts = Array.from(host.querySelectorAll('#signal-market [role="alert"]'))
+    expect(alerts.some(node => node.textContent?.includes('数据已陈旧'))).toBe(true)
+    expect(host.querySelector('#signal-market')?.textContent).toContain('条件模型未通过验证')
+  })
+})

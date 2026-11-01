@@ -188,6 +188,10 @@ def decision_settings_router(
 
     from apps.hub_api.macro_liquidity_routes import macro_liquidity_router
     router.include_router(macro_liquidity_router(owner=owner, now=clock))
+    from apps.hub_api.positioning_events_routes import positioning_events_router
+    router.include_router(positioning_events_router(owner=owner, now=clock))
+    from apps.hub_api.positioning_routes import positioning_overview_router
+    router.include_router(positioning_overview_router(owner=owner, now=clock))
 
     def option(session, instrument_id, reference):
         contract = source.read_contract_in_session(session, reference)
