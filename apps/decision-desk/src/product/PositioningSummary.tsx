@@ -24,9 +24,10 @@ export function PositioningQualification({ value }: { value?: Positioning | null
     {value?.status === 'not_qualified' && difference !== null && <p>参考估计相对回退基准率的最大绝对差：{difference.toFixed(2)} 个百分点；差距不证明有效优势。</p>}
   </div>
 }
-type SummaryValue = Pick<Positioning, 'crowding' | 'tail' | 'state'>
+type SummaryValue = Pick<Positioning, 'crowding' | 'tail' | 'state'> & { status?: string }
 const stateName: Record<string, string> = { A: '多头拥挤', B: '空头拥挤', C: '去杠杆完成', D: '波动压缩', normal: '已观测条件正常', unknown: '状态未知' }
 export function PositioningSummary({ value, frozenAt }: { value?: SummaryValue | null; frozenAt?: string | null }) {
+  const referenceTail = value?.status === 'not_qualified' || value?.status === 'unavailable'
   return <section className="positioning-summary" aria-label="持仓拥挤度与尾部风险">
     <p>市场状态：{stateName[value?.state ?? 'unknown'] ?? '状态待核对'}{frozenAt && <> · 研究冻结时间：{signalTime(frozenAt)}</>}</p>
     <div className="signal-crowding">{(['long', 'short'] as const).map(side => {
@@ -34,7 +35,9 @@ export function PositioningSummary({ value, frozenAt }: { value?: SummaryValue |
       return <div key={side}><div>{side === 'long' ? '多头' : '空头'}拥挤度分位 <strong>{signalPercent(percentile)}</strong></div>
         {percentile === null || percentile === undefined ? <div className="signal-empty-bar">数据不足</div> : <div className={`signal-crowding-bar ${side}`} role="meter" aria-label={`${side === 'long' ? '多头' : '空头'}拥挤度分位`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percentile * 100}><span style={{ width: `${percentile * 100}%` }} /></div>}</div>
     })}</div><small>两条是独立的历史分位，不是多空账户占比，无需合计100%。</small>
-    <h4>未来4小时路径尾部概率</h4><div className="signal-tail">{(['up_3pct', 'down_3pct', 'up_5pct', 'down_5pct'] as const).map((id, index) => <div key={id}><span>{['最高涨幅≥3%', '最低跌幅≥3%', '最高涨幅≥5%', '最低跌幅≥5%'][index]}</span><strong>{signalPercent(value?.tail[id])}</strong></div>)}</div>
+    <h4>{referenceTail ? '未来4小时：冻结历史基准路径触及频率' : '未来4小时路径尾部概率'}</h4>
+    {referenceTail && <p className="signal-reference">当前条件模型未合格或输入不可用；下列值来自已冻结训练历史，不等于当前状态触发概率。</p>}
+    <div className="signal-tail">{(['up_3pct', 'down_3pct', 'up_5pct', 'down_5pct'] as const).map((id, index) => <div key={id}><span>{['最高涨幅≥3%', '最低跌幅≥3%', '最高涨幅≥5%', '最低跌幅≥5%'][index]}</span><strong>{signalPercent(value?.tail[id])}</strong></div>)}</div>
     <small>路径触及概率与4小时收盘方向概率分别估计；缺失不代表零风险。</small>
   </section>
 }

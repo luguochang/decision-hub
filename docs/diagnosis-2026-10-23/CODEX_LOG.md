@@ -3795,3 +3795,19 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - 改后实际新tick17:00:19–17:00:41 exit0/12评估，已无positioning_source_stale；真实partial爆仓及7d不足、f2/f8等缺口保留。D:/DH-positioning-runtime为最终运行根，按真实SHA仅复制过公共warm-tail/raw/capture原件，无旧DB/快照/评估/inputs移入。warm-copy与两版实际命令完整存D。
 - T6-followup-independent-review.md独立2PASS且前后6SHA同，未确认缺陷；clock最后delta单独独审进行中。T7 actual02结束后才改clock，current_threshold/current_baseline AST逐一SHA未变，锁before/after-function-lock；不假称8分钟回放已用新时钟函数，也无需重跑未调用该函数的历史数据实验。
 - 原一小时session94482仍在旧隔离root，必须分开版本；下一阶段官方开发实例以最终源码/最终D根持续监测，并核durable每5min评估，真实研究尚未开始。
+
+### POS-T7-REPLAY-01 2026-11-01T16:57:25.379010+00:00 全六窗5分钟重建完成，未证明市场预警且静默槽位未满足
+- 目的：按T3生产迭代/T5生产M0/T6纯规则回放全部六槽双币，不回填历史资格。
+- 改动文件：5个新文件及最终SHA见D:/DH-pos-complete-20261101T155045Z/T7-replay/source-manifest.json；既有T4/T6源码及原件不改。
+- 命令：原样argv/UTC/exit/log见commands.json与父目录t7-replay-*目录。8项实现RED→GREEN；午夜端点4项真实RED→26相关PASS；最终当前14PASS/3.00s、Ruff0、strict4文件0。
+- 退出码：actual01与actual02均0；初次types/import排序失败与helperGBK打印失败完整保留，后续已修正。
+- 结果：代码完成；测试通过；实际02六槽双币29376逐5m tick完成489.20s。市场告警0/data.stale12，未授权candidate53/误报48。strict quiet0：1025完整+4unknown，不以close-only两候选冒充静默PASS。
+- 证据：D:/DH-pos-complete-20261101T155045Z/T7-replay/task-report.md、REPLAY.md、actual02/六JSON、actual02-verification.json、final-input-identity.json。4966输入SHA及12依赖/旧T4源七产物身份均核验。
+- 偏离本方案之处及原因：历史采集时点/OKX/爆仓缺失，模型当时未存在，全部市场资格false；保留data.stale而非低风险。actual01完整513.97s后发现午夜文件端点遗漏，先RED持久修复，再新actual02完整回放，非T4调参或重评分；8个首tick基准率恢复，其余事件计数不变。10-29锚点两币观测unknown，无合格提前/事后市场警报。
+- 下一步：root独立复核/统一提交；不得把未授权候选或数据质量报警写成已证明事前预见。
+
+
+### POS-GUI-02 2026-11-01T17:05:35.794501+00:00 回放最终结果与尾部频率口径提交
+- T7五新路径及UI两路径/执行清单SHA见T7-root-integrated-source-manifest.json。逐窗29,376tick、4966源输入/旧T4七产物SHA均核验；实际记录53未授权候选/48误报，不能解释成已验证预警；strict静默两槽无满足数据，原始失败保留。
+- root视觉复核后尾部标成冻结历史基准路径触及频率且明确非当前状态触发概率，RED2FAIL7PASS→两组件20PASS9.86s；related全app8GiB tsc exit0零诊断。前端实拍原20检查PASS截图保留，新增文案/新源码正常实例的最终截图另做，不覆盖原证据。
+- 已更新执行清单：实现与离线验证项勾选，真实新研究/native receipts/最终正常实例1小时及终验仍未勾选。不存在符合strict quiet窗口是数据结果，不给该效果验收造PASS。

@@ -39,6 +39,13 @@ it('已合格材料的ok原因不会被翻译成条件不足', async () => {
     expect(host.textContent).toContain('已通过验证'); expect(host.textContent).not.toContain('条件不足')
   })
 })
+it.each(['not_qualified', 'unavailable'] as const)('未资格或缺输入的尾部值明确标成冻结历史基准频率：%s', async status => {
+  await render(<PositioningSummary value={{ ...value, status }} />, host => {
+    expect(host.textContent).toContain('冻结历史基准路径触及频率')
+    expect(host.textContent).toContain('不等于当前状态触发概率')
+    expect(host.textContent).toContain('10%')
+  })
+})
 it('中文reason直接可读，不被当作内部英文错误隐藏', async () => {
   const reason = '训练月份不足，不能使用条件模型'
   await render(<ProbabilityComparison positioning={{ ...value, status: 'unavailable', reason }} />, host => {
