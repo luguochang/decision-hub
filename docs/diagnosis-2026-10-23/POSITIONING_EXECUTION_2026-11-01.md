@@ -171,3 +171,11 @@ R5正式终验未通过：BTC研究报告已发表但peer输入范围FAIL且owne
 提示词Main13RED17PASS→30PASS/strict0/Ruff0；资源闭包Main8RED6PASS→14PASS，项目strict9/Ruff38均原诊断、增量0（首D config误scope128保留）；完整冻结绑定7PASS139.33秒。资源4生产+新test与提示词3路径均按D独审SHA集成，旧53e9/失败Run不补改；9官方build输出已独立本地提交61d594e74965a34d52050600a8049d282c08f54f，逻辑commit/freeze及新两币native-owner-实页仍待。当前21Runs2105roles真实保全，通用SQLite并发P2仍OPEN，统计不合格/M2条件未满足/数据unknown与原负回放结果不改。
 
 注：首128诊断仍精确5个Main文件，差异是临时配置未继承项目既有诊断设置，非扫描范围扩张；项目规则未改，原输出保留。
+
+
+## R7兼容性写前状态（2026-11-01T22:37:55.943104+00:00）
+R6官方启动7online后，oldBTC实际409，未提交新研究/native0，oldETH未读。唯一RO Query证前段publication正常，后definitions回Main触发selector14的recipe版本身份变化；实际stored f88与ac519原快照相同，非缺YAML。当前服务已官方stopped/absent/listeners[]（首stop身份检查失败、终态确认0均保）。拟只读原reader定义桥2生产+3新测试，保持14身份/所有权限及旧Run/snapshot，不冒旧13已恢复；当前目标仍active。
+
+
+## R7 Main及真实Query状态（2026-11-01T22:49:37.302037+00:00）
+两生产只读历史定义桥+3新测试按独审SHA集成：Main2RED2PASS→52PASS（24新+原28），actualMain strict10→10/Ruff3零新增，D sparse8不冒Main8。相同旧BTC/ac519只读Query成功，13项parser原件/数值匹配，21/2105保全、changes0；不是HTTP13/GUI通过。新保护/源码组件原件已留D；本地commit/freeze、official07后旧两HTTP、两新native/owner/最后实页仍待，原所有失败和未满足项保留。

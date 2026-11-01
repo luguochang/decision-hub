@@ -245,15 +245,25 @@ class PerpetualSavedReportQuery:
                     candidate=None,
                     gate=None,
                 )
-            artifact = session.get(ArtifactRecord, artifact_id, populate_existing=True)
-            raw_artifact = observation_json(_artifact_body(artifact))
-            binding = body["perpetual_binding"]
-            from . import perpetual_research_reader
+                artifact = session.get(ArtifactRecord, artifact_id, populate_existing=True)
+                raw_artifact = observation_json(_artifact_body(artifact))
+                binding = body["perpetual_binding"]
+                if self.historical_reader is not None:
+                    probability_definitions, candidate_definitions = (
+                        self.historical_reader.read_definition_views(
+                            session, run_id=run_id,
+                            reference_json=graph_final_ref.model_dump_json(),
+                            owner_id=owner_id, source_json=source.payload_json,
+                            known_at=graph_final_ref.row.recorded_at,
+                        )
+                    )
+                else:
+                    from . import perpetual_research_reader
 
-            probability_definitions, candidate_definitions = _report_definition_views(
-                perpetual_research_reader, session, owner_id=owner_id, run_id=run_id,
-                source=body, known_at=graph_final_ref.row.recorded_at,
-            )
+                    probability_definitions, candidate_definitions = _report_definition_views(
+                        perpetual_research_reader, session, owner_id=owner_id, run_id=run_id,
+                        source=body, known_at=graph_final_ref.row.recorded_at,
+                    )
             from .perpetual_saved_action import read_saved_perpetual_action_in_session
 
             action_publication = read_saved_perpetual_action_in_session(
