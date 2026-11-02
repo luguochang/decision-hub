@@ -229,3 +229,20 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 45项最新增量账本已由Root核精确SHA/JSON pointers一次最终化：完成23、缺失6、证据弱5、反证5、条件未执行6；overall_complete=false/goal active，未缩原目标。T6.3新full实际小时已闭合：13轮156评估，producer跨度3601.16416秒；真实新告警路径未触发仍未覆盖。新native/新owner/正式GUI因实际credits用尽未达，T0.3/T5.2/T5.3/T7.6/T7.7/T9.3六项仍未闭合，原科学负结果和数据边界保留。账本路径`D:\DH-pos-complete-20261101T155045Z\review-ledger-r9\actual-hour-credits-ui-revision01\requirement-matrix.json`，SHA256 `b3ae93d892cf0fbea2c095d0595000f4c979109291d8a7e76d3edb903eb95991`；精确证据15项/8执行组，原R8 sealed predecessor0265bfd3…98f7及R7原scope祖先均显式保留。
 
 本轮实测业务源码HEAD为d1fa09ea21c5946dba2b2e28a1b78465a68dd987。实际hour/credits/UI/保全记录已在55ddfcbb3df7a3e09fab664b78124e6f2a3e0550本地提交，只有双日志变化且其他冻结文件SHA同；本条仅补账本链接，不把旧实测换成后续文档HEAD。无push、重试或模型/credential改动。官方开发实例保留供复核；未来额度恢复后的新模型验收需另做当前source/ready/baseline绑定并新建Run，不重置这两失败、不借旧R8/R9准备包冒后续成功。
+
+
+## POS-R10-DIAGNOSTIC-01 — 2026-11-02T15:36:30.104532+00:00
+
+针对用户追问纠正额度归因：实际研究配置provider=codexai、host=codexai.club、api=openai-responses、model=gpt-6.1-sol，credential变量名OPENAI_API_KEY，未输出key值。该通道原错误明确no credits，但内嵌账单链接host为platform.openai.com；没有认证余额响应，无法判断用户key额度/限制还是平台上游账户额度。先前直接问用户充值的措辞过于具体，本条撤回该归因，不要求充值；本轮模型请求/重试/credential或model改动均0。澄清证据r10-provider-route-clarification.json。R9两个失败Run及其native错误不重置，剩余新native/owner/正式25GUI仍未达。
+
+历史读取性能继续OPEN。原API日志晚到完整原件943379B/SHA c06fa401d886920d9399250075ee1f01d19ad9a92076b4ed99820aa3b9e4a7f9，14:26批3请求server内156.344/211.707/234.183秒后200，first-byte近总耗时；最后项晚于GUI保存，日志无run_id，不能直接指认ETH。两个瞬时DB/线程样本没有池耗尽证据，但不能据此排除累计短查询或期间等待。实际单旧BTC原版RO cProfile RETURNED/wall182.398/CPU180.109、整个probe4727 SELECT；这是instrumented直接query，不是HTTP认证或生产时长。Main同一次saved-report先replay再definitions建两个私有namespace，四类schema_registry原缓存随namespace重建。pstats对私有多exec相同filename/line/name存在覆盖，私有单项及global totals不能当完整总量，跨层cumulative不可累加；稳定Main/第三方记录与调用边仅作相应范围证据。
+
+首个D-only pure-shape-scope候选不采用：正确RED02为16FAIL/1PASS，GREEN组合73PASS0SKIP、18新测试strict/Ruff0，首RED01 Windows stdlib socketpair误拦的harness错误及旧静态诊断解析差异均保留。单测不替代性能。Root同输入未profile实读原版76.121s/CPU75.344、候选81.484s/CPU80.500，两个完整reply仅/read_at变化，source/artifact相同、两连接changes均0；n=1仅证明未获收益证据，不称稳定退化。Main没有采用这两生产文件，原初审I1与作者pin修订/最终增量独审未完成的边界保留，不能借73PASS宣称性能或最终审查通过。
+
+新一次原版RO独立subprocess实验真实exit0/170.625s wrapper：ETH串行query77.216s，前BTC串行76.121s，两query合153.337s（不含启动）；两原版并发batch87.719s（含启动），各query81.202/81.348s、CPU80.344/80.438s。各完整reply只/read_at不同，源/报告前后同、changes0、原只读连接与全部validation保持，child均已reaped。环境只传显式系统白名单，不传模型credential环境；Python socket.connect/getaddrinfo拒绝不等于完整OS网络沙箱。该单次不同时间基线实验不区分global lock/GIL/进程状态各自影响，内存峰值NOT_MEASURED，也未验HTTP/owner-session/API启停/取消/Job归属，不是产品修复。summary.json SHA ccdff424fdf667424ddee0739efafc2b0456a2649b6f3d5db75f3045c990fac4。
+
+普通ProcessPool不是可直接采用的补丁：Windows spawn会在initializer前重入hub_api.main的app=create_app并继承父环境，还存在原30s关机、40-token容量和Job防孤儿边界；未接产品。另份只读独审仅建议下一步D-only TDD评估单publication _Scope懒持有namespace，每个consumer原before/recipe/consumer/after鉴真完整保留、无跨请求cache；可变module/schema/ORM与临时ContextVar reset、重入/复制context/closed owner风险尚未闭合，没有安全/性能/Main采用批准。两方案均未实施，不能靠放宽timeout、缓存authority/结果或改旧snapshot解决。
+
+补充上批字段口径：R9 controller-final.json未提供new_alert_path_exercised字段，原脚本get结果None/closeout null不能改写成原件有false布尔字段；实际统计alert_count=0，新告警路径仍无实证覆盖。本轮240个冻结非文档文件与d1fa源逐SHA同、Main仅追加双日志，原45项账本23完成/6缺失/5弱/5反证/6条件未执行保持，总目标active/未完成。官方09现场2026-11-02T15:34:56.1808902Z仍recorded/observed running、ownership verified；未重启/停止。本轮无训练/大数据重复采集/旧原件修补/新GUI或真实研究/正式发布/push。所有新证据索引D:/DH-pos-complete-20261101T155045Z/r10-diagnostic-closeout/evidence-manifest.json；新本地commit仅文档记录，不把R9验收换成后续HEAD。
+
+文档记录器首轮按旧文件中存在CRLF选择新段行尾，git diff --check将新增CR视作trailing whitespace并失败；完整输出另存git-diff-check-first-crlf.log。仅将本次新增段落用LF追加，历史前缀字节保持，未改Git配置。
