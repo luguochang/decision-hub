@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import os
+import time
 import uuid
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
@@ -16,7 +17,13 @@ from ..persistence.db import Database, as_utc
 from ..persistence.risk_records import RiskAlertRecord, RiskMonitorPlanRecord
 from ..ports.positioning_risk import PositioningRiskConditionV1, PositioningRiskInputV1
 from .positioning_clock import PositioningClockDueError, wait_until_clock
-from .positioning_risk_monitor import PositioningRiskMonitorService
+from .positioning_risk_monitor import PositioningRiskClaim, PositioningRiskMonitorService
+from .positioning_storage_retry import (
+    Checkpoint,
+    CollectionWriteWindow,
+    fresh_initial_begin_probe,
+    retry_initial_begin,
+)
 from .risk_monitor import canonical_json, content_hash
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT")
@@ -56,6 +63,26 @@ def _model_unknown() -> dict[str, Any]:
         training_cutoff=None,
         reasons=["positioning_model_not_loaded"],
     )
+
+
+def _risk_input(
+    value: dict[str, Any], rule: PositioningRiskConditionV1, claim: PositioningRiskClaim
+) -> PositioningRiskInputV1:
+    fields = dict(
+        scope_id=rule.scope_id,
+        as_of=claim.as_of,
+        data_as_of=datetime.fromisoformat(value["as_of"]) if value["metrics"] else None,
+        source_times=value.get("source_times", {}),
+        features=value.get("features", {}),
+        long_crowding=value["crowding"]["long"],
+        short_crowding=value["crowding"]["short"],
+        state=value["state"],
+        validated_states=value.get("validated_states", ()),
+        input_ref=value.get("input_ref", "positioning://" + value["input_sha256"]),
+        input_hash=value["input_sha256"],
+    )
+    fields.update(value.get("liquidation", {}))
+    return PositioningRiskInputV1.model_validate(fields)
 
 
 class PositioningRuntimeStore:
@@ -141,6 +168,10 @@ class PositioningRuntimeStore:
         )
 
 
+def _writer(checkpoint: Checkpoint) -> Callable[[Any], datetime]:
+    return lambda session: fresh_initial_begin_probe(session, checkpoint=checkpoint)
+
+
 class PositioningMonitorRuntime:
     def __init__(
         self,
@@ -151,11 +182,12 @@ class PositioningMonitorRuntime:
         clock: Callable[[], datetime] | None = None,
         model_info: Callable[[], dict[str, Any]] | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
     ) -> None:
         self.database, self.store, self.sampler = database, store, sampler
         self.clock = clock or (lambda: datetime.now(UTC))
         self.model_info = model_info or _model_unknown
-        self.sleep = sleep
+        self.sleep, self.monotonic = sleep, monotonic
         self.monitor = PositioningRiskMonitorService(database, clock=self.clock)
         self.lock = asyncio.Lock()
 
@@ -175,7 +207,7 @@ class PositioningMonitorRuntime:
                 gaps=["positioning_collection_failed:" + type(error).__name__],
             )
 
-    def _evaluate(self, value: dict[str, Any]) -> int:
+    async def _evaluate(self, value: dict[str, Any], window: CollectionWriteWindow) -> int:
         count = 0
         preferred = {"A": "crowding.long.high", "B": "crowding.short.high"}.get(value["state"])
         # Enter the new direction while the opposite episode still exists.
@@ -183,25 +215,34 @@ class PositioningMonitorRuntime:
             rule = PositioningRiskConditionV1.model_validate(
                 dict(scope_id="positioning:" + value["symbol"], rule_id=name)
             )
-            claim = self.monitor.claim(self.monitor.ensure_plan(rule))
+            plan_id = await retry_initial_begin(
+                lambda checkpoint, active_rule=rule: self.monitor.ensure_plan(
+                    active_rule, writer=_writer(checkpoint)
+                ),
+                window=window,
+                sleep=self.sleep,
+            )
+            claim = await retry_initial_begin(
+                lambda checkpoint, active_plan_id=plan_id: self.monitor.claim(
+                    active_plan_id, writer=_writer(checkpoint)
+                ),
+                window=window,
+                sleep=self.sleep,
+            )
             if claim is None:
                 continue
-            fields = dict(
-                scope_id=rule.scope_id,
-                as_of=claim.as_of,
-                data_as_of=datetime.fromisoformat(value["as_of"]) if value["metrics"] else None,
-                source_times=value.get("source_times", {}),
-                features=value.get("features", {}),
-                long_crowding=value["crowding"]["long"],
-                short_crowding=value["crowding"]["short"],
-                state=value["state"],
-                validated_states=value.get("validated_states", ()),
-                input_ref=value.get("input_ref", "positioning://" + value["input_sha256"]),
-                input_hash=value["input_sha256"],
-            )
-            fields.update(value.get("liquidation", {}))
+            sample = _risk_input(value, rule, claim)
             count += int(
-                self.monitor.complete(claim, PositioningRiskInputV1.model_validate(fields))
+                await retry_initial_begin(
+                    lambda checkpoint, active_claim=claim, active_sample=sample: (
+                        self.monitor.complete(
+                            active_claim, active_sample, writer=_writer(checkpoint)
+                        )
+                    ),
+                    window=window,
+                    sleep=self.sleep,
+                    lease_expires_at=claim.as_of + timedelta(seconds=self.monitor.lease_seconds),
+                )
             )
         with self.database.session() as session:
             alerts = (
@@ -271,12 +312,18 @@ class PositioningMonitorRuntime:
     async def tick(self) -> int:
         async with self.lock:
             now = self.clock()
+            monotonic_started = self.monotonic()
             due = self._collection_due()
             if due is not None and now < due:
                 return 0
+            window = CollectionWriteWindow(
+                now, monotonic_started=monotonic_started, clock=self.clock, monotonic=self.monotonic
+            )
             rows = [await self._sample(symbol) for symbol in SYMBOLS]
             await self._wait_plans()
-            count = sum(self._evaluate(value) for value in rows)
+            count = 0
+            for value in rows:
+                count += await self._evaluate(value, window)
             self.store.save(
                 rows, as_of=self.clock(), model=self.model_info(), collection_started_at=now
             )

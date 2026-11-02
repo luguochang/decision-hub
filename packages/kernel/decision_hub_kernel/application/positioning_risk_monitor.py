@@ -20,6 +20,7 @@ from ..ports.positioning_risk import PositioningRiskConditionV1, PositioningRisk
 from ..ports.sources import make_notification_envelope
 from .outbox import OutboxService
 from .positioning_risk_rules import evaluate_positioning_condition, protection_message
+from .positioning_storage_retry import Writer, initial_writer_session
 from .risk_monitor import canonical_json, content_hash
 
 PREFIX = "positioning."
@@ -48,13 +49,13 @@ class PositioningRiskMonitorService:
             raise ValueError("positioning_lease_invalid")
         self.database, self.clock, self.lease_seconds = database, clock, lease_seconds
 
-    def ensure_plan(self, rule: PositioningRiskConditionV1) -> str:
-        now = self.clock()
+    def ensure_plan(self, rule: PositioningRiskConditionV1, *, writer: Writer | None = None) -> str:
         raw = rule.model_dump(mode="json")
         digest = content_hash(raw)
         plan_id = "pplan_" + content_hash([rule.scope_id, rule.rule_id])[:48]
-        with self.database.session() as session:
-            _writer(session)
+        with initial_writer_session(self.database) as session:
+            writer_time = (_writer if writer is None else writer)(session)
+            now = self.clock() if writer_time is None else writer_time
             old = session.get(RiskMonitorPlanRecord, plan_id)
             if old is not None:
                 if old.rule_hash != digest:
@@ -79,10 +80,10 @@ class PositioningRiskMonitorService:
             )
         return plan_id
 
-    def claim(self, plan_id: str) -> PositioningRiskClaim | None:
-        now = self.clock()
-        with self.database.session() as session:
-            _writer(session)
+    def claim(self, plan_id: str, *, writer: Writer | None = None) -> PositioningRiskClaim | None:
+        with initial_writer_session(self.database) as session:
+            writer_time = (_writer if writer is None else writer)(session)
+            now = self.clock() if writer_time is None else writer_time
             row = session.get(RiskMonitorPlanRecord, plan_id)
             if (
                 row is None
@@ -180,7 +181,7 @@ class PositioningRiskMonitorService:
             subject_id=alert_id,
             channel="local",
             dedupe_key="positioning-alert:" + episode,
-            subject="持仓结构风险提醒",
+            subject="鎸佷粨缁撴瀯椋庨櫓鎻愰啋",
             body=body,
             created_at=now,
         )
@@ -240,14 +241,20 @@ class PositioningRiskMonitorService:
             self._close(session, other, now)
         self._emit(session, row, claim, sample, evaluation_id, now)
 
-    def complete(self, claim: PositioningRiskClaim, sample: PositioningRiskInputV1) -> bool:
-        now = self.clock()
-        truth, value, reason = evaluate_positioning_condition(claim.rule, sample, now=now)
-        if sample.as_of != claim.as_of:
-            truth, value, reason = "error", None, "positioning_input_cutoff_mismatch"
+    def complete(
+        self,
+        claim: PositioningRiskClaim,
+        sample: PositioningRiskInputV1,
+        *,
+        writer: Writer | None = None,
+    ) -> bool:
         evaluation_id = "peval_" + content_hash([claim.plan_id, claim.tick_at.isoformat()])[:48]
-        with self.database.session() as session:
-            _writer(session)
+        with initial_writer_session(self.database) as session:
+            writer_time = (_writer if writer is None else writer)(session)
+            now = self.clock() if writer_time is None else writer_time
+            truth, value, reason = evaluate_positioning_condition(claim.rule, sample, now=now)
+            if sample.as_of != claim.as_of:
+                truth, value, reason = "error", None, "positioning_input_cutoff_mismatch"
             row = session.get(RiskMonitorPlanRecord, claim.plan_id)
             if (
                 row is None

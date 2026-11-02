@@ -179,3 +179,8 @@ R6官方启动7online后，oldBTC实际409，未提交新研究/native0，oldETH
 
 ## R7 Main及真实Query状态（2026-11-01T22:49:37.302037+00:00）
 两生产只读历史定义桥+3新测试按独审SHA集成：Main2RED2PASS→52PASS（24新+原28），actualMain strict10→10/Ruff3零新增，D sparse8不冒Main8。相同旧BTC/ac519只读Query成功，13项parser原件/数值匹配，21/2105保全、changes0；不是HTTP13/GUI通过。新保护/源码组件原件已留D；本地commit/freeze、official07后旧两HTTP、两新native/owner/最后实页仍待，原所有失败和未满足项保留。
+
+
+## R7失败封存与R8监控Main自测（2026-11-02T00:23:30.391327+00:00）
+R7两币均未形成审批/发表，BTC8192 intent未dispatch、ETH五次真实负prepare及自动gen2单代权限冲突/外层截止失败全部封存；21Runs2105roles及160源保全至00:08:45。压缩丢frozen正文是实际P1，新的v3/v7交付修复仍D阶段。R7正常监控实际BEGIN争用后仅3轮36eval，旧hour不覆盖本次失败；官方停止首身份错误/终态confirm0及stopped/absent原件保留。
+T6实际Main10RED5PASS后集成fresh-BEGIN有界异步重试，最终98PASS/精确3生产strict0/7文件Ruff0；所有原lease/expiry/CAS/阈值/独立review/预算/权限未放宽。首次格式/类型失败及所有D候选保留，不能将AST parse或新unit通过当作真实一小时。最终非作者复核、T5 Main集成、新实际两币及新结果页面、最终45项账本与commit仍待；整体目标active。详见CODEX_LOG POS-R8-T6-01及D main-integration-r8-t6/。
