@@ -4040,3 +4040,10 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 旧R2两币在新09的串行owner回读各13检查PASS/72.516、73.141秒，原内容hash/概率/发表引用均与R2同。真实局部页面108项PASS/66.203秒、无脚本错误/业务写，Root实看6图；四固定区、full与旧proxy区分、unknown、两最新失败及390布局有证。它明确屏蔽了部分旧GET，不冒正式25或全历史通过。随后另一次正常GET全放行检查读齐26条并选择既有BTC/ETH保存设置（仅本地选择，未保存业务），当前advice两个HTTP200皆真实failed；86检查83true/3false、无脚本错误/业务写，Root另看2图。两false来自全JSON字符串键序比较，独立实际Main解析器小离线核验全部字段/类型/数组/长Decimal保值，但旧live DOM原文没保存，不能回写PASS；补充窄读真实240秒timeout，BTC200耗211.728秒、ETH保存时未settle≥227.280秒，cases[]/deepEqual未执行，不增timeout或第三次重试。读取并发性能OPEN，不能仅凭客户端分派后端/DB/归档成本。第三false是旧R5 source53e9缺thresholds.v1.yaml已存在的FileNotFoundError；原错误/unknown可见，旧报告仍不可读，禁止补旧snapshot追认。
 
 旧M1 NOT_QUALIFIED/F-F-F-F-T、保护资格全false、M2前置失败未执行、原历史负回放/事件方向情景null/宏观current-revision非vintage等科学与数据边界保持。Factory BEGIN争用、official stop身份间歇错误及上述读取性能/旧R5原件问题继续OPEN。本批没有训练、重跑唯一Oct留出或大CSV/重复bootstrap。目标未完成，剩余验收范围没有缩减；全部实测/失败/未执行另见D证据`D:\DH-pos-complete-20261101T155045Z\r9-observation-closeout\actual-outcomes.json` SHA 9a3d00a41723400430f186f9ebbef8f000982f1c2a4a0282adb288abcb87bf0f，后续45项增量账本会引用实际小时、额度、局部GUI、保全与本地文档commit。
+
+
+## POS-R9-LEDGER-FINAL-01 — 2026-11-02T14:45:56.092788+00:00
+
+45项最新增量账本已由Root核精确SHA/JSON pointers一次最终化：完成23、缺失6、证据弱5、反证5、条件未执行6；overall_complete=false/goal active，未缩原目标。T6.3新full实际小时已闭合：13轮156评估，producer跨度3601.16416秒；真实新告警路径未触发仍未覆盖。新native/新owner/正式GUI因实际credits用尽未达，T0.3/T5.2/T5.3/T7.6/T7.7/T9.3六项仍未闭合，原科学负结果和数据边界保留。账本路径`D:\DH-pos-complete-20261101T155045Z\review-ledger-r9\actual-hour-credits-ui-revision01\requirement-matrix.json`，SHA256 `b3ae93d892cf0fbea2c095d0595000f4c979109291d8a7e76d3edb903eb95991`；精确证据15项/8执行组，原R8 sealed predecessor0265bfd3…98f7及R7原scope祖先均显式保留。
+
+本轮实测业务源码HEAD为d1fa09ea21c5946dba2b2e28a1b78465a68dd987。实际hour/credits/UI/保全记录已在55ddfcbb3df7a3e09fab664b78124e6f2a3e0550本地提交，只有双日志变化且其他冻结文件SHA同；本条仅补账本链接，不把旧实测换成后续文档HEAD。无push、重试或模型/credential改动。官方开发实例保留供复核；未来额度恢复后的新模型验收需另做当前source/ready/baseline绑定并新建Run，不重置这两失败、不借旧R8/R9准备包冒后续成功。
