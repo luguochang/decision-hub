@@ -4064,3 +4064,16 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 补充上批字段口径：R9 controller-final.json未提供new_alert_path_exercised字段，原脚本get结果None/closeout null不能改写成原件有false布尔字段；实际统计alert_count=0，新告警路径仍无实证覆盖。本轮240个冻结非文档文件与d1fa源逐SHA同、Main仅追加双日志，原45项账本23完成/6缺失/5弱/5反证/6条件未执行保持，总目标active/未完成。官方09现场2026-11-02T15:34:56.1808902Z仍recorded/observed running、ownership verified；未重启/停止。本轮无训练/大数据重复采集/旧原件修补/新GUI或真实研究/正式发布/push。所有新证据索引D:/DH-pos-complete-20261101T155045Z/r10-diagnostic-closeout/evidence-manifest.json；新本地commit仅文档记录，不把R9验收换成后续HEAD。
 
 文档记录器首轮按旧文件中存在CRLF选择新段行尾，git diff --check将新增CR视作trailing whitespace并失败；完整输出另存git-diff-check-first-crlf.log。仅将本次新增段落用LF追加，历史前缀字节保持，未改Git配置。
+
+
+### POS-R11-READ-01 2026-11-02T16:00:20.209203+00:00 私有模块共享实验拒绝，保留原校验语义
+- 目的：继续原T0–T9实页验收的历史读取超时修复；上turn为实质进展，不重做已完成公式/模型/小时。原版约76s，首shape候选无收益已拒，本次只测同一次publication scope保留lowlevel namespace。
+- 改动文件：仅D:/DH-pos-complete-20261101T155045Z/r11-read-namespace/source/ 下reader及新development_history_namespace.py；Main相应源未改。实际测试由独立implementer执行，Root另派非作者只读审查。
+- 命令及退出：run_scoped.py各唯一label完整argv/UTC/exit在r11-read-namespace/*-result.json，输出在*-output.txt。sharing red01 exit1/1FAIL→green01 exit0/1PASS；baseline-state首fixture-not-found为harness ERROR，不作行为证据；修正后baseline-state02 exit0/1PASS，state-candidate01 exit1/1FAIL。
+- 结果：实际原始ResearchFactoryEventSource/真实cached binding schema在phase1受控加入generation.maximum=0，phase2 Main fresh namespace合法DTO仍过，候选因research_binding_contract_invalid拒绝。磁盘snapshot/recipe重验未检测纯内存state；这是受控fresh-isolation语义差异，不是普通consumer真实故障或可达攻击证明。候选REJECTED_STATE_ISOLATION，不为提速放宽语义、不扩通用reset/deep-fingerprint。
+- 静态/未执行：候选production Ruff1/strict2，新test Ruff1/strict8，均未粉饰为绿；作者 targeted Main reader baseline0仅该scope。全生命周期/认证/旧tests矩阵、真实报告等价/RO性能pair、Main采用/重启/新GUI均NOT_RUN。Root准备的真实pair runner因候选已拒未执行。
+- 额外失败：Root stop消息交叉前启动第二组timestamp probe，test插入错位导致装配未闭合，完整source/两个runner结果均保，判NOT_VERIFIED，不能据DID NOT RAISE宣称shape放宽。主test最终精确恢复faf55c9a438dd19a03f12e9f1e0bc3ac8610ba90d73b172022c6afaf514c1c8a；首restore多空行SHA失败保留，无Main写。独审验证最终39文件全SHA同，spec REJECTED/quality NOT_APPROVED，支持拒绝且不推断普通reader漏洞。
+- 页面准备：r11-narrow-score-prepared的9源+6只读refs SHA已Root核同；2CJS/2PS1只静态解析0，live cases0/final_passed=false。每target独立保存DOM/截图/原API与请求时序、完整deep strict及各12个长Decimal路径精确字符串对比，原30s auth/共享240s deadline/自然GET/业务写拒绝不变。preparation-report里的old_timeout_root_cause仅指旧脚本等两项再保存导致已完成DOM丢失的机制，不是慢HTTP本身的根因；不据准备重标旧86/83/3或正式25成功。
+- 需求复核/证据：remaining-audit未发现现有小证据可立即闭合的新剩余项；官方日历新取证只是可能后续动作。原45项23完成/6缺失/5弱/5反证/6条件未执行不变，科学负结果/数据unknown/M2前置不改。最终候选manifest SHA0766da7a067fb97203b8d49996943493eb76e46feb5fc0d70bddcd98245e3f6a，独审REPORT SHA5e773e9cff302ad63879704d83aaa578e1747ba404808c2f8797622f078db603，GUI source seal11f6013e6ab4fa22ae14b45b715a3a11a904a91719ea063629922eb9f732a86f。
+- 当前运行：actualquiet observed 2026-11-02T15:54:12.399665+00:00 activeRun/link0、旧admitted1另列、query_only1/changes0；官方09 2026-11-02T15:55:07.4153509Z recorded/observed running、ownership verified，无启停。模型/HTTP研究POST/训练/大数据重采/旧原件修补/push0，240冻结非文档文件与d1fa逐SHA同；仅追加双日志，目标active未完成。
+- 偏离及下一步：计划的完整lifecycle矩阵和性能测量因已证state差异提前停止，保留缺口不浪费在拒绝方案上。下一候选转为reports-only独立原版RO进程，设计在r12-read-process-design/PLAN.md；原生Job/EOF出生窗口、Uvicorn先drain后lifespan、异常投影、内存/stdio预算仍需实证。D-only原生Job可行性实验另在r12-windows-lifecycle-probe进行，尚不属于产品采用。本轮证据索引r11-diagnostic-closeout/evidence-manifest.json。

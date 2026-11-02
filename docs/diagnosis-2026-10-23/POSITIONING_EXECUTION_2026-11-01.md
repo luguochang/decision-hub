@@ -246,3 +246,12 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 补充上批字段口径：R9 controller-final.json未提供new_alert_path_exercised字段，原脚本get结果None/closeout null不能改写成原件有false布尔字段；实际统计alert_count=0，新告警路径仍无实证覆盖。本轮240个冻结非文档文件与d1fa源逐SHA同、Main仅追加双日志，原45项账本23完成/6缺失/5弱/5反证/6条件未执行保持，总目标active/未完成。官方09现场2026-11-02T15:34:56.1808902Z仍recorded/observed running、ownership verified；未重启/停止。本轮无训练/大数据重复采集/旧原件修补/新GUI或真实研究/正式发布/push。所有新证据索引D:/DH-pos-complete-20261101T155045Z/r10-diagnostic-closeout/evidence-manifest.json；新本地commit仅文档记录，不把R9验收换成后续HEAD。
 
 文档记录器首轮按旧文件中存在CRLF选择新段行尾，git diff --check将新增CR视作trailing whitespace并失败；完整输出另存git-diff-check-first-crlf.log。仅将本次新增段落用LF追加，历史前缀字节保持，未改Git配置。
+
+
+## POS-R11-READ-01 — 2026-11-02T16:00:20.209203+00:00
+
+同次读取共享私有namespace实验已拒绝：sharing行为1RED→1GREEN，但实际cached schema受控突变后，合法原DTO在Main fresh namespace通过、候选拒绝，未保持fresh-isolation语义。非作者核39文件SHA并确认spec REJECTED/quality NOT_APPROVED；不作普通reader漏洞/攻击或提速结论。候选静态非绿、全lifecycle/真实报告/性能/Main/GUI均未验；额外stop-crossed错位test保持NOT_VERIFIED、主test精确恢复，所有失败原件保留。
+
+新score DOM probe仅准备：9源+6refs核SHA、2CJS/2PS1静态0、live cases0；每case即刻落盘，完整score深比较和各12长Decimal字符串精度，原30s/240s及自然GET/写拒绝不变。它修的是证据保存，不是已修慢HTTP，不回写旧GUI成功。当前240冻结非文档文件与d1fa同；actualquiet activeRun/link0、旧admitted1单列、query_only1/changes0，官方09现场running/verified，未启停/重试模型。原45项账本和统计/数据限制不变，目标active未完成。
+
+全部命令、FAIL/ERROR/NOT_RUN、候选及非作者拒绝、GUI准备与需求复核见D:/DH-pos-complete-20261101T155045Z/r11-diagnostic-closeout/evidence-manifest.json。后续只读进程方案仍需原生Job/EOF、原API关闭顺序、异常等价与资源预算实证；不把D设计或原生机制实验当产品采用。双日志仅本地提交，无push。
