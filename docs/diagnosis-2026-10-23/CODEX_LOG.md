@@ -3966,3 +3966,9 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - 下一步T5 D严格原件投递/legacy版本消费者/Python v3及原草稿表达提醒实际自测与独审后再Main；原单代prepare/reviewer授权不放宽，通用auto-repair不相容另D诊断。随后新source freeze/官方启动、旧owner兼容、新真实两币完整审批发表及其新页面、45项最终账本/最终docs commit才可完成目标。
 
 - 2026-11-02T00:34:31.588522+00:00 T6后格式Main非作者复核完成：6个独立新D SQLite负例PASS1.13秒；69项AST对照68归一化等价，另1仅portable test移除D盘断言；取得writer后的原lease/时钟/事务/cleanup/不重试commit等门保留。7源/test before/after pins匹配Root refinement；独审report SHA bc06e0879eb44a0590b75c6504d29bcd6aee98e57ee9f95fb6d2cd62a7f0bc49，post-verification SHA3b04119facbcb3e64d07c271e263f04245c199ac9375797c9b3164d485d1b994。新真实小时仍待，不冒整个目标完成。本批9路径待按授权本地commit，不push。
+
+
+### POS-R8-V7-CONSUMER-PRE 2026-11-02T00:37:15.647775+00:00 精确消费者测试与2源接线
+- T6已本地commit cfe704a，98 Main回归/6独立用例/相关static通过，真实新小时仍待。现在仅计划finalized_coverage.py及child-research-context.ts明确认可v7，原v5/v6/未知v8路径、source/prefix/hash/canonical/顺序/预算门不改；新2测试原断言25Python/17TS按实际运行计数。D子任务manifest01d44a1ddb3625347c0b6c61b35e04261351c1728ca34d301e168b785531011d，before源SHA已逐份D备份匹配。已先stage新tests供Main RED，随后2源精确集成GREEN；这些消费者不能自证新专家完整投递，核心Host/Root v7/数字词法/新v3及auto-repair仍分别D验证/独审，未集成或宣称真实native通过。
+
+- 2026-11-02T00:56:14.968308+00:00 v7消费者Main完成：Python真实2RED23PASS59.28秒→103PASS183.54秒（25新+78旧）；TS10RED7PASS→63PASS（17新+46旧），原assert与wait未删。PY精确源strict0/源+新test Ruff0。两生产actualSHA仍精确1fd03ce4...883e、87cee4dc...27ed；独审consumer-review SHAe41d571d3af1a9c922ff26253c239669be4d988d9ac0c99d876cec901f70719d。TS full项目strict并Core后另验；不能将version识别等同于新Role完整投递/真实新研究发表。本批5路径按用户授权本地commit。

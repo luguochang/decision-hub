@@ -226,7 +226,8 @@ def _protected_body(data: dict[str, object]) -> tuple[str, dict[str, object]]:
     body = _object(json.loads(text, object_pairs_hook=_pairs))
     if (type(data.get("id")) is not str or not data["id"]
             or data["id"] != body.get("snapshot_id") or body.get("schema_version") not in {
-                "decision-hub-protected-context.v5", "decision-hub-protected-context.v6"}):
+                "decision-hub-protected-context.v5", "decision-hub-protected-context.v6",
+                "decision-hub-protected-context.v7"}):
         raise ValueError("finalized_coverage_snapshot_identity")
     return text, body
 
