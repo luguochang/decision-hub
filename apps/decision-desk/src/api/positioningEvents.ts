@@ -10,7 +10,8 @@ const fraction = z.number().finite().min(0).max(1).nullable()
 const marketContext = z.object({ as_of: date.nullable(), status: z.enum(['available', 'stale', 'unavailable']), symbol: z.literal('BTCUSDT'),
   dvol: z.number().finite().nullable(), crowding: z.object({ long: fraction, short: fraction }).strict(),
   source_url: z.string().url().nullable(), gaps: z.array(z.string()),
-}).strict()
+  feature_semantics: z.literal('positioning-live-full.v2').optional(), state: z.enum(['A', 'B', 'C', 'D', 'none', 'unknown']).optional(),
+}).strict().refine(value => Boolean(value.feature_semantics) === Boolean(value.state), '完整背景的口径与状态须同时提供')
 const catalog = z.object({ family: z.string(), title: z.string(), publisher: z.string(), frequency: z.string(), beijing_time: z.string(), requested_grade: grade,
   measured_grade: grade.nullable(), measured_vol_ratio: z.number().positive().nullable(), average_btc_impact: z.number().nonnegative().nullable(),
   sample_count: z.number().int().nonnegative(), source_url: z.string().url(), coverage }).strict()
@@ -25,6 +26,8 @@ export const positioningEventsSchema = z.object({ schema_version: z.literal('pos
     if (new Date(e.known_at) > new Date(value.as_of) || (e.consensus_status === 'expected_unknown'
       && (e.probabilities !== null || e.scenarios.some(s => s.probabilities !== null))))
       context.addIssue({ code: z.ZodIssueCode.custom, message: '事件包含未来信息或未经预期支持的方向概率' })
+    if (e.market_context?.feature_semantics && e.market_context.as_of && new Date(e.market_context.as_of) > new Date(value.as_of))
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '完整市场背景不得包含查询时点之后的观测' })
   }
 })
 export type PositioningEvents = z.infer<typeof positioningEventsSchema>

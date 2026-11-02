@@ -25,10 +25,11 @@ export function PositioningQualification({ value }: { value?: Positioning | null
   </div>
 }
 type SummaryValue = Pick<Positioning, 'crowding' | 'tail' | 'state'> & { status?: string }
-const stateName: Record<string, string> = { A: '多头拥挤', B: '空头拥挤', C: '去杠杆完成', D: '波动压缩', none: '已观测条件正常', normal: '已观测条件正常', unknown: '状态未知' }
+const stateName: Record<string, string> = { A: '多头拥挤', B: '空头拥挤', C: '去杠杆研究代理（未含清算确认）', D: '波动压缩', none: '已观测条件正常', normal: '已观测条件正常', unknown: '状态未知' }
 export function PositioningSummary({ value, frozenAt }: { value?: SummaryValue | null; frozenAt?: string | null }) {
   const referenceTail = value?.status === 'not_qualified' || value?.status === 'unavailable'
   return <section className="positioning-summary" aria-label="持仓拥挤度与尾部风险">
+    <p className="signal-reference">历史单源研究代理：本段拥挤度与状态来自旧模型口径；完整实时风险观测单独展示。</p>
     <p>市场状态：{stateName[value?.state ?? 'unknown'] ?? '状态待核对'}{frozenAt && <> · 研究冻结时间：{signalTime(frozenAt)}</>}</p>
     <div className="signal-crowding">{(['long', 'short'] as const).map(side => {
       const percentile = value?.crowding[side]

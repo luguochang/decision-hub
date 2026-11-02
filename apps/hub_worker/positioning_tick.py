@@ -16,12 +16,18 @@ from typing import Any
 from packages.kernel.decision_hub_kernel.application.positioning_clock import (
     PositioningClockDueError,
 )
-from packages.kernel.decision_hub_kernel.application.positioning_live import PositioningLiveSampler
+from packages.kernel.decision_hub_kernel.application.positioning_liquidation_evidence import (
+    PositioningLiquidationEvidenceReader,
+)
+from packages.kernel.decision_hub_kernel.application.positioning_live_full import (
+    PositioningFullLiveSampler,
+)
 from packages.kernel.decision_hub_kernel.application.positioning_runtime import (
     PositioningMonitorRuntime,
     PositioningRuntimeStore,
 )
 from packages.kernel.decision_hub_kernel.persistence.db import Database
+from packages.provider_adapters.research.raw_capture import RawBodyArchive
 
 log = logging.getLogger(__name__)
 
@@ -44,14 +50,19 @@ def tick_report(runtime: Any, count: int) -> dict[str, Any]:
 
 
 def build_runtime(database: Database, root: Path) -> PositioningMonitorRuntime:
-    sampler = PositioningLiveSampler(
+    sampler = PositioningFullLiveSampler(
         root=root,
+        funding_root=Path(os.getenv(
+            "DECISION_HUB_POSITIONING_FUNDING_ROOT", str(root / "funding-history"))),
+        evidence_reader=PositioningLiquidationEvidenceReader(
+            database, root / "liquidation", raw_archive=RawBodyArchive(root / "captures/raw")),
         history_root=Path(
             os.getenv("DECISION_HUB_POSITIONING_HISTORY_ROOT", "D:/DH-positioning-data")
         ),
     )
     return PositioningMonitorRuntime(
-        database, PositioningRuntimeStore(root), sampler, model_info=sampler.model_info
+        database, PositioningRuntimeStore(root), sampler, model_info=sampler.model_info,
+        full_semantics=True,
     )
 
 

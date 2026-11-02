@@ -17,7 +17,8 @@ from .positioning_probability import load_model, predict_positioning
 INDEX = Path(__file__).resolve().parents[4] / 'packs/positioning/model.v1.json'
 TAILS = ('up_3pct', 'down_3pct', 'up_5pct', 'down_5pct')
 DISPLAY = ('status', 'model_version', 'probabilities', 'tail', 'crowding', 'state', 'as_of',
-           'input_sha256', 'reference_probabilities', 'features', 'reason')
+           'input_sha256', 'reference_probabilities', 'features', 'reason',
+           'feature_semantics', 'live_observation')
 
 
 def _time(value: str) -> datetime:
@@ -102,7 +103,7 @@ def _empty(context: dict[str, Any], provenance: dict[str, Any], reason: str) -> 
 
 def _snapshot_row(provenance: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
     snapshot = _read(provenance['snapshot'])
-    if snapshot.get('schema_version') != 'positioning-runtime.v1':
+    if snapshot.get('schema_version') not in ('positioning-runtime.v1', 'positioning-runtime.v2'):
         raise ValueError('positioning_snapshot_schema_invalid')
     cutoff = _time(context['cutoff'])
     if _time(snapshot['as_of']) > cutoff:
@@ -125,6 +126,12 @@ def _snapshot_row(provenance: dict[str, Any], context: dict[str, Any]) -> dict[s
         raise ValueError('positioning_feature_input_hash_invalid')
     if row.get('input_ref'):
         _read(dict(path=row['input_ref'], sha256=row['input_sha256']))
+    if snapshot['schema_version'] == 'positioning-runtime.v2':
+        from .perpetual_positioning_full_source import verify_live_observation
+
+        verify_live_observation(row['live_observation'], cutoff=cutoff, symbol=row['symbol'])
+    elif 'live_observation' in row:
+        raise ValueError('positioning_snapshot_full_version_mismatch')
     return row
 
 
@@ -134,6 +141,10 @@ def _calculate(context: dict[str, Any], provenance: dict[str, Any]) -> dict[str,
         return body
     try:
         row = _snapshot_row(provenance, context)
+        if 'live_observation' in row:
+            body.update(schema_version='perpetual-positioning-original.v2',
+                        feature_semantics='binance-research-proxy.v1',
+                        live_observation=row['live_observation'])
         if context['horizon'] != '4h':
             raise ValueError('horizon_mismatch')
         if context['base_probabilities'] is None:

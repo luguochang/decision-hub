@@ -1,5 +1,6 @@
 import type { PerpetualForecastBasis } from '../api/perpetualForecastBasis'
 import { ProbabilityComparison, PositioningSummary } from './PositioningSummary'
+import { PositioningObservation } from './PositioningObservation'
 
 const time = (value: string) => new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })
 export function PerpetualForecastBasisPanel({ basis }: { basis?: PerpetualForecastBasis | null }) {
@@ -8,6 +9,7 @@ export function PerpetualForecastBasisPanel({ basis }: { basis?: PerpetualForeca
   return <section aria-label="概率来源对照"><h4>历史基准率与模型概率</h4>
     <p>同一 {basis.horizon} 方向定义；历史样本窗口（北京时间）：<time dateTime={window.window_start}>{time(window.window_start)}</time> 至 <time dateTime={window.window_end}>{time(window.window_end)}</time>，资料截止 <time dateTime={original.as_of}>{time(original.as_of)}</time>。</p>
     <ProbabilityComparison baseline={basis.baseline_probabilities} final={basis.model_probabilities} positioning={basis.positioning} />
+    {basis.positioning && 'live_observation' in basis.positioning && <PositioningObservation value={basis.positioning.live_observation} frozen />}
     {basis.positioning && <PositioningSummary value={basis.positioning} frozenAt={basis.positioning.as_of} />}
     <details><summary>冻结概率原精度（1表示100%）</summary><pre>{JSON.stringify({ baseline: basis.baseline_probabilities, final: basis.model_probabilities, positioning: basis.positioning }, null, 2)}</pre></details>
     <p>{basis.relation === 'equal' ? '与历史基准率相同' : basis.relation === 'unknown' ? '模型方向概率未知，无法计算差值。' : `最大绝对差：${basis.max_absolute_difference_pp} 个百分点。`}</p>

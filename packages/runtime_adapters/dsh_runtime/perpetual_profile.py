@@ -314,6 +314,14 @@ def build_perpetual_prompt(request, canonical_request, untrusted_data, materials
                 "model never requires opening a position or inventing an edge."
             ),
             (
+                "When positioning_conditional.live_observation is present, this "
+                "full live observation is separate from the frozen single-source research proxy. "
+                "Keep the proxy probabilities and failed validation unchanged; cite full "
+                "features, missing inputs and as_of only as independent observation evidence. "
+                "Unknown stays unknown; never transfer proxy protection qualification "
+                "to full observations or infer direction, account action or execution permission."
+            ),
+            (
                 "Freeze the COMPLETE ActionCandidateSetV2: "
                 "action=open/add/reduce/close/conditional/no_change is separate "
                 "from position branch and resulting flat/long/short side. Unknown "

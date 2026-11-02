@@ -23,6 +23,7 @@ from packages.kernel.decision_hub_kernel.application.research_graph_history_vers
 )
 
 RESOURCE = "packs/positioning/thresholds.v1.yaml"
+FULL_RESOURCE = "packs/positioning/full-thresholds.yaml"
 FEATURES = "packages.kernel.decision_hub_kernel.application.positioning_features"
 
 
@@ -83,7 +84,7 @@ def test_manifest_hashes_only_exact_declared_pack_input(resource_case: ResourceC
     assert RESOURCE in sources
     raw = (resource_case[0] / RESOURCE).read_bytes()
     assert sources[RESOURCE] == hashlib.sha256(raw).hexdigest()
-    assert {name for name in sources if name.startswith("packs/")} == {RESOURCE}
+    assert {name for name in sources if name.startswith("packs/")} == {RESOURCE, FULL_RESOURCE}
 
 
 def test_captured_import_uses_real_snapshot_path_without_current_resource_fallback(
@@ -192,7 +193,7 @@ def test_v3_declares_the_same_required_pack_input(resource_case: ResourceCase) -
     sources = {item.path: item.payload_hash for item in manifest.source_files}
     raw = (resource_case[0] / RESOURCE).read_bytes()
     assert sources[RESOURCE] == hashlib.sha256(raw).hexdigest()
-    assert {name for name in sources if name.startswith("packs/")} == {RESOURCE}
+    assert {name for name in sources if name.startswith("packs/")} == {RESOURCE, FULL_RESOURCE}
 
 
 def test_v3_archive_plan_matches_declared_resource_manifest(resource_case: ResourceCase) -> None:

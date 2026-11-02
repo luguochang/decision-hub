@@ -16,7 +16,9 @@ from typing import Any
 from ..persistence.db import Database, as_utc
 from ..persistence.risk_records import RiskAlertRecord, RiskMonitorPlanRecord
 from ..ports.positioning_risk import PositioningRiskConditionV1, PositioningRiskInputV1
+from ..ports.positioning_risk_v2 import PositioningRiskConditionV2, PositioningRiskInputV2
 from .positioning_clock import PositioningClockDueError, wait_until_clock
+from .positioning_live_full import bind_unavailable_result, full_risk_fields
 from .positioning_risk_monitor import PositioningRiskClaim, PositioningRiskMonitorService
 from .positioning_storage_retry import (
     Checkpoint,
@@ -65,9 +67,27 @@ def _model_unknown() -> dict[str, Any]:
     )
 
 
+def _alert_view(row: RiskAlertRecord) -> dict[str, Any]:
+    payload = json.loads(row.payload_json)
+    result = dict(
+        rule_id=row.rule_version.removeprefix("positioning.").removesuffix(".v1").removesuffix(".v2"),
+        state="resolved" if row.closed_at else "active",
+        observed_at=as_utc(row.observed_at).isoformat(), message=payload["message"])
+    if payload.get("schema_version") == "positioning-risk-alert.v2":
+        result.update({key: payload[key] for key in (
+            "alarm_kind", "observation_message", "protection") if key in payload})
+    return result
+
+
 def _risk_input(
-    value: dict[str, Any], rule: PositioningRiskConditionV1, claim: PositioningRiskClaim
-) -> PositioningRiskInputV1:
+    value: dict[str, Any], rule: PositioningRiskConditionV1 | PositioningRiskConditionV2,
+    claim: PositioningRiskClaim,
+) -> PositioningRiskInputV1 | PositioningRiskInputV2:
+    if isinstance(rule, PositioningRiskConditionV2):
+        full = value["live_observation"]
+        return PositioningRiskInputV2.model_validate(dict(
+            scope_id=rule.scope_id, as_of=claim.as_of, input_ref=full["input_ref"],
+            input_hash=full["input_sha256"], **full_risk_fields(value)))
     fields = dict(
         scope_id=rule.scope_id,
         as_of=claim.as_of,
@@ -101,7 +121,7 @@ class PositioningRuntimeStore:
         if hashlib.sha256(data).hexdigest() != meta["sha256"]:
             raise ValueError("positioning_snapshot_hash_invalid")
         value: dict[str, Any] = json.loads(data)
-        if value.get("schema_version") != "positioning-runtime.v1":
+        if value.get("schema_version") not in ("positioning-runtime.v1", "positioning-runtime.v2"):
             raise ValueError("positioning_snapshot_schema_invalid")
         return value
 
@@ -118,7 +138,8 @@ class PositioningRuntimeStore:
         if any(row.get("symbol") not in SYMBOLS for row in rows):
             raise ValueError("positioning_snapshot_symbol_invalid")
         value = dict(
-            schema_version="positioning-runtime.v1",
+            schema_version=("positioning-runtime.v2" if any(
+                "live_observation" in row for row in rows) else "positioning-runtime.v1"),
             as_of=as_of.isoformat(),
             instruments=rows,
             model=model or _model_unknown(),
@@ -150,6 +171,8 @@ class PositioningRuntimeStore:
         rows = []
         for symbol in SYMBOLS:
             row = _empty(symbol)
+            if record and record["schema_version"] == "positioning-runtime.v2":
+                row.update(live_observation=None, feature_semantics="binance-research-proxy.v1")
             source = values.get(symbol, {})
             row.update({key: value for key, value in source.items() if key in row})
             if (
@@ -160,7 +183,9 @@ class PositioningRuntimeStore:
                 row["gaps"] = [*row["gaps"], "positioning_snapshot_stale"]
             rows.append(row)
         return dict(
-            schema_version="positioning-overview.v1",
+            schema_version=("positioning-overview.v2" if record and
+                            record["schema_version"] == "positioning-runtime.v2"
+                            else "positioning-overview.v1"),
             owner_id=owner_id,
             as_of=as_of.isoformat(),
             model=record["model"] if record else _model_unknown(),
@@ -183,7 +208,9 @@ class PositioningMonitorRuntime:
         model_info: Callable[[], dict[str, Any]] | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
         monotonic: Callable[[], float] = time.monotonic,
+        full_semantics: bool = False,
     ) -> None:
+        self.full_semantics = full_semantics
         self.database, self.store, self.sampler = database, store, sampler
         self.clock = clock or (lambda: datetime.now(UTC))
         self.model_info = model_info or _model_unknown
@@ -196,25 +223,30 @@ class PositioningMonitorRuntime:
             value = await self.sampler(symbol)
             if value["symbol"] != symbol:
                 raise ValueError("positioning_collected_symbol_mismatch")
+            if self.full_semantics and not value.get("live_observation"):
+                raise ValueError("positioning_full_observation_missing")
             return value
         except (OSError, ValueError, KeyError, TimeoutError) as error:
             at = self.clock().isoformat()
-            return _empty(symbol) | dict(
+            value = _empty(symbol) | dict(
                 as_of=at,
                 features={},
                 source_times={},
                 input_sha256=content_hash([symbol, at, type(error).__name__]),
                 gaps=["positioning_collection_failed:" + type(error).__name__],
             )
+            return bind_unavailable_result(value, self.store.root) if self.full_semantics else value
 
     async def _evaluate(self, value: dict[str, Any], window: CollectionWriteWindow) -> int:
         count = 0
-        preferred = {"A": "crowding.long.high", "B": "crowding.short.high"}.get(value["state"])
+        state = (value["live_observation"]["state"] if self.full_semantics else value["state"])
+        preferred = {"A": "crowding.long.high", "B": "crowding.short.high"}.get(state)
         # Enter the new direction while the opposite episode still exists.
         for name in sorted(RULES, key=lambda name: name != preferred):
-            rule = PositioningRiskConditionV1.model_validate(
-                dict(scope_id="positioning:" + value["symbol"], rule_id=name)
-            )
+            condition = (PositioningRiskConditionV2 if self.full_semantics
+                         else PositioningRiskConditionV1)
+            rule = condition.model_validate(
+                dict(scope_id="positioning:" + value["symbol"], rule_id=name))
             plan_id = await retry_initial_begin(
                 lambda checkpoint, active_rule=rule: self.monitor.ensure_plan(
                     active_rule, writer=_writer(checkpoint)
@@ -252,15 +284,7 @@ class PositioningMonitorRuntime:
                 .limit(20)
                 .all()
             )
-            value["alerts"] = [
-                dict(
-                    rule_id=row.rule_version.removeprefix("positioning.").removesuffix(".v1"),
-                    state="resolved" if row.closed_at else "active",
-                    observed_at=as_utc(row.observed_at).isoformat(),
-                    message=json.loads(row.payload_json)["message"],
-                )
-                for row in alerts
-            ]
+            value["alerts"] = [_alert_view(row) for row in alerts]
         return count
 
     def _collection_due(self) -> datetime | None:
@@ -299,7 +323,8 @@ class PositioningMonitorRuntime:
                 as_utc(row.next_due_at)
                 for row in session.query(RiskMonitorPlanRecord)
                 .filter(
-                    RiskMonitorPlanRecord.rule_version.like("positioning.%"),
+                    RiskMonitorPlanRecord.rule_version.like(
+                        "positioning.%.v2" if self.full_semantics else "positioning.%"),
                     RiskMonitorPlanRecord.scope_id.in_(
                         ["positioning:" + symbol for symbol in SYMBOLS]
                     ),

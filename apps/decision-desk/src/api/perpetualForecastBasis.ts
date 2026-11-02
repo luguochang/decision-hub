@@ -10,12 +10,67 @@ export const positioningProbabilitiesSchema = z.object({ up: z.number().finite()
 const fraction = z.number().finite().min(0).max(1).nullable()
 export const positioningTailSchema = z.object({ up_3pct: fraction, down_3pct: fraction, up_5pct: fraction, down_5pct: fraction }).strict()
 export const positioningCrowdingSchema = z.object({ long: fraction, short: fraction }).strict()
-export const positioningSchema = z.object({ status: z.enum(['qualified', 'not_qualified', 'unavailable']), model_version: z.string().nullable(),
+const sourceDate = z.string().datetime({ offset: true })
+const sha256 = z.string().regex(/^[a-f0-9]{64}$/)
+const finite = z.number().finite().nullable()
+const venueFunding = z.object({ reference_count: z.number().int().nonnegative(), mean: finite, std: finite, z: finite,
+  current_rate: finite, previous_rate: finite, cadence_seconds: z.number().int().positive().nullable(),
+  coverage_start: sourceDate.nullable(), coverage_end: sourceDate.nullable(), current_settlement_at: sourceDate.nullable(),
+  previous_settlement_at: sourceDate.nullable() }).strict()
+const fundingFull = z.object({ schema_version: z.literal('positioning-funding.v2'), as_of: sourceDate,
+  f3: finite, f3_percentile: fraction, funding: finite, funding_previous_24h: finite,
+  paired_reference_count: z.number().int().nonnegative(), per_venue: z.object({ binance: venueFunding, okx: venueFunding }).strict(),
+  missing: z.array(z.string()), semantics: z.literal('current_indicative_vs_realized_history') }).strict()
+const liquidationRisk = z.object({ liquidation_complete: z.boolean(), liquidation_reference_hours: z.number().int().nonnegative(),
+  liquidation_long_1h: z.number().finite().nonnegative().nullable(), liquidation_short_1h: z.number().finite().nonnegative().nullable(),
+  liquidation_percentile99: z.number().finite().positive().nullable() }).strict()
+const liquidationReference = z.object({ schema_version: z.literal('positioning-liquidation.v1'), symbol: z.enum(['BTCUSDT', 'ETHUSDT']),
+  as_of: sourceDate, status: z.enum(['ready', 'unknown']), observed_hours: z.number().int().nonnegative(),
+  partial_hours: z.number().int().nonnegative(), gap_hours: z.number().int().nonnegative(), reference_hours: z.number().int().nonnegative(),
+  reference_sha256: sha256, state_sha256: sha256.nullable(), observation_sha256: sha256, observation_ref: z.string().min(1) }).strict()
+const liquidationEvidence = z.object({ symbol: z.enum(['BTCUSDT', 'ETHUSDT']), window_start: sourceDate, window_end: sourceDate,
+  known_at: sourceDate, percentile99: z.number().finite().positive(), value: z.number().finite().nonnegative(),
+  reference_hours: z.number().int().min(168), reference: liquidationReference, risk: liquidationRisk,
+  kind: z.enum(['current', 'historical']), evaluation_id: z.string().min(1).optional() }).strict()
+const liquidationConfirmation = z.object({ truth: z.enum(['true', 'unknown']), evidence: liquidationEvidence.nullable(),
+  reasons: z.array(z.string()) }).strict().refine(value => (value.truth === 'true') === (value.evidence !== null), '清算真值与原件须一致')
+const truth = z.enum(['true', 'false', 'unknown'])
+export const positioningFullObservationSchema = z.object({ schema_version: z.literal('positioning-full-features.v2'),
+  feature_semantics: z.literal('positioning-live-full.v2'), as_of: sourceDate,
+  values: z.record(z.union([z.number().finite(), z.string(), z.null()])), crowding: positioningCrowdingSchema,
+  state: z.enum(['A', 'B', 'C', 'D', 'none', 'unknown']), state_conditions: z.object({ A: truth, B: truth, C: truth, D: truth }).strict(),
+  missing: z.array(z.string()), funding: fundingFull, liquidation_confirmation: liquidationConfirmation, reasons: z.record(z.string()),
+  config_sha256: sha256, input_ref: z.string().min(1), input_sha256: sha256,
+}).strict().superRefine((value, context) => {
+  if (Date.parse(value.as_of) !== Date.parse(value.funding.as_of)) context.addIssue({ code: 'custom', message: '双源特征时点须一致' })
+  for (const key of ['f3', 'f3_percentile', 'funding', 'funding_previous_24h'] as const) {
+    if (value.values[key] !== value.funding[key]) context.addIssue({ code: 'custom', message: '资金费字段与计算原件不一致', path: ['values', key] })
+  }
+  for (const [venue, source] of Object.entries(value.funding.per_venue)) {
+    const start = source.coverage_start, end = source.coverage_end
+    if ((start === null) !== (end === null) || (start && end && Date.parse(start) > Date.parse(end))
+      || [start, end, source.previous_settlement_at].some(at => at !== null && Date.parse(at) > Date.parse(value.as_of))) {
+      context.addIssue({ code: 'custom', message: '历史资金费覆盖须有序且在决策时点之前', path: ['funding', 'per_venue', venue] })
+    }
+  }
+  const evidence = value.liquidation_confirmation.evidence
+  if (evidence && (Date.parse(evidence.known_at) > Date.parse(value.as_of) || Date.parse(evidence.window_end) > Date.parse(value.as_of)
+    || Date.parse(evidence.reference.as_of) > Date.parse(value.as_of)
+    || Date.parse(evidence.window_start) < Date.parse(value.as_of) - 86400000
+    || Date.parse(evidence.window_end) - Date.parse(evidence.window_start) !== 3600000)) {
+    context.addIssue({ code: 'custom', message: '清算确认须在同期24小时内且已公开' })
+  }
+})
+export type PositioningFullObservation = z.infer<typeof positioningFullObservationSchema>
+const positioningLegacySchema = z.object({ status: z.enum(['qualified', 'not_qualified', 'unavailable']), model_version: z.string().nullable(),
   probabilities: positioningProbabilitiesSchema.nullable(), reference_probabilities: positioningProbabilitiesSchema.nullable().optional(),
   tail: positioningTailSchema, features: z.record(z.union([z.number().finite(), z.string(), z.null()])).optional(), state: z.string(),
   crowding: positioningCrowdingSchema, as_of: z.string().datetime({ offset: true }), input_sha256: z.string().regex(/^[a-f0-9]{64}$/),
   reason: z.string().nullable().optional(),
 }).strict()
+export const positioningSchema = z.union([positioningLegacySchema, positioningLegacySchema.extend({
+  feature_semantics: z.literal('binance-research-proxy.v1'), live_observation: positioningFullObservationSchema.nullable(),
+}).strict()])
 export type Positioning = z.infer<typeof positioningSchema>
 const historicalWindow = z.object({ status: z.literal('available'), probabilities, horizon_seconds: z.number().int().positive(),
   threshold_fraction: decimal, window_start: z.string().datetime({ offset: true }), window_end: z.string().datetime({ offset: true }),
@@ -85,10 +140,12 @@ export async function checkForecastBasis(value: PerpetualAdviceView) {
   if (basis.positioning) {
     const conditional = source.positioning_conditional
     if (!conditional || typeof conditional !== 'object' || Array.isArray(conditional)
-      || (['status', 'model_version', 'probabilities', 'as_of', 'input_sha256', 'tail', 'crowding', 'state', 'reference_probabilities', 'features', 'reason'] as const)
+      || (['status', 'model_version', 'probabilities', 'as_of', 'input_sha256', 'tail', 'crowding', 'state', 'reference_probabilities', 'features', 'reason', 'feature_semantics', 'live_observation'] as const)
         .some(key => Object.prototype.hasOwnProperty.call(conditional, key) !== Object.prototype.hasOwnProperty.call(basis.positioning, key)
-          || !same(basis.positioning![key], (conditional as Record<string, unknown>)[key]))
-      || Date.parse(basis.positioning.as_of) > Date.parse(frozen.forecast_as_of)) throw new Error('perpetual_forecast_basis_positioning_mismatch')
+          || !same((basis.positioning as Record<string, unknown>)[key], (conditional as Record<string, unknown>)[key]))
+      || Date.parse(basis.positioning.as_of) > Date.parse(frozen.forecast_as_of)
+      || ('live_observation' in basis.positioning && basis.positioning.live_observation
+        && Date.parse(basis.positioning.live_observation.as_of) > Date.parse(frozen.forecast_as_of))) throw new Error('perpetual_forecast_basis_positioning_mismatch')
   }
   const comparison = compareBasisProbabilities(basis.baseline_probabilities, basis.model_probabilities)
   if (basis.run_id !== value.run_id || basis.horizon !== value.horizon

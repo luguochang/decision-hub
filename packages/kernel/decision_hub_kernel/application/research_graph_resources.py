@@ -18,6 +18,10 @@ def graph_resource_inputs() -> tuple[tuple[str, str], ...]:
             "packages/kernel/decision_hub_kernel/application/positioning_features.py",
             "packs/positioning/thresholds.v1.yaml",
         ),
+        (
+            "packages/kernel/decision_hub_kernel/ports/positioning_full.py",
+            "packs/positioning/full-thresholds.yaml",
+        ),
     )
 
 
@@ -44,8 +48,14 @@ def read_graph_resource_refs(
         returns = [node for node in definitions[0].body if isinstance(node, ast.Return)]
         if len(returns) != 1 or returns[0].value is None:
             raise ValueError("declaration")
-        if ast.literal_eval(returns[0].value) != graph_resource_inputs():
+        declared = ast.literal_eval(returns[0].value)
+        current = graph_resource_inputs()
+        if declared == current:
+            active = current
+        elif declared == current[:-1]:
+            active = current[:-1]
+        else:
             raise ValueError("declaration")
     except (SyntaxError, ValueError, TypeError) as error:
         raise ValueError("research_graph_resource_declaration_invalid") from error
-    return graph_resource_refs(source_refs)
+    return tuple(resource for consumer, resource in active if consumer in source_refs)

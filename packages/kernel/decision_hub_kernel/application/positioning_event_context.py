@@ -4,6 +4,7 @@ import math
 from datetime import datetime
 from typing import Any
 
+from .perpetual_positioning_full_source import verify_live_observation
 from .positioning_event_cards import timestamp
 from .positioning_runtime import PositioningRuntimeStore
 
@@ -16,6 +17,22 @@ def _number(value: Any, *, percentile: bool = False) -> float | None:
     if isinstance(value, bool) or not math.isfinite(number):
         return None
     return number if (0 <= number <= 1 if percentile else number >= 0) else None
+
+
+def _full_context(row: dict[str, Any], as_of: datetime) -> dict[str, Any]:
+    result = dict(feature_semantics="positioning-live-full.v2", state="unknown",
+                  crowding={"long": None, "short": None},
+                  gaps=["event_current_full_unavailable"])
+    try:
+        full = row["live_observation"]
+        verify_live_observation(full, cutoff=as_of, symbol="BTCUSDT")
+        if timestamp(full["as_of"]) != timestamp(row["as_of"]):
+            raise ValueError("event_current_full_cutoff_mismatch")
+        result.update(state=full["state"], crowding=full["crowding"],
+                      gaps=["event_current_full_missing:" + name for name in full["missing"]])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return result
 
 
 def _context(store: PositioningRuntimeStore, as_of: datetime) -> dict[str, Any]:
@@ -46,6 +63,10 @@ def _context(store: PositioningRuntimeStore, as_of: datetime) -> dict[str, Any]:
             side: _number(row.get("crowding", {}).get(side), percentile=True)
             for side in ("long", "short")
         }
+        full_gaps: list[str] = []
+        if record["schema_version"] == "positioning-runtime.v2":
+            value.update(_full_context(row, as_of))
+            full_gaps = value["gaps"]
         for metric in row.get("metrics", []):
             if metric["metric"] != "dvol" or metric["status"] != "ok":
                 continue
@@ -56,7 +77,7 @@ def _context(store: PositioningRuntimeStore, as_of: datetime) -> dict[str, Any]:
             ):
                 value.update(dvol=_number(metric["value"]), source_url=metric["source_url"])
         if value["dvol"] is not None or any(v is not None for v in value["crowding"].values()):
-            value.update(status="available", gaps=[])
+            value.update(status="available", gaps=list(full_gaps))
             if value["dvol"] is None:
                 value["gaps"].append("event_current_dvol_unavailable")
             if any(v is None for v in value["crowding"].values()):

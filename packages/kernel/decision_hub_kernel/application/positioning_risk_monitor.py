@@ -17,13 +17,48 @@ from ..persistence.risk_records import (
     RiskMonitorPlanRecord,
 )
 from ..ports.positioning_risk import PositioningRiskConditionV1, PositioningRiskInputV1
+from ..ports.positioning_risk_v2 import PositioningRiskConditionV2, PositioningRiskInputV2
 from ..ports.sources import make_notification_envelope
 from .outbox import OutboxService
 from .positioning_risk_rules import evaluate_positioning_condition, protection_message
+from .positioning_risk_v2 import evaluate_full_condition, observation_alert
 from .positioning_storage_retry import Writer, initial_writer_session
 from .risk_monitor import canonical_json, content_hash
 
 PREFIX = "positioning."
+RiskCondition = PositioningRiskConditionV1 | PositioningRiskConditionV2
+RiskInput = PositioningRiskInputV1 | PositioningRiskInputV2
+
+
+def _rule_version(rule: RiskCondition) -> str:
+    return (
+        PREFIX + rule.rule_id + (".v2" if isinstance(rule, PositioningRiskConditionV2) else ".v1")
+    )
+
+
+def _parse_rule(raw: str) -> RiskCondition:
+    if '"positioning-risk-condition.v2"' in raw:
+        return PositioningRiskConditionV2.model_validate_json(raw)
+    return PositioningRiskConditionV1.model_validate_json(raw)
+
+
+def _plan_id(rule: RiskCondition) -> str:
+    identity = [rule.scope_id, rule.rule_id]
+    if isinstance(rule, PositioningRiskConditionV2):
+        identity += [rule.schema_version, rule.feature_semantics]
+    return "pplan_" + content_hash(identity)[:48]
+
+
+def _evaluate(
+    rule: RiskCondition, sample: RiskInput, now: datetime
+) -> tuple[str, float | None, str | None]:
+    if isinstance(rule, PositioningRiskConditionV2):
+        if not isinstance(sample, PositioningRiskInputV2):
+            return "error", None, "positioning_input_schema_mismatch"
+        return evaluate_full_condition(rule, sample, now=now)
+    if isinstance(sample, PositioningRiskInputV2):
+        return "error", None, "positioning_input_schema_mismatch"
+    return evaluate_positioning_condition(rule, sample, now=now)
 
 
 def _writer(session: Session) -> None:
@@ -34,7 +69,7 @@ def _writer(session: Session) -> None:
 @dataclass(frozen=True)
 class PositioningRiskClaim:
     plan_id: str
-    rule: PositioningRiskConditionV1
+    rule: RiskCondition
     owner: str
     generation: int
     tick_at: datetime
@@ -49,10 +84,10 @@ class PositioningRiskMonitorService:
             raise ValueError("positioning_lease_invalid")
         self.database, self.clock, self.lease_seconds = database, clock, lease_seconds
 
-    def ensure_plan(self, rule: PositioningRiskConditionV1, *, writer: Writer | None = None) -> str:
+    def ensure_plan(self, rule: RiskCondition, *, writer: Writer | None = None) -> str:
         raw = rule.model_dump(mode="json")
         digest = content_hash(raw)
-        plan_id = "pplan_" + content_hash([rule.scope_id, rule.rule_id])[:48]
+        plan_id = _plan_id(rule)
         with initial_writer_session(self.database) as session:
             writer_time = (_writer if writer is None else writer)(session)
             now = self.clock() if writer_time is None else writer_time
@@ -65,7 +100,7 @@ class PositioningRiskMonitorService:
                 RiskMonitorPlanRecord(
                     plan_id=plan_id,
                     scope_id=rule.scope_id,
-                    rule_version=PREFIX + rule.rule_id + ".v1",
+                    rule_version=_rule_version(rule),
                     rule_json=canonical_json(raw),
                     rule_hash=digest,
                     state="active",
@@ -103,7 +138,7 @@ class PositioningRiskMonitorService:
             row.updated_at = now
             return PositioningRiskClaim(
                 plan_id,
-                PositioningRiskConditionV1.model_validate_json(row.rule_json),
+                _parse_rule(row.rule_json),
                 owner,
                 row.lease_generation,
                 as_utc(row.next_due_at),
@@ -123,7 +158,12 @@ class PositioningRiskMonitorService:
             session.query(RiskMonitorPlanRecord)
             .filter(
                 RiskMonitorPlanRecord.scope_id == claim.rule.scope_id,
-                RiskMonitorPlanRecord.rule_version == PREFIX + opposite + ".v1",
+                RiskMonitorPlanRecord.rule_version
+                == (
+                    PREFIX
+                    + opposite
+                    + (".v2" if isinstance(claim.rule, PositioningRiskConditionV2) else ".v1")
+                ),
                 RiskMonitorPlanRecord.active_episode_id.is_not(None),
             )
             .all()
@@ -142,13 +182,22 @@ class PositioningRiskMonitorService:
         session: Session,
         row: RiskMonitorPlanRecord,
         claim: PositioningRiskClaim,
-        sample: PositioningRiskInputV1,
+        sample: RiskInput,
         evaluation_id: str,
         now: datetime,
     ) -> None:
         episode = "pep_" + content_hash([claim.plan_id, evaluation_id])[:48]
         alert_id = "palert_" + content_hash([episode])[:48]
-        body = protection_message(claim.rule, sample)
+        details = {}
+        if isinstance(claim.rule, PositioningRiskConditionV2) and isinstance(
+            sample, PositioningRiskInputV2
+        ):
+            details = observation_alert(claim.rule, sample)
+            body = str(details["message"])
+        else:
+            assert isinstance(claim.rule, PositioningRiskConditionV1)
+            assert isinstance(sample, PositioningRiskInputV1)
+            body = protection_message(claim.rule, sample)
         payload = dict(
             schema_version="positioning-risk-alert.v1",
             alert_id=alert_id,
@@ -159,6 +208,7 @@ class PositioningRiskMonitorService:
             prediction_hit=False,
             created_at=now.isoformat(),
         )
+        payload.update(details)
         session.add(
             RiskAlertRecord(
                 alert_id=alert_id,
@@ -167,7 +217,7 @@ class PositioningRiskMonitorService:
                 evaluation_id=evaluation_id,
                 scope_id=row.scope_id,
                 rule_version=row.rule_version,
-                alarm_kind="positioning_protection",
+                alarm_kind=payload["alarm_kind"],
                 severity="high",
                 observed_at=sample.data_as_of or sample.as_of,
                 created_at=now,
@@ -193,7 +243,7 @@ class PositioningRiskMonitorService:
         session: Session,
         row: RiskMonitorPlanRecord,
         claim: PositioningRiskClaim,
-        sample: PositioningRiskInputV1,
+        sample: RiskInput,
         evaluation_id: str,
         truth: str,
         reason: str | None,
@@ -244,7 +294,7 @@ class PositioningRiskMonitorService:
     def complete(
         self,
         claim: PositioningRiskClaim,
-        sample: PositioningRiskInputV1,
+        sample: RiskInput,
         *,
         writer: Writer | None = None,
     ) -> bool:
@@ -252,7 +302,7 @@ class PositioningRiskMonitorService:
         with initial_writer_session(self.database) as session:
             writer_time = (_writer if writer is None else writer)(session)
             now = self.clock() if writer_time is None else writer_time
-            truth, value, reason = evaluate_positioning_condition(claim.rule, sample, now=now)
+            truth, value, reason = _evaluate(claim.rule, sample, now)
             if sample.as_of != claim.as_of:
                 truth, value, reason = "error", None, "positioning_input_cutoff_mismatch"
             row = session.get(RiskMonitorPlanRecord, claim.plan_id)

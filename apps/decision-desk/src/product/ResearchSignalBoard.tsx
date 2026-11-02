@@ -7,6 +7,7 @@ import { AnalysisRecordsView, useAnalysisRecords, useSharedAnalysisRecords, type
 import { MacroLiquidity } from './MacroLiquidity'
 import { EventPrevisionPanel } from './EventPrevisionPanel'
 import { PositioningSummary, ProbabilityComparison, signalPercent, signalTime } from './PositioningSummary'
+import { PositioningObservation } from './PositioningObservation'
 import './ResearchSignalBoard.css'
 
 const sections = [['signal-latest', '最新判断与建议'], ['signal-market', '市场风险与宏观'], ['signal-events', '重要事件'], ['signal-history', '分析历史与效果']] as const
@@ -30,6 +31,7 @@ function modelReason(reason: string) {
 }
 function ModelReference({ value, model }: { value: PositioningOverview['instruments'][number] | undefined; model: PositioningOverview['model'] | undefined }) {
   return <section data-model-comparison aria-label="监测模型概率与验证门禁"><h4>条件参考估计与当前有效概率</h4>
+    <p className="signal-reference">历史单源研究代理：模型概率沿用旧Binance特征，完整双源观测不输入这个模型。</p>
     <p>模型版本：{model?.model_version ?? '未知'}。{model?.status === 'not_qualified' ? '当前有效概率已回退基准率；条件参考估计不参与方向授权。' : model?.status === 'qualified' ? '当前有效概率来自已验证条件模型。' : '条件模型不可用；如有回退值，仅代表历史基准率。'}这是当前监测计算，不是新发布的研究建议。</p>
     <table className="signal-probabilities"><thead><tr><th scope="col">方向</th><th scope="col">{model?.status === 'not_qualified' ? '回退基准率' : '当前有效概率'}</th><th scope="col">条件参考估计</th><th scope="col">参考减有效（百分点）</th></tr></thead><tbody>{(['up', 'neutral', 'down'] as const).map((id, index) => {
       const actual = value?.probabilities?.[id], reference = value?.reference_probabilities?.[id]
@@ -103,6 +105,7 @@ function MonitoringAlerts({ alerts }: { alerts: PositioningOverview['instruments
       {alerts.map(alert => <article className={`signal-alert${alert.state === 'resolved' ? ' signal-alert-resolved' : ''}`} data-alert-state={alert.state} key={`${alert.rule_id}:${alert.observed_at}`}>
         <strong>{alert.state === 'active' ? '当前告警（未解除）' : alert.state === 'resolved' ? '已解除（历史告警）' : '告警状态未知'}</strong>
         <p>{/[\u3400-\u9fff]/.test(alert.message) ? alert.message : '已记录风险条件变化，详情见评估原件。'}</p>
+        {'alarm_kind' in alert && alert.alarm_kind === 'positioning_observation' && <p className="signal-reference">基础风险观测已记录；当前状态尚无合格的操作保护建议。</p>}
         <small>原告警观测时间（北京时间）：<time dateTime={alert.observed_at}>{signalTime(alert.observed_at)}</time>。</small>
         {alert.state === 'resolved' && <p className="product-muted">此处保留当时的提醒，不表示这项告警当前仍在触发。</p>}
       </article>)}
@@ -124,6 +127,8 @@ function ResearchSignalBoardView({ focus, events, records }: SignalBoardProps & 
     enabled: Boolean(records.owner), retry: false, refetchInterval: 60_000, refetchOnWindowFocus: false })
   const snapshot = records.owner && overview.data?.owner_id === records.owner ? overview.data : null
   const instrument = snapshot?.instruments.find(row => row.symbol === symbol)
+  const observation = snapshot?.schema_version === 'positioning-overview.v2'
+    ? snapshot.instruments.find(row => row.symbol === symbol)?.live_observation : null
   const scroll = (id: string) => document.getElementById(id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
   useEffect(() => { if (focus && sections.some(([id]) => id === focus)) document.getElementById(focus)?.scrollIntoView?.({ block: 'start' }) }, [focus])
   return <div className="research-signal-board"><nav className="signal-navigation" aria-label="研究固定区域">{sections.map(([id, title]) => <button key={id} type="button" onClick={() => scroll(id)}>{title}</button>)}</nav>
@@ -139,6 +144,7 @@ function ResearchSignalBoardView({ focus, events, records }: SignalBoardProps & 
       <p>当前监测数据时点：{signalTime(instrument?.as_of)} · 页面读取时点：{signalTime(snapshot?.as_of)}。</p>
       {(instrument?.status === 'stale' || instrument?.gaps.includes('positioning_snapshot_stale')) && <p role="alert">数据已陈旧，当前风险未知；下方保留最近保存值。</p>}
       <p>{snapshot?.model.status === 'qualified' ? '条件模型已通过验证' : snapshot?.model.status === 'not_qualified' ? '条件模型未通过验证，方向概率回退基准率' : '模型资格未知或不可用'} · 训练截止：{signalTime(snapshot?.model.training_cutoff)}。</p>
+      <PositioningObservation value={observation} />
       <ModelReference value={instrument} model={snapshot?.model} />
       <PositioningSummary value={instrument} /><MarketMetrics value={instrument} />
       <MonitoringAlerts alerts={instrument?.alerts} />

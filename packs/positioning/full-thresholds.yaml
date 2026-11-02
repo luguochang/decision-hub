@@ -1,0 +1,14 @@
+schema_version: positioning-full-thresholds.v2
+feature_semantics: positioning-live-full.v2
+window_days: 90
+source_jitter_seconds: 30
+crowding_high: 0.85
+crowding_extreme: 0.95
+quadrant_bonus: 0.1
+deleveraging_drop: 0.08
+compression_low: 0.2
+compression_oi_high: 0.8
+annual_hours: 8760
+liquidation_window_days: 30
+liquidation_percentile: 0.99
+liquidation_min_reference_hours: 168

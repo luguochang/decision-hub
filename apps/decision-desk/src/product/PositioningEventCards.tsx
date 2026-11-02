@@ -7,17 +7,23 @@ const names = { above: '高于预期', in_line: '符合预期', below: '低于�
 const phases: Record<string, string> = { announcement: '利率决议', press_conference: '新闻发布会', borrowing_estimate: '借款预估', refunding: '再融资公告', earnings_call: '财报电话会', rule_derived_expiry: '季度到期（按官网规则推导）' }
 const states = { not_due: '尚未进入公布前72小时', released: '已到公布时间', volatility_only: '仅提供波动与保护指引', scenario_estimate: '历史情景频率，尚未校准' }
 const pct = (value: number) => `${(value * 100).toFixed(1)}%`
+const marketStates: Record<string, string> = { A: '多头拥挤', B: '空头拥挤', C: '去杠杆条件已满足', D: '波动压缩', none: '已观测条件未触发', unknown: '状态未知' }
+const contextGap = (gap: string) => gap.includes('funding_okx:reference_90d_incomplete') ? 'OKX 90天资金费参考不足'
+  : gap.includes('liquidation_confirmation') ? '同期清算确认未知' : gap
 
 function EventMarketContext({ event }: { event: PositioningEvent }) {
   const context = event.market_context
   return <section data-event-market-context aria-label="当前BTC市场监测背景">
     <h4>当前BTC市场监测（非事件冻结预测）</h4>
+    {context?.feature_semantics === 'positioning-live-full.v2'
+      ? <p>双源实时持仓背景：{marketStates[context.state ?? 'unknown']}。这是查询时的风险观测，方向与操作优势保持未知。</p>
+      : <p className="product-muted">旧单源监测背景；未保存完整双源状态。</p>}
     <p>{context?.status === 'available' ? '当前背景有已保存观测。' : context?.status === 'stale' ? '监测背景已陈旧，当前状态未知；下方保留最近保存值。' : '当前监测背景未知。'}</p>
     <p>{context ? '当前DVOL' : '旧版DVOL（时点未知）'}：{(context ? context.dvol : event.dvol) ?? '未知'}；多头拥挤度分位：{signalPercent(context?.crowding.long)}；空头拥挤度分位：{signalPercent(context?.crowding.short)}。</p>
     <p>监测时间：{context?.as_of ? <time dateTime={context.as_of}>{time(context.as_of)}</time> : '未知'}。此处是查看时可用的市场背景，不能证明事件事前已使用这些数据。</p>
     {!context && <p className="product-muted">旧响应未保存分侧拥挤度；旧版综合拥挤度：{event.crowding ?? '未知'}。</p>}
     {context?.source_url && <a href={context.source_url} target="_blank" rel="noreferrer">当前监测来源</a>}
-    {Boolean(context?.gaps.length) && <details><summary>当前背景数据缺口（{context!.gaps.length}项）</summary><ul>{context!.gaps.map((gap, index) => <li key={`${index}:${gap}`}>{gap}</li>)}</ul></details>}
+    {Boolean(context?.gaps.length) && <details><summary>当前背景数据缺口（{context!.gaps.length}项）</summary><ul>{context!.gaps.map((gap, index) => <li key={`${index}:${gap}`}>{contextGap(gap)}</li>)}</ul></details>}
   </section>
 }
 
