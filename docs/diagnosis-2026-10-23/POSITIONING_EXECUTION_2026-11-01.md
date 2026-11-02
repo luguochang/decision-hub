@@ -209,3 +209,16 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 
 ## POS-R9-FULL-MAIN-01 — 2026-11-02T13:38:45.450343+00:00
 完整公式43项精确采用后Main首组合89PASS/79.29s，15生产源同Main配置strict0；Ruff首4个I001按Main分类仅import整理，12项后检0，其余生产首检已0。8个既有LF文件恢复Main行尾，规范化文本/Python AST不变；四import集合及非import AST同，原件/适配receipt已D保全。Main实际Python桥重新生成SHA4a87e4d7…9a13（无D覆盖），13文件71PASS0SKIP/31.54s，整个Mainapp tsc8GiB0/129.5s，冻结绑定7+装配1=8PASS/159.171s，旧source/event兼容20PASS/3.69s。集合重叠不相加。原default4GiB tsc OOM134、D vitest绝对config解析失败和先前proxy25GET事故均保留，不抹失败。旧profile只新增8行原材料指引，Main12→12/Ruff10→10逐诊断映射新增0，不称全旧源strict0。旧算法/v1阈值/M1五原件未改，F/F/F/F/T及全部保护false保持；基础事实通知独立，保护建议/金融执行仍不授权。封存588行bootstrap精确8文件复制到D:/DH-pos-complete-20261101T155045Z/live-full-funding-r9/store供后续limit2前向更新，未再次bootstrap。官方plugin83输入只读重算buildHash仍0fb5d594…bcdc、cache15artifact逐SHA同，无需重构未变插件；desk使用原官方dev源，不做完整发布包。actual new full小时/两币逐币原256000准入/native独审发表/owner/GUI均尚待，旧R8小时/旧GUI不借作新通过。完整封包D:/DH-pos-complete-20261101T155045Z/main-integration-r9-full/final-manifest.json SHA=c1ecd2058a0f2fe76692fa527c9f80b0ac6bd8eac9c0c07c1e6af9ad24f10a78。
+
+
+## POS-R9-OBSERVATION-CLOSE — 2026-11-02T14:42:59.846160+00:00
+
+本批产品实现提交`d1fa09ea21c5946dba2b2e28a1b78465a68dd987`已按242文件冻结；official09实际launch20261102T133942110Z，7角色在线，插件83输入只读重算/15缓存均保持0fb5d594…bcdc。双源当前资金费计算已真实落库，每币Binance/OKX各270条90d参考；f2/rv/F8等必要缺口仍unknown，没有补零、改旧M1或追认预测优势。
+
+新full正常worker真实小时：13完整轮/156评估/producer跨度3601.16416秒，source/capture错误0、violations[]，controller及Root持有进程exit0。实际新告警路径exercised=None，未触发不能写成实际预警效果通过；旧R8 proxy小时仍独立保留。最终RO保全旧24Run/2439roles及其原23/2426投影，query_only1/changes0，未改旧失败或原件；正常到期评分仅按已有严格谓词分类。
+
+新BTC run_2d768b6406b3466f91f16af607b41034 /ETH run_182fa4ac36d64377a386088512b0f148各单次提交，真实材料248365/245895B均过原256000门，原8192/medium/600000/100及3600秒原deadline均不变。两币HTTP200响应流内PI_AI_ERROR明确API额度用尽，usage三项0、costnull不等于独立零收费认证；无模型文本/工具/子代理输出。两Root已native error-end17及产品failed/leaseclear，全局active Run/link0，旧admitted1单列。v3/v7子代理物理正文/同session互查/独立approved审核/finalize/publication/new-owner13均NOT_REACHED；正式最终25项GUI尚未执行。已向用户问是否恢复额度，恢复前无盲重试、充值或改模型/credential。
+
+旧R2两币在新09的串行owner回读各13检查PASS/72.516、73.141秒，原内容hash/概率/发表引用均与R2同。真实局部页面108项PASS/66.203秒、无脚本错误/业务写，Root实看6图；四固定区、full与旧proxy区分、unknown、两最新失败及390布局有证。它明确屏蔽了部分旧GET，不冒正式25或全历史通过。随后另一次正常GET全放行检查读齐26条并选择既有BTC/ETH保存设置（仅本地选择，未保存业务），当前advice两个HTTP200皆真实failed；86检查83true/3false、无脚本错误/业务写，Root另看2图。两false来自全JSON字符串键序比较，独立实际Main解析器小离线核验全部字段/类型/数组/长Decimal保值，但旧live DOM原文没保存，不能回写PASS；补充窄读真实240秒timeout，BTC200耗211.728秒、ETH保存时未settle≥227.280秒，cases[]/deepEqual未执行，不增timeout或第三次重试。读取并发性能OPEN，不能仅凭客户端分派后端/DB/归档成本。第三false是旧R5 source53e9缺thresholds.v1.yaml已存在的FileNotFoundError；原错误/unknown可见，旧报告仍不可读，禁止补旧snapshot追认。
+
+旧M1 NOT_QUALIFIED/F-F-F-F-T、保护资格全false、M2前置失败未执行、原历史负回放/事件方向情景null/宏观current-revision非vintage等科学与数据边界保持。Factory BEGIN争用、official stop身份间歇错误及上述读取性能/旧R5原件问题继续OPEN。本批没有训练、重跑唯一Oct留出或大CSV/重复bootstrap。目标未完成，剩余验收范围没有缩减；全部实测/失败/未执行另见D证据`D:\DH-pos-complete-20261101T155045Z\r9-observation-closeout\actual-outcomes.json` SHA 9a3d00a41723400430f186f9ebbef8f000982f1c2a4a0282adb288abcb87bf0f，后续45项增量账本会引用实际小时、额度、局部GUI、保全与本地文档commit。
