@@ -195,3 +195,7 @@ T6实际Main10RED5PASS后集成fresh-BEGIN有界异步重试，最终98PASS/精�
 按Core04/B独审精确14生产/公开tests接线，最终Main插件81spec885PASS（200.18s）、完整项目strict0（124.75s）、完整Python绑定7PASS（150.49s）。真实Main原入口2RED2PASS→4PASS；旧watchdog partial类补真实method/Coordinator而非改prod，18case/63expect原文同、22PASS；旧marker仅更新current frame348→358，历史gzip/error/code及14语义case保留、14PASS。两项另有非作者test适配复核。
 首cwd34client缺文件、私有WeakMap跨实例scaffolding2FAIL、两次单fork4GiB OOM/7或41失败均原件保留；第三仅D runner逐file独立worker并发1解决累积内存，不改test/model超时预算。前两新临时目录默认落E偏离已完整迁D保留result SHA、旧10月目录不动，后续test输出显式D。最终33 copied items逐SHA同已审候选，v7consumer原SHA skip，private目录未进Git，TS新增400/60满足。
 本提交仅实现/自测，官方新build/freeze、新两币native-approved-finalize/owner/GUI、R8真实hour及最终45账本仍待，所有旧负证据/统计不合格及额外OPEN不覆盖。证据D:/DH-pos-complete-20261101T155045Z/main-integration-r8-core/task-report.md与final-manifest.json，所有命令/UTC/exit/完整日志分独立label保存。
+
+
+## POS-R8-OFFICIAL-BUILD-01 — 2026-11-02T11:35:36.445636+00:00
+Main逻辑4cbc23cb7f776cc6e457e176438619fe3230b8e2已本地提交；官方同recipe build exit0，随后原Initialize-DevelopmentPlugin在stopped态更新真实开发cache exit0/15artifact，未手改stamp。插件buildHash=0fb5d5942ab0333424a28ac67ff287d23e8fbef889d773a3e120b5751087bcdc。build后身份/dispatch/provider边界42PASS；9项生成文件变化（旧hash chunk由构建替换）与原16路径前像已D保全，当前15artifact SHA逐项核对cache。无服务/新模型启动，不是产品交付receipt。接下来clean commit/freeze-r8及official08后再做原旧两owner、新双币、hour/GUI；均尚待。证据D:/DH-pos-complete-20261101T155045Z/r8-official-build-preservation/after.json及各原日志。
