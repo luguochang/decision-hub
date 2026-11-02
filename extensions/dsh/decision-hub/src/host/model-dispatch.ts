@@ -46,9 +46,11 @@ export async function* guardedModelStream(
   originalStepDeadline?: (binding: DshModelDispatchBinding, executionSessionId: string) => string,
   beforeProviderDelegate?: (binding: DshModelDispatchBinding, executionSessionId: string) => void,
   onProviderStage?: (stage: ProviderStreamStage, input: Awaited<ReturnType<typeof prepareProviderInput>>) => void,
+  verifyChildContext?: (binding:DshModelDispatchBinding,link:Awaited<ReturnType<HubClient['linkBySession']>>,options:ModelDispatchOptions)=>Promise<void|(()=>void)>,
 ): AsyncIterable<unknown> {
   let input: Awaited<ReturnType<typeof prepareProviderInput>> | undefined
   let delegateBinding: DshModelDispatchBinding | undefined
+  let childDelegateGuard:(()=>void)|undefined
   // Compaction/title have independent policies and remain explicitly unbound.
   if (options.purpose === undefined) {
     try {
@@ -94,6 +96,7 @@ export async function* guardedModelStream(
             const context = await retainedContext(payload, link, options.signal, options.messages)
             verifyRetainedRootContext(options, payload, link, context)
           }
+          if (lineage.parent!==null && verifyChildContext) childDelegateGuard=await verifyChildContext(payload,link,options)??undefined
           // Preparation and its durable receipt use the Task ceiling. The live
           // Bridge starts its model window only at the delegate hook below.
           input = await prepareProviderInput(hub as ProviderInputHub, payload, options, scope, options.signal, 60_000, link.deadline_at, stepDeadline)
@@ -117,8 +120,8 @@ export async function* guardedModelStream(
   if (input) {
     try {
       yield* recordedProviderStream(options, next, hub as ProviderInputHub, input,
-        beforeProviderDelegate && delegateBinding
-          ? () => beforeProviderDelegate(delegateBinding!, options.sessionId!)
+        (beforeProviderDelegate && delegateBinding) || childDelegateGuard
+          ? () => {childDelegateGuard?.();if(beforeProviderDelegate&&delegateBinding) beforeProviderDelegate(delegateBinding, options.sessionId!)}
           : undefined,
         onProviderStage ? stage => onProviderStage(stage, input!) : undefined)
     }

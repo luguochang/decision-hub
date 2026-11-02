@@ -18,7 +18,11 @@ export const perpetualPrepareArgumentsSchema = z.union([perpetualPrepareArgument
 export const perpetualPreparationResultSchema = z.union([perpetualPreparationResultV1Schema, perpetualPreparationResultV2Schema])
 type PerpetualPreparationWitness = PerpetualPreparationWitnessV1 | PerpetualPreparationWitnessV2
 
+import type { SpecialistTemplate } from './host/specialist-exchange.js'
+import { assertSpecialistsReady, type SpecialistSources } from './host/specialist-sources.js'
+
 export interface SynthesisReviewContext {
+  readonly specialists?: { readonly template:SpecialistTemplate; readonly sources?:SpecialistSources }
   readonly binding: CancellationBinding
   readonly request: ResearchSessionRequest
   readonly events: readonly SessionEventLike[]
@@ -1142,6 +1146,7 @@ function perpetualFreeze(context:SynthesisReviewContext,events:readonly SessionE
   return perpetualHistory(context,events).active?.freeze??null
 }
 export function preparePerpetualToolCall(context:SynthesisReviewContext,args:unknown,callId:string){
+  if (context.specialists) assertSpecialistsReady(context.specialists.sources,{runId:context.binding.runId,requestHash:context.binding.requestHash,sessionId:context.binding.sessionId,generation:context.binding.generation})
   const view=authorizedWindow(context,callId,'decision_hub_synthesis_submit')
   if(context.binding.generation!==1 || canonical(callIdentity(view.call)?.arguments)!==canonical(args)) throw new Error('decision_hub_perpetual_prepare_identity_mismatch')
   const prior=perpetualHistory(context,view.window).active
@@ -1158,6 +1163,7 @@ export function resolvePerpetualPreparedCall(context:SynthesisReviewContext,prep
   return {candidate:value.candidate,review_request:value.packet,preparation:value.preparation}
 }
 function qualifiedPerpetualReviewer(context: SynthesisReviewContext, callId: string): QualifiedPerpetualReviewerContext {
+  if (context.specialists) assertSpecialistsReady(context.specialists.sources,{runId:context.binding.runId,requestHash:context.binding.requestHash,sessionId:context.binding.sessionId,generation:context.binding.generation})
   const view = authorizedWindow(context, callId, 'subagent_reviewer')
   if (context.binding.generation !== 1) throw new Error('decision_hub_reviewer_budget_used')
   if (view.events.filter(event => event.seq < view.call.seq && event.type === 'tool/call'
@@ -1218,6 +1224,7 @@ function perpetualReviewMatch(context: SynthesisReviewContext, call: SessionEven
   } catch { return null }
 }
 export function evaluatePerpetualFinalReviewGate(context: SynthesisReviewContext, raw: unknown, reviewRequest: unknown, callId: string): z.infer<typeof perpetualGateSchema> {
+  if (context.specialists) assertSpecialistsReady(context.specialists.sources,{runId:context.binding.runId,requestHash:context.binding.requestHash,sessionId:context.binding.sessionId,generation:context.binding.generation})
   const candidate = parsePerpetualSynthesis(raw), packet = parsePerpetualReviewPacket(reviewRequest, candidate)
   const view = authorizedWindow(context, callId, 'decision_hub_synthesis_submit')
   perpetualAdmission(context, candidate, packet, view.call)

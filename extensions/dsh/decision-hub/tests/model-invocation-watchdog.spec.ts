@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { dshSessionStatusSchema } from '@decision-hub/contracts-ts'
 import { ModelInvocationWatchdogs } from '../src/host/model-invocation-watchdog.js'
 import { guardedModelStream } from '../src/host/model-dispatch.js'
+import { SpecialistExchangeCoordinator } from '../src/host/specialist-exchange.js'
 import { freezeCommandBinding, sameCommandBinding } from '../src/host/command-cancellation.js'
 import { HubClientError } from '../src/host/hub-client.js'
 
@@ -25,15 +26,15 @@ function actualWrapper() {
   const tree = ts.createSourceFile('actual-bridge.ts', wire, ts.ScriptTarget.Latest, true)
   const declaration = tree.statements.find(node => ts.isClassDeclaration(node) && node.members.some(member =>
     ts.isMethodDeclaration(member) && member.name.getText(tree) === 'modelStream')) as ts.ClassDeclaration
-  const methods = ['modelStream', 'onSessionEvent', 'cancel', 'cancelResponseWait', 'pendingCancelStatus', 'stopCancelledCommand', 'clearModelStepTimer'].map(name => declaration.members.find(member =>
+  const methods = ['specialists', 'modelStream', 'onSessionEvent', 'cancel', 'cancelResponseWait', 'pendingCancelStatus', 'stopCancelledCommand', 'clearModelStepTimer'].map(name => declaration.members.find(member =>
     ts.isMethodDeclaration(member) && member.name.getText(tree) === name)!.getText(tree)).join('\n')
   const errorClass = tree.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === 'HostRouteError')!.getText(tree)
   const js = ts.transpileModule(`${errorClass}; class ActualWrapper { ${methods} }; return ActualWrapper`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText
-  const Type = new Function('guardedModelStream', 'freezeCommandBinding', 'sameCommandBinding',
+  const Type = new Function('guardedModelStream', 'SpecialistExchangeCoordinator', 'freezeCommandBinding', 'sameCommandBinding',
     'HubClientError', 'PLUGIN_BUILD_HASH', 'safeErrorMessage', 'consumeHarnessModel', 'z', 'readJsonBody', 'dshSessionStatusSchema', 'createHash', js)(
-    guardedModelStream, freezeCommandBinding, sameCommandBinding, HubClientError, build,
+    guardedModelStream, SpecialistExchangeCoordinator, freezeCommandBinding, sameCommandBinding, HubClientError, build,
     () => 'private-control', async () => undefined, z, async (request: any) => request.command, dshSessionStatusSchema, createHash)
   const wrapper = new Type()
   const correlation = { runId: 'run_test', sessionId: root, requestId: 'request_test', requestHash: 'b'.repeat(64),

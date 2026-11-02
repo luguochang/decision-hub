@@ -119,6 +119,22 @@ export class NativeConversationCensusCollector {
   private readonly errors = new Set<string>()
   private readonly binding: NativeCensusBinding
   private rootFinalized = false
+  private researchRevision = 0
+  private readonly researchRevisions = new Map<string, number>()
+
+  private advanceResearch(sessionId?: string): void {
+    this.researchRevision++
+    if (sessionId) this.researchRevisions.set(sessionId, (this.researchRevisions.get(sessionId) ?? 0) + 1)
+  }
+
+  /** Official synchronous lifecycle/event hooks fence new specialist authorization only. */
+  researchSourceRevision(sessionId?: string): number {
+    const entries = sessionId ? [this.entries.get(sessionId)] : [...this.entries.values()]
+    if (entries.some(entry => !entry || entry.body.birth_status !== 'observed' || !entry.research || entry.research.invalid)
+      || ['native_registry_observer_unavailable', 'native_remote_registry_unscoped',
+        'native_lifecycle_observation_failed'].some(code => this.errors.has(code))) throw new Error('research_provider_native_context_invalid')
+    return sessionId ? this.researchRevisions.get(sessionId) ?? 0 : this.researchRevision
+  }
 
   constructor(binding: NativeCensusBinding, private readonly installedBeforeBirth: boolean,
     private readonly maxBytes = MAX_BYTES) {
@@ -134,6 +150,7 @@ export class NativeConversationCensusCollector {
   /** Fixed safe uncertainty; it is never a producer authority or completion flag. */
   unknown(code: 'native_registry_observer_unavailable' | 'native_root_terminal_unavailable'
     | 'native_remote_registry_unscoped' | 'native_lifecycle_observation_failed'): void {
+    this.advanceResearch()
     this.errors.add(code)
   }
 
@@ -142,6 +159,7 @@ export class NativeConversationCensusCollector {
     const parent = agent.session.header.parentSession ?? null
     const prior = this.entries.get(agent.id)
     if (prior) {
+      if (prior.research?.agent?.deref() !== agent) this.advanceResearch(agent.id)
       if (this.rootFinalized) this.errors.add('native_registry_changed_after_terminal')
       // An idempotent repeated callback is harmless; a second residency is not
       // covered by v1. Never overwrite the first authenticated native capture.
@@ -150,6 +168,7 @@ export class NativeConversationCensusCollector {
       return
     }
     if (agent.id !== this.binding.root_session_id && !this.entries.has(parent ?? '')) return
+    this.advanceResearch(agent.id)
     if (this.rootFinalized) this.errors.add('native_registry_changed_after_terminal')
     if (this.entries.size >= MAX_SESSIONS) { this.errors.add('native_registry_sessions_exceeded'); return }
     const first = agent.session.firstLiveSeq
@@ -174,6 +193,7 @@ export class NativeConversationCensusCollector {
   /** An independently declared missing/remote child never becomes a zero-call success. */
   unavailable(sessionId: string, parentId: string, remote = false): void {
     if (!this.entries.has(parentId) || !sessionId || this.entries.has(sessionId)) return
+    this.advanceResearch(sessionId)
     if (this.entries.size >= MAX_SESSIONS) { this.errors.add('native_registry_sessions_exceeded'); return }
     this.entries.set(sessionId, { seen: new Map(), errors: new Set([remote ? 'native_remote_source_unavailable' : 'native_session_birth_missing']),
       body: { session_id: sessionId, parent_session_id: parentId, lifecycle_id: randomUUID(), birth_status: remote ? 'remote_unavailable' : 'missing',
@@ -190,6 +210,7 @@ export class NativeConversationCensusCollector {
       return
     }
     const research = entry.research
+    if (session.id !== this.binding.root_session_id) this.advanceResearch(session.id)
     if (research && (research.disposed || research.session?.deref() !== session
       || entry.body.parent_session_id !== (session.header.parentSession ?? null))) research.invalid = true
     if (entry.session?.deref() !== session || entry.body.parent_session_id !== (session.header.parentSession ?? null)) {
@@ -210,6 +231,7 @@ export class NativeConversationCensusCollector {
       return
     }
     this.sealResearch(entry, agent)
+    this.advanceResearch(agent.id)
     this.capture(entry, agent)
     entry.agent = undefined
     entry.session = undefined

@@ -1,3 +1,4 @@
+import { parseCanonicalOptionalOriginal, optionalOriginalTextHash } from './host/python-canonical-optional-original.js'
 import { createHash } from 'node:crypto'
 import {
   actionReviewAuthorizationV2Schema, actionReviewRequestV2Schema, researchDecisionSynthesisV2Schema,
@@ -14,6 +15,13 @@ import {
 import { unpackEventScenarioManifest } from './event-scenario-manifest.js'
 import { buildReviewEvidenceModelView, REVIEW_EVIDENCE_MODEL_VIEW_INSTRUCTIONS } from './review-evidence-model-view.js'
 
+function optionalBodyMatches(raw: string, hash: string): boolean {
+  try { parseCanonicalOptionalOriginal(raw); return optionalOriginalTextHash(raw) === hash }
+  catch (error) {
+    if (error instanceof Error && error.message === 'decision_hub_optional_original_integer_unsupported') throw error
+    return false
+  }
+}
 export const PERPETUAL_SYNTHESIS_REF = 'decision_product_v2.schema.yaml#/$defs/research_decision_synthesis_v2'
 export const textHash = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex')
 export function canonicalJson(value: unknown): string {
@@ -118,7 +126,10 @@ export function validatePerpetualReviewOriginals(candidate: PerpetualSynthesis, 
   if (Buffer.byteLength(canonicalJson(value), 'utf8') > 640_000) throw new Error('decision_hub_perpetual_review_originals_oversized')
   for (const row of value.originals) {
     const key = canonicalJson(row.source_ref), body = JSON.parse(row.body_json)
-    if (seen.has(key) || row.body_json !== canonicalJson(body) || row.source_ref.hash !== bodyHash(body)) throw new Error('decision_hub_perpetual_review_original_body_mismatch')
+    const optional = row.source_kind === 'server_material' && ['positioning_conditional', 'macro_liquidity_context'].includes(row.role)
+    const matches = optional ? optionalBodyMatches(row.body_json, row.source_ref.hash)
+      : row.body_json === canonicalJson(body) && row.source_ref.hash === bodyHash(body)
+    if (seen.has(key) || !matches) throw new Error('decision_hub_perpetual_review_original_body_mismatch')
     seen.add(key)
     available.add(key)
     if (row.original_ref) available.add(canonicalJson(row.original_ref))

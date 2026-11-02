@@ -62,6 +62,8 @@ import { perpetualSnapshotSourceCallId } from '../final-review-gate.js'
 import { synthesisProtocol } from '../synthesis-protocol.js'
 import { NativeConversationCensusCollector, type NativeCensusAgent } from './native-conversation-census.js'
 import { readChildResearchSources, declaredChildResearchDelivery } from './child-research-context.js'
+import { SpecialistExchangeCoordinator,makeSpecialistTemplate,type ActiveSpecialistRoot } from './specialist-exchange.js'
+import type {SpecialistFreshness} from './specialist-sources.js'
 
 function censusAgent(agent: ModelAgentLineage | undefined): NativeCensusAgent | undefined {
   const session = agent?.session
@@ -211,6 +213,7 @@ export class DecisionHubHostBridge {
   private hubReachable = false
   private readonly nativeCensuses = new Map<string, CensusCapture>()
   private nativeObserverInstalled = false
+  private specialistExchange?:SpecialistExchangeCoordinator
 
   constructor(private readonly ctx: HostContextPublic, private readonly config: ResolvedHostConfig) {
     this.activity = new CurrentHostActivity(ctx)
@@ -307,6 +310,7 @@ export class DecisionHubHostBridge {
     beforeClaimedPrompt?: { requestId: string },
     currentCallId?: string,
     childDelivery?: { refresh: true } | { messages: readonly import('@deepseek-ai/dsh-llm').Message[] },
+    templateOnly = false,
   ): Promise<SynthesisReviewContext> {
     signal.throwIfAborted()
     const correlation = this.correlations.getSession(agent.id)
@@ -474,7 +478,17 @@ export class DecisionHubHostBridge {
         current()
         if (business.status !== 'researching') throw new Error('decision_hub_review_context_run_inactive')
       } else validateLink(dispatchLink)
-      return { binding, request, events, admittedEvidence, ...childContext, ...(serverBaseline ? { serverBaseline } : {}), ...(perpetual ? { perpetualBinding: perpetual.binding, perpetualReviewOriginals: perpetual.reviewOriginals } : {}) }
+      const template=perpetual ? makeSpecialistTemplate(promptText,request,binding.requestHash,perpetual.reviewOriginals) : undefined
+      let specialists:SynthesisReviewContext['specialists']=template ? {template} : undefined
+      if (template && !templateOnly) {
+        const active={agent,binding,plugin_hash:this.config.pluginBuildHash}
+        this.specialists().remember(active,template)
+        const surface=childDelivery && 'refresh' in childDelivery ? undefined
+          : childDelivery && 'messages' in childDelivery ? childDelivery.messages : agent.session?.deriveMessages?.()??[]
+        const sources=await bounded(()=>this.specialists().sources(template,active,controller.signal,undefined,surface,events))
+        current();specialists={template,sources}
+      }
+      return { binding, request, events, admittedEvidence, ...childContext, ...(serverBaseline ? { serverBaseline } : {}), ...(perpetual ? { perpetualBinding: perpetual.binding, perpetualReviewOriginals: perpetual.reviewOriginals } : {}),...(specialists?{specialists}:{}) }
     } finally {
       clearTimeout(timer)
       signal.removeEventListener('abort', abort)
@@ -505,12 +519,76 @@ export class DecisionHubHostBridge {
     }
   }
 
+  private assertSpecialistRoot(active:ActiveSpecialistRoot):void {
+    const correlation=this.correlations.getSession(active.binding.sessionId)
+    if (!correlation || this.ctx.agents?.get(active.agent.id)!==active.agent
+      || active.agent.id!==active.binding.sessionId || active.agent.session?.header?.parentSession!==undefined
+      || !active.agent.session?.header || correlation.runId!==active.binding.runId
+      || correlation.requestHash!==active.binding.requestHash || correlation.generation!==active.binding.generation
+      || correlation.requestId!==active.binding.requestId || correlation.terminalAt!==null
+      || !['admitted','running','idle'].includes(correlation.state)
+      || !correlation.deadlineAt || !(Date.parse(correlation.deadlineAt)>Date.now())
+      || this.cancellations.requested(active.binding) || this.terminalDrains.closingForSession(active.agent.id)) {
+      throw new HubClientError('research_provider_native_context_invalid',false)
+    }
+    this.activity.assertNotFenced(active.agent.id)
+  }
+  private async activeSpecialistRoot(agent:ModelAgentLineage,signal:AbortSignal,provided?:RetainedDispatchLink):Promise<ActiveSpecialistRoot | undefined> {
+    const parent=agent.session?.header?.parentSession
+    if (!parent) return undefined
+    const correlation=this.correlations.getSession(parent),root=this.ctx.agents?.get(parent)
+    if (!correlation || !root) return undefined
+    const active={agent:root,binding:freezeCommandBinding(correlation),plugin_hash:this.config.pluginBuildHash}
+    this.assertSpecialistRoot(active);signal.throwIfAborted()
+    if (this.ctx.agents?.get(agent.id)!==agent || agent.session?.header?.parentSession!==parent) throw new HubClientError('research_provider_native_context_invalid',false)
+    const link=provided??await this.hub.linkBySession(parent,signal,correlation.deadlineAt??undefined)
+    signal.throwIfAborted();this.assertSpecialistRoot(active)
+    if (link.run_id!==active.binding.runId || link.dsh_session_id!==parent || link.request_hash!==active.binding.requestHash
+      || link.generation!==active.binding.generation || link.terminal_at!==null || !['admitted','running','idle'].includes(link.state)
+      || link.deadline_at===null || !(Date.parse(link.deadline_at)>Date.now())
+      || link.upstream_identity.plugin_build_hash!==active.plugin_hash
+      || link.upstream_identity.source_commit!==this.config.sourceCommit || link.upstream_identity.source_version!==this.config.sourceVersion) {
+      throw new HubClientError('research_provider_native_context_invalid',false)
+    }
+    const business=await this.hub.businessStatus(active.binding.runId,signal,correlation.deadlineAt??undefined,'lifecycle')
+    signal.throwIfAborted();this.assertSpecialistRoot(active)
+    if (business.status!=='researching' || this.ctx.agents?.get(agent.id)!==agent
+      || agent.session?.header?.parentSession!==parent) throw new HubClientError('research_provider_native_context_invalid',false)
+    return active
+  }
+  private specialists():SpecialistExchangeCoordinator {
+    if (!this.specialistExchange) this.specialistExchange=new SpecialistExchangeCoordinator({
+      active:(agent,signal,link)=>this.activeSpecialistRoot(agent,signal,link),
+      current:active=>this.assertSpecialistRoot(active),
+      load:async(active,signal)=>(await this.readSynthesisReviewContext(active.agent,
+        `research-request:${active.binding.runId}`,signal,undefined,undefined,undefined,undefined,undefined,true)).specialists?.template,
+      descriptors:active=>{
+        const capture=this.nativeCensuses.get(active.binding.sessionId)
+        if (!capture || capture.correlation!==this.correlations.getSession(active.binding.sessionId)) throw new HubClientError('research_provider_native_context_invalid',false)
+        return capture.collector.researchSourceDescriptors()
+      },freshness:(active,descriptors)=>this.specialistFreshness(active,descriptors),
+      controller:this.ctx.sessionController,tokenMeter:()=>this.ctx.get?.('tokenMeter'),
+    })
+    return this.specialistExchange
+  }
+  private specialistFreshness(active:ActiveSpecialistRoot,descriptors:readonly import('./native-conversation-census.js').NativeResearchSourceDescriptor[]):SpecialistFreshness {
+    const capture=this.nativeCensuses.get(active.binding.sessionId)
+    if(!capture) throw new HubClientError('research_provider_native_context_invalid',false)
+    const revision=capture.collector.researchSourceRevision()
+    const recipients=new Map(descriptors.map(row=>[row.sessionId,capture.collector.researchSourceRevision(row.sessionId)]))
+    const current=()=>{this.assertSpecialistRoot(active);if(this.nativeCensuses.get(active.binding.sessionId)!==capture)
+      throw new HubClientError('research_provider_native_context_invalid',false)}
+    return {completion:()=>{try{current();return capture.collector.researchSourceRevision()===revision}catch{return false}},
+      delivery:childId=>{try{current();if(!recipients.has(childId)||capture.collector.researchSourceRevision(childId)!==recipients.get(childId))
+        throw new Error('changed')}catch{throw new HubClientError('research_provider_native_context_invalid',false)}}}
+  }
+
   start(): () => void {
     const disposers = [
       this.ctx.on('agent/pre-step', (payload, next) => this.retainedPreStep(payload, next)),
       this.ctx.on('agent/request', async ({ agent }, next) => this.outputBudgets.select(agent.id, await next())),
       this.ctx.on('agent/created', ({ agent }) => { this.taskSkills?.observe(agent); this.observeCensusAgent(agent, false) }),
-      this.ctx.on('agent/disposed', ({ agent }) => { this.taskSkills?.disposed(agent); this.outputBudgets.forget(agent.id); this.observeCensusAgent(agent, true) }),
+      this.ctx.on('agent/disposed', ({ agent }) => { this.specialistExchange?.forget(agent.id);this.taskSkills?.disposed(agent); this.outputBudgets.forget(agent.id); this.observeCensusAgent(agent, true) }),
       this.ctx.on('subagent/start', info => {
         // The global official edge has no parent carrier. Do not invent remote
         // ownership; a remote source makes open census proofs conservative.
@@ -1130,6 +1208,10 @@ export class DecisionHubHostBridge {
             input_hash: input.receipt.input_hash,
           })}`)
         } catch { /* Diagnostics never change Provider execution. */ }
+      },async(payload,link,actual)=>{
+        const agent=this.ctx.agents?.get(payload.execution_session_id??'')
+        if (!agent || agent.session?.header?.parentSession!==payload.parent_session_id) throw new HubClientError('research_provider_native_context_invalid',false)
+        return this.specialists().verify(agent,actual,link)
       })
     } catch (error) {
       if (!(error instanceof Error) || !error.message.startsWith('host_activity_')) throw error
@@ -1810,7 +1892,8 @@ export class DecisionHubHostBridge {
     }
     if (!correlation || agent.session?.header?.parentSession !== undefined) {
       this.taskSkills?.deny(agent)
-      return decision
+      const message=await this.specialists().preStep(agent,decision.messages,payload.signal)
+      return message ? {...decision,messages:[...decision.messages,message]} : decision
     }
     payload.signal.throwIfAborted()
     const binding = freezeCommandBinding(correlation)

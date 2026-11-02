@@ -66,7 +66,7 @@ it('keeps historical bad marker348 rejected without altering its bytes', () => {
   expect(result.original_bad_marker_still_rejected).toBe(true)
   expect(result.original_bad_marker_error).toMatchObject({ name: 'Error', constructor_name: 'HubClientError',
     code: 'research_provider_native_context_invalid', message: 'research_provider_native_context_invalid' })
-  expect(result.original_bad_marker_error.production_frames.some(frame => frame.startsWith('retained-context.ts:348:'))).toBe(true)
+  expect(result.original_bad_marker_error.production_frames.some(frame => frame.startsWith('retained-context.ts:358:'))).toBe(true)
 })
 it('keeps the no-child read on the original single-detail path', () => {
   expect(result.no_child).toEqual({ sources: 0, proof_reads: 0, detail_reads: 1 })

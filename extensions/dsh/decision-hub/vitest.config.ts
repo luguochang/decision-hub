@@ -9,7 +9,8 @@ const sourceRoot = process.env.DSH_UPSTREAM_SOURCE_ROOT
 
 export default mergeConfig({ resolve: hostConfig.resolve }, defineConfig({
   resolve: {
-    alias: [{ find: /^@deepseek-ai\/dsh-llm$/, replacement: resolve(sourceRoot, 'packages/llm/llm/lib/index.js') }],
+    alias: [{ find: /^@deepseek-ai\/dsh-llm$/, replacement: resolve(sourceRoot, 'packages/llm/llm/lib/index.js') },
+      { find: /^@deepseek-ai\/dsh-agent$/, replacement: resolve(sourceRoot, 'packages/core/agent/lib/index.js') }],
   },
   test: {
     environment: 'node',

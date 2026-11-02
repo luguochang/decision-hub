@@ -3995,3 +3995,13 @@ UTC 2026-11-02T11:05:49.672148+00:00；已读真实Main RED r8-repair-main-red01
 ## POS-R8-PY-MAIN-01 — 2026-11-02T11:13:02.299160+00:00
 按独审候选完成Main v3 strict selector/完整精简指引与永续自动repair明确拒绝。实际Main 2RED→75PASS、3RED6PASS→30PASS；新8文件strict0/Ruff0。精确Main旧profile+web原诊断strict47→47/Ruff41→41逐条mapped相同，非D50或全仓0。仅LF/导入空行/两处既有private fixture窄标注适配，11文件AST与已审候选同。首PermissionError（原生回归源码保护仍活跃）、I001及两private typing诊断原件均留D，未解锁绕过。
 新自动永续repair在prepare/submit前nonretryable明确失败，旧合法未审核gen2 reader/history不删除，原gen1审核权限/预算保持。Core Main/new native-owner-GUI/R8小时未执行，不能勾交付。官方当前stopped/absent/listeners[]；实际RO 23Runs2426roles，旧21/2105逐值保全、R7两失败不改。证据D:/DH-pos-complete-20261101T155045Z/main-integration-r8-python-delivery/task-report.md及manifest.json，所有失败/命令/完整日志在各唯一label。
+
+
+## POS-R8-CORE-MAIN-PRE — 2026-11-02T11:15:20.752020+00:00
+Core04独审26PASS且final清单pin核对后，Main真实retention2FAIL2PASS、原实际Python科学记数codec Main1FAIL5PASS已读（同命令另6候选正控不计Main）。拟按34项清单复制，已有v7 consumer原字节skip，14prod+14publictests/helper+1 runtime SDK alias+4 codec public测试/小fixture；不入private全文。Main GREEN/strict/旧回归及新native/owner/GUI/hour仍待，gen1门和原预算不变。
+
+
+## POS-R8-CORE-MAIN-01 — 2026-11-02T11:33:02.859254+00:00
+按Core04/B独审精确14生产/公开tests接线，最终Main插件81spec885PASS（200.18s）、完整项目strict0（124.75s）、完整Python绑定7PASS（150.49s）。真实Main原入口2RED2PASS→4PASS；旧watchdog partial类补真实method/Coordinator而非改prod，18case/63expect原文同、22PASS；旧marker仅更新current frame348→358，历史gzip/error/code及14语义case保留、14PASS。两项另有非作者test适配复核。
+首cwd34client缺文件、私有WeakMap跨实例scaffolding2FAIL、两次单fork4GiB OOM/7或41失败均原件保留；第三仅D runner逐file独立worker并发1解决累积内存，不改test/model超时预算。前两新临时目录默认落E偏离已完整迁D保留result SHA、旧10月目录不动，后续test输出显式D。最终33 copied items逐SHA同已审候选，v7consumer原SHA skip，private目录未进Git，TS新增400/60满足。
+本提交仅实现/自测，官方新build/freeze、新两币native-approved-finalize/owner/GUI、R8真实hour及最终45账本仍待，所有旧负证据/统计不合格及额外OPEN不覆盖。证据D:/DH-pos-complete-20261101T155045Z/main-integration-r8-core/task-report.md与final-manifest.json，所有命令/UTC/exit/完整日志分独立label保存。
