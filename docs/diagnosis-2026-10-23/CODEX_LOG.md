@@ -4009,3 +4009,13 @@ Core04独审26PASS且final清单pin核对后，Main真实retention2FAIL2PASS、�
 
 ## POS-R8-OFFICIAL-BUILD-01 — 2026-11-02T11:35:36.445636+00:00
 Main逻辑4cbc23cb7f776cc6e457e176438619fe3230b8e2已本地提交；官方同recipe build exit0，随后原Initialize-DevelopmentPlugin在stopped态更新真实开发cache exit0/15artifact，未手改stamp。插件buildHash=0fb5d5942ab0333424a28ac67ff287d23e8fbef889d773a3e120b5751087bcdc。build后身份/dispatch/provider边界42PASS；9项生成文件变化（旧hash chunk由构建替换）与原16路径前像已D保全，当前15artifact SHA逐项核对cache。无服务/新模型启动，不是产品交付receipt。接下来clean commit/freeze-r8及official08后再做原旧两owner、新双币、hour/GUI；均尚待。证据D:/DH-pos-complete-20261101T155045Z/r8-official-build-preservation/after.json及各原日志。
+
+
+## POS-R9-MATERIAL-PRE — 2026-11-02T12:45:02.999176+00:00
+R8 official stopped/absent/listeners[]已证（首stop身份错误、terminal confirm0原件保留）；hour真实13/156/span3601.66812、无source/capture/violation通过，但仍旧proxy语义。新BTC run8418… premodel原cause材料256334>256000/native0，ETH未提；旧两并发120s失败与串行74.297/73.703秒13PASS及immutable全同均保留。现按已审5role exact lookup候选3路径集成，Root实际Main录制RED1与D overlayGREEN1已完成。完整catalog26/224573B不改，render245882余10118；不增cap/删材料。full F3/C/基础观察与建议分层仍D，后续新source小时/双币/owner/GUI必须重验。pre-r9实际24Run及动态roles已RO另存，不回写原23/2426 baseline。
+
+
+## POS-R9-MATERIAL-MAIN-01 — 2026-11-02T12:50:28.795793+00:00
+Main真实录制1RED→123PASS/4.57s，新增helper/test strict0/Ruff0，旧profile strict12→12/Ruff10→10逐位置mapped同、增量0；完整冻结绑定7PASS151.23s。按独审5role去重2源码+1公开test精确集成，catalog26/224573B及refs/economic values全保，render256334→245882余10118，cap仍256000，未改selector输入/模型预算。新test首次private-import1仅窄测试标注修正，AST同原候选，所有失败原件保。
+R8原hour真实13/156/span3601.66812、552captures/455rawSHA/26caught_up、无漏轮source/capture/violation通过，观察器墙钟约44m与producer真实60m分列；new_alert_path_exercised=false。仅061361d旧proxy语义，不覆盖后续full。首stop身份错误/Rootsupervisor终态0/confirm0/stopped absent listeners[]保留，未手工kill。旧并发两GET120s失败但server最终200，串行各74.297/73.703s原13及immutable全同，性能额外OPEN。新BTC8418…仅premodel材料超限failed/native0/costnull不改，ETH未提；pre-r9真24/2439另存，原23/2426+合法score3严格保留不rebase。
+Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币native/owner/GUI/newfullhour/45项收口仍待。证据D:/DH-pos-complete-20261101T155045Z/main-integration-r9-material-lookup/task-report.md及final-manifest.json；旧M1不合格、数据限制和所有历史负结果均保。

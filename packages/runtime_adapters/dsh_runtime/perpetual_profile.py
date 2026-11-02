@@ -113,7 +113,11 @@ def _root_material_view(materials):
             original_lookup=rendered["close_window"]["original_lookup"],
             statistics=derive_close_protection_reference(materials["close_window"]),
         )
-    return encode_materials_view(rendered)
+    from packages.runtime_adapters.dsh_runtime.perpetual_material_lookup import (
+        share_catalog_originals,
+    )
+
+    return encode_materials_view(share_catalog_originals(rendered, materials))
 
 
 def build_perpetual_prompt(request, canonical_request, untrusted_data, materials):
