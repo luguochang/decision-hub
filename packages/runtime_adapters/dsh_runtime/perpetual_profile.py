@@ -498,9 +498,11 @@ def build_perpetual_prompt(request, canonical_request, untrusted_data, materials
             "END_UNTRUSTED_RESEARCH_DATA",
         ]
     )
-    from packages.runtime_adapters.dsh_runtime.perpetual_specialists import specialist_delegation
+    from packages.runtime_adapters.dsh_runtime.perpetual_specialist_selectors import (
+        specialist_delegation_v3,
+    )
 
-    prompt = specialist_delegation(request, materials) + prompt
+    prompt = specialist_delegation_v3(request, materials) + prompt
     event_instructions = _event_scenario_authoring(request, materials)
     if event_instructions is None:
         return prompt

@@ -134,6 +134,7 @@ from .result_mapper import (
     synthesis_evidence_ref_errors,
     trusted_evidence_ids,
 )
+from .synthesis_repair_eligibility import assert_synthesis_repair_supported
 from .terminal_queue_recovery import (
     TerminalQueueAuthority,
     TerminalQueueReconciler,
@@ -1818,6 +1819,8 @@ class DshWebResearchRuntime:
         track_submission: Callable[[DshSessionSubmit], None] | None = None,
     ) -> DshSessionResult:
         """Run one same-session generation that may only resubmit synthesis."""
+
+        assert_synthesis_repair_supported(request)
 
         anchor = self._task_anchor.get()
         if anchor is not None and anchor.bundle_hash is not None:

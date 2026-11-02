@@ -184,3 +184,8 @@ R6官方启动7online后，oldBTC实际409，未提交新研究/native0，oldETH
 ## R7失败封存与R8监控Main自测（2026-11-02T00:23:30.391327+00:00）
 R7两币均未形成审批/发表，BTC8192 intent未dispatch、ETH五次真实负prepare及自动gen2单代权限冲突/外层截止失败全部封存；21Runs2105roles及160源保全至00:08:45。压缩丢frozen正文是实际P1，新的v3/v7交付修复仍D阶段。R7正常监控实际BEGIN争用后仅3轮36eval，旧hour不覆盖本次失败；官方停止首身份错误/终态confirm0及stopped/absent原件保留。
 T6实际Main10RED5PASS后集成fresh-BEGIN有界异步重试，最终98PASS/精确3生产strict0/7文件Ruff0；所有原lease/expiry/CAS/阈值/独立review/预算/权限未放宽。首次格式/类型失败及所有D候选保留，不能将AST parse或新unit通过当作真实一小时。最终非作者复核、T5 Main集成、新实际两币及新结果页面、最终45项账本与commit仍待；整体目标active。详见CODEX_LOG POS-R8-T6-01及D main-integration-r8-t6/。
+
+
+## POS-R8-PY-MAIN-01 — 2026-11-02T11:13:02.299160+00:00
+按独审候选完成Main v3 strict selector/完整精简指引与永续自动repair明确拒绝。实际Main 2RED→75PASS、3RED6PASS→30PASS；新8文件strict0/Ruff0。精确Main旧profile+web原诊断strict47→47/Ruff41→41逐条mapped相同，非D50或全仓0。仅LF/导入空行/两处既有private fixture窄标注适配，11文件AST与已审候选同。首PermissionError（原生回归源码保护仍活跃）、I001及两private typing诊断原件均留D，未解锁绕过。
+新自动永续repair在prepare/submit前nonretryable明确失败，旧合法未审核gen2 reader/history不删除，原gen1审核权限/预算保持。Core Main/new native-owner-GUI/R8小时未执行，不能勾交付。官方当前stopped/absent/listeners[]；实际RO 23Runs2426roles，旧21/2105逐值保全、R7两失败不改。证据D:/DH-pos-complete-20261101T155045Z/main-integration-r8-python-delivery/task-report.md及manifest.json，所有失败/命令/完整日志在各唯一label。

@@ -1,6 +1,7 @@
 """Production prompt dispatches two independently scoped continuable research roles."""
 import json
 
+from tests.runtime.specialist_v3_fixtures import make_v3_materials
 from tests.runtime.test_perpetual_research_content import FIXTURE, _profile, _request
 
 
@@ -10,6 +11,7 @@ def test_production_prompt_has_scoped_first_pass_and_cross_review_without_new_bu
     materials = json.loads(FIXTURE.read_bytes())['options']['binding']
     materials['positioning_conditional'] = {'status': 'not_qualified'}
     materials['macro_liquidity_context'] = {'status': 'unavailable'}
+    materials = make_v3_materials(request, materials)
     prompt = profile.build_perpetual_prompt(request, request.model_dump_json(), '{}', materials)
     assert 'MACRO_POSITIONING_DELEGATION=' in prompt
     plan = json.loads(prompt.split('MACRO_POSITIONING_DELEGATION=', 1)[1].split('\n', 1)[0])

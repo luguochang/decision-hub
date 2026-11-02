@@ -3972,3 +3972,26 @@ No factory inventory/source_guard/new admission/fullrepo tests/publishing build/
 - T6已本地commit cfe704a，98 Main回归/6独立用例/相关static通过，真实新小时仍待。现在仅计划finalized_coverage.py及child-research-context.ts明确认可v7，原v5/v6/未知v8路径、source/prefix/hash/canonical/顺序/预算门不改；新2测试原断言25Python/17TS按实际运行计数。D子任务manifest01d44a1ddb3625347c0b6c61b35e04261351c1728ca34d301e168b785531011d，before源SHA已逐份D备份匹配。已先stage新tests供Main RED，随后2源精确集成GREEN；这些消费者不能自证新专家完整投递，核心Host/Root v7/数字词法/新v3及auto-repair仍分别D验证/独审，未集成或宣称真实native通过。
 
 - 2026-11-02T00:56:14.968308+00:00 v7消费者Main完成：Python真实2RED23PASS59.28秒→103PASS183.54秒（25新+78旧）；TS10RED7PASS→63PASS（17新+46旧），原assert与wait未删。PY精确源strict0/源+新test Ruff0。两生产actualSHA仍精确1fd03ce4...883e、87cee4dc...27ed；独审consumer-review SHAe41d571d3af1a9c922ff26253c239669be4d988d9ac0c99d876cec901f70719d。TS full项目strict并Core后另验；不能将version识别等同于新Role完整投递/真实新研究发表。本批5路径按用户授权本地commit。
+
+
+### POS-R8-PYTHON-PRE 2026-11-02T01:13:58.967042+00:00 current v3 producer及草稿约束
+- 仅3生产路径（新selectors/newauthoring常量、perpetual_profile仅2逻辑路由语句）与5测试路径；旧v2纯helper及29pure tests字节保留，旧production-route仅补canonical目录fixture、15原assert AST不减。current入口无catalog时显式失败、无v2 fallback；Host仍待独立core完成，不能把本子项当真实投递。revision03 manifest716c71afa43a5ffde6488ab374707598f25f16f60439cf59455f69f3ec8bfb7b及独审03ab4d8582c6ee09996c0bb6c8be413645990c6913210c79ec5af8b2c37d48f3ad已核。
+- 已修额外catalog<=PIT门，catalog仅合法construction timestamp按原DecisionReviewOriginalsV1 schema，不新增Date.now门；inner数据PIT/known_at及原finalReview实际时间门不变。原02错误ordering/宽fromisoformat及Ruff报告8误数均保留；准确旧profile strict12/Ruff10逐诊断同、新helper0，errata另存。完整假设statement需保留公式/舍入/触发/时效/未知，字节软目标不保证8192；fill_ref真实原件或null，local角色正确，research_unit数量null含no_change。Root先用真实E profile 2项RED，再精确Main集成并验证75+回归；所有原预算/权限/原字段语义不变。
+
+
+### POS-R8-REPAIR-PRE 2026-11-02T01:15:03.255760+00:00 自动派发准入与原单代权限对齐
+- 本批2生产（web_runtime只import+入口guard、新25行helper）+新358行test，before源SHA3d2f714a...5475已存D。原TS prepare/reviewer gen1门及所有sameBinding/latest handle/历史repair builder/read_prepared原样；按canonical synthesis_protocol=decision_v2两perp在任何before_repair/prepare/reserve/prompt写入/client.submit前nonretryable research_perpetual_repair_unsupported终结，原错误context保留、lease清空、非pending。
+- 明确行为取舍：停止新的整类perp自动repair，也放弃无精确准入信号的自动低权限回退机会；旧gen2 fullpacket unreviewed形状本身仍是合法低权限consumer，历史/显式读取/一般spot-action repair不改，不说所有gen2行为非法，也不用unreviewed充本任务approved完整链。D manifest dad17e842539ea9c4fe1b5b00397bf62a1165bac63280316c9f5a6db30479284、非作者repair-review SHA5ea687aaab12dac53f0934541a77af43ed7de34f0024d3d57a123464f67758cc已核。先stage新test对Main真实RED，再2源精确集成/GREEN；原web strict50/Ruff32按原范围逐行同，新helper/test目标0，不能冒全项目0。
+
+
+## POS-R8 Main resume integration — main-integration-r8-python-policy
+UTC 2026-11-02T11:05:49.664154+00:00；已读真实Main RED r8-python-policy-main-red01，exit1。按prepared.json精确SHA集成，未重跑真实模型。本段只记写前状态，GREEN/静态/完整原生与页面仍待。
+
+
+## POS-R8 Main resume integration — main-integration-r8-repair-eligibility
+UTC 2026-11-02T11:05:49.672148+00:00；已读真实Main RED r8-repair-main-red01，exit1。按prepared.json精确SHA集成，未重跑真实模型。本段只记写前状态，GREEN/静态/完整原生与页面仍待。
+
+
+## POS-R8-PY-MAIN-01 — 2026-11-02T11:13:02.299160+00:00
+按独审候选完成Main v3 strict selector/完整精简指引与永续自动repair明确拒绝。实际Main 2RED→75PASS、3RED6PASS→30PASS；新8文件strict0/Ruff0。精确Main旧profile+web原诊断strict47→47/Ruff41→41逐条mapped相同，非D50或全仓0。仅LF/导入空行/两处既有private fixture窄标注适配，11文件AST与已审候选同。首PermissionError（原生回归源码保护仍活跃）、I001及两private typing诊断原件均留D，未解锁绕过。
+新自动永续repair在prepare/submit前nonretryable明确失败，旧合法未审核gen2 reader/history不删除，原gen1审核权限/预算保持。Core Main/new native-owner-GUI/R8小时未执行，不能勾交付。官方当前stopped/absent/listeners[]；实际RO 23Runs2426roles，旧21/2105逐值保全、R7两失败不改。证据D:/DH-pos-complete-20261101T155045Z/main-integration-r8-python-delivery/task-report.md及manifest.json，所有失败/命令/完整日志在各唯一label。
