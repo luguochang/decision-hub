@@ -4136,3 +4136,8 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 ## P0 结案证据 — 2026-11-05T00:29:13.286576+08:00（北京时间）
 
 用户切换后的7892普通HTTPS200、Binance451/OKX时间接口仍失败；原helper只停止verified realtime树，原supervisor重起21784→19652/restart1，其他九角色身份同，源不改。新00:25:10后台采集BTC2项/ETH4项真实成功，具体值/来源/周期时间与SHA已Root和非作者核；22项error、聚合source_times null/full unknown/M1未合格保留。P0服务恢复与前置核清、新有效采样证据已足，记录提交后标complete；不是完整行情、周期预测或P1–P4通过。旧Run/输出/artifact/设置哈希同，active run/link0、schedule0、未启新付费研究。详见P0_RUNTIME_RESULT_2026-11-04.md最新结案节及D:/DH-P0-20261104/proxy-retry-20261104T162132Z/。不再因P0另跑模型/训练/旧性能支线。
+
+
+## FULL-REMEDIATION-PRE 2026-11-04T16:50:34.467355+00:00
+
+用户明确要求完整原T0–T9欠项及最近选举/概率/后台/页面问题统一实施、自测、修复、本地提交。已建全目标，原45项+新增N01–N16分别列四档验收；P0不替代全完成。方案见FULL_REMEDIATION_PLAN_2026-11-05.md，原账本只读复刻及SHA在新ledger。第一批拟修改：事件catalog/material/timing/coverage及既有API/UI；固定ResearchSignalBoard摘要与analysis/schedule只读时点；live/full采样代理刷新。原因与精确测试见计划B–D，尚未执行代码修改/RED/GREEN。原研究空闲RO核验后按官方stop-dev进入维护，再一次集中修改和定向测试；旧DB/owner/报告/唯一留出及负结果保持，付费周期/模拟资金预算未定不启用。D:/DH-FULL-20261105/保存每步失败与命令；继承最新用户本地commit授权覆盖旧no-commit，不push。
