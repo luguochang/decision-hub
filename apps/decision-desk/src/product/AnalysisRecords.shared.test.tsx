@@ -36,7 +36,7 @@ beforeEach(()=>{
  vi.spyOn(positioningOverviewApi,'read').mockRejectedValue(new Error('D_no_market_request'))
  vi.spyOn(macroLiquidityApi,'read').mockRejectedValue(new Error('D_no_macro_request'))
  vi.stubGlobal('fetch',vi.fn((input:RequestInfo|URL,init?:RequestInit)=>{
-  if(String(input)!=='/v1/decision-settings/research/analysis/old-immutable-run')return Promise.reject(new Error('network_denied:'+String(input)))
+  if(String(input).split('?')[0]!=='/v1/decision-settings/research/analysis/old-immutable-run')return Promise.reject(new Error('network_denied:'+String(input)))
   return new Promise<Response>((resolve,reject)=>{
    const signal=init!.signal as AbortSignal
    const request:Pending={signal,aborts:0,serverDone:false,finish:body=>{request.serverDone=true;resolve(new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}}))}}

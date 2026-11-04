@@ -1,7 +1,7 @@
 """Owner-only analysis reads using the existing settings session authority."""
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from starlette.concurrency import run_in_threadpool
@@ -17,10 +17,15 @@ def perpetual_analysis_router(
     router = APIRouter()
 
     @router.get("/research/analysis/{run_id}", response_model=None)
-    async def read(run_id: str, request: Request, response: Response) -> dict[str, Any]:
+    async def read(
+        run_id: str, request: Request, response: Response,
+        read_scope: Literal["full", "metadata_only"] = "full",
+    ) -> dict[str, Any]:
         identity = owner(request, response, False)
         response.headers["Cache-Control"] = "no-store"
         try:
+            if read_scope == "metadata_only":
+                return await run_in_threadpool(query.read, identity, run_id, metadata_only=True)
             return await run_in_threadpool(query.read, identity, run_id)
         except PermissionError as exc:
             raise HTTPException(403, "perpetual_analysis_owner_mismatch") from exc

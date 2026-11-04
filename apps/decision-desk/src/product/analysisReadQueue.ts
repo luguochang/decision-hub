@@ -1,6 +1,6 @@
-export type AnalysisReadOrder = { artifact: boolean; createdAt: string }
+export type AnalysisReadOrder = { artifact: boolean; createdAt: string; priority?: number }
 type Lane = 'report' | 'metadata'
-type Job = { lane: Lane; createdAt: number; run: string; start: () => void }
+type Job = { lane: Lane; priority: number; createdAt: number; run: string; start: () => void }
 const waiting: Job[] = []
 const running = { report: 0, metadata: 0 }
 const limits = { report: 1, metadata: 4 }
@@ -11,7 +11,7 @@ function schedule() {
   scheduled = true
   queueMicrotask(() => {
     scheduled = false
-    waiting.sort((a, b) => b.createdAt - a.createdAt || b.run.localeCompare(a.run))
+    waiting.sort((a, b) => a.priority - b.priority || b.createdAt - a.createdAt || b.run.localeCompare(a.run))
     let index = waiting.findIndex(job => running[job.lane] < limits[job.lane])
     while (index !== -1) {
       const [job] = waiting.splice(index, 1)
@@ -27,7 +27,7 @@ export function queueAnalysisRead<T>(run: string, signal: AbortSignal | undefine
   return new Promise<T>((resolve, reject) => {
     let started = false, done = false
     const at = Date.parse(order?.createdAt ?? '')
-    const job: Job = { run, lane: order?.artifact === false ? 'metadata' : 'report',
+    const job: Job = { run, lane: order?.artifact === false ? 'metadata' : 'report', priority: order?.priority ?? 0,
       createdAt: Number.isFinite(at) ? at : 0, start: () => {
         if (done) return
         started = true; running[job.lane]++

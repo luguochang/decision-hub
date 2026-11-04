@@ -234,3 +234,52 @@ def test_route_requires_owner_and_only_supports_get() -> None:
     with TestClient(app) as client:
         assert client.get("/research/analysis/r").status_code == 401
         assert client.post("/research/analysis/r").status_code == 405
+
+
+def test_metadata_only_retains_scope_and_prior_without_reading_report(case: Case) -> None:
+    query, engine, admission, _, _, statements = case
+    with Session(engine) as session:
+        run = session.get(RunRecord, "r")
+        assert run is not None
+        run.artifact_id = "art"
+        session.commit()
+    statements.clear()
+    row = query.read("owner", "r", metadata_only=True)
+    assert row["read_scope"] == "metadata_only"
+    assert row["partition"] == admission["partition"]
+    assert row["instrument_id"] == "okx:BTC-USDT-SWAP"
+    assert row["horizon"] == "4h" and row["run_status"] == "failed"
+    assert row["admission_ref"] == {"ref": "original", "hash": "a" * 64}
+    assert row["baseline_probabilities"] == PROBS
+    for key in ("final_probabilities", "action", "reason",
+                "valid_until", "published_at", "forecast_as_of", "forecast_window_start",
+                "forecast_window_end", "publication_status", "score", "report_error",
+                "score_error"):
+        assert row[key] is None
+    assert "positioning" not in row
+    assert not any(sql.lstrip().upper().startswith(("INSERT", "UPDATE", "DELETE"))
+                   for sql in statements)
+    with engine.connect() as connection:
+        assert connection.exec_driver_sql("PRAGMA query_only").scalar_one() == 0
+    with pytest.raises(PermissionError):
+        query.read("wrong", "r", metadata_only=True)
+
+
+def test_route_metadata_is_explicit_owner_only_and_default_remains_full(case: Case) -> None:
+    query, _, _, _, _, _ = case
+    routes = importlib.import_module("apps.hub_api.perpetual_analysis_routes")
+    app = FastAPI()
+    def owner(request: Any, response: Any, mutation: bool) -> str:
+        return request.headers.get("X-Fixture-Owner", "owner")
+    app.include_router(routes.perpetual_analysis_router(query, owner=owner))
+    with TestClient(app) as client:
+        response = client.get("/research/analysis/r?read_scope=metadata_only")
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-store"
+        assert response.json()["read_scope"] == "metadata_only"
+        assert response.json()["baseline_probabilities"] == PROBS
+        assert client.get("/research/analysis/r").json()["baseline_probabilities"] == PROBS
+        assert client.get("/research/analysis/r?read_scope=metadata_only",
+                          headers={"X-Fixture-Owner": "wrong"}).status_code == 403
+        assert client.post("/research/analysis/r?read_scope=metadata_only").status_code == 405
+        assert client.get("/research/analysis/r?read_scope=unknown").status_code == 422

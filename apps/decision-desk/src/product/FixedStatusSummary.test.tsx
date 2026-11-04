@@ -204,3 +204,36 @@ it('固定采样区明确下次时间未知，不从快照或页面读取时点�
     expect(sampling.textContent).not.toContain('08:05')
   } finally { await page.close() }
 })
+
+it('同分区坏报告原件与最后好历史概率和最近研究失败同时可见，不泄漏文件路径', async () => {
+  const bad = rows('bad-original')[0]
+  bad.run = { ...bad.run, created_at: '2026-11-02T00:00:00Z' }
+  bad.detail = { ...bad.detail!, final_probabilities: null, published_at: null, report_error: 'FileNotFoundError' }
+  const failure = rows('latest-failed')[0]
+  failure.run = { ...failure.run, status: 'failed', artifact_id: null, created_at: '2026-11-03T00:00:00Z' }
+  failure.detail = { ...failure.detail!, final_probabilities: null, error_code: 'provider_quota' }
+  const page = await mount(records([...rows(), bad, failure]))
+  try {
+    expect(page.host.querySelector('[data-published-run="old"]')?.textContent).toContain('40%')
+    const reportFailure = page.host.querySelector('[data-report-failed-run="bad-original"]')!
+    expect(reportFailure).not.toBeNull()
+    expect(reportFailure.textContent).toContain('报告原件核验失败')
+    expect(reportFailure.textContent).toContain('资料缺失')
+    expect(reportFailure.textContent).toContain('FileNotFoundError')
+    expect(reportFailure.querySelector('a')?.getAttribute('href')).toBe('#/report?run=bad-original')
+    expect(page.host.querySelector('[data-failed-run="latest-failed"]')).not.toBeNull()
+    expect(page.host.textContent).not.toContain('thresholds.v1.yaml')
+  } finally { await page.close() }
+})
+
+it('metadata已核分区的旧artifact仍未核发表时间，已读概率保持最新覆盖未知', async () => {
+  const pending = rows('metadata-only')[0]
+  pending.run = { ...pending.run, created_at: '2026-10-30T00:00:00Z' }
+  pending.detail = { ...pending.detail!, read_scope: 'metadata_only', final_probabilities: null,
+    published_at: null } as AnalysisRecord
+  const page = await mount(records([...rows(), pending]))
+  try {
+    expect(page.host.querySelector('[data-published-run="old"] strong')?.textContent).toContain('最新覆盖未确认')
+    expect(page.host.textContent).toContain('报告原件仍待核验')
+  } finally { await page.close() }
+})

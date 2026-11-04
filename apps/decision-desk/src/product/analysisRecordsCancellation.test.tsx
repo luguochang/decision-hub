@@ -22,7 +22,7 @@ beforeEach(()=>{
  vi.spyOn(settingsApi,'session').mockReturnValue({owner_id:'owner-A',csrf_token:'D fixture',expires_at:'2099-01-01T00:00:00Z'})
  vi.spyOn(analysisRecordsApi,'runs').mockResolvedValue([row]);readSpy=vi.spyOn(analysisRecordsApi,'read')
  vi.stubGlobal('fetch',vi.fn((input:RequestInfo|URL,init?:RequestInit)=>{
-  if(String(input)!=='/v1/decision-settings/research/analysis/immutable-run')return Promise.reject(new Error('network_denied:'+String(input)))
+  if(String(input).split('?')[0]!=='/v1/decision-settings/research/analysis/immutable-run')return Promise.reject(new Error('network_denied:'+String(input)))
   return new Promise<Response>((resolve,reject)=>{
    const signal=init!.signal as AbortSignal
    const request:Pending={signal,abortedAtFetch:signal.aborted,aborts:0,serverDone:false,finish:body=>{request.serverDone=true;resolve(new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}}))}}

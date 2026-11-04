@@ -61,3 +61,29 @@ Root已采用D:/DH-FULL-20261105/phase-gap-patch/material/candidate-index.json�
 本批源码将本地提交后通过原官方入口恢复，最终GUI另记。home-live03的180秒失败、BTC当前120秒失败仍保留，不能以130单测代本次真实通过。两个实际付费计划槽、双币三期限新发表和自然评分仍未执行，账户/频率/日费用参数与可用模型通道未满足，schedule0、LLM0保持。没有重训、重跑唯一留出或下单。
 
 执行成本记录：18:13的授权消息发至已结束子任务只入邮箱，未真正启动；18:20核状态后18:21用followup实际唤起，约7分钟等待已纠正。后续以任务状态及启动回执推进。未将该等待、早期harness重复导航或已保留的失败改记为PASS。DesignStatePage原文件CRLF保留，仅新增两行；空白检查使用CRLF兼容规则仍检查行尾空格、空文件尾和tab，不重写整个既有大文件。
+
+## 实际页面第二次失败后的精准归因与补修（2026-11-05）
+
+360e2a已真实恢复为launch20261104T183821470Z。六个启用服务online、ready/operations/desk均200，免费采样持续至19:00Z新记录；Evolution按配置禁用。原27Run/2485role/3artifact及设置逐SHA相同，active/link/schedule均0（state-before-metadata-repair.json）。BTC原13重验通过，原失败保留；不声称后端认证提速。
+
+最终calendar-live02在真实market及全部/即将/历史三日历、桌面与390窄屏通过，3个新增phase的约数/前序关系/日本日期范围和0样本均可见，4域incomplete保持。业务写入拦截0、页面异常0。Root已实看财报与BOJ截图。
+
+首页home-live04仍180秒失败，实际请求上限artifact1/metadata4已生效，26/27 HTTP200却未展示BTC概率。随后单条真实analysis正文明确report_error=FileNotFoundError；只读原reader一次32.241秒/外层36.719秒精确取到旧53e9dc快照缺thresholds.v1.yaml。业务DB两只读connection total_changes均0，Run/source/artifact前后相同。不是一次120秒预算不足或前端Zod猜测，不能盲目加时/缓存/补旧资料。
+
+本轮早期未先对照原R9这一坏原件反证，额外进行了一轮整页等待；这一执行成本与错误归因已记录，后续先抓一条实际失败响应，再按原反证决定修复范围。当前补修只做显式metadata-only只读模式和原完整认证分段：先得真实分区，再当前账户优先排队完整报告；固定摘要显示坏原件与最后好报告，不把metadata-only冒作完整认证。
+
+另有实测日历使用缺口：搜索与原类别控件在约4900px/近5屏之后，原DB类别不含独立选举/mega_earnings/boj，且boj_mpm与独立boj不能混传。正在前置共享搜索/范围，并以两个明示来源的类别入口分别过滤，重要日程类别复用原查询catalog，不增加一轮数据抓取或伪宏观ID。相关失败/通过将另列。
+
+数据缺口进一步有限核实：4个官方monthly CHECKSUM各一次探查，BTC1m/ETH1h为200，另两类ConnectError未知；两份已获校验的ZIP各一次下载成功且SHA匹配、唯一CSV可读，但10月28日目标行均0（应1440/24），相邻时间戳直接从10月27日末跨到29日首。不能补齐，不以all(empty)=true冒通过。不采用/改原历史、不算收益或标签、不训练、不触唯一October留出。证据history-gaps/monthly-check/download/；另两类不重试。
+
+精确取证结束后19:02:56Z再次官方安全stop exit0，active0/schedule0预检已留存；在短维护中修上述两个交付缺口。源码自测、独审、提交与恢复后再按原180秒上限真实验收，不以单测/文档代GUI，完整目标仍未完成。
+
+## 第三批源码冻结与统一检查（2026-11-05）
+
+两段读取已实现：同owner GET显式read_scope=metadata_only，先校验准入范围/分区，保留原已冻结基准率与条件参考；最终概率、建议、评分、发表/预测窗口严格空，不冒完整认证。artifact metadata全部终态后，真实当前保存分区优先进入原完整认证1通道，metadata独立4通道，默认原full/120秒/不重试、全部27行与取消/owner隔离保持。坏原件、待核状态与最后好历史概率在固定摘要可同时核对。元数据错误后完整认证成功的新反例已修复，不能残留失败。
+
+日历把搜索/范围/原宏观账本类别前置，独立重要日程类别来自原owner查询catalog，以important_family单独过滤。原DB family不混传，q共享、清空/返回/分页正确；无身份/读取失败/空目录禁用，不硬编码名单或伪DB ID。Root分别对13文件与5文件非作者复核C0/I0。
+
+统一最新检查：21文件151项前端PASS（66.81秒）；完整Desk tsc --noEmit exit0（127.375秒）。两段Python原analysis+positioning相关21PASS、最终冻结窄15PASS；生产Ruff/Pyright0。旧测试文件两处lambda unknown已用前像同样复现，未冒整文件类型检查通过。新筛选31PASS、原日历窄4PASS/39skip；所有组有重叠，不相加报唯一数。证据integration-phase03/与两个patch目录。
+
+当前snapshot捕获已包含thresholds及full-thresholds，manifest/index/真实资源/当前资源四方hash一致；旧53e9不补写，不能把此静态检查当未来V6真实发表。源码将本地提交、原官方入口恢复后再用原180秒验收home及桌面/窄屏筛选。真实周期/双币三期限/自然评分仍无新执行，不以本批工程PASS代全目标完成。

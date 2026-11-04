@@ -72,7 +72,7 @@ function upcoming(event: PositioningEvent, asOf: string) {
   }
   return Boolean(event.scheduled_at && new Date(event.scheduled_at) >= new Date(asOf))
 }
-export function PositioningEventCards({ scope = 'all', search = '', family = 'all' }: { scope?: 'all' | 'upcoming' | 'history'; search?: string; family?: string }) {
+export function PositioningEventCards({ scope = 'all', search = '', family = 'all', onFamilyChange }: { scope?: 'all' | 'upcoming' | 'history'; search?: string; family?: string; onFamilyChange?: (family: string) => void }) {
   const [session, setSession] = useState(() => ({ owner: signedOwner(), epoch: 0 }))
   useEffect(() => {
     const changed = () => setSession(previous => ({ owner: signedOwner(), epoch: previous.epoch + 1 }))
@@ -87,6 +87,8 @@ export function PositioningEventCards({ scope = 'all', search = '', family = 'al
   const events = [...(owner ? query.data?.events ?? [] : [])].filter(event => (family === 'all' || event.family === family)
     && `${event.title} ${event.family} ${event.phase ?? ''} ${event.jurisdiction ?? ''}`.toLowerCase().includes(search.trim().toLowerCase())
     && (scope === 'all' || upcoming(event, query.data!.as_of) === (scope === 'upcoming'))).sort((a, b) => sortTime(a).localeCompare(sortTime(b)))
+  const catalog = owner ? query.data?.catalog ?? [] : []
+  const unknownFamily = family !== 'all' && !catalog.some(item => item.family === family)
   const active = events.filter(event => event.card_state === 'volatility_only' || event.card_state === 'scenario_estimate')
   const calendar = events.filter(event => event.card_state === 'calendar_only' || event.card_state === 'window_open')
   const future = events.filter(event => event.card_state === 'not_due')
@@ -94,6 +96,14 @@ export function PositioningEventCards({ scope = 'all', search = '', family = 'al
   const gaps = events.filter(event => event.gaps.length > 0)
   return <section aria-label="多事件事前卡片">
     <h2>重要事件日程与事前预案</h2>
+    {onFamilyChange && <div className="design-filter-row">
+      <label>重要日程类别<select aria-label="重要日程类别" value={family} disabled={!owner || query.isError || catalog.length === 0} onChange={change => onFamilyChange(change.target.value)}>
+        <option value="all">全部重要日程类别</option>
+        {unknownFamily && <option value={family} disabled>{family}（目录待核对）</option>}
+        {catalog.map(item => <option key={item.family} value={item.family}>{item.title}</option>)}
+      </select></label>
+      <span className="small">{!owner ? '查看身份尚未就绪，类别暂不可选。' : query.isError ? '重要日程目录读取失败，类别暂不可选。' : query.isLoading ? '正在读取重要日程目录…' : catalog.length === 0 ? '重要日程目录暂无可核对类别。' : unknownFamily ? '当前类别尚未在已读目录中核对，请选择已登记类别。' : '仅筛选重要日程，不改变原宏观账本类别。'}</span>
+    </div>}
     {!owner && <p role="status">等待已配对的查看身份就绪，再读取重要事件日程。</p>}
     {query.isLoading && <p role="status">正在核对事件日程…</p>}
     {query.isError && <p role="alert">事件材料暂时无法读取，请核对登录与来源材料。</p>}

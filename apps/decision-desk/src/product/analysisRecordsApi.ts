@@ -12,6 +12,7 @@ const resultSchema = z.object({ actual_category: z.enum(['up', 'neutral', 'down'
   base_rate_comparison: z.object({ base_rate_brier: z.string().nullable(), brier_skill: z.string().nullable() }).passthrough().nullable().optional(),
 }).passthrough()
 const schema = z.object({ owner_id: z.string(), run_id: z.string(), run_status: z.string().optional(),
+  read_scope: z.enum(['full', 'metadata_only']).optional(),
   instrument_id: z.string().nullable(), horizon: z.string().nullable(),
   partition: decisionSettingsPartitionV1Schema.nullable().optional(),
   published_at: z.string().datetime({ offset: true }).nullable().optional(),
@@ -36,19 +37,27 @@ export const analysisRecordsApi = {
       if (!page.items.length || page.total !== null && rows.length >= page.total) return rows
     }
   },
-  read: async (run: string, signal?: AbortSignal, order?: AnalysisReadOrder): Promise<AnalysisRecord> => {
+  read: async (run: string, signal?: AbortSignal, order?: AnalysisReadOrder, scope: 'full' | 'metadata_only' = 'full'): Promise<AnalysisRecord> => {
     const owner = settingsApi.session()?.owner_id
     if (!owner) throw new Error('decision_settings_session_required')
     await Promise.resolve()
     signal?.throwIfAborted()
     const raw = await queueAnalysisRead(run, signal, order, () => {
       if (settingsApi.session()?.owner_id !== owner) throw new Error('perpetual_analysis_owner_changed')
-      return requestResponse(`/v1/decision-settings/research/analysis/${encodeURIComponent(run)}`,
+      return requestResponse(`/v1/decision-settings/research/analysis/${encodeURIComponent(run)}${scope === 'metadata_only' ? '?read_scope=metadata_only' : ''}`,
         response => response.json(), { credentials: 'include', signal }, undefined, { timeoutMs: 120_000 })
     })
     const row = schema.parse(raw)
     if (row.owner_id !== owner || settingsApi.session()?.owner_id !== owner) throw new Error('perpetual_analysis_owner_changed')
     if (row.run_id !== run) throw new Error('perpetual_analysis_run_mismatch')
+    if (row.read_scope === 'metadata_only') {
+      if (scope === 'full') throw new Error('perpetual_analysis_full_scope_required')
+      if ([row.final_probabilities, row.action, row.reason, row.valid_until,
+        row.score, row.published_at, row.forecast_as_of, row.forecast_window_start,
+        row.forecast_window_end, row.publication_status, row.report_error, row.score_error].some(value => value != null)) {
+        throw new Error('perpetual_analysis_metadata_scope_invalid')
+      }
+    }
     return row
   },
 }

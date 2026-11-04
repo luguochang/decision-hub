@@ -21,7 +21,7 @@ beforeEach(()=>{
  vi.spyOn(analysisRecordsApi,'runs').mockResolvedValue([row]);vi.spyOn(api,'operations').mockRejectedValue(new Error('D isolated operations'))
  vi.spyOn(api,'researchHome').mockRejectedValue(new Error('D isolated home'));vi.spyOn(api,'researchRecentRuns').mockResolvedValue([]);vi.spyOn(api,'macroEvents').mockResolvedValue([])
  vi.stubGlobal('fetch',vi.fn((input:RequestInfo|URL,init?:RequestInit)=>{
-  if(String(input)!=='/v1/decision-settings/research/analysis/scope-generation-run')return Promise.reject(new Error('D denied network'))
+  if(String(input).split('?')[0]!=='/v1/decision-settings/research/analysis/scope-generation-run')return Promise.reject(new Error('D denied network'))
   return new Promise<Response>((resolve,reject)=>{
    const signal=init!.signal as AbortSignal,capturedOwner=owner!
    requests.push({signal,owner:capturedOwner,reject,finish:reason=>resolve(new Response(JSON.stringify({owner_id:capturedOwner,run_id:row.run_id,run_status:'completed',instrument_id:'okx:BTC-USDT-SWAP',horizon:'4h',admission_ref:null,baseline_probabilities:null,final_probabilities:null,action:null,reason,valid_until:null,gaps:[],error_code:null,report_error:null,score_error:null,score:null}),{status:200,headers:{'Content-Type':'application/json'}}))})

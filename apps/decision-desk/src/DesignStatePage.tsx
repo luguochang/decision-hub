@@ -373,10 +373,12 @@ function CalendarStatePage({ scene, params, onNavigate }: { scene: DesignScene; 
   const scope = baseScene === 'calendar-history' ? 'history' : baseScene === 'calendar-upcoming' ? 'upcoming' : 'all'
   const query = params.get('q') ?? ''
   const family = params.get('family') ?? 'all'
+  const importantFamily = params.get('important_family') ?? 'all'
+  const importantFilter = importantFamily === 'all' ? {} : { important_family: importantFamily }
   const offset = historyOffset(params)
   const filters = { q: query || undefined, family: family === 'all' ? undefined : family }
   const parentBack = scene !== 'event' && assetBackLabel(params.get('back')) ? params.get('back')! : undefined
-  const navigationFilters = { ...filters, ...(parentBack ? { back: parentBack } : {}) }
+  const navigationFilters = { ...filters, ...importantFilter, ...(parentBack ? { back: parentBack } : {}) }
   const eventsQuery = useQuery({ queryKey: ['design-calendar', scope, offset, query, family], queryFn: () => api.macroEventsPage({ limit: HISTORY_PAGE_SIZE, offset, scope, ...filters }), refetchInterval: 15 * 60_000, retry: false })
   const familiesQuery = useQuery({ queryKey: ['calendar-families'], queryFn: () => api.macroEventFamilies(), staleTime: 15 * 60_000, retry: false })
   const events = eventsQuery.data?.items ?? []
@@ -388,21 +390,24 @@ function CalendarStatePage({ scene, params, onNavigate }: { scene: DesignScene; 
     const closeOnEscape = (keyboardEvent: KeyboardEvent) => { if (keyboardEvent.key === 'Escape') goToDesignBack(params.get('back') ?? undefined, baseScene, { ...navigationFilters, offset: offset ? String(offset) : undefined }, onNavigate) }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [baseScene, onNavigate, params, scene, query, family, offset])
+  }, [baseScene, onNavigate, params, scene, query, family, importantFamily, offset])
   const listBack = routeHref(baseScene, { ...navigationFilters, offset: offset ? String(offset) : undefined })
   const pageBack = scene === 'event'
     ? params.get('back')?.startsWith('#/') ? params.get('back')! : listBack
     : parentBack ?? routeHref('home')
   return <div className="content-wrap design-state-page"><BreadcrumbBack label={assetBackLabel(pageBack) ?? '返回上一页'} href={pageBack} /><PageHeading eyebrow="市场日历" title="宏观事件日历" copy="官方时间与发布状态独立记录；历史版本保留，修订不会覆盖复核依据。" action={<span className="status-pill neutral">{eventsQuery.isLoading ? '同步中' : `${eventsQuery.data?.total ?? events.length} 项`}</span>} />
-    <PositioningEventCards scope={scope} search={query} family={family} />
-    <section className="panel design-calendar-panel">
+    <section className="panel design-calendar-panel" aria-label="日历筛选">
       <div className="design-tab-row"><button className={baseScene === 'calendar-all' ? 'active' : ''} onClick={() => onNavigate('calendar-all', navigationFilters)}>全部</button><button className={baseScene === 'calendar-upcoming' ? 'active' : ''} onClick={() => onNavigate('calendar-upcoming', navigationFilters)}>即将发生</button><button className={baseScene === 'calendar-history' ? 'active' : ''} onClick={() => onNavigate('calendar-history', navigationFilters)}>历史发布</button></div>
-      <div className="design-filter-row"><label className="design-search"><Search size={15} /><input value={query} onChange={(change) => onNavigate(baseScene, { ...navigationFilters, q: change.target.value || undefined })} placeholder="搜索事件、来源或主题…" aria-label="搜索宏观事件" /></label><label>事件类别<select aria-label="事件类别" value={family} onChange={(change) => onNavigate(baseScene, { ...navigationFilters, family: change.target.value === 'all' ? undefined : change.target.value })}><option value="all">全部事件</option>{eventFamilies.map((item) => <option value={item} key={item}>{eventName(item)}</option>)}</select></label><span className="small"><Filter size={13} />来源、前值、预期、实际和意外</span></div>
-      <div className="calendar-list-actions"><button type="button" className="button secondary" disabled={eventsQuery.isFetching || familiesQuery.isFetching} onClick={() => { void eventsQuery.refetch(); void familiesQuery.refetch() }}>{eventsQuery.isFetching || familiesQuery.isFetching ? '正在刷新…' : '刷新日历'}</button>{(query || family !== 'all') && <button type="button" className="button secondary" onClick={() => onNavigate(baseScene, { ...(parentBack ? { back: parentBack } : {}) })}>清除筛选</button>}</div>
+      <div className="design-filter-row"><label className="design-search"><Search size={15} /><input value={query} onChange={(change) => onNavigate(baseScene, { ...navigationFilters, q: change.target.value || undefined })} placeholder="搜索事件、来源或主题…" aria-label="搜索宏观事件" /></label><label>原宏观账本类别<select aria-label="原宏观账本类别" value={family} onChange={(change) => onNavigate(baseScene, { ...navigationFilters, family: change.target.value === 'all' ? undefined : change.target.value })}><option value="all">全部原账本类别</option>{eventFamilies.map((item) => <option value={item} key={item}>{eventName(item)}</option>)}</select></label><span className="small"><Filter size={13} />搜索与时间范围同时作用于两区；两种类别分别筛选各自来源。</span></div>
+      <div className="calendar-list-actions"><button type="button" className="button secondary" aria-label="刷新原宏观账本" disabled={eventsQuery.isFetching || familiesQuery.isFetching} onClick={() => { void eventsQuery.refetch(); void familiesQuery.refetch() }}>{eventsQuery.isFetching || familiesQuery.isFetching ? '正在刷新…' : '刷新日历'}</button>{(query || family !== 'all' || importantFamily !== 'all') && <button type="button" className="button secondary" onClick={() => onNavigate(baseScene, { ...(parentBack ? { back: parentBack } : {}) })}>清除筛选</button>}</div>
       {familiesQuery.isError && <div className="workspace-state danger" role="alert">事件类别暂时无法完整读取，当前选项可能不全。可刷新重试；已显示的事件仍可查看。</div>}
+    </section>
+    <PositioningEventCards scope={scope} search={query} family={importantFamily} onFamilyChange={(value) => onNavigate(baseScene, { ...navigationFilters, important_family: value === 'all' ? undefined : value, offset: offset ? String(offset) : undefined })} />
+    <section className="panel design-calendar-panel" aria-label="原宏观账本事件">
+      <h2>原宏观账本事件</h2>
       {eventsQuery.isError && <div className="workspace-state danger" role="alert"><AlertTriangle size={17} />事件日历不可用，请刷新重试；当前保留的列表可能不是最新记录。</div>}
       {!eventsQuery.isLoading && !eventsQuery.isError && events.length === 0 && <div className="workspace-state"><CalendarDays size={17} />{query || family !== 'all' ? '没有匹配当前筛选的事件，可清除筛选后查看。' : scope === 'history' ? '当前没有历史事件记录。' : '当前范围没有事件记录。'}</div>}
-      {events.length > 0 && <div className="design-event-table"><div className="design-event-head"><span>事件</span><span>发布时间</span><span>状态</span><span>前值 / 预期 / 实际</span><span>来源</span></div>{events.map((item) => <button type="button" className="design-event-row" key={item.macro_event_id} onClick={() => onNavigate('event', { event: item.macro_event_id, scope, ...filters, offset: offset ? String(offset) : undefined, back: listBack })}><span><strong>{eventName(item.family)}</strong></span><span className="mono">{calendarTime(item)}</span><RunEventStatus event={item} /><span className="mono">{item.prior_value ?? '—'} / {item.consensus_value ?? '—'} / {item.actual_value ?? '—'}</span><span><strong>{calendarSource(item.source_id)}</strong><small>{calendarAuthority(item.source_authority)}</small></span><ArrowRight size={14} /></button>)}</div>}
+      {events.length > 0 && <div className="design-event-table"><div className="design-event-head"><span>事件</span><span>发布时间</span><span>状态</span><span>前值 / 预期 / 实际</span><span>来源</span></div>{events.map((item) => <button type="button" className="design-event-row" key={item.macro_event_id} onClick={() => onNavigate('event', { event: item.macro_event_id, scope, ...filters, ...importantFilter, offset: offset ? String(offset) : undefined, back: listBack })}><span><strong>{eventName(item.family)}</strong></span><span className="mono">{calendarTime(item)}</span><RunEventStatus event={item} /><span className="mono">{item.prior_value ?? '—'} / {item.consensus_value ?? '—'} / {item.actual_value ?? '—'}</span><span><strong>{calendarSource(item.source_id)}</strong><small>{calendarAuthority(item.source_authority)}</small></span><ArrowRight size={14} /></button>)}</div>}
     </section>
     {!eventsQuery.isLoading && !eventsQuery.isError && scene !== 'event' && <HistoryPager offset={offset} count={events.length} total={eventsQuery.data?.total ?? null} onPage={(next) => onNavigate(baseScene, { ...navigationFilters, offset: next ? String(next) : undefined })} />}
     {scene === 'event' && eventQuery.isLoading && <div className="workspace-state" role="status"><Activity size={17} />正在读取事件详情…</div>}

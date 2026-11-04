@@ -168,8 +168,8 @@ describe('Decision Hub design state routes', () => {
     vi.spyOn(api, 'macroEventsPage').mockResolvedValue({ items: [], total: 0 })
     vi.spyOn(api, 'macroEventFamilies').mockResolvedValue(['fomc', 'ecb', 'boj'])
     const { root, client, onNavigate } = await renderHistoryScene('calendar-all', new URLSearchParams({ q: 'no match', family: 'fomc', offset: '50', back: '#/market' }))
-    await waitForVisible(() => (container?.querySelectorAll('select option').length ?? 0) === 4)
-    expect([...container!.querySelectorAll('select option')].map(o => (o as HTMLOptionElement).value)).toEqual(['all', 'fomc', 'ecb', 'boj'])
+    await waitForVisible(() => (container?.querySelectorAll('[aria-label="原宏观账本类别"] option').length ?? 0) === 4)
+    expect([...container!.querySelectorAll('[aria-label="原宏观账本类别"] option')].map(o => (o as HTMLOptionElement).value)).toEqual(['all', 'fomc', 'ecb', 'boj'])
     expect(container?.textContent).toContain('没有匹配当前筛选的事件')
     await act(async () => {
       const select = container!.querySelector('select')!
@@ -188,7 +188,7 @@ describe('Decision Hub design state routes', () => {
     await waitForVisible(() => Boolean(container?.textContent?.includes('事件类别暂时无法完整读取')))
     expect(container!.querySelector('select')!.value).toBe('legacy-family')
     await act(async () => [...container!.querySelectorAll('button')].find(b => b.textContent === '刷新日历')!.click())
-    await waitForVisible(() => (container?.querySelectorAll('select option').length ?? 0) === 4)
+    await waitForVisible(() => (container?.querySelectorAll('[aria-label="原宏观账本类别"] option').length ?? 0) === 4)
     expect(page).toHaveBeenCalledTimes(2)
     expect(families).toHaveBeenCalledTimes(2)
     expect(container?.textContent).not.toContain('事件类别暂时无法完整读取')

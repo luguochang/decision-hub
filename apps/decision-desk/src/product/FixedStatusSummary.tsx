@@ -13,7 +13,7 @@ export type SummaryOperations = { data?: OperationsOverview; loading?: boolean; 
 type Props = { records: AnalysisRecordsState; snapshot: PositioningOverview | null; snapshotFailed: boolean; operations?: SummaryOperations }
 const samePartition = (a: DecisionSettingsPartitionV1, b: DecisionSettingsPartitionV1) =>
   a.account_kind === b.account_kind && a.account_id === b.account_id && a.instrument_id === b.instrument_id && a.profile_ref === b.profile_ref
-const code = (value: string | null | undefined) => value && /^[a-z][a-z0-9_]{0,159}$/.test(value) ? value : null
+const code = (value: string | null | undefined) => value && /^[A-Za-z][A-Za-z0-9_]{0,159}$/.test(value) ? value : null
 const failureCode = (row?: AnalysisRowValue) => code(row?.detail?.error_code) ?? code(row?.run.failure?.error_code) ?? code(row?.run.failure?.cause_code)
 const failed = (row: AnalysisRowValue) => row.detail?.run_status === 'failed' || row.run.status === 'failed'
 const runNames: Record<string, string> = { admitted: '已接收', queued: '排队中', researching: '研究中', running: '研究中', retry_wait: '等待重试', completed: '研究完成', degraded: '受限完成', research_only: '仅供研究', failed: '研究失败', rejected: '未通过审核', cancelled: '已取消', unsupported_protocol: '协议暂不支持', pending_admission: '等待准入' }
@@ -50,6 +50,8 @@ function ProbabilityLine({ value }: { value?: AnalysisRecord['final_probabilitie
 function PublicationSummary({ rows, unverified, owner, loading, readFailed, now }: { rows: AnalysisRowValue[]; unverified: AnalysisRowValue[]; owner: string | null; loading: boolean; readFailed: boolean; now: number }) {
   const ordered = [...rows].sort((a, b) => b.run.created_at.localeCompare(a.run.created_at) || b.run.run_id.localeCompare(a.run.run_id))
   const latest = ordered[0], lastFailure = ordered.find(failed)
+  const reportFailure = ordered.find(row => row.detail?.report_error || row.run.artifact_id && row.error)
+  const pendingReports = ordered.some(row => row.run.artifact_id && row.detail?.read_scope === 'metadata_only' && !row.error)
   const published = ordered.filter(row => row.run.artifact_id && row.detail?.final_probabilities && !row.detail.report_error)
     .sort((a, b) => (b.detail?.published_at ?? b.run.created_at).localeCompare(a.detail?.published_at ?? a.run.created_at))[0]
   const unverifiedNewer = unverified.some(row => !latest || row.run.created_at >= latest.run.created_at)
@@ -60,6 +62,7 @@ function PublicationSummary({ rows, unverified, owner, loading, readFailed, now 
     {!owner ? <p>请连接本机身份，当前研究未知。</p> : loading ? <p role="status">正在读取研究记录…</p> : <>
       {readFailed && <p role="alert">研究列表读取失败，最新覆盖未确认。</p>}
       {unverifiedNewer && <p role="alert">较新研究范围尚未核验，最新覆盖未确认。</p>}
+      {pendingReports && <p role="status">已核对准入资料；报告原件仍待核验，最新覆盖未确认。</p>}
       {!published ? <p>尚无可核验的已发表概率。</p> : <div data-published-run={published.run.run_id}>
         <strong>{!value?.partition ? '历史参考（账户分区未保存）' : uncertain || !value.published_at ? '已核验历史发表（最新覆盖未确认）' : '最近已核验发表'} · {expired ? '预测窗口已过期' : value?.forecast_window_end ? '预测窗口尚未结束' : '预测窗口未知'}</strong>
         <ProbabilityLine value={value?.final_probabilities} />
@@ -70,6 +73,10 @@ function PublicationSummary({ rows, unverified, owner, loading, readFailed, now 
       </div>}
       <p>{latest && !latest.detail?.partition ? '历史研究（账户分区未保存）' : unverifiedNewer || readFailed ? '已核验历史研究' : '最近一次研究'}：{latest ? runNames[latest.detail?.run_status ?? latest.run.status] ?? '状态未知' : '暂无记录'}{latest && ` · 发起 ${signalTime(latest.run.created_at)}`}。</p>
       {lastFailure && <div data-failed-run={lastFailure.run.run_id}><strong>{lastFailure.detail?.partition ? '最近研究失败' : '历史研究失败（账户分区未保存）'}</strong><p>发起 {signalTime(lastFailure.run.created_at)}；最后更新 {signalTime(lastFailure.run.updated_at)}；原因：{failureCode(lastFailure) ?? '请核对原任务'}。</p><a href={`#/runs?run=${encodeURIComponent(lastFailure.run.run_id)}`}>查看失败原任务</a></div>}
+      {reportFailure && <div data-report-failed-run={reportFailure.run.run_id}><strong>{reportFailure.detail?.partition ? '报告原件核验失败' : '历史报告原件核验失败（账户分区未保存）'}</strong>
+        <p>{reportFailure.detail?.report_error === 'FileNotFoundError' ? '资料缺失；保留原件失败状态。' : '原报告当前未能核验。'} 已核验的历史发表仍保留。</p>
+        <details><summary>报告读取原码</summary>{code(reportFailure.detail?.report_error ?? reportFailure.error) ?? '读取失败'}</details>
+        <a href={`#/report?run=${encodeURIComponent(reportFailure.run.run_id)}`}>查看失败原报告</a></div>}
       <p>当前额度未核验。{lastFailure && /credits|quota/.test(failureCode(lastFailure) ?? '') && '最近通道记录包含额度错误，不代表已核实具体账户余额。'}</p>
     </>}<p>研究试算；金融资格未通过，发表概率不授予交易权限。方向、路径尾部、保护先触和含成本盈利概率分别核验；缺项保持未知。</p>
   </article>
@@ -110,7 +117,7 @@ export function FixedStatusSummary({ records, snapshot, snapshotFailed, operatio
     <div className="fixed-status-controls"><label>摘要标的 <select aria-label="摘要标的" value={symbol} onChange={event => setSymbol(event.target.value as 'BTC' | 'ETH')}><option>BTC</option><option>ETH</option></select></label>
       <label>预测期限 <select aria-label="摘要预测期限" value={horizon} onChange={event => setHorizon(event.target.value as Horizon)}><option value="4h">4小时</option><option value="24h">24小时</option><option value="72h">72小时</option></select></label></div>
     <div className="fixed-status-grid"><ServiceSummary operations={operations} /><SamplingSummary snapshot={currentSnapshot} failed={snapshotFailed} />
-      <PublicationSummary rows={rows} unverified={records.rows.filter(row => !row.detail)} owner={records.owner} loading={records.runs.isLoading} readFailed={records.runs.isError} now={now} />
+      <PublicationSummary rows={rows} unverified={[...records.rows.filter(row => !row.detail), ...rows.filter(row => row.run.artifact_id && row.detail?.read_scope === 'metadata_only')]} owner={records.owner} loading={records.runs.isLoading} readFailed={records.runs.isError} now={now} />
       <ScheduleSummary partition={partition} view={scheduleView} failed={schedule.isError} loading={schedule.isFetching} /></div>
     <p>事件日期/窗口与方向概率见<a href="#/home?focus=signal-events">下方重要事件固定区域</a>；事件缺样本或无公开预期时，方向概率保持未知。</p>
   </section>

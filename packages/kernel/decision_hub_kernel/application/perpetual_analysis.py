@@ -88,7 +88,9 @@ class PerpetualAnalysisQuery:
     def __init__(self, database: Any, reports: Any, results: Any) -> None:
         self.database, self.reports, self.results = database, reports, results
 
-    def read(self, owner_id: str, run_id: str) -> dict[str, Any]:
+    def read(
+        self, owner_id: str, run_id: str, *, metadata_only: bool = False,
+    ) -> dict[str, Any]:
         with _readonly(self.database) as session:
             run = session.get(RunRecord, run_id)
             if run is None:
@@ -102,6 +104,8 @@ class PerpetualAnalysisQuery:
                     study.horizon_scope if study else None,
                 )
                 result["gaps"] = ["未保存永续准入原件；永续方向概率及评分未知。"]
+                if metadata_only:
+                    result["read_scope"] = "metadata_only"
                 return result
             admission, reference = identity
             if admission["owner_id"] != owner_id:
@@ -110,12 +114,15 @@ class PerpetualAnalysisQuery:
                 owner_id, run, admission["partition"]["instrument_id"],
                 admission["context"]["horizon"],
             )
-            result.update(admission_ref=reference, baseline_probabilities=_baseline(admission),
-                          partition=admission["partition"])
+            result.update(admission_ref=reference, partition=admission["partition"])
+            result["baseline_probabilities"] = _baseline(admission)
             if "positioning_conditional" in admission:
                 from .perpetual_positioning_source import positioning_projection
 
                 result["positioning"] = positioning_projection(admission["positioning_conditional"])
+            if metadata_only:
+                result["read_scope"] = "metadata_only"
+                return result
             artifact_id = run.artifact_id
         if artifact_id is None:
             return result

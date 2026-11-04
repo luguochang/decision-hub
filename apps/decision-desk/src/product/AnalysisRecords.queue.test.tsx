@@ -29,8 +29,11 @@ beforeEach(() => {
     csrf_token: 'fixture', expires_at: '2099-01-01T00:00:00Z' }))
   vi.spyOn(analysisRecordsApi, 'runs').mockImplementation(async () => list)
   vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
-    const match = /^\/v1\/decision-settings\/research\/analysis\/([^/]+)$/.exec(String(input))
+    const match = /^\/v1\/decision-settings\/research\/analysis\/([^/]+)$/.exec(String(input).split('?')[0])
     if (!match) return Promise.reject(new Error('fixture denies all other transport'))
+    if (String(input).endsWith('?read_scope=metadata_only') && list.some(row => row.run_id === decodeURIComponent(match[1]) && row.artifact_id)) {
+      return Promise.resolve(new Response(JSON.stringify({ ...detail(decodeURIComponent(match[1]), owner), read_scope: 'metadata_only', reason: null }), { status: 200 }))
+    }
     return new Promise<Response>((resolve, reject) => {
       const captured = owner, signal = init!.signal as AbortSignal
       const entry: Pending = { id: decodeURIComponent(match[1]), owner: captured, signal,

@@ -52,8 +52,11 @@ it.each(['market', 'calendar-all', 'calendar-upcoming', 'calendar-history'] as c
     expect(cards).not.toBeNull()
     expect(cards!.textContent).toContain('美国联邦选举')
     expect(cards!.querySelector('[data-independent-event-coverage]')?.textContent).toContain('outside:fixture')
-    if (scene === 'market') expect(view.host.querySelector('[aria-label="原事件预判"]')).not.toBeNull()
-    else { expect(view.host.querySelector('[aria-label="搜索宏观事件"]')).not.toBeNull(); expect(view.host.querySelector('[aria-label="事件类别"]')).not.toBeNull() }
+    if (scene === 'market') {
+      expect(view.host.querySelector('[aria-label="原事件预判"]')).not.toBeNull()
+      expect(view.host.querySelector('[aria-label="重要日程类别"]')).toBeNull()
+    }
+    else { expect(view.host.querySelector('[aria-label="搜索宏观事件"]')).not.toBeNull(); expect(view.host.querySelector('[aria-label="原宏观账本类别"]')).not.toBeNull() }
     if (scene === 'calendar-upcoming') { expect(cards!.textContent).toContain('结束未知'); expect(cards!.textContent).not.toContain('美国各地当地日期') }
     if (scene === 'calendar-history') { expect(cards!.textContent).toContain('美国各地当地日期'); expect(cards!.querySelectorAll('article')).toHaveLength(1); expect(cards!.querySelector('article')?.textContent).not.toContain('结束未知') }
   } finally { await view.close() }

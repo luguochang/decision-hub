@@ -12801,16 +12801,21 @@
       "requirement": "采样/读取/研究周期/期限分清",
       "acceptance": "页面刷新只有GET；5min采样、研究频率、运行预算、预测期限用独立文案和字段",
       "execution": {
-        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
-        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
-        "live": "readonly_service_sampling_schedule0_verified; published_probability_home_failed180s",
-        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
+        "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
+        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
           "D:\\DH-FULL-20261105\\runtime-observation-before-ui02.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
-          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
         ]
       }
     },
@@ -12819,10 +12824,10 @@
       "requirement": "固定可见的运行摘要",
       "acceptance": "在线/离线/禁用/未知、每币数据时点/成功与缺失、陈旧状态及下次采样/研究状态不藏details",
       "execution": {
-        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
-        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
-        "live": "basic_services_sampling_schedule0_visible_desktop_narrow; complete_publication_home_failed180s",
-        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
+        "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
+        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
@@ -12830,7 +12835,12 @@
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
-          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
         ]
       }
     },
@@ -12839,10 +12849,10 @@
       "requirement": "最近发表与最近失败同时保留",
       "acceptance": "旧概率标原窗口和已过期，新失败原因/时间独立展示；不把失败创建时刻当发表时刻",
       "execution": {
-        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
-        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
-        "live": "failed180s_saved_publication_not_returned; metadata_and_latest_failure_visible",
-        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
+        "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
+        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
@@ -12850,7 +12860,12 @@
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
-          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
         ]
       }
     },
@@ -12887,7 +12902,10 @@
           "D:\\DH-FULL-20261105\\runtime-stop-proof01.json",
           "D:\\DH-FULL-20261105\\runtime-observation-before-ui02.json",
           "D:\\DH-FULL-20261105\\runtime-stop-phase02.json",
-          "D:\\DH-FULL-20261105\\runtime-observation-phase02-maintenance.json"
+          "D:\\DH-FULL-20261105\\runtime-observation-phase02-maintenance.json",
+          "D:\\DH-FULL-20261105\\runtime-observation-phase02-post-gui.json",
+          "D:\\DH-FULL-20261105\\runtime-stop-phase03.json",
+          "D:\\DH-FULL-20261105\\background-sampling-window.json"
         ]
       }
     },
@@ -12913,10 +12931,10 @@
       "requirement": "中期选举入日历",
       "acceptance": "官方日期及有州级来源的关票阶段、计票/认证观察窗口；日期已知零样本仍显示",
       "execution": {
-        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
-        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
-        "live": "market_all_upcoming_history_and390px_election_visible; final_date_and_phase_revision_gui_pending",
-        "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
+        "code": "implemented_actual_routes_precision_phases_and_front_calendar_filters",
+        "tests": "new_filter_RED5_to31pass_plus_old_calendar4; merged151_and_types0",
+        "live": "phase_calendar02_pass; final_filter_and_narrow_calendar03_pending",
+        "review": "Root_non_author_filter5files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
@@ -12929,7 +12947,9 @@
           "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
           "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
-          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\calendar-filter-repair\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-filter-repair\\root-review.json"
         ]
       }
     },
@@ -12965,10 +12985,10 @@
       "requirement": "时间精度与近期事件",
       "acceptance": "exact/date/window、辖区/时区、未知结束，最近7天及开放窗口可见；不得编全国统一结果发布时间",
       "execution": {
-        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
-        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
-        "live": "market_all_upcoming_history_and390px_election_visible; final_date_and_phase_revision_gui_pending",
-        "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
+        "code": "implemented_actual_routes_precision_phases_and_front_calendar_filters",
+        "tests": "new_filter_RED5_to31pass_plus_old_calendar4; merged151_and_types0",
+        "live": "phase_calendar02_pass; final_filter_and_narrow_calendar03_pending",
+        "review": "Root_non_author_filter5files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
@@ -12981,7 +13001,9 @@
           "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
           "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
-          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\calendar-filter-repair\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-filter-repair\\root-review.json"
         ]
       }
     },
@@ -13017,12 +13039,14 @@
       "execution": {
         "code": "stored_evidence_audit_done",
         "tests": "readonly_hash_and_publication_window_match",
-        "live": "ETH_current_owner13_and_separate_score_window_pass; BTC_current120s_timeout_no_response; overall_dual_coin_false",
-        "review": "immutable_stored_audit_verified; current_ETH_verified; BTC_technical_read_gap_open",
+        "live": "BTC_original_owner13_current360_pass; ETH_prior8d3_pass; Nov2_BTC_original_missing_threshold_YAML_failclosed",
+        "review": "stored_publication_rows_separate_from_fully_authenticated_originals; no_new_forecast",
         "evidence": [
           "docs/diagnosis-2026-10-23/ELECTION_AND_FORECAST_REVIEW_2026-11-05.md",
           "D:/DH-FULL-20261105/forecast-followup-audit.json",
-          "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json"
+          "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json",
+          "D:\\DH-FULL-20261105\\owner-readback\\btc-current02-after-client-repair-summary.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\missing-file-read01\\actual-read-result.json"
         ]
       }
     },
@@ -13031,15 +13055,20 @@
       "requirement": "概率口径与资格固定展示",
       "acceptance": "方向/路径尾部/保护先触/含成本盈利率分别标识；基准/条件/最终及未校准/未合格不混淆",
       "execution": {
-        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
-        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
-        "live": "qualifications_and_unknown_types_visible; actual_saved_probability_values_not_yet_loaded_in_complete_home",
-        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
+        "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
+        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
-          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
         ]
       }
     },
@@ -13048,10 +13077,10 @@
       "requirement": "外部失败仍可用的工程交付",
       "acceptance": "公共采样、日历、保存与阅读独立于付费研究；额度/来源失败留原原因和分母，工程通过不冒真实研究通过",
       "execution": {
-        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
-        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
-        "live": "free_services_sampling_calendar_work; source_restrictions_and_saved_report_technical_failure_retained; model_calls0",
-        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
+        "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
+        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
           "D:\\DH-FULL-20261105\\live-ui-route-fix\\date-boundary\\RESULT.md",
@@ -13060,7 +13089,12 @@
           "D:\\DH-FULL-20261105\\state-phase02-maintenance.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
-          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
         ]
       }
     },
@@ -13069,14 +13103,16 @@
       "requirement": "执行成本与全过程可复核",
       "acceptance": "仅修交付缺口；相关RED/GREEN、命令、退出码、SHA、证据、阻塞与未执行逐项记录，本地阶段提交",
       "execution": {
-        "code": "45_original_plus16_full_goal_ledger_and_phase_records_written; local_commits_d89fe7e_8d3b491",
+        "code": "all45_original_and16_additions_accounted; source_commits_d89fe7e_8d3b491_360e2a1; next_checkpoint_pending",
         "tests": "RED_GREEN_exit_hash_records_preserved; failed_live_tests_not_relabelled",
-        "live": "no_extra_model_calls_or_unrelated_retraining; one_handoff_delay_recorded_and_corrected",
-        "review": "goal_active_incomplete; independent_overlay_and_scoped_reviews_preserved",
+        "live": "paid_model0; failed_whole_home04_and_precise_original_diagnosis_preserved; no_holdout_repeat",
+        "review": "global_goal_incomplete; correct_original_negative_case_not_fabricated",
         "evidence": [
           "D:\\DH-FULL-20261105\\execution-overlay.json",
           "D:\\DH-FULL-20261105\\execution-ledger-adoption.json",
-          "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json"
+          "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json",
+          "D:\\DH-FULL-20261105\\history-gaps\\monthly-check\\download\\coverage-assessment.json",
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\current-snapshot-resource-check.json"
         ]
       }
     }
@@ -13087,7 +13123,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T18:37:33.701118+00:00",
+  "updated_at": "2026-11-04T19:22:37.084196+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
