@@ -255,3 +255,10 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 新score DOM probe仅准备：9源+6refs核SHA、2CJS/2PS1静态0、live cases0；每case即刻落盘，完整score深比较和各12长Decimal字符串精度，原30s/240s及自然GET/写拒绝不变。它修的是证据保存，不是已修慢HTTP，不回写旧GUI成功。当前240冻结非文档文件与d1fa同；actualquiet activeRun/link0、旧admitted1单列、query_only1/changes0，官方09现场running/verified，未启停/重试模型。原45项账本和统计/数据限制不变，目标active未完成。
 
 全部命令、FAIL/ERROR/NOT_RUN、候选及非作者拒绝、GUI准备与需求复核见D:/DH-pos-complete-20261101T155045Z/r11-diagnostic-closeout/evidence-manifest.json。后续只读进程方案仍需原生Job/EOF、原API关闭顺序、异常等价与资源预算实证；不把D设计或原生机制实验当产品采用。双日志仅本地提交，无push。
+
+
+## PLAN-RESET-20261104 — 2026-11-04T15:10:40.887807+00:00
+
+用户要求复盘14小时及优化整个目标/计划。已核官方default实际absent/listeners[]、最后采样北京11-03 00:01；默认库周期任务/触发/关联Run均0，当前手填账户与新版paper周期入口未接通。5min采样、GET刷新、启用后每小时研究和4/24/72h预测期限不是同一件事。不能用电脑开着、旧running或Codex整改中推定自动预测可用。
+
+新计划在docs/diagnosis-2026-10-23/EXECUTION_PLAN_RESET_2026-11-04.md：先无人点击真实闭环和固定状态/事件覆盖，再分轨扩展期限、数据与科研；完整原T0–T9及45项保留，负结果不改成功，不无限尝试到合格。目标定义拟替换但旧goal仍paused，原计划和历史前缀保留。业务代码/服务/模型/调度配置未改，后台与预测尚未修复；全部核查/证据见D:/DH-pos-complete-20261101T155045Z/user-audit-20261104-plan/。仅文档本地提交，不push。

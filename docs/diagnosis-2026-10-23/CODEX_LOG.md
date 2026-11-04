@@ -4077,3 +4077,14 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 - 需求复核/证据：remaining-audit未发现现有小证据可立即闭合的新剩余项；官方日历新取证只是可能后续动作。原45项23完成/6缺失/5弱/5反证/6条件未执行不变，科学负结果/数据unknown/M2前置不改。最终候选manifest SHA0766da7a067fb97203b8d49996943493eb76e46feb5fc0d70bddcd98245e3f6a，独审REPORT SHA5e773e9cff302ad63879704d83aaa578e1747ba404808c2f8797622f078db603，GUI source seal11f6013e6ab4fa22ae14b45b715a3a11a904a91719ea063629922eb9f732a86f。
 - 当前运行：actualquiet observed 2026-11-02T15:54:12.399665+00:00 activeRun/link0、旧admitted1另列、query_only1/changes0；官方09 2026-11-02T15:55:07.4153509Z recorded/observed running、ownership verified，无启停。模型/HTTP研究POST/训练/大数据重采/旧原件修补/push0，240冻结非文档文件与d1fa逐SHA同；仅追加双日志，目标active未完成。
 - 偏离及下一步：计划的完整lifecycle矩阵和性能测量因已证state差异提前停止，保留缺口不浪费在拒绝方案上。下一候选转为reports-only独立原版RO进程，设计在r12-read-process-design/PLAN.md；原生Job/EOF出生窗口、Uvicorn先drain后lifespan、异常投影、内存/stdio预算仍需实证。D-only原生Job可行性实验另在r12-windows-lifecycle-probe进行，尚不属于产品采用。本轮证据索引r11-diagnostic-closeout/evidence-manifest.json。
+
+
+### PLAN-RESET-20261104 — 2026-11-04T15:10:40.887807+00:00 执行复盘与连续预测目标重排
+- 用户要求：解释上目标约14小时未完成、后台为何未持续预测，并优化计划和目标；本轮只核查和修订文档，旧goal paused未恢复。
+- 实查：status-dev记录running但observed absent/listeners[]；最后采样UTC11-02 16:01:32（北京11-03 00:01）。默认开发库schedule0/周期trigger-request-linkedRun0；BTC/ETH只有user_declared设置，新周期UI要求paper。不能推断电脑未开或进程退出原因。
+- 时钟口径：免费采样5min、页面GET读取、周期研究启用后3600s、预测期限4h/24h/72h与单次运行预算3600s分开。当前24条手动回执均4h协议，不等于24次成功或其他期限真实验收。realtime发现准入、research消费Run，两worker均需在线。
+- 复盘：真实链路故障串联，必要重验与可避免runner返工并存；长验收循环和旧报告性能支线没有先解决无人点击闭环。额度仅后期通道阻断，不认定用户key余额。52007s为goal记录约14.45h，重叠命令/多层计时不加总成分摊；原T4允许负结果，大项目14天/四周不倒算为本子goal原因。
+- 文档：新建docs/diagnosis-2026-10-23/EXECUTION_PLAN_RESET_2026-11-04.md；原计划SHA 829daf1eb593ca4ce1bdcb4b93253896d9b1fd456e0b21234c7410a777545dad 保留。目标文本为拟替换定义，桌面内旧目标文本/paused状态未改。P0事实/账户→P1两个真实槽+自然4h评分→P2固定状态/独立重大事件覆盖→P3双币多期限→P4数据科研分轨。24h稳定观察不新增为最小闭环硬门，原T0–T9与45映射完整保留。
+- 验证：只读DB mode=ro/query_only/BEGIN/changes0，运行状态及latest snapshot SHA核验；本次业务实现/自动周期启用/服务启停/模型/训练/回测/API业务写均0，未跑与纯文档无关的测试。240冻结非文档文件与d1fa逐SHA同；只追加双日志并新建计划，历史前缀不改。
+- 证据：D:/DH-pos-complete-20261101T155045Z/user-audit-20261104-plan/ 的 EXECUTION_REVIEW.md、SCHEDULER_AUDIT.md/json、RUNTIME_AUDIT.json、REVISED_PLAN_DRAFT.md（45项映射）、REVISED_PLAN.md；原预测/日历审计另在user-audit-20261104-election。草案笼统重试/24h硬门由短版修正，草案仅作为审阅过程与映射附录，不覆盖短版执行口径。
+- 当前未完成：后台并未因本计划而启动，周期未开启，通道额度未恢复证明；新真实预测与24/72真实验收仍无新证据。计划可复核后再据实际授权推进，不能把文档修订称系统修好。仅本地文档提交，无push。
