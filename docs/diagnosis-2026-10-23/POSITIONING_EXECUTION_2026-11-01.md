@@ -360,3 +360,20 @@ home04并发上限真实生效仍180秒失败，单条analysis实际FileNotFound
 source e9aa18e/33pins经原WindowsTask实际启动205156536Z成功（嵌套Job在真实Task环境已证），隔离最终5+原保护2项证据保留。修后仅一次fault持42精确birth native child handles，Root只Kill supervisor，42/42系统退出/人工child kill0，官方观察absent/无listeners；源码全程clean无改。原guarded watcher20:56:15.893Z launched/attempt1/gate ack true，未手动StartTask/Run，自动新launch205618102Z于20:58:30.888Z六启用服务全就绪，官方running/verified、3HTTP200；fault→full-ready168.453秒，不冒一分钟全恢复或性能资格。20:58:55Z新免费采样/Full unknown；Evolution禁用，LLM0/min100，schedule/active/link0，原27Run/2485role/3artifact及设置SHA不变，真实付费研究/交易0。
 
 独立最终实际证据C0/I0，CONTINUATION01_ACCEPTANCE.json及continuation01-recovery/final-independent/FINAL_REVIEW.json冻结。首次真实residualFAIL/人工trusted前像清理恢复/三次GUI夹具FAIL/nativeRED均不删除；当前登录会话idle-crash PASS不外推sleep/logout/reboot/busyRun。源码与日程已在e9aa18e，本次仅文档终态记录，后续pins更新不重启。原45类别/状态保留，新增16逐项保留；完整目标active，真实研究/两槽/六组合自然评分/来源与数据边界继续开放，不重复训练或唯一留出。
+
+
+### CONTINUATION02-SOURCE-CORRECTION（2026-11-04T21:44:37.240838+00:00）
+
+## CONTINUATION02-SOURCE-CORRECTION：官方日期纠正候选，现场加载待验
+
+完整目标仍active，原45+新增16项保留。上一轮空闲崩溃自动恢复PASS保留；当前源码和541材料待官方维护加载及实际GUI，不把候选通过冒现场完成。
+
+20族来源矩阵查明：ECB原calendar无钟点，旧parser却硬写14:15 Berlin，产生17条future exact。新版本明确纠正17条，旧521物理包/旧报告SHA保全，504非ECB及measurement/history/coverage和旧source_receipts前缀全同。35官方日期阶段加Oct29决议日期/14:45CET发布会两条，共541；仅该发布会是13:45Z，其余ECB无源钟点/TZ均unknown。缺Day1明标的两日拆开并标缺口，known_at21:26不倒填。
+
+A相关59PASS；C Python60/前端38PASS；联合541 reader/API shape1例及宏观冻结/known_at保护通过，组间不叠加。EA/nullTZ日期必须有明确辖区，保守日期界不冒UTC时刻；未测新阶段scenarios空。完整类型检查首次Root漏旧6GB资源参数，默认4GB OOM/exit134/155.469秒；按已用6GB配置补验exit0/149.657秒，不改产品门。随后只把完整72h段移到长date组前，15项窄回归过、全部卡/筛选保留；不冒称全类型在最终DOM移位后重跑，不重复151/训练/唯一留出。
+
+四来源域仍不完整，独立要求12+4=16仅6族，另14族无独立条目。NVDA+AVGO不足以覆盖“等巨头”；Root三IR页只确认MSFT Oct28计划（北京Oct29），Alphabet/Meta动态主页无可核新日期，未扩成完整公司覆盖或过去预测。
+
+ALFRED官方确认公开vintage下载机制；不能把无key说成源不存在。匿名直连和明确变更为已有代理各一次15秒超时，无状态/内容/action，不猜URI、不升级T9.2或改宏观值，停止该路线重试。模型当前额度仍未知、研究schedule0，两真实槽/六组合新发表及自然评分未执行，目标不关闭。
+
+A/C最终12源/测试冻结，Root非作者review C0/I0。原ECB人工16→17勘误单列ERRATA；Root源审 helper首次误读FILES列表及IR归档智能引号解析失败、doc生成器未闭合字符串SyntaxError均是执行前/校验工具失败，无业务副作用，原工具输出保留。此source checkpoint实际维护/加载/GUI尚待，不冒现场PASS。所有证据D:/DH-FULL-20261105/continuation02-*。

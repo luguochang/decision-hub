@@ -10431,6 +10431,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -10816,6 +10827,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -11201,6 +11223,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -11417,6 +11450,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -11802,6 +11846,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -12482,7 +12537,13 @@
         "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
         "remaining_required_or_external_conditions": [
           "No qualified macro PIT claim without genuine vintage/release evidence."
-        ]
+        ],
+        "latest_alfred_source_discovery": {
+          "evidence": "D:/DH-FULL-20261105/continuation02-fred/FINAL_RESULT.json",
+          "official_public_vintage_download_documented": true,
+          "actual_sample": "none; direct/proxy each one15s timeout; no status/body/action/guessedURI",
+          "qualification": "current CSV not historical-vintage; no values/training/holdout changed"
+        }
       }
     },
     {
@@ -13444,6 +13505,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -13481,6 +13553,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -13519,6 +13602,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -13555,6 +13649,17 @@
           "known_at": "2026-11-04T20:32:23.786929+00:00",
           "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
           "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        },
+        "latest_ecb_source_correction": {
+          "events": 541,
+          "material_sha256": "3f9708c429f75c05a35f1121beb6244467e251d08b19c33e32381e6bc3fb0bd8",
+          "known_at": "2026-11-04T21:26:00.046140+00:00",
+          "correction": "new version replaces17 unsupported ECB exact clocks with35 sourced dates plus2 Oct29 facts; old521 file and reports unchanged",
+          "non_ecb504_measure_history_coverage": "identical",
+          "independent_requirements": 16,
+          "families_without_independent_rows": 14,
+          "four_domains": "incomplete",
+          "live": "pending official maintenance adoption, boot and actual GUI"
         }
       }
     },
@@ -13602,7 +13707,8 @@
           "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
-        ]
+        ],
+        "latest_priority_layout": "whole72h block moved before date group; all cards retained; RED then15 scoped tests; actual viewport pending"
       }
     },
     {
@@ -13661,7 +13767,8 @@
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
         },
         "latest_source_checkpoint": "e9aa18eb6f4279425e06cb1907b097725138d490; subsequent_final_docs_commit_has_no_production_change",
-        "latest_continuation": "actual_recovery_and521calendar_pass; no_paid_research_or_training; full_goal_still_open"
+        "latest_continuation": "actual_recovery_and521calendar_pass; no_paid_research_or_training; full_goal_still_open",
+        "latest_cost_evidence": "bounded source reconciliation; no overlay framework; initial default4GB tsc OOM155.469s retained, prior6GB verifier0 in149.657s; final pure JSX order covered by15 scoped tests; no repeated151/model/holdout"
       }
     }
   ],
@@ -13671,7 +13778,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T21:03:45.665109+00:00",
+  "updated_at": "2026-11-04T21:44:37.240838+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -13825,6 +13932,46 @@
       "path": "D:/DH-FULL-20261105/state-continuation01-after-automatic-recovery.json",
       "sha256": "8f3802a353a0e12ceea9e1460285d7bcbc2c2e1c44d9f6bdfb28705f577ccbba",
       "bytes": 335995
+    },
+    "CONT02_A_FROZEN": {
+      "path": "D:/DH-FULL-20261105/continuation02-ecb-fix/source-freeze.json",
+      "sha256": "24376aa5df0f7900d30b58cee94ffed0779e9f0d7dee594418b92f570329e74d",
+      "bytes": 5540
+    },
+    "CONT02_C_FINAL": {
+      "path": "D:/DH-FULL-20261105/continuation02-date-contract/source-freeze-final.json",
+      "sha256": "b822c6af1f60a64b73cff68cb46c7cce313ce177d404cf022efb906f584224f7",
+      "bytes": 3811
+    },
+    "CONT02_FRED": {
+      "path": "D:/DH-FULL-20261105/continuation02-fred/FINAL_RESULT.json",
+      "sha256": "05698a473c4e918e2a3851ffe3b357a910f15e32980c307067e954cab9ad031d",
+      "bytes": 4000
+    },
+    "CONT02_MATRIX": {
+      "path": "D:/DH-FULL-20261105/continuation02-events/MATRIX.json",
+      "sha256": "cfb756621154e4ecb3d04f0f830b8a8525f856bffc90b141a5e364bf700be701",
+      "bytes": 51608
+    },
+    "CONT02_JOINT": {
+      "path": "D:/DH-FULL-20261105/continuation02-events/current-corrected-candidate/JOINT_VALIDATION.json",
+      "sha256": "bbf6b9c7d834236e34e32b2392e621f54730033d1908e709055c9b043f2c02ba",
+      "bytes": 1797
+    },
+    "CONT02_ROOT_REVIEW": {
+      "path": "D:/DH-FULL-20261105/continuation02-integration/root-final-source-data-review.json",
+      "sha256": "3cde6eccacbea26934a47adbc27acae729046fa59638f6a7e0ff1daa8fb7389e",
+      "bytes": 9266
+    },
+    "CONT02_TYPE": {
+      "path": "D:/DH-FULL-20261105/continuation02-integration/typescript02-result.json",
+      "sha256": "0081b141c5053a7c669ae9fb8e12590e17377e4eb51d0925b69ed8c27225b051",
+      "bytes": 784
+    },
+    "CONT02_MEGA_CONTEXT": {
+      "path": "D:/DH-FULL-20261105/continuation02-mega/ROOT_REVIEW.json",
+      "sha256": "13850e868cb01bdd960f2906c82e0545d8de67a6e4ab13f79ae8f6013cf43d1f",
+      "bytes": 2014
     }
   },
   "execution_overlay": {

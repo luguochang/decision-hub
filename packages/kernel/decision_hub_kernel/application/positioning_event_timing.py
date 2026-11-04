@@ -57,7 +57,9 @@ def timing_fields(event: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("event_date_range_order_invalid")
         if detail is not None:
             _validate_detail(detail, zone)
-        if zone is None and result["jurisdiction"] != "US":
+        if zone is None and (
+            not isinstance(result["jurisdiction"], str) or not result["jurisdiction"].strip()
+        ):
             raise ValueError("event_date_source_timezone_required")
     elif precision == "window":
         if result["scheduled_at"] is not None or result["scheduled_date"] is not None:
@@ -144,7 +146,7 @@ def timing_bounds(event: dict[str, Any]) -> tuple[datetime, datetime | None]:
             datetime.combine(day, time.min, zone).astimezone(UTC),
             datetime.combine(last + timedelta(days=1), time.min, zone).astimezone(UTC),
         )
-    # Conservative visibility bounds only; no national instant is published or measured.
+    # Conservative visibility only; an unknown source timezone is not a release instant.
     lower = datetime.combine(day, time.min, UTC)
     upper = datetime.combine(last, time.min, UTC)
     return lower - timedelta(days=1), upper + timedelta(days=2)

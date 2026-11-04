@@ -38,7 +38,7 @@ export const positioningEventsSchema = z.object({ schema_version: z.literal('pos
   for (const e of value.events) {
     const precision = e.time_precision ?? 'exact'
     let validZone = true
-    if (e.source_timezone) { try { new Intl.DateTimeFormat('en', { timeZone: e.source_timezone }) } catch { validZone = false } }
+    if (e.source_timezone != null) { try { new Intl.DateTimeFormat('en', { timeZone: e.source_timezone }) } catch { validZone = false } }
     const validDay = e.scheduled_date && /^\d{4}-\d{2}-\d{2}$/.test(e.scheduled_date)
       && !Number.isNaN(Date.parse(e.scheduled_date)) && new Date(e.scheduled_date).toISOString().slice(0, 10) === e.scheduled_date
     const end = e.scheduled_end_date
@@ -58,7 +58,7 @@ export const positioningEventsSchema = z.object({ schema_version: z.literal('pos
         context.addIssue({ code: z.ZodIssueCode.custom, message: '书面评论必须关联同一官方事项且已获知的业绩公开阶段' })
     }
     if (!validZone || (precision === 'exact' && (!e.scheduled_at || e.scheduled_date || e.window_start_at || e.window_end_at))
-      || (precision === 'date' && (e.scheduled_at !== null || !validDay || e.window_start_at || e.window_end_at || (!e.source_timezone && e.jurisdiction !== 'US')))
+      || (precision === 'date' && (e.scheduled_at !== null || !validDay || e.window_start_at || e.window_end_at || (!e.source_timezone && !e.jurisdiction?.trim())))
       || (precision === 'window' && (e.scheduled_at !== null || e.scheduled_date || !e.window_start_at || (e.window_end_at && e.window_start_at && new Date(e.window_end_at) <= new Date(e.window_start_at)))))
       context.addIssue({ code: z.ZodIssueCode.custom, message: '事件日期精度、时区或窗口无效' })
     if (e.family === 'us_federal_election' && (e.probabilities !== null || e.scenarios.length > 0 || e.consensus_status !== 'expected_unknown'))

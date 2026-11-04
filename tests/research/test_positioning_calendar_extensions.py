@@ -35,13 +35,15 @@ def test_quarterly_expiries_are_explicitly_derived_from_verified_rule():
     assert derive_quarterly_expiries("weekly Friday", "https://support.deribit.com/rule", NOW) == []
 
 
-def test_ecb_only_monetary_day_two_and_frankfurt_dst():
+def test_ecb_only_monetary_day_two_without_inventing_clock_or_day_one():
     html = (
         "<dl><dt>17/12/2026</dt><dd>monetary policy meeting (Day 2)</dd>"
         "<dt>25/11/2026</dt><dd>non-monetary policy meeting</dd></dl>"
     )
     rows = parse_ecb(html, "https://www.ecb.europa.eu/calendar", NOW)
-    assert len(rows) == 1 and rows[0]["scheduled_at"] == "2026-12-17T13:15:00+00:00"
+    assert len(rows) == 1 and rows[0]["scheduled_at"] is None
+    assert rows[0]["scheduled_date"] == "2026-12-17"
+    assert rows[0]["scheduled_end_date"] is None and rows[0]["source_timezone"] is None
 
 
 def test_boj_press_conference_does_not_invent_decision_time():

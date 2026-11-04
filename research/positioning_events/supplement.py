@@ -150,7 +150,7 @@ def build_material(
     extra, receipts = read_supplement(raw, known)
     indexed = {event["event_key"]: dict(event) for event in base["events"]}
     indexed.update({event["event_key"]: event for event in extra})
-    events = sorted(indexed.values(), key=lambda row: row["scheduled_at"])
+    events = sorted(indexed.values(), key=calendar_sort_key)
     bind_consensus(events, raw, known)
     eligible = [
         row

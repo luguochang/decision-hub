@@ -46,7 +46,7 @@ function EventCard({ event: e }: { event: PositioningEvent }) {
   return <article className="product-card" aria-label={e.title}>
     <h3>{e.title}{e.phase && ` · ${phases[e.phase] ?? e.phase}`}</h3>
     <p>{eventTime(e)} · {states[e.card_state]}{e.jurisdiction && ` · 辖区 ${e.jurisdiction}`}</p>
-    {e.time_precision === 'date' && !e.source_timezone && e.jurisdiction === 'US' && <p className="product-muted">{e.family === 'us_federal_election' ? '按保守日期范围保留，不代表投票或结果阶段仍在进行。' : '按保守日期范围保留，不代表事件阶段仍在进行。'}</p>}
+    {e.time_precision === 'date' && !e.source_timezone && Boolean(e.jurisdiction?.trim()) && <p className="product-muted">{e.family === 'us_federal_election' ? '按保守日期范围保留，不代表投票或结果阶段仍在进行。' : '按保守日期范围保留，不代表事件阶段仍在进行。'}</p>}
     <p>目录优先级 {e.requested_grade}；实测等级 {e.grade ?? '未知'}。{e.volatility_context.sample_count} 个可用历史样本。</p>
     <p>市场一致预期：{e.consensus_status === 'expected_unknown' ? '预期未知' : String(e.consensus_value)}。{e.consensus_status === 'expected_unknown' && '当前不给出方向概率。'}{e.consensus_source_url && <a href={e.consensus_source_url} target="_blank" rel="noreferrer">公开预期来源</a>}{e.consensus_known_at && `（材料截至${time(e.consensus_known_at)}）`}</p>
     <p>历史波动相对同时段：{e.volatility_context.measured_vol_ratio === null ? '尚无足够数据' : `${e.volatility_context.measured_vol_ratio.toFixed(2)} 倍`}。</p>
@@ -61,8 +61,8 @@ const signedOwner = () => { try { return settingsApi.session()?.owner_id ?? null
 function upcoming(event: PositioningEvent, asOf: string) {
   if (event.time_precision === 'window') return !event.window_end_at || new Date(event.window_end_at) >= new Date(asOf)
   if (event.time_precision === 'date') {
-    if (!event.source_timezone && event.jurisdiction === 'US') {
-      // Match the backend visibility bound, without assigning a national event instant.
+    if (!event.source_timezone && event.jurisdiction?.trim()) {
+      // Match conservative backend visibility without guessing a source timezone.
       const visibleEnd = Date.parse(`${event.scheduled_end_date ?? event.scheduled_date}T00:00:00Z`) + 2 * 86_400_000
       return visibleEnd >= Date.parse(asOf)
     }
@@ -116,9 +116,9 @@ export function PositioningEventCards({ scope = 'all', search = '', family = 'al
         {query.data.coverage_audit && <><p>缺日程：{query.data.coverage_audit.missing_event_keys.join('、') || '无已确认缺项'}；未登记事件族：{query.data.coverage_audit.unregistered_families.join('、') || '无已确认缺项'}。</p><p>未检查或已过期来源：{query.data.coverage_audit.unreviewed_or_stale_sources.join('、') || '无'}；检查限制：{query.data.coverage_audit.reasons.join('、') || '仅覆盖已核对清单范围'}。</p></>}
       </section>
       <p data-event-coverage-summary>共{events.length}项官方日程：72小时内{active.length}项，日期或持续观察{calendar.length}项，远期{future.length}项，最近已发生{released.length}项。{gaps.length > 0 && <strong>{gaps.length}项事件存在数据或预测缺口，展开对应日程可核对全部记录。</strong>}</p>
-      {calendar.length > 0 && <section data-event-window="calendar" aria-label="日期与持续观察窗口"><h3>日期与持续观察窗口（{calendar.length}项）</h3>{calendar.map(event => <EventCard key={event.event_key} event={event} />)}</section>}
       <section data-event-window="72h" aria-label="72小时内重要事件"><h3>72小时内需关注（{active.length}项）</h3>
         {active.length ? active.map(event => <EventCard key={event.event_key} event={event} />) : <p className="product-muted">当前没有进入72小时窗口的预案；远期日程仍可在下方查看。</p>}</section>
+      {calendar.length > 0 && <section data-event-window="calendar" aria-label="日期与持续观察窗口"><h3>日期与持续观察窗口（{calendar.length}项）</h3>{calendar.map(event => <EventCard key={event.event_key} event={event} />)}</section>}
       {future.length > 0 && <details data-event-window="future"><summary>远期官方日程（{future.length}项，尚未进入72小时窗口）</summary>
         <p className="product-muted">保留全部远期日程和缺口；进入72小时窗口后自动移至上方展开区域。</p>{future.map(event => <EventCard key={event.event_key} event={event} />)}</details>}
       {released.length > 0 && <details data-event-window="released"><summary>最近已发生日程（{released.length}项；结果未核验）</summary>{released.map(event => <EventCard key={event.event_key} event={event} />)}</details>}

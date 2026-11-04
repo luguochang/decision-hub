@@ -166,7 +166,7 @@ def _card(
     gaps = list(event.get("gaps", [])) + ([] if available else ["expected_unknown"])
     scenarios = _scenario_probabilities(
         material.get("surprise_history", []), entry.family, as_of, gaps
-    ) if exact and not election else []
+    ) if exact and not election and "phase_measurement_unavailable" not in gaps else []
     if not available:
         scenarios = [s | {"probabilities": None} for s in scenarios]
     state = "volatility_only"

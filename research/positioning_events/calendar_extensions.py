@@ -59,18 +59,56 @@ def derive_quarterly_expiries(text: str, url: str, known: datetime) -> list[dict
     return rows
 
 
+def _ecb_date(
+    day: str, url: str, known: datetime, phase: str, end: str | None = None,
+    gaps: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    span = f"{day}/{end}" if end else day
+    return dict(
+        family="ecb", event_key=f"ecb:{span}:{phase}:EA", phase=phase, jurisdiction="EA",
+        scheduled_at=None, time_precision="date", scheduled_date=day, scheduled_end_date=end,
+        source_timezone=None, window_start_at=None, window_end_at=None,
+        known_at=known.isoformat(), source_url=url, measurement_eligible=False,
+        gaps=["source_time_unknown", "phase_measurement_unavailable", *gaps],
+    )
+
+
 def parse_ecb(html: str, url: str, known: datetime) -> list[dict[str, Any]]:
-    rows = []
-    soup = BeautifulSoup(html, "html.parser")
-    for day in soup.select("dt"):
-        description = day.find_next_sibling("dd")
-        text = description.get_text(" ", strip=True) if description else ""
-        if "non-monetary" in text or "monetary policy" not in text or "Day 2" not in text:
+    entries, rows = [], []
+    for index, day in enumerate(BeautifulSoup(html, "html.parser").select("dt")):
+        description = day.find_next_sibling()
+        text = ""
+        if description and description.name == "dd":
+            text = description.get_text(" ", strip=True)
+        if re.search(r"non[-\s]monetary", text, re.I) or "monetary policy" not in text.lower():
             continue
-        at = datetime.strptime(day.get_text(strip=True), "%d/%m/%Y").replace(
-            hour=14, minute=15, tzinfo=ZoneInfo("Europe/Berlin")
-        )
-        rows.append(timed("ecb", at, url, known))
+        point = datetime.strptime(day.get_text(strip=True), "%d/%m/%Y").date().isoformat()
+        entries.append((index, point, text))
+    pending = None
+    for index, point, text in entries:
+        second = re.search(r"\bDay\s+2\b", text, re.I)
+        conference = re.search(r"\bfollowed by (?:a )?press conference\b", text, re.I)
+        if pending is not None:
+            prior_index, start = pending
+            if second and index == prior_index + 1 and point >= start:
+                rows.append(_ecb_date(start, url, known, "policy_meeting", point))
+                if conference:
+                    rows.append(_ecb_date(point, url, known, "press_conference"))
+                pending = None
+                continue
+            rows.append(_ecb_date(start, url, known, "policy_meeting",
+                                  gaps=("meeting_day2_missing",)))
+            pending = None
+        if re.search(r"\bDay\s+1\b", text, re.I):
+            pending = index, point
+            continue
+        gap = "meeting_day1_missing" if second else "meeting_day_marker_unknown"
+        rows.append(_ecb_date(point, url, known, "policy_meeting", gaps=(gap,)))
+        if conference:
+            rows.append(_ecb_date(point, url, known, "press_conference"))
+    if pending is not None:
+        rows.append(_ecb_date(pending[1], url, known, "policy_meeting",
+                              gaps=("meeting_day2_missing",)))
     return rows
 
 
