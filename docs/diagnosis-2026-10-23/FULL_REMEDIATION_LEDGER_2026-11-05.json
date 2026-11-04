@@ -6871,6 +6871,11 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original unchanged R9 rule/worker/clock hour evidence is reused. Current affected sampling cadence/source successes and failures are observed; no new full-HEAD hour, complete source coverage or protection profitability claim."
+        },
+        "runtime_lifecycle_continuation": {
+          "source_head": "e9aa18eb6f4279425e06cb1907b097725138d490",
+          "evidence": "D:/DH-FULL-20261105/CONTINUATION01_ACCEPTANCE.json",
+          "scope": "one idle owner-crash kernel-cleanup/autorecovery plus new free sample; does not substitute old1h evidence, sleep/logout/reboot/busyRun or forecast schedule"
         }
       }
     },
@@ -7685,6 +7690,11 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original unchanged R9 rule/worker/clock hour evidence is reused. Current affected sampling cadence/source successes and failures are observed; no new full-HEAD hour, complete source coverage or protection profitability claim."
+        },
+        "runtime_lifecycle_continuation": {
+          "source_head": "e9aa18eb6f4279425e06cb1907b097725138d490",
+          "evidence": "D:/DH-FULL-20261105/CONTINUATION01_ACCEPTANCE.json",
+          "scope": "one idle owner-crash kernel-cleanup/autorecovery plus new free sample; does not substitute old1h evidence, sleep/logout/reboot/busyRun or forecast schedule"
         }
       }
     },
@@ -13358,10 +13368,10 @@
       "requirement": "原后台驻留与中断恢复",
       "acceptance": "原入口安全停止/启动、中断恢复、睡眠/重启边界各自实际验证或明确未验；旧PID不冒在线",
       "execution": {
-        "code": "DEV_supervisor_private_noninheritable_kill_on_job_close_candidate_wired; official_recovery_guard_unchanged",
-        "tests": "isolated_native_RED_then5PASS_6.10s; Ruff0; PSparse0; actual_Task_nested_job_and_automatic_recovery_NOT_YET_TESTED",
-        "live": "guarded_current_user_logon_and_1min_task_installed; healthy_does_not_duplicate; actual_old_owner_crash_FAILED_residual; exact_prefault_trusted_operator_cleanup_and_official_restore_running_verified; watchdog_paused_for_fix",
-        "review": "frozen_code_Root_non_author_C0I0_and_independent_native_semantics_review; actual_Task_recovery_pending",
+        "code": "verified_DEV_private_noninheritable_KILL_ON_JOB_CLOSE_lifetime_and_guarded_official_watchdog",
+        "tests": "native_real_RED_then_final5PASS6.10s; original_guards2PASS; Ruff0_PSparse0; actual_WindowsTask_idle_crash42of42_kernel_exit_and_automatic_recovery_PASS",
+        "live": "PASS_IDLE_SUPERVISOR_CRASH_ON_CURRENT_LOGGED_IN_WINDOWS_TASK; old_launch205156536Z->natural_watchdog_new205618102Z; six_online_ownership_verified_HTTP200_new_sampling; manual_child_kills0_manual_restart0",
+        "review": "independent_actual_evidence_C0I0; original_residual_FAIL_retained; sleep_logout_reboot_busy_Run_recovery_NOT_VERIFIED",
         "evidence": [
           "D:/DH-FULL-20261105/stop-race/result.json",
           "D:/DH-FULL-20261105/stop-race/root-review.json",
@@ -13375,7 +13385,10 @@
           "D:/DH-FULL-20261105/continuation01-recovery/installed-result.json",
           "D:/DH-FULL-20261105/runtime-observation-continuation01-after-crash01.json",
           "D:/DH-FULL-20261105/runtime-observation-continuation01-manual-restore03.json",
-          "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/native-green02.log"
+          "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/native-green02.log",
+          "D:/DH-FULL-20261105/CONTINUATION01_ACCEPTANCE.json",
+          "D:/DH-FULL-20261105/continuation01-recovery/final-independent/FINAL_REVIEW.json",
+          "D:/DH-FULL-20261105/runtime-observation-continuation01-automatic-recovered-final.json"
         ]
       }
     },
@@ -13646,7 +13659,9 @@
           "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
           "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
-        }
+        },
+        "latest_source_checkpoint": "e9aa18eb6f4279425e06cb1907b097725138d490; subsequent_final_docs_commit_has_no_production_change",
+        "latest_continuation": "actual_recovery_and521calendar_pass; no_paid_research_or_training; full_goal_still_open"
       }
     }
   ],
@@ -13656,7 +13671,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T20:49:50.906852+00:00",
+  "updated_at": "2026-11-04T21:03:45.665109+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -13790,6 +13805,26 @@
       "path": "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/native-final-green.log",
       "sha256": "aec72f45ab7182b6069bd1ebe2e809670979132d4d51f68de045ae0a05e6e4ef",
       "bytes": 100
+    },
+    "CONT01_ACTUAL_ACCEPTANCE": {
+      "path": "D:/DH-FULL-20261105/CONTINUATION01_ACCEPTANCE.json",
+      "sha256": "f94e19b67f143b571bd001d750831fe9144d1de36bdbb168a3e6a3b03b449661",
+      "bytes": 4054
+    },
+    "CONT01_ACTUAL_INDEPENDENT": {
+      "path": "D:/DH-FULL-20261105/continuation01-recovery/final-independent/FINAL_REVIEW.json",
+      "sha256": "a162ca2344aeb1cde133af0423aac6f6596aacc7047d8511c014bbf56420b0a0",
+      "bytes": 7720
+    },
+    "CONT01_ACTUAL_FINAL_RUNTIME": {
+      "path": "D:/DH-FULL-20261105/runtime-observation-continuation01-automatic-recovered-final.json",
+      "sha256": "c3e163f85c38acf0206a85d7259e78b52c65c7ae8c5fb491be51de178284d144",
+      "bytes": 9689
+    },
+    "CONT01_ACTUAL_PRESERVED_STATE": {
+      "path": "D:/DH-FULL-20261105/state-continuation01-after-automatic-recovery.json",
+      "sha256": "8f3802a353a0e12ceea9e1460285d7bcbc2c2e1c44d9f6bdfb28705f577ccbba",
+      "bytes": 335995
     }
   },
   "execution_overlay": {

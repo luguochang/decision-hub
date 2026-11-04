@@ -353,3 +353,10 @@ home04并发上限真实生效仍180秒失败，单条analysis实际FileNotFound
 当前用户guarded watcher已安装登录+1min/最小权限/IgnoreNew/default无Resume，保留原startup安全preamble32pins/LLM0/min100，healthy返回already_running。真实旧owner crash留下残存子服务，watchdog正确blocked_status residual；未放宽自动孤儿门。官方Pause后按fault前immutable verified精确身份42项人工清理18实停24已退，再官方stop0及原任务恢复，launch204015950Z六启用服务在线、ownership verified。N07真实FAIL保留。候选DEV私有KILL_ON_JOB_CLOSE生命周期模块先nativeRED、最终5PASS/6.95s/Ruff0/PSparse0；现场Task与修后自动恢复待本地source冻结后验证，不冒已成功。付费模型/新Run/schedule均未开启，目标active。
 
 最终冻结补记：native-final-green.log为最终5PASS/6.10秒，前段6.95秒属于green02中间证据，重叠不叠加。三个最终SHA与source-freeze一致，Root非作者实际源码及证据复核C0/I0；真实Task/fault仍待执行。
+
+
+### CONTINUATION01-ACTUAL-RECOVERY-PASS（2026-11-04T21:03:45.665109+00:00）
+
+source e9aa18e/33pins经原WindowsTask实际启动205156536Z成功（嵌套Job在真实Task环境已证），隔离最终5+原保护2项证据保留。修后仅一次fault持42精确birth native child handles，Root只Kill supervisor，42/42系统退出/人工child kill0，官方观察absent/无listeners；源码全程clean无改。原guarded watcher20:56:15.893Z launched/attempt1/gate ack true，未手动StartTask/Run，自动新launch205618102Z于20:58:30.888Z六启用服务全就绪，官方running/verified、3HTTP200；fault→full-ready168.453秒，不冒一分钟全恢复或性能资格。20:58:55Z新免费采样/Full unknown；Evolution禁用，LLM0/min100，schedule/active/link0，原27Run/2485role/3artifact及设置SHA不变，真实付费研究/交易0。
+
+独立最终实际证据C0/I0，CONTINUATION01_ACCEPTANCE.json及continuation01-recovery/final-independent/FINAL_REVIEW.json冻结。首次真实residualFAIL/人工trusted前像清理恢复/三次GUI夹具FAIL/nativeRED均不删除；当前登录会话idle-crash PASS不外推sleep/logout/reboot/busyRun。源码与日程已在e9aa18e，本次仅文档终态记录，后续pins更新不重启。原45类别/状态保留，新增16逐项保留；完整目标active，真实研究/两槽/六组合自然评分/来源与数据边界继续开放，不重复训练或唯一留出。

@@ -1,14 +1,16 @@
 # 全量整改进展与证据
 
-## 当前结论（继续执行：新增日程与后台生命周期）
+## 当前结论（继续执行：日程521与实际后台自动恢复通过）
 
-目标仍active，原45项和新增16项未缩减。原工程与实际页面验收保留；本轮又确认DOL正式假期例外，加入11月25日08:30 EST=北京时间21:30初请日程，材料由520到521。Root核原520、measurement/history/coverage不变，新增官方known_at不倒填。新卡真实API、桌面和390窄屏live04通过，写入尝试0、JS错误0；之前三次检查脚本的日期格式、同日多事件定位和未展开远期组失败均保留，只修夹具，没有为通过改产品。
+完整目标仍active，原45项与新增16项保留。源检查点e9aa18e新增DEV生命周期保护和521材料，原工程/页面证据按未变组件复用。本轮官方ETA逐次假期表确认11月25日08:30EST=北京时间21:30初请；Root核原520、measurement/history/coverage保持。新卡实际API、桌面/390窄屏live04通过，写入尝试0、JS异常0；此前三个检查脚本错误及FAIL均保留，不为过测改产品。四来源域仍未完成。
 
-发现并实证后台缺口：旧实例主supervisor被一次受控终止后，其子服务残留；原watchdog按正确安全门blocked_status/residual，没有越权接管。本轮已安装保留32源校验、LLM0/minpriority100的当前用户登录+每分钟守护任务，健康检查不重复启动；随后官方暂停，按中断前冻结且verified的42个精确身份逐个核birth/Process handle清理，原入口恢复launch20261104T204015950Z，六启用服务在线且ownership verified。原dead-owner/unknown/port门未放宽。
+后台实际缺口已修并验证：原supervisor一次受控强杀后留子服务，watchdog正确按residual阻断；该FAIL保留。新增DEV-only私有KILL_ON_JOB_CLOSE Job，原安全门不变。隔离5项及原保护2项通过，实际Windows Task内新版本可启动；修后唯一fault中42个已验证native child handles全部退出，人工补杀0、人工重启请求0。原guarded定时任务自然启动新launch20261104T205618102Z，20:58:30Z六启用服务全部就绪，ownership verified，ready/operations/desk均200；从中断到完整就绪168.453秒。20:58:55Z新免费采样晚于故障及新owner，数据full state仍unknown。此结果仅覆盖当前已登录会话的一次空闲主进程崩溃，不代表睡眠、注销、系统重启或busy Run恢复已验。
 
-最小修复候选为DEV-only私有系统Job生命周期：supervisor退出由系统回收其子树，再让原watchdog恢复。隔离native真实RED后5项PASS、Ruff0、PS解析0；现场嵌套Task和修后自动恢复尚待源码冻结提交后验证，不能提前销项N07。睡眠、注销和系统重启仍未验。
+免费恢复守护已启用：当前用户登录+每分钟、最小权限/IgnoreNew、原bounded retries与Pause保留；周期参数无Resume，手动官方stop之后仍暂停。安全包装器保留clean HEAD/33生产源SHA、LLM0/minpriority100及原positioning根。这里的恢复任务与研究计划不同；研究schedule仍0。原27Run/2485role/3artifact及设置SHA完全一致，active/link0，无新项目付费研究或交易，M1负结论与唯一留出不动。
 
-真实研究仍未执行：单次BTC/ETH4h已有原方法/账户及估算10美元/3600秒模板；当前codexai.club key存在但余额未知，不盲试付费。新周期模拟资金、组合、频率、日费用/停止条件另待明确。两真实计划槽、六组合新发表/自然评分、四来源域和真实数据缺口继续开放。DVOL官方再核仍没有可见时间证明，现有+1h假设已有明确限制，不改值或重训；FRED历史vintage仍未核。
+剩余主线继续列账：单次BTC/ETH4h有历史方法/账户和估算10美元/3600秒模板，当前codexai.club通道key存在但余额未知；不盲试付费。新周期模拟资金、组合、频率、日费用/停止条件另待明确；两真实槽、六组合新发表/自然评分未执行。真实历史缺口、DVOL官方可见时点、FRED vintage与四域覆盖仍有限；不插值、猜时区或为正结果重训。
+
+最终汇总D:/DH-FULL-20261105/CONTINUATION01_ACCEPTANCE.json，独立实际证据复核C0/I0。151前端及全tsc0是47913ca，日期文本Root12是5320前限定补验，521新卡是未变API/前端的live04；未冒称整套在本次OS故障后重跑。
 
 ## 第一批代码与冻结集成（2026-11-05）
 
@@ -122,9 +124,13 @@ home-live05实际BTC通过：当前资料范围优先，原件核验失败（Fil
 | N01/N02 | 自动周期四参数未定；两真实计划槽、双币三期限新报告及自然到期评分未验，不用旧分数代替。 |
 | T1.3/T2.2/T2.3/T9.2 | 清算参考时数、Oct28部分真实历史、DVOL官方时点、FRED PIT不足；保留负证据，不插值或重下全史。 |
 | T8.1–T8.5/N10 | 520日历及界面已验；四来源域、部分时钟、历史共识/样本仍不足，方向保持未知。 |
-| N07 | 官方手动停止/恢复及持续采样已验；睡眠、注销和系统重启后的自动恢复未验。 |
+| N07 | 空闲supervisor崩溃后42子进程系统退出、定时任务无人点击恢复及新采样已验；睡眠、注销、系统重启和busy Run恢复未验。 |
 | T4.2/4.5/4.6/T7.3/7.4等 | 有效负科研结论保留；M2前置未满足不训练，严格平静窗0不放宽；不重跑唯一October留出。 |
 
 ## CONTINUATION01-SOURCE-CHECKPOINT
 
 新增日程证据见continuation01-events/REVIEW.json、root-adoption-review.json与claims-nov25-live04结果；三个真实夹具FAIL各有分类，不把它们改PASS。后台故障/人工恢复/隔离修复分别在continuation01-recovery，当前source checkpoint只含候选通过，不代表现场自动恢复通过。所有路径均在D:/DH-FULL-20261105。原27Run/2485role/3artifact及设置在故障前SHA一致、active/link/schedule0；后续实际恢复后仍须复核，不将服务在线当预测已启用。
+
+## CONTINUATION01-ACTUAL-RECOVERY-PASS
+
+修后新boot205156536Z通过实际Task嵌套后，只做一次受控故障；42/42由系统清理，原watchdog20:56:15Z真实launched/attempt1/gate acknowledged，新205618102Z自然恢复。Root无手动start，官方终态和held-owner观察一致，前后业务旧行与设置全同。首次遗留residual的失败、人工按故障前trusted身份恢复、native RED/中间绿色及三次GUI夹具失败均保留。所有终态、原件SHA、命令、退出码和未验边界见CONTINUATION01_ACCEPTANCE及continuation01-recovery/final-independent。此节不关闭全目标。
