@@ -2,11 +2,14 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { settingsApi } from '../api/decisionSettings'
 import { positioningEventsApi, type PositioningEvent, type PositioningEvents } from '../api/positioningEvents'
 import { PositioningEventCards } from './PositioningEventCards'
 
 vi.mock('../api/positioningEvents', () => ({ positioningEventsApi: { read: vi.fn() } }))
+beforeEach(() => vi.spyOn(settingsApi, 'session').mockReturnValue({ owner_id: 'fixture-owner', csrf_token: 'fixture', expires_at: '2099-01-01T00:00:00Z' }))
+afterEach(() => vi.restoreAllMocks())
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 it('shows the family title and protective unknown state for non-CPI cards', async () => {

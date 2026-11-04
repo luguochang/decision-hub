@@ -1,3 +1,4 @@
+import { PositioningEventCards } from './product/PositioningEventCards'
 import { useModalScrollLock } from './product/useModalScrollLock'
 import { coverageUnavailableText } from './research/coverageLabels'
 import { researchTaskScene, researchTitle } from './product/ResearchProgressPage'
@@ -393,6 +394,7 @@ function CalendarStatePage({ scene, params, onNavigate }: { scene: DesignScene; 
     ? params.get('back')?.startsWith('#/') ? params.get('back')! : listBack
     : parentBack ?? routeHref('home')
   return <div className="content-wrap design-state-page"><BreadcrumbBack label={assetBackLabel(pageBack) ?? '返回上一页'} href={pageBack} /><PageHeading eyebrow="市场日历" title="宏观事件日历" copy="官方时间与发布状态独立记录；历史版本保留，修订不会覆盖复核依据。" action={<span className="status-pill neutral">{eventsQuery.isLoading ? '同步中' : `${eventsQuery.data?.total ?? events.length} 项`}</span>} />
+    <PositioningEventCards scope={scope} search={query} family={family} />
     <section className="panel design-calendar-panel">
       <div className="design-tab-row"><button className={baseScene === 'calendar-all' ? 'active' : ''} onClick={() => onNavigate('calendar-all', navigationFilters)}>全部</button><button className={baseScene === 'calendar-upcoming' ? 'active' : ''} onClick={() => onNavigate('calendar-upcoming', navigationFilters)}>即将发生</button><button className={baseScene === 'calendar-history' ? 'active' : ''} onClick={() => onNavigate('calendar-history', navigationFilters)}>历史发布</button></div>
       <div className="design-filter-row"><label className="design-search"><Search size={15} /><input value={query} onChange={(change) => onNavigate(baseScene, { ...navigationFilters, q: change.target.value || undefined })} placeholder="搜索事件、来源或主题…" aria-label="搜索宏观事件" /></label><label>事件类别<select aria-label="事件类别" value={family} onChange={(change) => onNavigate(baseScene, { ...navigationFilters, family: change.target.value === 'all' ? undefined : change.target.value })}><option value="all">全部事件</option>{eventFamilies.map((item) => <option value={item} key={item}>{eventName(item)}</option>)}</select></label><span className="small"><Filter size={13} />来源、前值、预期、实际和意外</span></div>

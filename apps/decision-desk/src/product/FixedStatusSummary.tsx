@@ -53,7 +53,7 @@ function PublicationSummary({ rows, unverified, owner, loading, readFailed, now 
   const published = ordered.filter(row => row.run.artifact_id && row.detail?.final_probabilities && !row.detail.report_error)
     .sort((a, b) => (b.detail?.published_at ?? b.run.created_at).localeCompare(a.detail?.published_at ?? a.run.created_at))[0]
   const unverifiedNewer = unverified.some(row => !latest || row.run.created_at >= latest.run.created_at)
-  const value = published?.detail, uncertain = unverifiedNewer || readFailed || ordered.some(row => row.run.artifact_id && !row.detail?.published_at)
+  const value = published?.detail, uncertain = unverifiedNewer || readFailed || unverified.some(row => row.run.artifact_id) || ordered.some(row => row.run.artifact_id && !row.detail?.published_at)
   const expired = Boolean(value?.forecast_window_end && Date.parse(value.forecast_window_end) <= now)
   const adviceExpired = Boolean(value?.valid_until && Date.parse(value.valid_until) <= now)
   return <article><h3>已发表概率与最近研究</h3>

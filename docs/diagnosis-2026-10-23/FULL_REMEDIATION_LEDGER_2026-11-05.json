@@ -230,11 +230,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T0.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "INDEPENDENT_UI_I1_I2",
+          "PY108",
+          "REUSE",
+          "TSC0",
+          "UI90"
+        ],
+        "scope_limit": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Current fixed-summary desktop/narrow GUI using actual owner; do not replace original history proof."
+        ]
       }
     },
     {
@@ -449,11 +465,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T0.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "INDEPENDENT_UI_I1_I2",
+          "PY108",
+          "REUSE",
+          "TSC0",
+          "UI90"
+        ],
+        "scope_limit": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Current fixed-summary desktop/narrow GUI using actual owner; do not replace original history proof."
+        ]
       }
     },
     {
@@ -668,11 +700,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T0.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "INDEPENDENT_UI_I1_I2",
+          "PY108",
+          "REUSE",
+          "TSC0",
+          "UI90"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
+        "remaining_required_or_external_conditions": [
+          "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
+        ]
       }
     },
     {
@@ -821,11 +869,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T1.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -974,11 +1032,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T1.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -1250,11 +1318,23 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T1.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "PARTIAL_REAL_LIQUIDATION_COVERAGE_RETAINED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "清算实现版本匹配，但旧真实coverage仍partial；完整168参考小时前置不足保持unknown。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "清算实现版本匹配，但旧真实coverage仍partial；完整168参考小时前置不足保持unknown。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
+        "remaining_required_or_external_conditions": [
+          "Need genuine complete liquidation coverage/reference hours; missing data stays unknown."
+        ]
       }
     },
     {
@@ -1408,11 +1488,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T2.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -1566,12 +1656,22 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T2.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "four_daily_checksum_requests_404; no_data_adopted; original_gaps_retained",
-        "review": "pending",
-        "evidence": [
-          "D:/DH-FULL-20261105/history-gaps/availability.json"
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "HISTORICAL_DOWNLOAD_GAPS_RETAINED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧缺日/缺段、DVOL保守+1h、FRED非vintage等数据边界逐项保留；源码匹配不消除外部数据限制。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧缺日/缺段、DVOL保守+1h、FRED非vintage等数据边界逐项保留；源码匹配不消除外部数据限制。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
+        "remaining_required_or_external_conditions": [
+          "Only listed missing day/intraday source gaps may be addressed; do not redownload full history or fill by interpolation."
         ]
       }
     },
@@ -1726,11 +1826,23 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T2.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "DVOL_TIMESTAMP_SEMANTICS_LIMIT_RETAINED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧缺日/缺段、DVOL保守+1h、FRED非vintage等数据边界逐项保留；源码匹配不消除外部数据限制。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧缺日/缺段、DVOL保守+1h、FRED非vintage等数据边界逐项保留；源码匹配不消除外部数据限制。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
+        "remaining_required_or_external_conditions": [
+          "Official open/close semantics remain unconfirmed; preserve conservative+1h assumption as limitation."
+        ]
       }
     },
     {
@@ -2024,11 +2136,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T3.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -2199,11 +2321,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T3.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -2327,11 +2459,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T3.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -2455,11 +2597,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T3.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -2785,11 +2937,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T4.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -3115,11 +3277,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T4.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "VALID_NEGATIVE_RESULT_VERIFIED_UNCHANGED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "原有效负/unknown结果封存，可科研结项；不改合格或盈利、不重训、不再评分October。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原有效负/unknown结果封存，可科研结项；不改合格或盈利、不重训、不再评分October。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_NEGATIVE_SCIENTIFIC_CLOSEOUT",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -3445,11 +3617,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T4.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -3775,11 +3957,23 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T4.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "NOT_EXECUTED_M1_PREREQUISITE_UNMET",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "M1前置未满足；M2/宏观M2不执行，不视为必须重训欠债。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "M1前置未满足；M2/宏观M2不执行，不视为必须重训欠债。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_CONDITIONAL_BRANCH_NOT_APPLICABLE",
+        "remaining_required_or_external_conditions": [
+          "No M2 training unless its original prerequisite is newly satisfied under a separate registered research scope."
+        ]
       }
     },
     {
@@ -4105,11 +4299,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T4.5",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "VALID_NEGATIVE_RESULT_VERIFIED_UNCHANGED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "原有效负/unknown结果封存，可科研结项；不改合格或盈利、不重训、不再评分October。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原有效负/unknown结果封存，可科研结项；不改合格或盈利、不重训、不再评分October。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_NEGATIVE_SCIENTIFIC_CLOSEOUT",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -4435,11 +4639,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T4.6",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "VALID_NEGATIVE_RESULT_VERIFIED_UNCHANGED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "原有效负/unknown结果封存，可科研结项；不改合格或盈利、不重训、不再评分October。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原有效负/unknown结果封存，可科研结项；不改合格或盈利、不重训、不再评分October。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_NEGATIVE_SCIENTIFIC_CLOSEOUT",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -4750,11 +4964,24 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T5.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "原条件材料绑定/旧概率模块未改；宏观事件frozen投影改为保日期窗口，PY108覆盖兼容/PIT，真实本轮研究仍未验。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原条件材料绑定/旧概率模块未改；宏观事件frozen投影改为保日期窗口，PY108覆盖兼容/PIT，真实本轮研究仍未验。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -5065,11 +5292,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T5.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "NOT_REACHED_CURRENT_CHILD_REVIEW_PUBLICATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+        "remaining_required_or_external_conditions": [
+          "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
+          "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+        ]
       }
     },
     {
@@ -5380,11 +5623,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T5.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "NOT_REACHED_CURRENT_CHILD_REVIEW_PUBLICATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+        "remaining_required_or_external_conditions": [
+          "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
+          "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+        ]
       }
     },
     {
@@ -5695,11 +5954,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T5.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "ETH_PASS_BTC_FAILED_ORIGINAL120S_NO_RETRY",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "OWNER_CURRENT",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "原两旧owner13真实PASS作为历史保留；读链使用perpetual_macro_context已变，更强当前owner认证需真实回读，已知旧R5缺原件不改成全历史PASS。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Original historical PASS untouched. Current both-asset completion not proven; BTC cannot inherit ETH success.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_DUAL_ASSET_READBACK_PARTIAL_FAILED",
+        "remaining_required_or_external_conditions": [
+          "Diagnose current BTC single-read timeout from retained evidence before any further performance attempt; no retry authorized by this overlay."
+        ]
       }
     },
     {
@@ -6010,11 +6285,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T5.5",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "VALID_UNAVAILABLE_ORIGINAL_EVIDENCE_REUSED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "原unavailable为正确fail-closed；缺输入仍未知，不伪造概率。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "原unavailable为正确fail-closed；缺输入仍未知，不伪造概率。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_FAIL_CLOSED_UNAVAILABLE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -6395,11 +6680,26 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T6.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "R9_UNCHANGED_RULE_WORKER_CLOCK_REUSED_CURRENT_PROXY_LIVE_SEPARATE",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "FORMAT7",
+          "PROXY66",
+          "REUSE"
+        ],
+        "scope_limit": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual current proxy-refreshed public sampling and preserved cadence/source-failure observations.",
+          "Do not repeat unchanged one-hour observer solely because of this overlay; assess only the modified proxy sampling behavior."
+        ]
       }
     },
     {
@@ -6780,11 +7080,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T6.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -7165,11 +7475,26 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T6.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "R9_UNCHANGED_RULE_WORKER_CLOCK_REUSED_CURRENT_PROXY_LIVE_SEPARATE",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "FORMAT7",
+          "PROXY66",
+          "REUSE"
+        ],
+        "scope_limit": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual current proxy-refreshed public sampling and preserved cadence/source-failure observations.",
+          "Do not repeat unchanged one-hour observer solely because of this overlay; assess only the modified proxy sampling behavior."
+        ]
       }
     },
     {
@@ -7402,11 +7727,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T6.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -7615,11 +7950,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T6.5",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -7884,11 +8229,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -8011,11 +8366,23 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "STRICT_QUIET_WINDOW_NOT_FOUND_ORIGINAL_RESULT_REUSED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "strict quiet=0的穷举数据条件保留，不能将close-only窗口追认原严格验收。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "strict quiet=0的穷举数据条件保留，不能将close-only窗口追认原严格验收。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_UNMET_DATA_CONDITION",
+        "remaining_required_or_external_conditions": [
+          "Original strict quiet success criterion is not marked PASS; retain exhaustive strict0 result without relaxing it."
+        ]
       }
     },
     {
@@ -8280,11 +8647,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "VALID_NEGATIVE_RESULT_VERIFIED_UNCHANGED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_NEGATIVE_SCIENTIFIC_CLOSEOUT",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -8549,11 +8926,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "VALID_NEGATIVE_RESULT_VERIFIED_UNCHANGED",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_NEGATIVE_SCIENTIFIC_CLOSEOUT",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -8818,11 +9205,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.5",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧6槽回放和指标实现版本匹配；无市场有效提前预警/unknown/误报负事实保留，不因新选举材料倒填过去。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -9087,11 +9484,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.6",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "INDEPENDENT_UI_I1_I2",
+          "PY108",
+          "REUSE",
+          "TSC0",
+          "UI90"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
+        "remaining_required_or_external_conditions": [
+          "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
+        ]
       }
     },
     {
@@ -9356,11 +9769,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T7.7",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "INDEPENDENT_UI_I1_I2",
+          "PY108",
+          "REUSE",
+          "TSC0",
+          "UI90"
+        ],
+        "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
+        "remaining_required_or_external_conditions": [
+          "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
+        ]
       }
     },
     {
@@ -9696,11 +10125,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T8.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+          "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+        ]
       }
     },
     {
@@ -10036,11 +10481,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T8.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+          "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+        ]
       }
     },
     {
@@ -10376,11 +10837,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T8.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+          "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+        ]
       }
     },
     {
@@ -10545,11 +11022,28 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T8.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "DIRECTIONAL_SCENARIOS_UNKNOWN_HISTORICAL_CONSENSUS_EMPTY",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+          "Historical public consensus known_at/target data required before any directional scenario probability; remain null.",
+          "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+        ]
       }
     },
     {
@@ -10885,11 +11379,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T8.5",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+        "remaining_required_or_external_conditions": [
+          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+          "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+        ]
       }
     },
     {
@@ -11214,11 +11724,21 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T9.1",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "REUSED_ORIGINAL_SCOPED_VALIDATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "宏观仪表/单位/发布可见性函数版本匹配，原当前修订背景证据可复用；不升格历史vintage或合格宏观模型。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "宏观仪表/单位/发布可见性函数版本匹配，原当前修订背景证据可复用；不升格历史vintage或合格宏观模型。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "SCOPED_IMPLEMENTATION_REUSE",
+        "remaining_required_or_external_conditions": []
       }
     },
     {
@@ -11543,11 +12063,23 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T9.2",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "CURRENT_REVISION_NOT_HISTORICAL_VINTAGE",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "旧缺日/缺段、DVOL保守+1h、FRED非vintage等数据边界逐项保留；源码匹配不消除外部数据限制。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "旧缺日/缺段、DVOL保守+1h、FRED非vintage等数据边界逐项保留；源码匹配不消除外部数据限制。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
+        "remaining_required_or_external_conditions": [
+          "No qualified macro PIT claim without genuine vintage/release evidence."
+        ]
       }
     },
     {
@@ -11872,11 +12404,27 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T9.3",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
+        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "live": "NOT_REACHED_CURRENT_CHILD_REVIEW_PUBLICATION",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "MATERIAL",
+          "PY108",
+          "REUSE",
+          "UI90"
+        ],
+        "scope_limit": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+        "remaining_required_or_external_conditions": [
+          "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
+          "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+        ]
       }
     },
     {
@@ -12201,11 +12749,23 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T9.4",
       "execution": {
-        "code": "not_revalidated",
-        "tests": "not_revalidated",
-        "live": "not_revalidated",
-        "review": "pending",
-        "evidence": []
+        "code": "VERIFIED_SCOPED_VERSION_REUSE",
+        "tests": "PASS_ORIGINAL_SCOPED_EVIDENCE_REUSED",
+        "live": "NOT_EXECUTED_M1_PREREQUISITE_UNMET",
+        "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
+        "evidence_registry_refs": [
+          "REUSE"
+        ],
+        "scope_limit": "M1前置未满足；M2/宏观M2不执行，不视为必须重训欠债。",
+        "tier_limits": {
+          "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
+          "live": "M1前置未满足；M2/宏观M2不执行，不视为必须重训欠债。",
+          "review": "This overlay is not a new real-publication or financial qualification verdict."
+        },
+        "closure_assessment": "VALID_CONDITIONAL_BRANCH_NOT_APPLICABLE",
+        "remaining_required_or_external_conditions": [
+          "No M2 training unless its original prerequisite is newly satisfied under a separate registered research scope."
+        ]
       }
     }
   ],
@@ -12215,11 +12775,13 @@
       "requirement": "真正无人点击的研究闭环",
       "acceptance": "两个真实计划槽发现→准入→Run→独审发表→页面；一次自然4h评分，所有失败/错过计入",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "existing_schedule_core_present",
+        "tests": "original_scoped_core_evidence_preserved",
+        "live": "not_started_account_cadence_daily_cost_and_working_model_route_prerequisites_unresolved; schedules0",
+        "review": "real_two_slots_and_natural4h_score_open",
+        "evidence": [
+          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json"
+        ]
       }
     },
     {
@@ -12227,10 +12789,10 @@
       "requirement": "双币三期限逐格验收",
       "acceptance": "BTC/ETH×4h/24h/72h的实现、发表、到期评分与启用状态分别留证，不外推",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
+        "code": "existing_horizon_contracts_preserved; six_cell_actual_acceptance_open",
+        "tests": "no_new_dual_coin_three_horizon_publication",
+        "live": "not_executed_no_paid_periodic_authorization_parameters",
+        "review": "must_not_extrapolate4h_to24h72h",
         "evidence": []
       }
     },
@@ -12239,11 +12801,17 @@
       "requirement": "采样/读取/研究周期/期限分清",
       "acceptance": "页面刷新只有GET；5min采样、研究频率、运行预算、预测期限用独立文案和字段",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
+        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
+        "live": "readonly_service_sampling_schedule0_verified; published_probability_home_failed180s",
+        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "evidence": [
+          "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
+          "D:\\DH-FULL-20261105\\runtime-observation-before-ui02.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+        ]
       }
     },
     {
@@ -12251,14 +12819,18 @@
       "requirement": "固定可见的运行摘要",
       "acceptance": "在线/离线/禁用/未知、每币数据时点/成功与缺失、陈旧状态及下次采样/研究状态不藏details",
       "execution": {
-        "code": "implemented_batch1",
-        "tests": "passed_scoped_integration",
-        "live": "pending_original_ui",
-        "review": "approved_scoped",
+        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
+        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
+        "live": "basic_services_sampling_schedule0_visible_desktop_narrow; complete_publication_home_failed180s",
+        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
-          "D:/DH-FULL-20261105/integration/typescript-final02-result.json"
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
         ]
       }
     },
@@ -12267,14 +12839,18 @@
       "requirement": "最近发表与最近失败同时保留",
       "acceptance": "旧概率标原窗口和已过期，新失败原因/时间独立展示；不把失败创建时刻当发表时刻",
       "execution": {
-        "code": "implemented_batch1",
-        "tests": "passed_scoped_integration",
-        "live": "pending_original_ui",
-        "review": "approved_scoped",
+        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
+        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
+        "live": "failed180s_saved_publication_not_returned; metadata_and_latest_failure_visible",
+        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
-          "D:/DH-FULL-20261105/integration/typescript-final02-result.json"
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
         ]
       }
     },
@@ -12285,12 +12861,14 @@
       "execution": {
         "code": "implemented_batch1",
         "tests": "passed_scoped_integration",
-        "live": "pending_original_ui",
+        "live": "paired_existing_partition_schedule0_not_enabled_verified; no_paper_created; budget_and_current_balance_unverified",
         "review": "approved_scoped",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
-          "D:/DH-FULL-20261105/integration/typescript-final02-result.json"
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
+          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json"
         ]
       }
     },
@@ -12301,11 +12879,15 @@
       "execution": {
         "code": "implemented",
         "tests": "passed_scoped",
-        "live": "pending_official_restore",
+        "live": "official_manual_stop_start_pass; second_actual_safe_stop_exit0_absent; sleep_logout_system_restart_automatic_recovery_unverified",
         "review": "approved_scoped",
         "evidence": [
           "D:/DH-FULL-20261105/stop-race/result.json",
-          "D:/DH-FULL-20261105/stop-race/root-review.json"
+          "D:/DH-FULL-20261105/stop-race/root-review.json",
+          "D:\\DH-FULL-20261105\\runtime-stop-proof01.json",
+          "D:\\DH-FULL-20261105\\runtime-observation-before-ui02.json",
+          "D:\\DH-FULL-20261105\\runtime-stop-phase02.json",
+          "D:\\DH-FULL-20261105\\runtime-observation-phase02-maintenance.json"
         ]
       }
     },
@@ -12316,11 +12898,13 @@
       "execution": {
         "code": "implemented",
         "tests": "passed_scoped",
-        "live": "pending_official_restore",
+        "live": "current_proxy7892_read_verified; Binance451_Bybit403_OKX200_Deribit200; full_source_coverage_incomplete",
         "review": "approved_scoped",
         "evidence": [
           "D:/DH-FULL-20261105/proxy-patch/result.json",
-          "D:/DH-FULL-20261105/proxy-patch/reviewer-pytest.log"
+          "D:/DH-FULL-20261105/proxy-patch/reviewer-pytest.log",
+          "D:\\DH-FULL-20261105\\network-current-01.json",
+          "D:\\DH-FULL-20261105\\runtime-observation-before-ui02.json"
         ]
       }
     },
@@ -12329,16 +12913,23 @@
       "requirement": "中期选举入日历",
       "acceptance": "官方日期及有州级来源的关票阶段、计票/认证观察窗口；日期已知零样本仍显示",
       "execution": {
-        "code": "implemented_batch1",
-        "tests": "passed_scoped_integration",
-        "live": "pending_original_ui",
-        "review": "approved_scoped",
+        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
+        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
+        "live": "market_all_upcoming_history_and390px_election_visible; final_date_and_phase_revision_gui_pending",
+        "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
           "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
           "D:/DH-FULL-20261105/material-adoption.json",
-          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+          "D:/DH-FULL-20261105/election-patch/REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\date-boundary\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-live01-2026-11-04T18-02-24-226Z\\result.json",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
         ]
       }
     },
@@ -12347,16 +12938,25 @@
       "requirement": "独立于catalog的完整性检查",
       "acceptance": "独立必查manifest检出任意名单外事件、漏日期/阶段/辖区、未查或过期来源，不能目录自洽即PASS",
       "execution": {
-        "code": "implemented_batch1",
-        "tests": "passed_scoped_integration",
-        "live": "material_offline_verified; four_non_election_domains_not_reviewed; live_ui_pending",
-        "review": "approved_scoped",
+        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
+        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
+        "live": "independent_incomplete_visible;12official_sources_scoped_reviewed;3phase_gaps_known;four_domains_not_cleared",
+        "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
           "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
           "D:/DH-FULL-20261105/material-adoption.json",
-          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+          "D:/DH-FULL-20261105/election-patch/REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\date-boundary\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-live01-2026-11-04T18-02-24-226Z\\result.json",
+          "D:\\DH-FULL-20261105\\DOMAIN_SOURCE_REVIEW.json",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\DESIGN.md",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
         ]
       }
     },
@@ -12365,16 +12965,23 @@
       "requirement": "时间精度与近期事件",
       "acceptance": "exact/date/window、辖区/时区、未知结束，最近7天及开放窗口可见；不得编全国统一结果发布时间",
       "execution": {
-        "code": "implemented_batch1",
-        "tests": "passed_scoped_integration",
-        "live": "pending_original_ui",
-        "review": "approved_scoped",
+        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
+        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
+        "live": "market_all_upcoming_history_and390px_election_visible; final_date_and_phase_revision_gui_pending",
+        "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
           "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
           "D:/DH-FULL-20261105/material-adoption.json",
-          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+          "D:/DH-FULL-20261105/election-patch/REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\date-boundary\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-live01-2026-11-04T18-02-24-226Z\\result.json",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
         ]
       }
     },
@@ -12383,16 +12990,23 @@
       "requirement": "选举影响概率的解释",
       "acceptance": "事实、机制假设、实证条件概率分开；无合适样本/模型时概率未知，不套经济数据三情景",
       "execution": {
-        "code": "implemented_batch1",
-        "tests": "passed_scoped_integration",
-        "live": "pending_original_ui",
-        "review": "approved_scoped",
+        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
+        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
+        "live": "actual_election_card_mechanism_hypothesis_and_unknown_direction_visible; no_verified_causal_probability_claim",
+        "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
           "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
           "D:/DH-FULL-20261105/material-adoption.json",
-          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+          "D:/DH-FULL-20261105/election-patch/REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\date-boundary\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-live01-2026-11-04T18-02-24-226Z\\result.json",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
+          "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
         ]
       }
     },
@@ -12403,11 +13017,12 @@
       "execution": {
         "code": "stored_evidence_audit_done",
         "tests": "readonly_hash_and_publication_window_match",
-        "live": "current_owner_read_pending",
-        "review": "stored_evidence_verified; current_owner_read_pending",
+        "live": "ETH_current_owner13_and_separate_score_window_pass; BTC_current120s_timeout_no_response; overall_dual_coin_false",
+        "review": "immutable_stored_audit_verified; current_ETH_verified; BTC_technical_read_gap_open",
         "evidence": [
           "docs/diagnosis-2026-10-23/ELECTION_AND_FORECAST_REVIEW_2026-11-05.md",
-          "D:/DH-FULL-20261105/forecast-followup-audit.json"
+          "D:/DH-FULL-20261105/forecast-followup-audit.json",
+          "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json"
         ]
       }
     },
@@ -12416,11 +13031,16 @@
       "requirement": "概率口径与资格固定展示",
       "acceptance": "方向/路径尾部/保护先触/含成本盈利率分别标识；基准/条件/最终及未校准/未合格不混淆",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
+        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
+        "live": "qualifications_and_unknown_types_visible; actual_saved_probability_values_not_yet_loaded_in_complete_home",
+        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "evidence": [
+          "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+        ]
       }
     },
     {
@@ -12428,11 +13048,20 @@
       "requirement": "外部失败仍可用的工程交付",
       "acceptance": "公共采样、日历、保存与阅读独立于付费研究；额度/来源失败留原原因和分母，工程通过不冒真实研究通过",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_bounded_client_read_and_truthful_historical_publication",
+        "tests": "18files130pass; full_typescript0; all_existing_history_tests_retained",
+        "live": "free_services_sampling_calendar_work; source_restrictions_and_saved_report_technical_failure_retained; model_calls0",
+        "review": "Root_non_author_six_file_C0_I0; phase_independent_I1_fixed_C0_I0",
+        "evidence": [
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
+          "D:\\DH-FULL-20261105\\live-ui-route-fix\\date-boundary\\RESULT.md",
+          "D:\\DH-FULL-20261105\\calendar-live01-2026-11-04T18-02-24-226Z\\result.json",
+          "D:\\DH-FULL-20261105\\network-current-01.json",
+          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\analysis-read-repair\\root-review.json"
+        ]
       }
     },
     {
@@ -12440,11 +13069,15 @@
       "requirement": "执行成本与全过程可复核",
       "acceptance": "仅修交付缺口；相关RED/GREEN、命令、退出码、SHA、证据、阻塞与未执行逐项记录，本地阶段提交",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "45_original_plus16_full_goal_ledger_and_phase_records_written; local_commits_d89fe7e_8d3b491",
+        "tests": "RED_GREEN_exit_hash_records_preserved; failed_live_tests_not_relabelled",
+        "live": "no_extra_model_calls_or_unrelated_retraining; one_handoff_delay_recorded_and_corrected",
+        "review": "goal_active_incomplete; independent_overlay_and_scoped_reviews_preserved",
+        "evidence": [
+          "D:\\DH-FULL-20261105\\execution-overlay.json",
+          "D:\\DH-FULL-20261105\\execution-ledger-adoption.json",
+          "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json"
+        ]
       }
     }
   ],
@@ -12454,5 +13087,81 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T17:32:49.153060+00:00"
+  "updated_at": "2026-11-04T18:37:33.701118+00:00",
+  "execution_evidence_registry": {
+    "REUSE": {
+      "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
+      "sha256": "a390f3b2167b3c0058aba55be07386f08ae2e4d88ee4d3d09e4fa2822862e3bf"
+    },
+    "OWNER_CURRENT": {
+      "path": "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json",
+      "sha256": "17ce5551732f1d4c71b1f6571995f123613d400d712ac262fd006cc6a341c055"
+    },
+    "PY108": {
+      "path": "D:/DH-FULL-20261105/integration/python01.log",
+      "sha256": "c780d489b544f6ef75c2845e0e556ec8a66236ec77ed8335585cf906caef205f",
+      "bytes": 14950
+    },
+    "PY108_COMMAND": {
+      "path": "D:/DH-FULL-20261105/integration/python01-result.json",
+      "sha256": "cfc53279004340a623e396c2865078a18f5171c9507cbdca258157a98deb14fc",
+      "bytes": 984
+    },
+    "UI90": {
+      "path": "D:/DH-FULL-20261105/integration/vitest-final.log",
+      "sha256": "67820af151e925bdf016628dac0aecdae15d7546ced74027b28afb9ae1bc5a45",
+      "bytes": 1528
+    },
+    "UI90_COMMAND": {
+      "path": "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+      "sha256": "e027748fbfe692bdf3d2de5a153403e717c733cfa22bc4eaf31f87b043c9f9da",
+      "bytes": 804
+    },
+    "TSC0": {
+      "path": "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+      "sha256": "a739f9c331b2dc102a783baa191b157d9b5cd51f289061052cc2232013736ab4",
+      "bytes": 327
+    },
+    "PROXY66": {
+      "path": "D:/DH-FULL-20261105/proxy-patch/green-final.log",
+      "sha256": "6cffe0bde9fba03bd5b9908968618ceb817e078c57f02d7a65c37c5dfc6da48e",
+      "bytes": 101
+    },
+    "PROXY66_COMMAND": {
+      "path": "D:/DH-FULL-20261105/proxy-patch/green-final-result.json",
+      "sha256": "168cc1a5714f3b47fcb82d12f7003c0014b39c8e2997fc646a543611b417b9cc",
+      "bytes": 691
+    },
+    "STOP36": {
+      "path": "D:/DH-FULL-20261105/stop-race/green.log",
+      "sha256": "f4287390ff9e1d9a5bdd0ed32c088609e590b2f47219d181cbbbf6c34db98b46",
+      "bytes": 102
+    },
+    "STOP5_ROOT": {
+      "path": "D:/DH-FULL-20261105/stop-race/root-review.json",
+      "sha256": "662aae6c519b66a0e8ced1a83aa5526005832e05a4c1dc0489a75a3d668d8497",
+      "bytes": 521
+    },
+    "FORMAT7": {
+      "path": "D:/DH-FULL-20261105/integration/format-final.log",
+      "sha256": "84a8ea720759a441355f8ee03ae89f81490f8a374bd1e54da43794cfa2bf68b6",
+      "bytes": 101
+    },
+    "MATERIAL": {
+      "path": "D:/DH-FULL-20261105/material-adoption.json",
+      "sha256": "64e9079ac658538172038ebfd23d0bc60f9f39ede46ebfb4213e01d8e0012132",
+      "bytes": 1303
+    },
+    "INDEPENDENT_UI_I1_I2": {
+      "path": "D:/DH-FULL-20261105/ui-patch/review-fixes-01/RESULT.md",
+      "sha256": "e7da8555942721c4b355aaad4f83eb9a35f293af0cf60df88e40bbe23837f556",
+      "bytes": 1740
+    }
+  },
+  "execution_overlay": {
+    "path": "D:\\DH-FULL-20261105\\execution-overlay.json",
+    "sha256": "d5be4471ac2585e15ab0935bf187f3e0537f743b5da8e11356700d6047f80f3f",
+    "accepted_at": "2026-11-04T18:14:41.313754+00:00",
+    "scope": "45项执行层；原category/status逐项保持。新页面、阶段日历及原owner本次实际验证另列，不以旧证据替代。"
+  }
 }

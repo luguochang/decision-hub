@@ -19,7 +19,7 @@ from .macro_liquidity import macro_liquidity_dashboard
 from .positioning_event_cards import event_dashboard
 from .positioning_event_catalog import CATALOG_PATH, load_catalog
 from .positioning_event_coverage import COVERAGE_PATH
-from .positioning_event_timing import timing_fields
+from .positioning_event_timing import timing_fields, validate_stage_relations
 
 
 def _identity(path: Path) -> dict[str, str]:
@@ -63,7 +63,8 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
             _slot(clocks, event['known_at']), _slot(sources, event['source_url']),
             _slot(guidance, event['protective_guidance']), gaps] + [event.get(key) for key in (
                 'time_precision', 'scheduled_date', 'source_timezone', 'jurisdiction',
-                'window_start_at', 'window_end_at', 'card_state')])
+                'window_start_at', 'window_end_at', 'card_state', 'scheduled_end_date',
+                'timing_detail')])
         if event['consensus_status'] != 'expected_unknown':
             expectations.append({key: event[key] for key in (
                 'event_key', 'consensus_status', 'consensus_value',
@@ -78,14 +79,16 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
         events_columns=['event_key', 'family', 'phase', 'scheduled_at', 'known_at_index',
                         'source_url_index', 'guidance_index', 'gaps', 'time_precision',
                         'scheduled_date', 'source_timezone', 'jurisdiction', 'window_start_at',
-                        'window_end_at', 'card_state'], events=rows,
+                        'window_end_at', 'card_state', 'scheduled_end_date', 'timing_detail'],
+        events=rows,
         catalog_columns=columns, catalog=catalog, known_at=clocks, source_urls=sources,
         protective_guidance=guidance, uncovered_families=dashboard['uncovered_families'],
         coverage_audit=dashboard.get('coverage_audit'),
         expectations=expectations, expectation_default='expected_unknown',
         conditional_scenarios=scenarios,
         conditional_scenario_default='unavailable_insufficient_sample_or_expectation',
-        measurement_lookup='catalog by family; each event uses the same family measurement',
+        measurement_lookup='catalog contains family context; phase_measurement_unavailable '
+                           'means no measurement for that phase, not inherited family evidence',
         table_encoding='Zip each row with its named columns; *_index resolves the named shared '
                        'table (known_at_index/measurement_known_at_index -> known_at; '
                        'source_url_index -> source_urls; guidance_index -> '
@@ -104,15 +107,21 @@ def _event_times(calendar: dict[str, Any]) -> list[str]:
 def _calendar_timing_valid(calendar: dict[str, Any]) -> bool:
     if calendar['schema_version'] == 'perpetual-research-event-calendar.v1':
         if 'time_precision' not in calendar.get('events_columns', []):
-            return True
+            return not any(key in calendar.get('events_columns', [])
+                           for key in ('scheduled_end_date', 'timing_detail'))
         rows = [dict(zip(calendar['events_columns'], row, strict=True))
                 for row in calendar['events']]
     else:
         rows = calendar['events']
     try:
+        if calendar['schema_version'] == 'perpetual-research-event-calendar.v1':
+            for row in rows:
+                row['known_at'] = calendar['known_at'][row['known_at_index']]
+                row['source_url'] = calendar['source_urls'][row['source_url_index']]
         for row in rows:
             timing_fields(row)
-    except (ValueError, TypeError, KeyError):
+        validate_stage_relations(rows)
+    except (ValueError, TypeError, KeyError, IndexError):
         return False
     return True
 

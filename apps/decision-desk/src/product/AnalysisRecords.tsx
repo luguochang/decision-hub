@@ -63,6 +63,7 @@ export function useAnalysisRecords() {
   const mountId = useId()
   const signedOwner = () => { try { return settingsApi.session()?.owner_id ?? null } catch { return null } }
   const [session, setSession] = useState(() => ({ owner: signedOwner(), epoch: 0 }))
+  const [readVersion, setReadVersion] = useState(0)
   useEffect(() => {
     const changed = () => setSession(previous => ({ owner: signedOwner(), epoch: previous.epoch + 1 }))
     for (const event of ['decision-hub-settings-session-changed', 'decision-hub-settings-session-unavailable']) window.addEventListener(event, changed)
@@ -70,14 +71,16 @@ export function useAnalysisRecords() {
   }, [])
   const owner = signedOwner() === session.owner ? session.owner : null
   const runs = useQuery({ queryKey: ['analysis-records'], queryFn: analysisRecordsApi.runs, retry: false, staleTime: 30_000, refetchInterval: 30_000, refetchIntervalInBackground: false })
-  const details = useQueries({ queries: (runs.data ?? []).map(run => ({
-    queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.status === 'researching' ? null : run.updated_at, run.status, run.artifact_id, mountId],
-    queryFn: ({ signal }: { signal: AbortSignal }) => analysisRecordsApi.read(run.run_id, signal), enabled: Boolean(owner),
+  const ordered = [...(runs.data ?? [])].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.run_id.localeCompare(a.run_id))
+  const details = useQueries({ queries: ordered.map(run => ({
+    queryKey: ['analysis-record', session.owner, session.epoch, run.run_id, run.status === 'researching' ? null : run.updated_at, run.status, run.artifact_id, readVersion, mountId],
+    queryFn: ({ signal }: { signal: AbortSignal }) => analysisRecordsApi.read(run.run_id, signal, { artifact: Boolean(run.artifact_id), createdAt: run.created_at }), enabled: Boolean(owner),
     retry: false, staleTime: Infinity, refetchOnWindowFocus: false })) })
-  const refresh = () => { void runs.refetch(); for (const query of details) if (owner) void query.refetch() }
-  const rows: Row[] = (runs.data ?? []).map((run, index) => ({ run,
-    detail: owner && details[index]?.data?.owner_id === owner ? details[index]?.data : undefined,
-    error: owner ? details[index]?.error?.message : undefined }))
+  const refresh = () => { void runs.refetch(); if (owner) setReadVersion(previous => previous + 1) }
+  const byRun = new Map(ordered.map((run, index) => [run.run_id, details[index]]))
+  const rows: Row[] = (runs.data ?? []).map(run => { const detail = byRun.get(run.run_id); return { run,
+    detail: owner && detail?.data?.owner_id === owner ? detail.data : undefined,
+    error: owner ? detail?.error?.message : undefined } })
   return { rows, owner, epoch: session.epoch, runs, refresh }
 }
 export type AnalysisRecordsState = ReturnType<typeof useAnalysisRecords>

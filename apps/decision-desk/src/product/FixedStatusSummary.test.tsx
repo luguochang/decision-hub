@@ -88,6 +88,20 @@ it('较新详情未知时不把旧发表冒称最新，仍保留可核验历史'
   } finally { await page.close() }
 })
 
+it('较早创建但未核验的artifact可能更晚发表，已读概率仍标历史且保留原值', async () => {
+  const values = [...rows(), { run: { run_id: 'older-created-unread-publication',
+    status: 'completed', artifact_id: 'unread-artifact', created_at: '2026-10-30T00:00:00Z',
+    updated_at: '2026-11-04T00:00:00Z' } } as AnalysisRowValue]
+  const page = await mount(records(values))
+  try {
+    const publication = page.host.querySelector('[data-published-run="old"]')!
+    expect(publication).not.toBeNull()
+    expect(publication.querySelector('strong')?.textContent).toContain('已核验历史发表（最新覆盖未确认）')
+    expect(publication.textContent).toContain('40%')
+    expect(publication.querySelector('strong')?.textContent).not.toContain('最近已核验发表')
+  } finally { await page.close() }
+})
+
 it('切换币或期限不会沿用前一个账户的概率或周期，owner变化立即隐藏旧原件', async () => {
   const page = await mount()
   try {

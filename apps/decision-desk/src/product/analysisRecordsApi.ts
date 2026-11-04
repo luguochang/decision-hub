@@ -4,6 +4,7 @@ import type { ResearchRunView } from '../api/types'
 import { settingsApi } from '../api/decisionSettings'
 import { positioningSchema } from '../api/perpetualForecastBasis'
 import { decisionSettingsPartitionV1Schema } from '../../../../packages/contracts_ts/src/generated/r2'
+import { queueAnalysisRead, type AnalysisReadOrder } from './analysisReadQueue'
 const probabilities = z.array(z.object({ outcome_id: z.enum(['up', 'neutral', 'down']), value: z.string() }).strict()).length(3).nullable()
 const resultSchema = z.object({ actual_category: z.enum(['up', 'neutral', 'down']), actual_return_fraction: z.string(),
   multiclass_brier: z.string().nullable(), log_loss: z.object({ status: z.enum(['finite', 'infinite', 'unavailable']),
@@ -35,13 +36,16 @@ export const analysisRecordsApi = {
       if (!page.items.length || page.total !== null && rows.length >= page.total) return rows
     }
   },
-  read: async (run: string, signal?: AbortSignal): Promise<AnalysisRecord> => {
+  read: async (run: string, signal?: AbortSignal, order?: AnalysisReadOrder): Promise<AnalysisRecord> => {
     const owner = settingsApi.session()?.owner_id
     if (!owner) throw new Error('decision_settings_session_required')
     await Promise.resolve()
     signal?.throwIfAborted()
-    const raw = await requestResponse(`/v1/decision-settings/research/analysis/${encodeURIComponent(run)}`,
-      response => response.json(), { credentials: 'include', signal }, undefined, { timeoutMs: null })
+    const raw = await queueAnalysisRead(run, signal, order, () => {
+      if (settingsApi.session()?.owner_id !== owner) throw new Error('perpetual_analysis_owner_changed')
+      return requestResponse(`/v1/decision-settings/research/analysis/${encodeURIComponent(run)}`,
+        response => response.json(), { credentials: 'include', signal }, undefined, { timeoutMs: 120_000 })
+    })
     const row = schema.parse(raw)
     if (row.owner_id !== owner || settingsApi.session()?.owner_id !== owner) throw new Error('perpetual_analysis_owner_changed')
     if (row.run_id !== run) throw new Error('perpetual_analysis_run_mismatch')

@@ -14,6 +14,7 @@ from .positioning_event_timing import (
     timestamp,
     timing_bounds,
     timing_fields,
+    validate_stage_relations,
 )
 
 PROTECTION = "公布前控制杠杆和仓位；等待实际值与价格确认，缺少方向证据时保持观望。"
@@ -181,6 +182,9 @@ def _card(
     elif available and all(s["probabilities"] is not None for s in scenarios):
         state = "scenario_estimate"
     measurement = _measurement(entry, material, as_of)
+    if "phase_measurement_unavailable" in gaps:
+        measurement = dict(measured_grade=None, measured_vol_ratio=None, sample_count=0,
+                           coverage={"status": "phase_not_measured"})
     measured = measurement.get("measured_grade", entry.measured_grade)
     if not scenarios or any(s["probabilities"] is None for s in scenarios):
         gaps.append("insufficient_sample")
@@ -244,6 +248,7 @@ def event_dashboard(
         and calendar_visible(e, cutoff)
         and e.get("source_url", "").startswith("https://")
     ]
+    validate_stage_relations(events)
     cards = [_card(entries[e["family"]], e, material, cutoff) for e in events]
     cards.sort(key=calendar_sort_key)
     projected = [r.model_dump() | _measurement(r, material, cutoff) for r in catalog]

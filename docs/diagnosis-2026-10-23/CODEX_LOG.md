@@ -4160,3 +4160,9 @@ B事件/宏观日期/独立coverage与C固定摘要已实现，原511事件/测�
 ## FULL-BATCH-FORMAT 2026-11-04T17:37:15.339164+00:00
 
 首轮暂存空白检查因positioning_live原CRLF新增行失败，正确中止、未commit。保留原格式前像，仅该文件统一LF，Python AST完全相同，SHA由45af16ec…变ff2df137…。新最终源已实际重跑代理6例+原计划槽真实准入1例共7PASS/45.48s，原108/90/noEmit0的功能结论按AST等价保留；全部格式错误/命令/退出码在stage-check.log与proxy-patch/lf-format-correction.json、integration/format-final-result.json。现在重新暂存检查通过后才提交和恢复服务，不绕过保护。
+
+### 2026-11-05 全量整改第二批源码检查点
+
+用户目标仍为原45项+新增16项全部实施/自测/修复/逐项留证，未关闭。完成实际市场/三日历挂载及owner/date边界修复、首页原件1与metadata4客户端队列/120秒/取消/未核发表语义、NVDA和BOJ三个官方日期阶段及旧宏观v1兼容I1修复。115 Python、必要I1后50、合并130前端、全tsc0、Ruff/Pyright0；各组重叠不叠加为唯一数。采用519材料SHA81c042372bb0160a8171814122934e7d59725011a8336f97eae80d0d90132038，旧516及测量不改，四域incomplete。D证据根D:/DH-FULL-20261105，完整进展/账本/旧预测复核文档已更新。
+
+当前维护已官方stop exit0/absent，拟本次本地commit后原任务恢复与实际GUI；未宣称最终页面通过。BTC owner120秒和home180秒失败保留，ETH13/独立score绑定通过；模型LLM0、优先级100、无计划/新研究/下单。预算账户参数仍未确定，真实两槽与双币三期限仍开放。记录约7分钟交接未唤起等待并修正，以followup确认启动，不重开无关性能/训练支线。

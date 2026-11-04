@@ -2,13 +2,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { settingsApi } from '../api/decisionSettings'
 import { positioningEventsApi, type PositioningEvents } from '../api/positioningEvents'
 import { eventFull } from '../api/positioningEventFull.fixture'
 import { PositioningEventCards } from './PositioningEventCards'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 afterEach(() => vi.restoreAllMocks())
+beforeEach(() => vi.spyOn(settingsApi, 'session').mockReturnValue({ owner_id: 'fixture-owner', csrf_token: 'fixture', expires_at: '2099-01-01T00:00:00Z' }))
 it('the actual event card consumes full unknown crowding and explains the real source gap', async () => {
   vi.spyOn(positioningEventsApi, 'read').mockResolvedValue(eventFull() as unknown as PositioningEvents)
   const host = document.createElement('div'), root = createRoot(host)

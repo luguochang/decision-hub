@@ -1,5 +1,6 @@
 """Independent, source-reviewed requirements can name events outside the catalog."""
 
+import json
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -26,17 +27,22 @@ def load_coverage_manifest(path: Path = COVERAGE_PATH) -> dict[str, Any]:
 
 def _identity(row: dict[str, Any]) -> tuple[Any, ...]:
     timing = timing_fields(row)
-    return tuple(row.get(key) for key in ("event_key", "family", "phase")) + tuple(
-        timing[key]
-        for key in (
-            "time_precision",
-            "scheduled_at",
-            "scheduled_date",
-            "source_timezone",
-            "jurisdiction",
-            "window_start_at",
-            "window_end_at",
+    return (
+        tuple(row.get(key) for key in ("event_key", "family", "phase"))
+        + tuple(
+            timing[key]
+            for key in (
+                "time_precision",
+                "scheduled_at",
+                "scheduled_date",
+                "source_timezone",
+                "jurisdiction",
+                "window_start_at",
+                "window_end_at",
+                "scheduled_end_date",
+            )
         )
+        + (json.dumps(timing["timing_detail"], sort_keys=True),)
     )
 
 
