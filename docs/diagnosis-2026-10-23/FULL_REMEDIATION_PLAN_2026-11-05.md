@@ -144,3 +144,7 @@ DEV生命周期修复及真实空闲崩溃自动恢复已通过：source e9aa18e
 ## CONTINUATION02-SOURCE-CORRECTION
 
 原保持旧材料是保全旧包/研究，不阻止新版本纠正已证错误。新541保504非ECB与全部旧测量，逐条留17纠正receipt，不建时态overlay框架。EA未知TZ和混合排序/未测情景保护先RED后修。官方空闲维护后切索引、提交冻结，再原入口加载新Python与实际GUI；保LLM0/min100/schedule0，原崩溃恢复源码不变。四域/14族及真实研究主线仍开放。
+
+## CONTINUATION02-ACTUAL-VALIDATION
+
+本次ECB精度/未知TZ/未测情景/72h前置已由新官方runtime及market三日历/桌面窄屏实证，最终源类型0，原业务SHA同。每批先守门预检再GUI，原件和负证据保留。接下来的工作仍是原全范围：有限来源/数据缺口、可用模型与已授权真实研究、周期参数、两槽及期限自然评分，不把日历工程通过冒整体完成。

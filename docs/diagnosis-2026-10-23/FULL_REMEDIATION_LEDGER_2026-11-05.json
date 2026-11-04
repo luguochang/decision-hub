@@ -10384,7 +10384,7 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
+        "live": "CURRENT541_SCOPED_CALENDAR_PHASE_PRECISION_UI_PASS; four_domains14_independent_families_and_open_mega_scope_not_complete",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
@@ -10441,7 +10441,8 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_NEW_RUNTIME214821040_MARKET_THREE_SCOPES_DESKTOP390; types0; prior_bad_routeFAIL_retained",
+          "acceptance": "D:/DH-FULL-20261105/CONTINUATION02_ACCEPTANCE.json"
         }
       }
     },
@@ -10780,7 +10781,7 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
+        "live": "CURRENT541_SCOPED_CALENDAR_PHASE_PRECISION_UI_PASS; four_domains14_independent_families_and_open_mega_scope_not_complete",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
@@ -10837,7 +10838,8 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_NEW_RUNTIME214821040_MARKET_THREE_SCOPES_DESKTOP390; types0; prior_bad_routeFAIL_retained",
+          "acceptance": "D:/DH-FULL-20261105/CONTINUATION02_ACCEPTANCE.json"
         }
       }
     },
@@ -11176,7 +11178,7 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
+        "live": "CURRENT541_SCOPED_CALENDAR_PHASE_PRECISION_UI_PASS; four_domains14_independent_families_and_open_mega_scope_not_complete",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
@@ -11233,7 +11235,8 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_NEW_RUNTIME214821040_MARKET_THREE_SCOPES_DESKTOP390; types0; prior_bad_routeFAIL_retained",
+          "acceptance": "D:/DH-FULL-20261105/CONTINUATION02_ACCEPTANCE.json"
         }
       }
     },
@@ -11401,7 +11404,7 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_DIRECTIONAL_SCENARIOS_UNKNOWN",
+        "live": "CURRENT541_SCOPED_CALENDAR_PHASE_PRECISION_UI_PASS; four_domains14_independent_families_and_open_mega_scope_not_complete; new_unmeasured_phases_keep_scenarios_empty_and_probabilities_unknown",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
@@ -11460,7 +11463,8 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_NEW_RUNTIME214821040_MARKET_THREE_SCOPES_DESKTOP390; types0; prior_bad_routeFAIL_retained",
+          "acceptance": "D:/DH-FULL-20261105/CONTINUATION02_ACCEPTANCE.json"
         }
       }
     },
@@ -11799,7 +11803,7 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
+        "live": "CURRENT541_SCOPED_CALENDAR_PHASE_PRECISION_UI_PASS; four_domains14_independent_families_and_open_mega_scope_not_complete",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
@@ -11856,7 +11860,8 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_NEW_RUNTIME214821040_MARKET_THREE_SCOPES_DESKTOP390; types0; prior_bad_routeFAIL_retained",
+          "acceptance": "D:/DH-FULL-20261105/CONTINUATION02_ACCEPTANCE.json"
         }
       }
     },
@@ -13450,7 +13455,15 @@
           "D:/DH-FULL-20261105/CONTINUATION01_ACCEPTANCE.json",
           "D:/DH-FULL-20261105/continuation01-recovery/final-independent/FINAL_REVIEW.json",
           "D:/DH-FULL-20261105/runtime-observation-continuation01-automatic-recovered-final.json"
-        ]
+        ],
+        "latest_maintenance": {
+          "source": "4ef7275",
+          "launch": "20261104T214821040Z",
+          "official_stop": "exit0/absent",
+          "new_runtime": "running/verified/6online/3HTTP200/new free snapshot",
+          "watchdog": "resumed_already_running; ready/result0/pausefalse",
+          "limits": "unchanged OS lifetime bytes reuse prior idle-crash proof; sleep/logout/reboot/busyRun still unverified"
+        }
       }
     },
     {
@@ -13477,7 +13490,7 @@
       "execution": {
         "code": "implemented_election_timing_source_phases_filters_and_generic_US_date_unknown_timezone",
         "tests": "151_FE_and_typecheck_at479; focused_final12_and_actual_API_UI_date_pass",
-        "live": "PASS_market_all_upcoming_history_and_desktop390_filters; election_NVDA_BOJ_and_Dec30_visible; date_precision_and_unknown_direction_preserved",
+        "live": "PASS_CURRENT541_SCOPED_PHASE_CLOCK_AND_UNKNOWN_EVIDENCE_VISIBILITY; not_full_event_or_forecast_completion",
         "review": "Root_non_author_filter5files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -13515,7 +13528,7 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_RUNTIME214821040_MARKET_ALL_UPCOMING_HISTORY_DESKTOP390; four_domains14families_open"
         }
       }
     },
@@ -13526,7 +13539,7 @@
       "execution": {
         "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
         "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
-        "live": "independent_incomplete_visible; second_official8_URL_pass_finds_Dec30_now_added; DOL_Broadcom_future_and_some_Michigan_clock_unknown; four_domains_not_cleared",
+        "live": "PASS_CURRENT541_SCOPED_PHASE_CLOCK_AND_UNKNOWN_EVIDENCE_VISIBILITY; not_full_event_or_forecast_completion",
         "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -13563,7 +13576,7 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_RUNTIME214821040_MARKET_ALL_UPCOMING_HISTORY_DESKTOP390; four_domains14families_open"
         }
       }
     },
@@ -13574,7 +13587,7 @@
       "execution": {
         "code": "implemented_election_timing_source_phases_filters_and_generic_US_date_unknown_timezone",
         "tests": "151_FE_and_typecheck_at479; focused_final12_and_actual_API_UI_date_pass",
-        "live": "PASS_market_all_upcoming_history_and_desktop390_filters; election_NVDA_BOJ_and_Dec30_visible; date_precision_and_unknown_direction_preserved",
+        "live": "PASS_CURRENT541_SCOPED_PHASE_CLOCK_AND_UNKNOWN_EVIDENCE_VISIBILITY; not_full_event_or_forecast_completion",
         "review": "Root_non_author_filter5files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -13612,7 +13625,7 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_RUNTIME214821040_MARKET_ALL_UPCOMING_HISTORY_DESKTOP390; four_domains14families_open"
         }
       }
     },
@@ -13623,7 +13636,7 @@
       "execution": {
         "code": "implemented_election_timing_source_phases_filters_and_generic_US_date_unknown_timezone",
         "tests": "151_FE_and_typecheck_at479; focused_final12_and_actual_API_UI_date_pass",
-        "live": "PASS_market_all_upcoming_history_and_desktop390_filters; election_NVDA_BOJ_and_Dec30_visible; date_precision_and_unknown_direction_preserved",
+        "live": "PASS_CURRENT541_SCOPED_PHASE_CLOCK_AND_UNKNOWN_EVIDENCE_VISIBILITY; not_full_event_or_forecast_completion",
         "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -13659,7 +13672,7 @@
           "independent_requirements": 16,
           "families_without_independent_rows": 14,
           "four_domains": "incomplete",
-          "live": "pending official maintenance adoption, boot and actual GUI"
+          "live": "PASS_SOURCE4ef7275_RUNTIME214821040_MARKET_ALL_UPCOMING_HISTORY_DESKTOP390; four_domains14families_open"
         }
       }
     },
@@ -13708,7 +13721,7 @@
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
         ],
-        "latest_priority_layout": "whole72h block moved before date group; all cards retained; RED then15 scoped tests; actual viewport pending"
+        "latest_priority_layout": "PASS_ACTUAL_DESKTOP72h_TOP371.6875PX_AND390_WIDTH; all cards retained; full final-source tsc0"
       }
     },
     {
@@ -13766,9 +13779,9 @@
           "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
         },
-        "latest_source_checkpoint": "e9aa18eb6f4279425e06cb1907b097725138d490; subsequent_final_docs_commit_has_no_production_change",
+        "latest_source_checkpoint": "4ef727550b0febef6b1626437da898b06aa0ec3e; final docs checkpoint has no production changes",
         "latest_continuation": "actual_recovery_and521calendar_pass; no_paid_research_or_training; full_goal_still_open",
-        "latest_cost_evidence": "bounded source reconciliation; no overlay framework; initial default4GB tsc OOM155.469s retained, prior6GB verifier0 in149.657s; final pure JSX order covered by15 scoped tests; no repeated151/model/holdout"
+        "latest_cost_evidence": "default4GB OOM155.469s retained; known6GB profile149.657s0; added priority test warranted final-source coverage154.125s0; no full151/training/holdout repeat; live01 route harnessFAIL retained, live02 actual pass"
       }
     }
   ],
@@ -13778,7 +13791,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T21:44:37.240838+00:00",
+  "updated_at": "2026-11-04T22:06:25.257539+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -13972,6 +13985,36 @@
       "path": "D:/DH-FULL-20261105/continuation02-mega/ROOT_REVIEW.json",
       "sha256": "13850e868cb01bdd960f2906c82e0545d8de67a6e4ab13f79ae8f6013cf43d1f",
       "bytes": 2014
+    },
+    "CONT02_ACTUAL_ACCEPTANCE": {
+      "path": "D:/DH-FULL-20261105/CONTINUATION02_ACCEPTANCE.json",
+      "sha256": "62f81437cc28a63af572087d6cf00439ebc67a8bcb937e9b02ce7a3b52ca71a5",
+      "bytes": 5399
+    },
+    "CONT02_FINAL_TYPE": {
+      "path": "D:/DH-FULL-20261105/continuation02-integration/typescript03-final-result.json",
+      "sha256": "32ac2295f9ee053ad73cbd0af77084310717b891f39a5851b4504d4a09ed0f4b",
+      "bytes": 828
+    },
+    "CONT02_ACTUAL_GUI": {
+      "path": "D:/DH-FULL-20261105/ecb-corrected-live02-2026-11-04T21-53-21-450Z/result.json",
+      "sha256": "bf108fcdd6d6244da53e2b1718b2419dcebfae326043b77d2af370f7255f99f9",
+      "bytes": 3413
+    },
+    "CONT02_ACTUAL_RUNTIME": {
+      "path": "D:/DH-FULL-20261105/runtime-observation-continuation02-final-live.json",
+      "sha256": "76bf8c6572188188a34a84dbc776a4911f43acfe3a38ae665174afcdf1df2b30",
+      "bytes": 9687
+    },
+    "CONT02_ACTUAL_REVIEW": {
+      "path": "D:/DH-FULL-20261105/continuation02-integration/final-actual-review/REVIEW.json",
+      "sha256": "beabb56b4efdd2b305ecef3af11c8e4732f52d0a7aa24514f36e09f9ef7fedb8",
+      "bytes": 5988
+    },
+    "CONT02_PRESERVED_STATE": {
+      "path": "D:/DH-FULL-20261105/state-continuation02-after-new-backend.json",
+      "sha256": "8771b54e8a1191f90856f35816943af8d0cb98c8e3372ce103b5850e113a6171",
+      "bytes": 335995
     }
   },
   "execution_overlay": {
