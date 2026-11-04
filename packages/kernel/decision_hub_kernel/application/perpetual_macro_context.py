@@ -18,6 +18,8 @@ from . import positioning_event_material
 from .macro_liquidity import macro_liquidity_dashboard
 from .positioning_event_cards import event_dashboard
 from .positioning_event_catalog import CATALOG_PATH, load_catalog
+from .positioning_event_coverage import COVERAGE_PATH
+from .positioning_event_timing import timing_fields
 
 
 def _identity(path: Path) -> dict[str, str]:
@@ -59,7 +61,9 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
             'insufficient_sample', 'volatility_measurement_insufficient', 'expected_unknown')]
         rows.append([event[key] for key in ('event_key', 'family', 'phase', 'scheduled_at')] + [
             _slot(clocks, event['known_at']), _slot(sources, event['source_url']),
-            _slot(guidance, event['protective_guidance']), gaps])
+            _slot(guidance, event['protective_guidance']), gaps] + [event.get(key) for key in (
+                'time_precision', 'scheduled_date', 'source_timezone', 'jurisdiction',
+                'window_start_at', 'window_end_at', 'card_state')])
         if event['consensus_status'] != 'expected_unknown':
             expectations.append({key: event[key] for key in (
                 'event_key', 'consensus_status', 'consensus_value',
@@ -72,9 +76,12 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
     columns, catalog = _catalog_table(dashboard, material, cutoff, clocks, sources)
     return dict(schema_version='perpetual-research-event-calendar.v1', as_of=dashboard['as_of'],
         events_columns=['event_key', 'family', 'phase', 'scheduled_at', 'known_at_index',
-                        'source_url_index', 'guidance_index', 'gaps'], events=rows,
+                        'source_url_index', 'guidance_index', 'gaps', 'time_precision',
+                        'scheduled_date', 'source_timezone', 'jurisdiction', 'window_start_at',
+                        'window_end_at', 'card_state'], events=rows,
         catalog_columns=columns, catalog=catalog, known_at=clocks, source_urls=sources,
         protective_guidance=guidance, uncovered_families=dashboard['uncovered_families'],
+        coverage_audit=dashboard.get('coverage_audit'),
         expectations=expectations, expectation_default='expected_unknown',
         conditional_scenarios=scenarios,
         conditional_scenario_default='unavailable_insufficient_sample_or_expectation',
@@ -86,10 +93,28 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
 
 
 def _event_times(calendar: dict[str, Any]) -> list[str]:
+    audit = calendar.get('coverage_audit') or {}
+    clocks = [audit['manifest_as_of']] if audit.get('manifest_as_of') else []
     if calendar['schema_version'] == 'perpetual-research-event-calendar.v1':
-        return [*calendar['known_at'], *(row['consensus_known_at']
+        return [*clocks, *calendar['known_at'], *(row['consensus_known_at']
                 for row in calendar['expectations'])]
-    return [row['known_at'] for row in calendar['events']]
+    return [*clocks, *(row['known_at'] for row in calendar['events'])]
+
+
+def _calendar_timing_valid(calendar: dict[str, Any]) -> bool:
+    if calendar['schema_version'] == 'perpetual-research-event-calendar.v1':
+        if 'time_precision' not in calendar.get('events_columns', []):
+            return True
+        rows = [dict(zip(calendar['events_columns'], row, strict=True))
+                for row in calendar['events']]
+    else:
+        rows = calendar['events']
+    try:
+        for row in rows:
+            timing_fields(row)
+    except (ValueError, TypeError, KeyError):
+        return False
+    return True
 
 
 def _macro(root: Path, cutoff: datetime) -> dict[str, Any]:
@@ -132,11 +157,17 @@ def _events(cutoff: datetime, catalog_path: Path, events_path: Path | None) -> d
     except (OSError, ValueError, KeyError, TypeError) as error:
         gaps.append('event_material_unavailable:'+type(error).__name__)
     try:
-        dashboard = event_dashboard(catalog, material, cutoff)
+        manifest = positioning_event_material.read_event_coverage_manifest(material)
+        dashboard = event_dashboard(catalog, material, cutoff, coverage_manifest=manifest)
+        if dashboard['coverage_audit']['manifest_as_of'] is not None:
+            pointer = material.get('coverage_manifest') or {}
+            manifest_path = Path(pointer.get('path', str(COVERAGE_PATH)))
+            identities['coverage'] = _identity(manifest_path) | dict(
+                known_at=dashboard['coverage_audit']['manifest_as_of'])
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         gaps.append('event_material_invalid:'+type(error).__name__)
         material = {}
-        dashboard = event_dashboard(catalog, {}, cutoff)
+        dashboard = event_dashboard(catalog, {}, cutoff, coverage_manifest={})
     return dict(event_catalog=_research_calendar(dashboard, material, cutoff),
                 event_sources=identities, event_gaps=gaps)
 
@@ -163,6 +194,7 @@ def verify_macro_context(original: dict[str, Any], cutoff: datetime) -> None:
     # The body fixes preparation time; later admission is only its upper bound.
     prepared = aware_utc(datetime.fromisoformat(body['as_of']))
     if (canonical_hash(body) != original['material_sha256']
+        or not _calendar_timing_valid(body['event_catalog'])
         or prepared > aware_utc(cutoff)
         or aware_utc(datetime.fromisoformat(body['macro_liquidity']['as_of'])) != prepared
         or any(aware_utc(datetime.fromisoformat(at)) > prepared

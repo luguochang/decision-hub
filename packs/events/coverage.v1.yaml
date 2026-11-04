@@ -1,0 +1,99 @@
+schema_version: event-coverage.v1
+known_at: '2026-11-04T17:11:08.595132+00:00'
+review_window:
+  start: '2026-10-29'
+  end: '2026-12-31'
+review_domains:
+- domain: political_elections
+  status: reviewed
+  source_url: https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf
+  checked_at: '2026-11-04T17:11:08.595132+00:00'
+  expires_at: '2026-11-11T17:11:08.595132+00:00'
+- domain: macro_monetary
+  status: not_reviewed
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+- domain: fiscal
+  status: not_reviewed
+  source_url: https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding
+- domain: major_earnings
+  status: not_reviewed
+  source_url: https://investor.nvidia.com/events-and-presentations/default.aspx
+- domain: crypto_structure
+  status: not_reviewed
+  source_url: https://www.deribit.com/pages/docs/options
+required_events:
+- requirement_id: us-2026:voting:US
+  event_key: us_federal_election:2026-11-03:voting:US
+  family: us_federal_election
+  phase: voting
+  jurisdiction: US
+  time_precision: date
+  scheduled_date: '2026-11-03'
+  scheduled_at: null
+  source_timezone: null
+  window_start_at: null
+  window_end_at: null
+  known_at: '2026-11-04T17:11:08.595132+00:00'
+  source_url: https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf
+  source_sha256: 9a5d4ec0ba2b69daf2f510ef79bca0ca381ab699255ac5adb971b9672d517251
+- requirement_id: us-2026:poll_close:US-CA
+  event_key: us_federal_election:2026-11-03:poll_close:US-CA
+  family: us_federal_election
+  phase: poll_close
+  jurisdiction: US-CA
+  time_precision: exact
+  scheduled_date: null
+  scheduled_at: '2026-11-04T04:00:00+00:00'
+  source_timezone: America/Los_Angeles
+  window_start_at: null
+  window_end_at: null
+  known_at: '2026-11-04T17:11:08.595132+00:00'
+  source_url: https://admin.cdn.sos.ca.gov/elections/svp/svp-civic-election-dates-2025-2026.pdf
+  source_sha256: dc227aec727814db821c5e2a32819c1a5ea46337271e3a20ef9fce297399e319
+- requirement_id: us-2026:count_reporting:US-CA
+  event_key: us_federal_election:2026-11-03:count_reporting:US-CA
+  family: us_federal_election
+  phase: count_reporting
+  jurisdiction: US-CA
+  time_precision: window
+  scheduled_date: null
+  scheduled_at: null
+  source_timezone: America/Los_Angeles
+  window_start_at: '2026-11-04T04:00:00+00:00'
+  window_end_at: null
+  known_at: '2026-11-04T17:11:08.595132+00:00'
+  source_url: https://admin.cdn.sos.ca.gov/elections/svp/svp-civic-election-dates-2025-2026.pdf
+  source_sha256: dc227aec727814db821c5e2a32819c1a5ea46337271e3a20ef9fce297399e319
+- requirement_id: us-2026:poll_close:US-VA-Loudoun
+  event_key: us_federal_election:2026-11-03:poll_close:US-VA-Loudoun
+  family: us_federal_election
+  phase: poll_close
+  jurisdiction: US-VA-Loudoun
+  time_precision: exact
+  scheduled_date: null
+  scheduled_at: '2026-11-04T00:00:00+00:00'
+  source_timezone: America/New_York
+  window_start_at: null
+  window_end_at: null
+  known_at: '2026-11-04T17:11:08.595132+00:00'
+  source_url: https://www.loudoun.gov/m/newsflash/Home/Detail/10954
+  source_sha256: 8a108e827a38c0b6c2f7dfb8ebb19d241a177cda76bc7ac86e0e4f4cc9187f61
+- requirement_id: us-2026:count_reporting:US-VA-Loudoun
+  event_key: us_federal_election:2026-11-03:count_reporting:US-VA-Loudoun
+  family: us_federal_election
+  phase: count_reporting
+  jurisdiction: US-VA-Loudoun
+  time_precision: window
+  scheduled_date: null
+  scheduled_at: null
+  source_timezone: America/New_York
+  window_start_at: '2026-11-04T00:00:00+00:00'
+  window_end_at: null
+  known_at: '2026-11-04T17:11:08.595132+00:00'
+  source_url: https://www.loudoun.gov/m/newsflash/Home/Detail/10954
+  source_sha256: 8a108e827a38c0b6c2f7dfb8ebb19d241a177cda76bc7ac86e0e4f4cc9187f61
+limitations:
+- Reviewed election dates and two local closing phases only; no worldwide completeness
+  claim.
+- Other domains remain not_reviewed until independent source reconciliation.
+- Loudoun is a county jurisdiction; its schedule is not generalized to all of Virginia.

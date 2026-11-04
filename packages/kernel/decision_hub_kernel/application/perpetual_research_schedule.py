@@ -602,6 +602,8 @@ class PerpetualResearchScheduleService:
                 if last is None
                 else dict(
                     request_id=last.request_id,
+                    scheduled_at=json.loads(triggers[0].payload_json).get("scheduled_at"),
+                    trigger_kind=triggers[0].kind,
                     status=last.status
                     if last.protocol_version in SUPPORTED_PROTOCOLS
                     else "unsupported_protocol",

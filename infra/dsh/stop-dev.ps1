@@ -63,7 +63,14 @@ $remaining = @($recorded | ForEach-Object { Get-DevelopmentLifetime $_ } | Where
 if ($remaining.Count) {
     # Discover fresh descendants only through a still verified original owner.
     if ((Get-DevelopmentLifetime $supervisor).state -eq 'alive') {
-        $fresh = @(Get-DevelopmentVerifiedProcesses -RepositoryRoot $repoRoot -Layout $layout -Supervisor $supervisor -Entries $entries)
+        try {
+            $fresh = @(Get-DevelopmentVerifiedProcesses -RepositoryRoot $repoRoot -Layout $layout -Supervisor $supervisor -Entries $entries)
+        } catch {
+            # Cleanup may exit the owner between its lifetime and command checks.
+            # Only proven death/reuse permits skipping discovery, never a kill.
+            if ((Get-DevelopmentLifetime $supervisor).state -notin @('absent','reused')) { throw }
+            $fresh = @()
+        }
         $supervisorSafe.children = @(Get-ProductProcessDescendants $supervisorSafe)
         $targets += @($supervisorSafe.children) + @($fresh) + @($fresh | ForEach-Object { $_.children })
     }

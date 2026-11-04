@@ -15,14 +15,33 @@ const marketContext = z.object({ as_of: date.nullable(), status: z.enum(['availa
 const catalog = z.object({ family: z.string(), title: z.string(), publisher: z.string(), frequency: z.string(), beijing_time: z.string(), requested_grade: grade,
   measured_grade: grade.nullable(), measured_vol_ratio: z.number().positive().nullable(), average_btc_impact: z.number().nonnegative().nullable(),
   sample_count: z.number().int().nonnegative(), source_url: z.string().url(), coverage }).strict()
-const event = z.object({ event_key: z.string(), family: z.string(), title: z.string(), phase: z.string().nullable(), scheduled_at: date, known_at: date, source_url: z.string().url(),
-  grade: grade.nullable(), requested_grade: grade, card_state: z.enum(['not_due', 'released', 'volatility_only', 'scenario_estimate']), due_at: date,
+const event = z.object({ event_key: z.string(), family: z.string(), title: z.string(), phase: z.string().nullable(), scheduled_at: date.nullable(), known_at: date, source_url: z.string().url(),
+  time_precision: z.enum(['exact', 'date', 'window']).optional(), scheduled_date: z.string().nullable().optional(),
+  source_timezone: z.string().nullable().optional(), jurisdiction: z.string().nullable().optional(),
+  window_start_at: date.nullable().optional(), window_end_at: date.nullable().optional(),
+  grade: grade.nullable(), requested_grade: grade, card_state: z.enum(['not_due', 'released', 'volatility_only', 'scenario_estimate', 'calendar_only', 'window_open']), due_at: date.nullable(),
   consensus_value: z.union([z.number(), z.string()]).nullable(), consensus_status: z.enum(['expected_unknown', 'public_consensus']), consensus_source_url: z.string().url().nullable().optional(), consensus_known_at: date.nullable().optional(), probabilities: probabilities.nullable(), scenarios: z.array(scenario),
   volatility_context: z.object({ measured_vol_ratio: z.number().positive().nullable(), sample_count: z.number().int().nonnegative(), coverage }).strict(),
   dvol: z.number().nullable(), crowding: z.number().nullable(), market_context: marketContext.optional(), protective_guidance: z.string(), gaps: z.array(z.string()) }).strict()
+const coverageAudit = z.object({ status: z.enum(['unavailable', 'incomplete', 'verified']), manifest_as_of: date.nullable(),
+  review_window: z.object({ start: z.string(), end: z.string() }).strict().nullable(), missing_event_keys: z.array(z.string()),
+  unregistered_families: z.array(z.string()), unreviewed_or_stale_sources: z.array(z.string()), reasons: z.array(z.string()) }).strict()
 export const positioningEventsSchema = z.object({ schema_version: z.literal('positioning-events.v1'), as_of: date,
-  catalog: z.array(catalog), events: z.array(event), uncovered_families: z.array(z.string()) }).strict().superRefine((value, context) => {
+  catalog: z.array(catalog), events: z.array(event), uncovered_families: z.array(z.string()), coverage_audit: coverageAudit.optional() }).strict().superRefine((value, context) => {
+  if (value.coverage_audit?.manifest_as_of && new Date(value.coverage_audit.manifest_as_of) > new Date(value.as_of))
+    context.addIssue({ code: z.ZodIssueCode.custom, message: '覆盖清单不能来自查询时点之后' })
   for (const e of value.events) {
+    const precision = e.time_precision ?? 'exact'
+    let validZone = true
+    if (e.source_timezone) { try { new Intl.DateTimeFormat('en', { timeZone: e.source_timezone }) } catch { validZone = false } }
+    const validDay = e.scheduled_date && /^\d{4}-\d{2}-\d{2}$/.test(e.scheduled_date)
+      && !Number.isNaN(Date.parse(e.scheduled_date)) && new Date(e.scheduled_date).toISOString().slice(0, 10) === e.scheduled_date
+    if (!validZone || (precision === 'exact' && (!e.scheduled_at || e.scheduled_date || e.window_start_at || e.window_end_at))
+      || (precision === 'date' && (e.scheduled_at !== null || !validDay || e.window_start_at || e.window_end_at || (!e.source_timezone && e.jurisdiction !== 'US')))
+      || (precision === 'window' && (e.scheduled_at !== null || e.scheduled_date || !e.window_start_at || (e.window_end_at && e.window_start_at && new Date(e.window_end_at) <= new Date(e.window_start_at)))))
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '事件日期精度、时区或窗口无效' })
+    if (e.family === 'us_federal_election' && (e.probabilities !== null || e.scenarios.length > 0 || e.consensus_status !== 'expected_unknown'))
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '选举尚无适配条件模型，方向概率必须未知' })
     if (new Date(e.known_at) > new Date(value.as_of) || (e.consensus_status === 'expected_unknown'
       && (e.probabilities !== null || e.scenarios.some(s => s.probabilities !== null))))
       context.addIssue({ code: z.ZodIssueCode.custom, message: '事件包含未来信息或未经预期支持的方向概率' })

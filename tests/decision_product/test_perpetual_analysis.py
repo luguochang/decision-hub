@@ -120,6 +120,30 @@ def test_absent_prior_stays_unknown(case: Case) -> None:
     assert query.read("owner", "r")["baseline_probabilities"] is None
 
 
+def test_analysis_projects_publication_clock_window_and_account_partition(case: Case) -> None:
+    query, engine, admission, reports, scores, _ = case
+    admission["partition"].update(
+        account_kind="user_declared", account_id="declared", profile_ref="profile")
+    with Session(engine) as session:
+        run = session.get(RunRecord, "r")
+        assert run is not None
+        run.status, run.artifact_id = "completed", "art"
+        session.commit()
+    report = saved_report()
+    report["published_at"] = "2026-11-01T00:30:00Z"
+    report["payload"]["perpetual_synthesis"]["synthesis"]["as_of"] = "2026-11-01T00:00:00Z"
+    report["action_publication"]["target"] = {
+        "window_start": "2026-11-01T00:30:00Z", "window_end": "2026-11-01T04:30:00Z"}
+    reports.read = lambda *_: report
+    scores.read = lambda *_: None
+    row = query.read("owner", "r")
+    assert row["published_at"] == report["published_at"]
+    assert row["forecast_as_of"] == "2026-11-01T00:00:00Z"
+    assert row["forecast_window_start"] == "2026-11-01T00:30:00Z"
+    assert row["forecast_window_end"] == "2026-11-01T04:30:00Z"
+    assert row["partition"] == admission["partition"]
+
+
 def test_nonperpetual_metadata_is_visible_without_inventing_perpetual_probabilities(
     case: Case, monkeypatch: pytest.MonkeyPatch,
 ) -> None:

@@ -1,6 +1,13 @@
 schema_version: event-catalog.v1
 measurement_method: "BTC 1m sqrt(sum(log returns^2)) [-4h,+4h] / matched UTC weekday controls; min12 events, min3 controls; S>=1.50 A>=1.15 else B; executor choice, not causal. Frozen measured results live in configured D material."
 catalog:
+  - family: us_federal_election
+    title: 美国联邦选举
+    publisher: FEC与州及地方选举机构
+    frequency: 两年一次；按官方日程核对
+    beijing_time: 全国投票日按各地当地日期；州级关票与计票窗口分别核对
+    requested_grade: S
+    source_url: https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf
   - family: fomc
     title: 美联储 FOMC 决议与发布会
     publisher: Federal Reserve

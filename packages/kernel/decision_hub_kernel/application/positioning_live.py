@@ -142,6 +142,7 @@ class PositioningLiveSampler:
         self.root, self.model_index = root, model_index
         self.clock = clock or (lambda: datetime.now(UTC))
         self.sleep = sleep
+        self._use_system_proxy = transport is None
         proxy = getproxies().get("https") if transport is None else None
         self.adapter = PositioningAdapter(transport=transport, proxy=proxy, clock=self.clock)
         self.history = HistoryWindow(history_root)
@@ -223,9 +224,17 @@ class PositioningLiveSampler:
                 + "\n"
             )
 
-    async def __call__(self, symbol: str) -> dict[str, Any]:
+    def _refresh_proxy(self) -> None:
+        if self._use_system_proxy:
+            proxy = getproxies().get("https")
+            self.adapter.proxy = proxy
+            self.tail.proxy = proxy
+
+    async def __call__(self, symbol: str, *, refresh_proxy: bool = True) -> dict[str, Any]:
         if symbol not in ("BTCUSDT", "ETHUSDT"):
             raise ValueError("positioning_symbol_unsupported")
+        if refresh_proxy:
+            self._refresh_proxy()
         batch = CaptureBatch(
             "positioning:" + symbol + ":" + uuid.uuid4().hex,
             "positioning-live.v1",

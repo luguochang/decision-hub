@@ -33,6 +33,7 @@ def event(family, **overrides):
 def test_catalog_all_families_and_no_wish_list_measured_grades():
     catalog = load_catalog(CATALOG)
     assert {
+        "us_federal_election",
         "fomc",
         "cpi",
         "nfp",

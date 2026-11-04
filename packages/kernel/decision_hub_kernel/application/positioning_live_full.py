@@ -164,9 +164,12 @@ class PositioningFullLiveSampler(PositioningLiveSampler):
             raise ValueError("positioning_full_funding_store_invalid")
         return dict(path=str(target), sha256=metadata["sha256"])
 
-    async def __call__(self, symbol: str) -> dict[str, Any]:
+    async def __call__(self, symbol: str, *, refresh_proxy: bool = True) -> dict[str, Any]:
+        if refresh_proxy:
+            self._refresh_proxy()
+        self.funding_history.proxy = self.adapter.proxy
         historical, funding_gaps = await self.funding_history.update(symbol, as_of=self.clock())
-        proxy = await super().__call__(symbol)
+        proxy = await super().__call__(symbol, refresh_proxy=False)
         at = datetime.fromisoformat(proxy["as_of"])
         if symbol not in self._full_inputs:
             return bind_unavailable_result(proxy, self.root)

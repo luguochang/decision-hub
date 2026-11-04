@@ -6,7 +6,19 @@ import os
 from pathlib import Path
 from typing import Any
 
+from .positioning_event_coverage import COVERAGE_PATH, load_coverage_manifest
+
 INDEX = Path(__file__).resolve().parents[4] / "packs/events/material.v1.json"
+
+
+def read_event_coverage_manifest(material: dict[str, Any]) -> dict[str, Any]:
+    pointer = material.get("coverage_manifest")
+    if pointer is None:
+        return load_coverage_manifest(COVERAGE_PATH)
+    path = Path(pointer["path"])
+    if hashlib.sha256(path.read_bytes()).hexdigest() != pointer["sha256"]:
+        raise ValueError("event_coverage_sha256_mismatch")
+    return load_coverage_manifest(path)
 
 
 def read_event_material(

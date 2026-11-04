@@ -109,3 +109,19 @@ def test_missing_default_index_is_explicitly_empty_without_creation(tmp_path, mo
         index_path=index
     ) == ({}, None)
     assert not index.exists()
+
+
+def test_pinned_independent_coverage_hash_is_verified_without_writes(tmp_path):
+    import yaml
+
+    path = tmp_path / "coverage.yaml"
+    path.write_text(yaml.safe_dump({"schema_version": "event-coverage.v1"}), encoding="utf-8")
+    material = {"coverage_manifest": {"path": str(path),
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}}
+    read = import_module(MODULE + "positioning_event_material").read_event_coverage_manifest
+    before = path.read_bytes()
+    assert read(material)["schema_version"] == "event-coverage.v1"
+    assert path.read_bytes() == before
+    path.write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="coverage_sha256"):
+        read(material)

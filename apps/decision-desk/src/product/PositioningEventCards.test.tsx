@@ -87,3 +87,32 @@ it('当前背景缺失或陈旧不补零，旧响应的nullable字段仍可查�
     expect(contexts[2].textContent).toContain('综合拥挤度'); expect(contexts[2].textContent).toContain('0.5')
   })
 })
+
+it('投票日期和开放计票窗口可见，未知概率与名单外覆盖缺项固定展示', async () => {
+  const date = { ...card('election'), family: 'us_federal_election', title: '美国联邦选举', phase: 'voting',
+    scheduled_at: null, due_at: null, scheduled_date: '2026-11-03', time_precision: 'date' as const,
+    source_timezone: null, jurisdiction: 'US', card_state: 'calendar_only' as const,
+    protective_guidance: '机制假设；方向概率未知', scenarios: [] }
+  const window = { ...date, event_key: 'count:VA', phase: 'count_reporting', time_precision: 'window' as const,
+    scheduled_date: null, source_timezone: 'America/New_York', jurisdiction: 'US-VA',
+    window_start_at: '2026-11-04T00:00:00Z', window_end_at: null, card_state: 'window_open' as const }
+  vi.mocked(positioningEventsApi.read).mockResolvedValue({ schema_version: 'positioning-events.v1', as_of: at,
+    events: [date, window], catalog: [], uncovered_families: [], coverage_audit: { status: 'incomplete', manifest_as_of: at,
+      review_window: { start: '2026-11-01', end: '2026-12-31' }, missing_event_keys: ['outside:major'],
+      unregistered_families: ['outside_family'], unreviewed_or_stale_sources: ['macro'], reasons: [] } })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+  const host = document.createElement('div'), root = createRoot(host)
+  try {
+    await act(async () => root.render(<QueryClientProvider client={client}><PositioningEventCards /></QueryClientProvider>))
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)) })
+    expect(host.textContent).toContain('美国各地当地日期')
+    expect(host.textContent).toContain('无统一北京时间')
+    expect(host.textContent).toContain('结束未知')
+    expect(host.textContent).toContain('方向概率未知')
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    expect(audit.textContent).toContain('outside:major')
+    expect(audit.textContent).toContain('outside_family')
+    expect(audit.closest('details')).toBeNull()
+    expect(host.querySelectorAll('article')).toHaveLength(2)
+  } finally { await act(async () => root.unmount()); client.clear() }
+})

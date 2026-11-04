@@ -1568,9 +1568,11 @@
       "execution": {
         "code": "not_revalidated",
         "tests": "not_revalidated",
-        "live": "not_revalidated",
+        "live": "four_daily_checksum_requests_404; no_data_adopted; original_gaps_retained",
         "review": "pending",
-        "evidence": []
+        "evidence": [
+          "D:/DH-FULL-20261105/history-gaps/availability.json"
+        ]
       }
     },
     {
@@ -12249,11 +12251,15 @@
       "requirement": "固定可见的运行摘要",
       "acceptance": "在线/离线/禁用/未知、每币数据时点/成功与缺失、陈旧状态及下次采样/研究状态不藏details",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "pending_original_ui",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json"
+        ]
       }
     },
     {
@@ -12261,11 +12267,15 @@
       "requirement": "最近发表与最近失败同时保留",
       "acceptance": "旧概率标原窗口和已过期，新失败原因/时间独立展示；不把失败创建时刻当发表时刻",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "pending_original_ui",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json"
+        ]
       }
     },
     {
@@ -12273,11 +12283,15 @@
       "requirement": "计划与账户前置显著可见",
       "acceptance": "schedule0=未启用、最后槽/下次槽、账户种类/待配置、额度错误的证据时间，不编余额",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "pending_original_ui",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json"
+        ]
       }
     },
     {
@@ -12285,11 +12299,14 @@
       "requirement": "原后台驻留与中断恢复",
       "acceptance": "原入口安全停止/启动、中断恢复、睡眠/重启边界各自实际验证或明确未验；旧PID不冒在线",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented",
+        "tests": "passed_scoped",
+        "live": "pending_official_restore",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/stop-race/result.json",
+          "D:/DH-FULL-20261105/stop-race/root-review.json"
+        ]
       }
     },
     {
@@ -12297,11 +12314,14 @@
       "requirement": "代理端口变动可恢复",
       "acceptance": "已运行采样器下一轮读取新系统代理，行情/tail/funding同步更新；mock transport不读系统代理，不盲重试",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented",
+        "tests": "passed_scoped",
+        "live": "pending_official_restore",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/proxy-patch/result.json",
+          "D:/DH-FULL-20261105/proxy-patch/reviewer-pytest.log"
+        ]
       }
     },
     {
@@ -12309,11 +12329,17 @@
       "requirement": "中期选举入日历",
       "acceptance": "官方日期及有州级来源的关票阶段、计票/认证观察窗口；日期已知零样本仍显示",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "pending_original_ui",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:/DH-FULL-20261105/material-adoption.json",
+          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+        ]
       }
     },
     {
@@ -12321,11 +12347,17 @@
       "requirement": "独立于catalog的完整性检查",
       "acceptance": "独立必查manifest检出任意名单外事件、漏日期/阶段/辖区、未查或过期来源，不能目录自洽即PASS",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "material_offline_verified; four_non_election_domains_not_reviewed; live_ui_pending",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:/DH-FULL-20261105/material-adoption.json",
+          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+        ]
       }
     },
     {
@@ -12333,11 +12365,17 @@
       "requirement": "时间精度与近期事件",
       "acceptance": "exact/date/window、辖区/时区、未知结束，最近7天及开放窗口可见；不得编全国统一结果发布时间",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "pending_original_ui",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:/DH-FULL-20261105/material-adoption.json",
+          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+        ]
       }
     },
     {
@@ -12345,11 +12383,17 @@
       "requirement": "选举影响概率的解释",
       "acceptance": "事实、机制假设、实证条件概率分开；无合适样本/模型时概率未知，不套经济数据三情景",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "implemented_batch1",
+        "tests": "passed_scoped_integration",
+        "live": "pending_original_ui",
+        "review": "approved_scoped",
+        "evidence": [
+          "D:/DH-FULL-20261105/integration/python01-result.json",
+          "D:/DH-FULL-20261105/integration/vitest-final-result.json",
+          "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
+          "D:/DH-FULL-20261105/material-adoption.json",
+          "D:/DH-FULL-20261105/election-patch/REPORT.md"
+        ]
       }
     },
     {
@@ -12357,11 +12401,14 @@
       "requirement": "最近波动是否事前预测",
       "acceptance": "逐Run核对发布时间、信息集、原概率/窗口与真实结果；没有当时预测就记没有，不事后补造",
       "execution": {
-        "code": "pending",
-        "tests": "pending",
-        "live": "pending",
-        "review": "pending",
-        "evidence": []
+        "code": "stored_evidence_audit_done",
+        "tests": "readonly_hash_and_publication_window_match",
+        "live": "current_owner_read_pending",
+        "review": "stored_evidence_verified; current_owner_read_pending",
+        "evidence": [
+          "docs/diagnosis-2026-10-23/ELECTION_AND_FORECAST_REVIEW_2026-11-05.md",
+          "D:/DH-FULL-20261105/forecast-followup-audit.json"
+        ]
       }
     },
     {
@@ -12406,5 +12453,6 @@
     "SKIP/未执行/外部阻断不算PASS",
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
-  ]
+  ],
+  "updated_at": "2026-11-04T17:32:49.153060+00:00"
 }

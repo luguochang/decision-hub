@@ -6,6 +6,7 @@ import io
 import json
 import re
 from collections import Counter
+from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -14,6 +15,9 @@ from pypdf import PdfReader
 
 from packages.kernel.decision_hub_kernel.application.positioning_event_cards import timestamp
 from packages.kernel.decision_hub_kernel.application.positioning_event_catalog import load_catalog
+from packages.kernel.decision_hub_kernel.application.positioning_event_timing import (
+    calendar_sort_key,
+)
 
 from .calendar_extensions import (
     derive_quarterly_expiries,
@@ -28,6 +32,28 @@ from .calendar_extensions import (
 )
 from .freeze import write_measured_index
 from .measurement import measure_events
+
+
+def append_calendar_material(
+    base: dict[str, Any], events: list[dict[str, Any]], receipts: list[dict[str, Any]],
+    known_at: datetime,
+) -> dict[str, Any]:
+    """Add source-backed dates without recalculating prior studies or changing their clocks."""
+    value = deepcopy(base)
+    indexed = {row["event_key"]: row for row in value.get("events", [])}
+    for row in events:
+        if row["event_key"] in indexed and row != indexed[row["event_key"]]:
+            raise ValueError("calendar_append_would_replace_event")
+        if timestamp(row["known_at"]) > timestamp(known_at):
+            raise ValueError("calendar_append_future_knowledge")
+        indexed[row["event_key"]] = deepcopy(row)
+    value.update(events=sorted(indexed.values(), key=calendar_sort_key),
+                 known_at=known_at.isoformat())
+    value["source_receipts"] = value.get("source_receipts", []) + deepcopy(receipts)
+    value["limitations"] = value.get("limitations", []) + [
+        "Election dates and observation windows added without historical price measurement.",
+        "Newly acquired schedules are not historical point-in-time predictions."]
+    return value
 
 
 def _dispatch(body: bytes, url: str, known: datetime) -> list[dict[str, Any]]:

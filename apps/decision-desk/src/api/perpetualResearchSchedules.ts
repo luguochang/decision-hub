@@ -22,6 +22,7 @@ export type ScheduleReceipt = z.infer<typeof receiptSchema>
 const viewSchema = z.object({ schema_version: z.literal('perpetual-research-schedule-view.v1'), owner_id: z.string(), partition: decisionSettingsPartitionV1Schema,
   horizon: decisionHorizonV2Schema, state: z.enum(['not_enabled', 'active', 'paused']), state_version: z.number().int().min(0), revision: decisionSourceRefV1Schema.nullable(),
   next_due_at: z.string().datetime({ offset: true }).nullable(), last_slot: z.object({ request_id: z.string(), status: z.string(), run_id: z.string().nullable(),
+    scheduled_at: z.string().datetime({ offset: true }).nullable().optional(), trigger_kind: z.enum(['perpetual_periodic', 'perpetual_event']).optional(),
     run_status: z.string().nullable(), error_code: z.string().nullable(), protocol_version: z.string() }).strict().nullable(), missed_slots: z.number().int().min(0), receipt: receiptSchema.nullable() }).strict()
 export type ScheduleView = z.infer<typeof viewSchema>
 function session() { const value = settingsApi.session(); if (!value) throw new Error('decision_settings_session_required'); return value }

@@ -3,6 +3,7 @@ import { api, requestResponse } from '../api/client'
 import type { ResearchRunView } from '../api/types'
 import { settingsApi } from '../api/decisionSettings'
 import { positioningSchema } from '../api/perpetualForecastBasis'
+import { decisionSettingsPartitionV1Schema } from '../../../../packages/contracts_ts/src/generated/r2'
 const probabilities = z.array(z.object({ outcome_id: z.enum(['up', 'neutral', 'down']), value: z.string() }).strict()).length(3).nullable()
 const resultSchema = z.object({ actual_category: z.enum(['up', 'neutral', 'down']), actual_return_fraction: z.string(),
   multiclass_brier: z.string().nullable(), log_loss: z.object({ status: z.enum(['finite', 'infinite', 'unavailable']),
@@ -11,6 +12,12 @@ const resultSchema = z.object({ actual_category: z.enum(['up', 'neutral', 'down'
 }).passthrough()
 const schema = z.object({ owner_id: z.string(), run_id: z.string(), run_status: z.string().optional(),
   instrument_id: z.string().nullable(), horizon: z.string().nullable(),
+  partition: decisionSettingsPartitionV1Schema.nullable().optional(),
+  published_at: z.string().datetime({ offset: true }).nullable().optional(),
+  forecast_as_of: z.string().datetime({ offset: true }).nullable().optional(),
+  forecast_window_start: z.string().datetime({ offset: true }).nullable().optional(),
+  forecast_window_end: z.string().datetime({ offset: true }).nullable().optional(),
+  publication_status: z.enum(['available', 'unavailable']).nullable().optional(),
   admission_ref: z.object({ ref: z.string(), hash: z.string() }).strict().nullable(), baseline_probabilities: probabilities,
   final_probabilities: probabilities, action: z.object({ action: z.string(), target_side: z.string() }).strict().nullable(),
   positioning: positioningSchema.nullable().optional(),

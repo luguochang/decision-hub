@@ -1,21 +1,22 @@
 """Read-only, point-in-time event projection from frozen public material."""
 
 import math
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, cast
 
 from .positioning_event_catalog import CatalogEntry, grade_from_measurement, load_catalog
-from .positioning_event_material import read_event_material
+from .positioning_event_coverage import audit_coverage, load_coverage_manifest
+from .positioning_event_material import read_event_coverage_manifest, read_event_material
+from .positioning_event_timing import (
+    calendar_sort_key,
+    calendar_visible,
+    timestamp,
+    timing_bounds,
+    timing_fields,
+)
 
 PROTECTION = "公布前控制杠杆和仓位；等待实际值与价格确认，缺少方向证据时保持观望。"
-
-
-def timestamp(value: str | datetime) -> datetime:
-    result = datetime.fromisoformat(value) if isinstance(value, str) else value
-    if result.tzinfo is None or result.utcoffset() is None:
-        raise ValueError("event_timezone_required")
-    return result.astimezone(UTC)
 
 
 def _target_threshold(row: dict[str, Any]) -> float | None:
@@ -154,18 +155,26 @@ def _card(
     material: dict[str, Any],
     as_of: datetime,
 ) -> dict[str, Any]:
-    scheduled = timestamp(event["scheduled_at"])
-    due = scheduled - timedelta(hours=72)
+    timing = timing_fields(event)
+    exact = timing["time_precision"] == "exact"
+    scheduled, end = timing_bounds(event)
+    due = scheduled - timedelta(hours=72) if exact else None
+    election = entry.family == "us_federal_election"
     consensus = event.get("consensus") or {}
-    available = _consensus_available(consensus, as_of, scheduled)
+    available = exact and not election and _consensus_available(consensus, as_of, scheduled)
     gaps = list(event.get("gaps", [])) + ([] if available else ["expected_unknown"])
     scenarios = _scenario_probabilities(
         material.get("surprise_history", []), entry.family, as_of, gaps
-    )
+    ) if exact and not election else []
     if not available:
         scenarios = [s | {"probabilities": None} for s in scenarios]
     state = "volatility_only"
-    if as_of < due:
+    if not exact:
+        state = ("window_open" if timing["time_precision"] == "window" and scheduled <= as_of
+                 and (end is None or end > as_of) else "released" if
+                 timing["time_precision"] == "window" and end is not None and end <= as_of
+                 else "calendar_only")
+    elif due is not None and as_of < due:
         state = "not_due"
     elif as_of >= scheduled:
         state = "released"
@@ -173,7 +182,7 @@ def _card(
         state = "scenario_estimate"
     measurement = _measurement(entry, material, as_of)
     measured = measurement.get("measured_grade", entry.measured_grade)
-    if any(s["probabilities"] is None for s in scenarios):
+    if not scenarios or any(s["probabilities"] is None for s in scenarios):
         gaps.append("insufficient_sample")
     if measured is None:
         gaps.append("volatility_measurement_insufficient")
@@ -182,13 +191,13 @@ def _card(
         family=entry.family,
         title=entry.title,
         phase=event.get("phase"),
-        scheduled_at=scheduled.isoformat(),
+        **timing,
         known_at=timestamp(event["known_at"]).isoformat(),
         source_url=event["source_url"],
         grade=measured,
         requested_grade=entry.requested_grade,
         card_state=state,
-        due_at=due.isoformat(),
+        due_at=due.isoformat() if due else None,
         consensus_value=consensus["value"] if available else None,
         consensus_source_url=consensus["source_url"] if available else None,
         consensus_known_at=timestamp(consensus["known_at"]).isoformat() if available else None,
@@ -208,6 +217,10 @@ def _card(
 
 
 def _guidance(event: dict[str, Any]) -> str:
+    if event.get("family") == "us_federal_election":
+        return ("机制假设：财政与监管预期、利率与美元预期及风险偏好可能传导至加密资产；"
+                "未验证影响方向或强度，方向概率未知。关票后非正式结果、计票核对与认证分阶段，"
+                "进度及完成时刻未核验；关票时间不代表结果公布时间。")
     if event.get("derived_rule"):
         return PROTECTION + " 此日程按官网公开到期规则推导，并非逐日公告。"
     if "known_press_conference_only" in event.get("gaps", []):
@@ -219,6 +232,7 @@ def event_dashboard(
     catalog: list[CatalogEntry],
     material: dict[str, Any],
     as_of: datetime,
+    coverage_manifest: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     cutoff = timestamp(as_of)
     entries = {r.family: r for r in catalog}
@@ -227,22 +241,26 @@ def event_dashboard(
         for e in material.get("events", [])
         if e.get("family") in entries
         and timestamp(e["known_at"]) <= cutoff
-        and timestamp(e["scheduled_at"]) >= cutoff
+        and calendar_visible(e, cutoff)
         and e.get("source_url", "").startswith("https://")
     ]
     cards = [_card(entries[e["family"]], e, material, cutoff) for e in events]
-    cards.sort(key=lambda r: (r["scheduled_at"], r["event_key"]))
+    cards.sort(key=calendar_sort_key)
     projected = [r.model_dump() | _measurement(r, material, cutoff) for r in catalog]
-    covered = {e["family"] for e in events}
+    covered = {e["family"] for e in events
+               if (end := timing_bounds(e)[1]) is None or end >= cutoff}
     return dict(
         schema_version="positioning-events.v1",
         as_of=cutoff.isoformat(),
         catalog=projected,
         events=cards,
         uncovered_families=sorted(set(entries) - covered),
+        coverage_audit=audit_coverage(catalog, events,
+            load_coverage_manifest() if coverage_manifest is None else coverage_manifest, cutoff),
     )
 
 
 def read_event_dashboard(as_of: datetime, material_path: Path | None = None) -> dict[str, Any]:
     material, _path = read_event_material(material_path)
-    return event_dashboard(load_catalog(), material, as_of)
+    return event_dashboard(load_catalog(), material, as_of,
+                           coverage_manifest=read_event_coverage_manifest(material))

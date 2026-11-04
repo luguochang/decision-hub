@@ -4141,3 +4141,22 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 ## FULL-REMEDIATION-PRE 2026-11-04T16:50:34.467355+00:00
 
 用户明确要求完整原T0–T9欠项及最近选举/概率/后台/页面问题统一实施、自测、修复、本地提交。已建全目标，原45项+新增N01–N16分别列四档验收；P0不替代全完成。方案见FULL_REMEDIATION_PLAN_2026-11-05.md，原账本只读复刻及SHA在新ledger。第一批拟修改：事件catalog/material/timing/coverage及既有API/UI；固定ResearchSignalBoard摘要与analysis/schedule只读时点；live/full采样代理刷新。原因与精确测试见计划B–D，尚未执行代码修改/RED/GREEN。原研究空闲RO核验后按官方stop-dev进入维护，再一次集中修改和定向测试；旧DB/owner/报告/唯一留出及负结果保持，付费周期/模拟资金预算未定不启用。D:/DH-FULL-20261105/保存每步失败与命令；继承最新用户本地commit授权覆盖旧no-commit，不push。
+
+
+## FULL-BATCH-N07-N08 2026-11-04T17:09:58.870814+00:00
+
+维护前RO activeRun/link0，27Run/2485角色/3artifact基线已存。原官方stop首次exit1（owner复核与退出交错），原host真实exit0，status absent/42身份全absent/listeners[]，未重复stop。新stop仅post-request复核catch，在旧owner已明确absent/reused时跳过fresh发现，alive/unknown及新launch仍拒绝；原RED3FAIL2PASS，关联36PASS，Root独立新5PASS，静态0。真实默认服务复测仍待本批源码冻结重启，不将受控测试冒真实stop已修。
+
+代理切端口/移除缓存问题真实RED4FAIL2PASS；live/full刷新行情tail/funding同次地址，MockTransport隔离、无新重试、无系统代理改动。最终关联66PASS、Ruff/Pyright0，非作者C0I0且独立6PASS；首次误拼测试路径exit4和新test E501均保留并纠正，不冒PASS。证据D:/DH-FULL-20261105/proxy-patch/及stop-race/。B/C正独立实施，整链preparation源码变化冲突留待全员冻结后一次重验，不放宽原guard。
+
+已新增选举与旧预测事实说明ELECTION_AND_FORECAST_REVIEW_2026-11-05.md；当前只读核实11月3–4无新发表，新增admitted不能当预测。四个缺日CHECKSUM公开原端点仍404，未取得认证原件、未改原数据/October评分，证据history-gaps/availability.json。完整目标继续active，预算/模拟初值待用户参数，未启付费周期。
+
+
+## FULL-BATCH-B-C-FROZEN 2026-11-04T17:32:49.162442+00:00
+
+B事件/宏观日期/独立coverage与C固定摘要已实现，原511事件/测量/history不改，新增5选举条目known_at真实；索引Root采用final sha686e2adb…。UI首审I1账户分区混用和I2下次采样缺失均真实RED→修复，复审C0I0。Root冻结42文件后统一Python108PASS、Vitest90PASS、最新全app noEmit0，SHA前后同；此前snapshot_changed在冻结整链已通过。源码和数据前像/失败/命令/退出码全在D:/DH-FULL-20261105/。当前4非选举来源域仍incomplete、无新方向概率、全目标未完成。详细FULL_REMEDIATION_PROGRESS_2026-11-05.md；本地阶段提交后原官方入口恢复，再真实GUI/运行复验。没有付费研究/新paper/交易或全仓发布构建。
+
+
+## FULL-BATCH-FORMAT 2026-11-04T17:37:15.339164+00:00
+
+首轮暂存空白检查因positioning_live原CRLF新增行失败，正确中止、未commit。保留原格式前像，仅该文件统一LF，Python AST完全相同，SHA由45af16ec…变ff2df137…。新最终源已实际重跑代理6例+原计划槽真实准入1例共7PASS/45.48s，原108/90/noEmit0的功能结论按AST等价保留；全部格式错误/命令/退出码在stage-check.log与proxy-patch/lf-format-correction.json、integration/format-final-result.json。现在重新暂存检查通过后才提交和恢复服务，不绕过保护。

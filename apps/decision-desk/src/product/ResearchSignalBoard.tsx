@@ -8,6 +8,7 @@ import { MacroLiquidity } from './MacroLiquidity'
 import { EventPrevisionPanel } from './EventPrevisionPanel'
 import { PositioningSummary, ProbabilityComparison, signalPercent, signalTime } from './PositioningSummary'
 import { PositioningObservation } from './PositioningObservation'
+import { FixedStatusSummary, type SummaryOperations } from './FixedStatusSummary'
 import './ResearchSignalBoard.css'
 
 const sections = [['signal-latest', '最新判断与建议'], ['signal-market', '市场风险与宏观'], ['signal-events', '重要事件'], ['signal-history', '分析历史与效果']] as const
@@ -112,7 +113,7 @@ function MonitoringAlerts({ alerts }: { alerts: PositioningOverview['instruments
     </>}
   </section>
 }
-type SignalBoardProps = { focus?: string | null; events?: ReactNode }
+type SignalBoardProps = { focus?: string | null; events?: ReactNode; operations?: SummaryOperations }
 export function ResearchSignalBoard(props: SignalBoardProps) {
   const records = useSharedAnalysisRecords()
   return records ? <ResearchSignalBoardView {...props} records={records} /> : <StandaloneSignalBoard {...props} />
@@ -121,7 +122,7 @@ function StandaloneSignalBoard(props: SignalBoardProps) {
   const records = useAnalysisRecords()
   return <ResearchSignalBoardView {...props} records={records} />
 }
-function ResearchSignalBoardView({ focus, events, records }: SignalBoardProps & { records: AnalysisRecordsState }) {
+function ResearchSignalBoardView({ focus, events, records, operations }: SignalBoardProps & { records: AnalysisRecordsState }) {
   const [symbol, setSymbol] = useState<'BTCUSDT' | 'ETHUSDT'>('BTCUSDT')
   const overview = useQuery({ queryKey: ['positioning-overview', records.owner, records.epoch], queryFn: ({ signal }) => positioningOverviewApi.read(signal),
     enabled: Boolean(records.owner), retry: false, refetchInterval: 60_000, refetchOnWindowFocus: false })
@@ -132,6 +133,7 @@ function ResearchSignalBoardView({ focus, events, records }: SignalBoardProps & 
   const scroll = (id: string) => document.getElementById(id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
   useEffect(() => { if (focus && sections.some(([id]) => id === focus)) document.getElementById(focus)?.scrollIntoView?.({ block: 'start' }) }, [focus])
   return <div className="research-signal-board"><nav className="signal-navigation" aria-label="研究固定区域">{sections.map(([id, title]) => <button key={id} type="button" onClick={() => scroll(id)}>{title}</button>)}</nav>
+    <FixedStatusSummary key={`${records.owner}:${records.epoch}`} records={records} snapshot={snapshot} snapshotFailed={overview.isError} operations={operations} />
     <section id="signal-latest" className="product-card signal-section" aria-label="最新判断与建议"><div className="product-card-head"><h2>最新判断与建议</h2><a href="#/home?focus=signal-latest">固定链接</a></div>
       {records.runs.isError && <p role="alert">研究列表读取失败，当前最新判断未知。</p>}
       <LatestResearch rows={records.rows} owner={records.owner} epoch={records.epoch} loading={records.runs.isLoading} />

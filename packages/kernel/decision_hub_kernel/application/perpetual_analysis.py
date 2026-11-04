@@ -56,12 +56,17 @@ def _report_fields(report: dict[str, Any]) -> dict[str, Any]:
     publication = report.get("action_publication") or {}
     revision = publication.get("revision") if publication.get("status") == "available" else None
     selected = revision["selected_candidate"] if revision else None
+    target = publication.get("target") if revision else None
     return dict(
         final_probabilities=primary["market_distribution"]["direction_distribution"]["probabilities"],
         action={"action": selected["action"], "target_side": selected["target_side"]}
         if selected else None,
         reason=artifact["summary"], valid_until=revision["valid_until"] if revision else None,
         gaps=primary.get("gaps", []),
+        published_at=report.get("published_at"), forecast_as_of=primary.get("as_of"),
+        forecast_window_start=target.get("window_start") if target else None,
+        forecast_window_end=target.get("window_end") if target else None,
+        publication_status=publication.get("status", "unavailable"),
     )
 
 
@@ -74,6 +79,8 @@ def _metadata(
         baseline_probabilities=None, final_probabilities=None,
         action=None, reason=None, valid_until=None, gaps=[], error_code=run.error_code,
         report_error=None, score=None, score_error=None,
+        partition=None, published_at=None, forecast_as_of=None,
+        forecast_window_start=None, forecast_window_end=None, publication_status=None,
     )
 
 
@@ -103,7 +110,8 @@ class PerpetualAnalysisQuery:
                 owner_id, run, admission["partition"]["instrument_id"],
                 admission["context"]["horizon"],
             )
-            result.update(admission_ref=reference, baseline_probabilities=_baseline(admission))
+            result.update(admission_ref=reference, baseline_probabilities=_baseline(admission),
+                          partition=admission["partition"])
             if "positioning_conditional" in admission:
                 from .perpetual_positioning_source import positioning_projection
 

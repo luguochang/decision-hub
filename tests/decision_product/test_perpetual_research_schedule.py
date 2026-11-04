@@ -201,6 +201,28 @@ async def test_periodic_slot_uses_common_claim_and_real_automatic_admission(bind
     assert request.execution_budget.total_deadline_seconds == 3600
 
 
+def test_schedule_current_keeps_slot_time_and_trigger_kind_without_preparation(binding_case):
+    from packages.kernel.decision_hub_kernel.application.perpetual_research_schedule import (
+        PerpetualResearchScheduleService,
+    )
+    from packages.runtime_adapters.perpetual_research_entry import (
+        configured_perpetual_research_services,
+    )
+
+    case = binding_case
+    clock = [AT.replace(minute=59, second=0)]
+    entry = configured_perpetual_research_services(
+        case["db"], source=case["source"], now=lambda: clock[0]).entry
+    driver = PerpetualResearchScheduleService(case["db"], entry, now=lambda: clock[0])
+    driver.save(OWNER, body(case))
+    clock[0] = AT + timedelta(hours=1)
+    driver.discover()
+    view = driver.current(OWNER, case["settings"].partition, "24h")
+    assert view["last_slot"]["scheduled_at"] == "2026-10-18T13:00:00Z"
+    assert view["last_slot"]["trigger_kind"] == "perpetual_periodic"
+    assert view["last_slot"]["run_id"] is None
+
+
 @pytest.mark.asyncio
 async def test_paused_preparation_and_expired_slots_create_no_run(binding_case):
     module = importlib.import_module(

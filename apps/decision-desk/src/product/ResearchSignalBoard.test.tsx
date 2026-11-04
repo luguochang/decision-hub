@@ -14,6 +14,7 @@ import type { ResearchRunView } from '../api/types'
 import { ProductPages } from './ProductPages'
 import { AnalysisRecordsTable } from './AnalysisRecords'
 import { analysisRecordsApi, type AnalysisRecord } from './analysisRecordsApi'
+import { perpetualResearchSchedules, type ScheduleView } from '../api/perpetualResearchSchedules'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 vi.mock('./RiskDashboard', () => ({ RiskDashboard: () => null }))
@@ -200,5 +201,27 @@ it('告警刷新为resolved后保留历史原文和时间，不再冒充active',
     expect(alert.textContent).toContain('已解除'); expect(alert.textContent).toContain('历史')
     expect(alert.textContent).toContain('主要交易所数据曾超时')
     expect(alert.querySelector('time')?.dateTime).toBe('2026-11-01T00:00:00Z')
+  })
+})
+
+it('固定摘要同屏保留已过期发表概率和最新失败，并显示当前分区未启用周期', async () => {
+  owner = 'owner'
+  const partition = { account_kind: 'user_declared' as const, account_id: 'declared', instrument_id: 'okx:BTC-USDT-SWAP' as const, profile_ref: 'profile' }
+  saveSettingsSelection(owner, partition)
+  vi.spyOn(settingsApi, 'current').mockResolvedValue(null)
+  vi.spyOn(perpetualResearchSchedules, 'current').mockResolvedValue({ owner_id: owner, partition, horizon: '4h', state: 'not_enabled',
+    state_version: 0, next_due_at: null, last_slot: null, missed_slots: 0, receipt: null, revision: null, schema_version: 'perpetual-research-schedule-view.v1' } as ScheduleView)
+  vi.mocked(analysisRecordsApi.runs).mockResolvedValue([run('published'), run('new-failure', 'failed', '2026-11-02T00:00:00Z')])
+  vi.spyOn(analysisRecordsApi, 'read').mockImplementation(async id => ({ ...record(id), owner_id: owner!, partition,
+    published_at: id === 'published' ? '2026-11-01T00:30:00Z' : null, forecast_as_of: '2026-11-01T00:00:00Z',
+    forecast_window_start: '2026-11-01T00:30:00Z', forecast_window_end: '2026-11-01T04:30:00Z',
+    ...(id === 'new-failure' ? { final_probabilities: null, action: null, reason: null, error_code: 'provider_credits_exhausted' } : {}) }))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const summary = host.querySelector('#signal-status')
+    expect(summary).not.toBeNull()
+    for (const text of ['40%', '已过期', '最近研究失败', '周期研究未启用', '当前额度未核验', '手填账户']) expect(summary!.textContent).toContain(text)
+    expect(summary!.querySelector('a[href="#/report?run=published"]')).not.toBeNull()
+    expect(summary!.querySelector('a[href="#/runs?run=new-failure"]')).not.toBeNull()
+    expect(summary!.textContent).not.toContain('下次计划：2026')
   })
 })

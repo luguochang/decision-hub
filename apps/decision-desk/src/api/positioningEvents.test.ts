@@ -1,6 +1,25 @@
 import { expect, it } from 'vitest'
 import { positioningEventsSchema } from './positioningEvents'
 
+it('接受全国日期与开放观察窗口，拒绝伪造精确时刻和选举方向概率', () => {
+  const at = '2026-11-05T00:00:00Z'
+  const event = { event_key: 'election:US', family: 'us_federal_election', title: '美国联邦选举', phase: 'voting',
+    scheduled_at: null, scheduled_date: '2026-11-03', time_precision: 'date', source_timezone: null, jurisdiction: 'US',
+    window_start_at: null, window_end_at: null, known_at: at, source_url: 'https://www.fec.gov/', grade: null, requested_grade: 'S',
+    card_state: 'calendar_only', due_at: null, consensus_value: null, consensus_status: 'expected_unknown', probabilities: null,
+    scenarios: [], volatility_context: { measured_vol_ratio: null, sample_count: 0, coverage: {} }, dvol: null, crowding: null,
+    protective_guidance: '机制假设；方向概率未知', gaps: [] }
+  const response = (change: Record<string, unknown> = {}) => ({ schema_version: 'positioning-events.v1', as_of: at,
+    catalog: [], uncovered_families: [], events: [{ ...event, ...change }] })
+  expect(positioningEventsSchema.safeParse(response()).success).toBe(true)
+  expect(positioningEventsSchema.safeParse(response({ time_precision: 'window', scheduled_date: null, phase: 'count_reporting',
+    source_timezone: 'America/New_York', jurisdiction: 'US-VA', window_start_at: '2026-11-04T00:00:00Z', card_state: 'window_open' })).success).toBe(true)
+  for (const change of [{ scheduled_at: at }, { source_timezone: 'Invalid/Zone' }, { scheduled_date: '2026-02-30' },
+    { probabilities: { up: .5, neutral: .2, down: .3 } }, { consensus_status: 'public_consensus', consensus_value: 2,
+      scenarios: [{ scenario: 'above', sample_count: 12, probabilities: { up: .5, neutral: .2, down: .3 }, action: '未知' }] }])
+    expect(positioningEventsSchema.safeParse(response(change)).success).toBe(false)
+})
+
 it('validates a separate generic event response and rejects false directions without consensus', () => {
   const at = '2026-11-01T12:00:00Z'
   const card = { event_key: 'pce:fixture', family: 'pce', title: '美国 PCE 与个人收支',

@@ -53,7 +53,7 @@ def positioning_events_router(
             if cutoff > timestamp(clock()):
                 raise HTTPException(422, "event_as_of_future")
             return await run_in_threadpool(dashboard, cutoff)
-        except ValueError as error:
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
             if "timezone" in str(error):
                 raise HTTPException(422, "event_timezone_required") from None
             raise HTTPException(409, "event_frozen_material_invalid") from None
