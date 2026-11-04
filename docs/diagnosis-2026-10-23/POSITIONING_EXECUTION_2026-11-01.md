@@ -292,3 +292,8 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 新增运行前置事实：realtime原PID21784/启动ticks639294034204446461/restart_count0仍在运行；采样器和funding客户端构造时读取并缓存getproxies值，后续trust_env=False，不能自动接收端口变化（positioning_live.py:145、positioning_live_full.py:142、market/positioning.py:251）。根据原7890启动配置与无重启事实，后台仍应沿旧地址；不能将其旧快照当成新7892线路测试结果。切同端口节点无需为此重启，换端口后需受控重建采样器或刷新所属worker。
 
 未执行重启：新7892连普通HTTPS也失败，先重启不能解决该外部访问故障。待新端口可访问行情后，再沿原官方路径受控刷新并验证新有效采样；这项本地运行刷新明确保留未执行，不能写成只有科研门未过。当前后台任务Running，旧有5分钟采集继续保留失败。无模型调用/付费周期/源码变动，不扩大支线。全部原件D:/DH-P0-20261104/proxy-retry-20261104T161242Z/，本轮重试未完成P0。
+
+
+## P0 结案证据 — 2026-11-05T00:29:13.286576+08:00（北京时间）
+
+用户切换后的7892普通HTTPS200、Binance451/OKX时间接口仍失败；原helper只停止verified realtime树，原supervisor重起21784→19652/restart1，其他九角色身份同，源不改。新00:25:10后台采集BTC2项/ETH4项真实成功，具体值/来源/周期时间与SHA已Root和非作者核；22项error、聚合source_times null/full unknown/M1未合格保留。P0服务恢复与前置核清、新有效采样证据已足，记录提交后标complete；不是完整行情、周期预测或P1–P4通过。旧Run/输出/artifact/设置哈希同，active run/link0、schedule0、未启新付费研究。详见P0_RUNTIME_RESULT_2026-11-04.md最新结案节及D:/DH-P0-20261104/proxy-retry-20261104T162132Z/。不再因P0另跑模型/训练/旧性能支线。

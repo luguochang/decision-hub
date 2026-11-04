@@ -74,3 +74,22 @@ P0剩余：访问线路恢复后由现有后台生成一轮有真实可用指标
 新增运行前置事实：realtime原PID21784/启动ticks639294034204446461/restart_count0仍在运行；采样器和funding客户端构造时读取并缓存getproxies值，后续trust_env=False，不能自动接收端口变化（positioning_live.py:145、positioning_live_full.py:142、market/positioning.py:251）。根据原7890启动配置与无重启事实，后台仍应沿旧地址；不能将其旧快照当成新7892线路测试结果。切同端口节点无需为此重启，换端口后需受控重建采样器或刷新所属worker。
 
 未执行重启：新7892连普通HTTPS也失败，先重启不能解决该外部访问故障。待新端口可访问行情后，再沿原官方路径受控刷新并验证新有效采样；这项本地运行刷新明确保留未执行，不能写成只有科研门未过。当前后台任务Running，旧有5分钟采集继续保留失败。无模型调用/付费周期/源码变动，不扩大支线。全部原件D:/DH-P0-20261104/proxy-retry-20261104T161242Z/，本轮重试未完成P0。
+
+
+## P0 当前结案结论 — 2026-11-05T00:29:13.286576+08:00（北京时间；覆盖上方历史执行状态）
+
+**本次P0的服务恢复、账户/周期前置核清与新有效采样已有完整证据，可结案。行情仍部分不可用，P1–P4未随此通过。** 本结论不要求全28指标、全特征或模型合格；也没有用“仅有新失败快照”替代有效采样。
+
+- 当前代理127.0.0.1:7892：普通HTTPS200；Binance时间接口451、OKX时间接口ConnectError。时间接口探针不代表同站所有接口均不可达，后续真实采集已取得部分OKX数据。
+- 旧采样器缓存7890的问题已处理：只调用原Get-DevelopmentVerifiedProcesses核实owner、PID/ticks及实时父子树，再用原Stop-ProductProcessTree停止该实时树，残留0；原supervisor自行按原角色配置补起，未另造worker或写stop.request。旧PID21784→19652、restart_count0→1，其他九个角色身份均相同，源码未改。不是完整应用安全停止/重启或系统重启恢复验收。
+- 原launch20261104T153521975Z继续running/verified，API/网页200；API、realtime、两研究lane、documents、historical均有新online心跳，Evolution明确禁用。原一次隐藏OS任务继续运行，watchdog.pause保留，不自动创建新的周期或系统启动触发。
+- 刷新后后台自然完成采集，非手动tick：collection_started_at=2026-11-04T16:24:50.295815+00:00，snapshot as_of=2026-11-04T16:25:10.340718+00:00（北京时间00:25:10），SHA256 02447daaa41abc126b56309667be8204491288554178792757cf0b409f632554已核同。BTC 2项成功（OKX OI/taker），ETH 4项成功（OKX OI/多空比/taker、Deribit DVOL）；具体真实数值、公开来源和抓取/周期时间在successful-metrics.json，已再次核对其非空数值和时点。比率为刚结束5分钟周期，DVOL为当小时值，不能统称旧值填补。
+- **仍有22项error**，聚合binance/okx source_times仍null、full state unknown、M1 not_qualified，资金费等关键输入缺失保持未知。这里只证明部分有效新采样，不能据此宣称完整行情、概率预测、保护建议或自动周期可用。
+- 旧26Run/2485角色元数据/3artifact哈希及设置identity均同，当前Run27（含此前已披露的新增priority50 admitted）、角色2485/artifact3/Evolution34均未增加；active run/link0，schedule0，RO query_only1/changes0。没有新付费研究或交易。
+- 当前BTC/ETH仍user_declared，独立paper创建/绑定的原路径已核清，初始模拟资金、标的期限/频率、预算与停止条件尚未决定；未创建paper或假改账户类型。旧离线原因UNKNOWN保留，codexai.club额度未新探测。这些是已核清的前置/阻断，不是P0已启用周期的证明。
+
+独立范围审计p0_exit_evidence：补齐6项真实值、来源和时点后，原P0“实际在线及新采样”证据充足；未发现其他明确P0必需项未证。独立数据核对p0_startup_safety确认六项真实新值及相应周期，完整行情/特征资格仍未通过。Root已实际读取同SHA原snapshot复核，不只依赖摘要或代理报告。
+
+前轮失败及blocked记录完整保留。本次正文/双日志追加后做本地commit，再将当前P0目标标complete；工具返回为最终状态。P1两个真实计划槽/自然4h评分、P2页面固定展示与事件补漏、P3双币三期限、P4科研数据与长期要求继续未完成，未自动开启后续付费目标。完整停止/启动、断电/睡眠/系统重启自动恢复未新验。
+
+本次证据：D:/DH-P0-20261104/proxy-retry-20261104T162132Z/（refresh-request、refresh-stop-result、refresh-observation01、successful-metrics、post-refresh-state、completion-audit）；当前在线/新采集原件observation-proxy-refresh01.json。源码检查复用未变版本已通过的2例/四配置回归、Ruff与Parser，不重复全仓检查/发布构建/训练。
