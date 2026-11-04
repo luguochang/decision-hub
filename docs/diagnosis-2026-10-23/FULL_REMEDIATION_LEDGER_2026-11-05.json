@@ -232,24 +232,43 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+        "live": "PASS_CURRENT479_BTC_ETH_HISTORY27_DESKTOP390_OLD_PROBABILITIES_WINDOWS_SCORES",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "INDEPENDENT_UI_I1_I2",
           "PY108",
           "REUSE",
           "TSC0",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+        "scope_limit": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+          "live": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
-        "remaining_required_or_external_conditions": [
-          "Current fixed-summary desktop/narrow GUI using actual owner; do not replace original history proof."
+        "closure_assessment": "CURRENT_SCOPED_HISTORY_GUI_VERIFIED",
+        "remaining_required_or_external_conditions": [],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT479_HISTORY_GUI_NOT_FRESH_RESEARCH",
+          "evidence": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3."
+        },
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Current fixed-summary desktop/narrow GUI using actual owner; do not replace original history proof."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
         ]
       }
     },
@@ -467,25 +486,44 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+        "live": "PASS_CURRENT479_BTC_ETH_HISTORY27_DESKTOP390_OLD_PROBABILITIES_WINDOWS_SCORES",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "INDEPENDENT_UI_I1_I2",
           "PY108",
           "REUSE",
           "TSC0",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+        "scope_limit": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "原12行/三列概率/评分旧核心保留；新analysis投影与固定摘要已定向测试，不能借旧GUI认证新摘要。",
+          "live": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
-        "remaining_required_or_external_conditions": [
-          "Current fixed-summary desktop/narrow GUI using actual owner; do not replace original history proof."
-        ]
+        "closure_assessment": "CURRENT_SCOPED_HISTORY_GUI_VERIFIED",
+        "remaining_required_or_external_conditions": [],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Current fixed-summary desktop/narrow GUI using actual owner; do not replace original history proof."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT479_HISTORY_GUI_NOT_FRESH_RESEARCH",
+          "evidence": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3."
+        }
       }
     },
     {
@@ -702,14 +740,16 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+        "live": "CURRENT479_HISTORY_GUI_PASS_FRESH_PUBLICATION_COHORT_STILL_OPEN",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "INDEPENDENT_UI_I1_I2",
           "PY108",
           "REUSE",
           "TSC0",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED",
+          "RESEARCH_PREREQUISITES"
         ],
         "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
         "tier_limits": {
@@ -720,7 +760,33 @@
         "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
         "remaining_required_or_external_conditions": [
           "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+            "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
+            "remaining_required_or_external_conditions": [
+              "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT479_OLD_HISTORY_GUI_ONLY",
+          "evidence": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Does not close genuine new specialist/reviewer/publication/owner-read cohort; original required fresh acceptance remains open."
+        },
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        }
       }
     },
     {
@@ -4966,13 +5032,14 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+        "live": "SCOPED_OLD_ADMISSION_REFERENCE_DISPLAY_VERIFIED_NEW_RESEARCH_CONSUMPTION_SEPARATE",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
         "scope_limit": "原条件材料绑定/旧概率模块未改；宏观事件frozen投影改为保日期窗口，PY108覆盖兼容/PIT，真实本轮研究仍未验。",
         "tier_limits": {
@@ -4981,7 +5048,25 @@
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
         "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
-        "remaining_required_or_external_conditions": []
+        "remaining_required_or_external_conditions": [],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "PENDING_CURRENT_CHANGED_ACCEPTANCE",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_OLD_ADMISSION_PRIOR_AND_CONDITIONAL_REFERENCE_DISPLAY",
+          "evidence": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Current history projection and scoped binding tests preserve optional material/qualification compatibility; new specialist consumption is not claimed and remainsT5.2/T5.3/T9.3."
+        }
       }
     },
     {
@@ -5300,7 +5385,8 @@
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "RESEARCH_PREREQUISITES"
         ],
         "scope_limit": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
         "tier_limits": {
@@ -5308,10 +5394,26 @@
           "live": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+        "closure_assessment": "MANDATORY_REAL_RESEARCH_NOT_EXECUTED_CURRENT_ROUTE_UNCONFIRMED",
         "remaining_required_or_external_conditions": [
-          "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
-          "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+          "Genuine BTC/ETH specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read cohort remain not executed.",
+          "Manual4h has saved estimated10USD/3600s and method/account parameters under existing session authorization; do not impose new periodic paper/cadence/daily-budget prerequisites. Current route balance/availability remains unknown, not proven exhausted; no invented quota or blind paid retries."
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "superseded_execution_observations": [
+          {
+            "remaining_required_or_external_conditions": [
+              "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
+              "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+            ],
+            "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+            "note": "Budget wording superseded by verified single4h parameters/current balance unknown; periodic choices are separate."
+          }
         ]
       }
     },
@@ -5631,7 +5733,8 @@
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "RESEARCH_PREREQUISITES"
         ],
         "scope_limit": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
         "tier_limits": {
@@ -5639,10 +5742,26 @@
           "live": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+        "closure_assessment": "MANDATORY_REAL_RESEARCH_NOT_EXECUTED_CURRENT_ROUTE_UNCONFIRMED",
         "remaining_required_or_external_conditions": [
-          "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
-          "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+          "Genuine BTC/ETH specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read cohort remain not executed.",
+          "Manual4h has saved estimated10USD/3600s and method/account parameters under existing session authorization; do not impose new periodic paper/cadence/daily-budget prerequisites. Current route balance/availability remains unknown, not proven exhausted; no invented quota or blind paid retries."
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "superseded_execution_observations": [
+          {
+            "remaining_required_or_external_conditions": [
+              "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
+              "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+            ],
+            "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+            "note": "Budget wording superseded by verified single4h parameters/current balance unknown; periodic choices are separate."
+          }
         ]
       }
     },
@@ -5956,25 +6075,55 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "ETH_PASS_BTC_FAILED_ORIGINAL120S_NO_RETRY",
+        "live": "PASS_SCOPED_DIRECT_OWNER13_ETH_AT8D3_BTC_AT360_AND479_ANALYSIS_GUI",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "OWNER_CURRENT",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "原两旧owner13真实PASS作为历史保留；读链使用perpetual_macro_context已变，更强当前owner认证需真实回读，已知旧R5缺原件不改成全历史PASS。",
+        "scope_limit": "ETH direct owner13 belongs to8d3, BTC direct owner13 to360e2a after a new idle official launch.479 verifies analysis projection/history GUI for both, not a fresh479 direct report13 repetition. InitialBTC120s timeout and Nov2 bad53e9 original remain retained/failclosed.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "Original historical PASS untouched. Current both-asset completion not proven; BTC cannot inherit ETH success.",
+          "live": "ETH direct owner13 belongs to8d3, BTC direct owner13 to360e2a after a new idle official launch.479 verifies analysis projection/history GUI for both, not a fresh479 direct report13 repetition. InitialBTC120s timeout and Nov2 bad53e9 original remain retained/failclosed.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "CURRENT_DUAL_ASSET_READBACK_PARTIAL_FAILED",
-        "remaining_required_or_external_conditions": [
-          "Diagnose current BTC single-read timeout from retained evidence before any further performance attempt; no retry authorized by this overlay."
-        ]
+        "closure_assessment": "SCOPED_OLD_OWNER_READBACK_AND_CURRENT_ANALYSIS_GUI_VERIFIED",
+        "remaining_required_or_external_conditions": [],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "ETH_PASS_BTC_FAILED_ORIGINAL120S_NO_RETRY",
+            "closure_assessment": "CURRENT_DUAL_ASSET_READBACK_PARTIAL_FAILED",
+            "remaining_required_or_external_conditions": [
+              "Diagnose current BTC single-read timeout from retained evidence before any further performance attempt; no retry authorized by this overlay."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "SCOPED_VERSION_REUSE_WITH_CURRENT479_GUI",
+          "direct_owner13": [
+            {
+              "instrument": "ETH",
+              "checkpoint": "8d3b491",
+              "evidence": "D:/DH-FULL-20261105/owner-readback/eth-current01.json"
+            },
+            {
+              "instrument": "BTC",
+              "checkpoint": "360e2a142aa8fb5696cc0dcf90a102652e1b92f4",
+              "evidence": "D:/DH-FULL-20261105/owner-readback/btc-current02-after-client-repair-summary.json"
+            }
+          ],
+          "current_analysis_GUI": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json"
+          ],
+          "limit": "ETH direct owner13 belongs to8d3, BTC direct owner13 to360e2a after a new idle official launch.479 verifies analysis projection/history GUI for both, not a fresh479 direct report13 repetition. InitialBTC120s timeout and Nov2 bad53e9 original remain retained/failclosed."
+        }
       }
     },
     {
@@ -6682,12 +6831,13 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "R9_UNCHANGED_RULE_WORKER_CLOCK_REUSED_CURRENT_PROXY_LIVE_SEPARATE",
+        "live": "R9_RULE_HOUR_REUSED_CURRENT_PROXY_SOURCE_AND_BACKGROUND_SAMPLING_VERIFIED_SCOPED",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "FORMAT7",
           "PROXY66",
-          "REUSE"
+          "REUSE",
+          "FINAL_SCOPED"
         ],
         "scope_limit": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
         "tier_limits": {
@@ -6695,11 +6845,29 @@
           "live": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
-        "remaining_required_or_external_conditions": [
-          "Actual current proxy-refreshed public sampling and preserved cadence/source-failure observations.",
-          "Do not repeat unchanged one-hour observer solely because of this overlay; assess only the modified proxy sampling behavior."
-        ]
+        "closure_assessment": "RULE_COMPONENT_REUSE_AND_AFFECTED_SAMPLING_VERIFIED",
+        "remaining_required_or_external_conditions": [],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "R9_UNCHANGED_RULE_WORKER_CLOCK_REUSED_CURRENT_PROXY_LIVE_SEPARATE",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual current proxy-refreshed public sampling and preserved cadence/source-failure observations.",
+              "Do not repeat unchanged one-hour observer solely because of this overlay; assess only the modified proxy sampling behavior."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "SCOPED_CURRENT_PROXY_SAMPLING_OBSERVED",
+          "evidence": [
+            "D:/DH-FULL-20261105/background-sampling-window.json",
+            "D:/DH-FULL-20261105/network-current-01.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original unchanged R9 rule/worker/clock hour evidence is reused. Current affected sampling cadence/source successes and failures are observed; no new full-HEAD hour, complete source coverage or protection profitability claim."
+        }
       }
     },
     {
@@ -7477,12 +7645,13 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "R9_UNCHANGED_RULE_WORKER_CLOCK_REUSED_CURRENT_PROXY_LIVE_SEPARATE",
+        "live": "R9_RULE_HOUR_REUSED_CURRENT_PROXY_SOURCE_AND_BACKGROUND_SAMPLING_VERIFIED_SCOPED",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "FORMAT7",
           "PROXY66",
-          "REUSE"
+          "REUSE",
+          "FINAL_SCOPED"
         ],
         "scope_limit": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
         "tier_limits": {
@@ -7490,11 +7659,29 @@
           "live": "风险/worker/clock规则源未改，可复用R9规则与13轮156评估/>3600秒组件证据；采样代理源已改，不把旧hour写成新HEAD全链真实hour。若仅代理改动，不自动新增整小时硬门，按受影响运行行为验收。",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
-        "remaining_required_or_external_conditions": [
-          "Actual current proxy-refreshed public sampling and preserved cadence/source-failure observations.",
-          "Do not repeat unchanged one-hour observer solely because of this overlay; assess only the modified proxy sampling behavior."
-        ]
+        "closure_assessment": "RULE_COMPONENT_REUSE_AND_AFFECTED_SAMPLING_VERIFIED",
+        "remaining_required_or_external_conditions": [],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "R9_UNCHANGED_RULE_WORKER_CLOCK_REUSED_CURRENT_PROXY_LIVE_SEPARATE",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual current proxy-refreshed public sampling and preserved cadence/source-failure observations.",
+              "Do not repeat unchanged one-hour observer solely because of this overlay; assess only the modified proxy sampling behavior."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "SCOPED_CURRENT_PROXY_SAMPLING_OBSERVED",
+          "evidence": [
+            "D:/DH-FULL-20261105/background-sampling-window.json",
+            "D:/DH-FULL-20261105/network-current-01.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original unchanged R9 rule/worker/clock hour evidence is reused. Current affected sampling cadence/source successes and failures are observed; no new full-HEAD hour, complete source coverage or protection profitability claim."
+        }
       }
     },
     {
@@ -9486,14 +9673,16 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+        "live": "CURRENT479_HISTORY_GUI_PASS_FRESH_PUBLICATION_COHORT_STILL_OPEN",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "INDEPENDENT_UI_I1_I2",
           "PY108",
           "REUSE",
           "TSC0",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED",
+          "RESEARCH_PREREQUISITES"
         ],
         "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
         "tier_limits": {
@@ -9504,7 +9693,33 @@
         "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
         "remaining_required_or_external_conditions": [
           "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+            "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
+            "remaining_required_or_external_conditions": [
+              "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT479_OLD_HISTORY_GUI_ONLY",
+          "evidence": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Does not close genuine new specialist/reviewer/publication/owner-read cohort; original required fresh acceptance remains open."
+        },
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        }
       }
     },
     {
@@ -9771,14 +9986,16 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+        "live": "CURRENT479_HISTORY_GUI_PASS_FRESH_PUBLICATION_COHORT_STILL_OPEN",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "INDEPENDENT_UI_I1_I2",
           "PY108",
           "REUSE",
           "TSC0",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED",
+          "RESEARCH_PREREQUISITES"
         ],
         "scope_limit": "Unchanged/version-matched dependency and frozen-evidence reuse is limited to the original tested behavior; this is not a fresh runtime claim.",
         "tier_limits": {
@@ -9789,7 +10006,33 @@
         "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
         "remaining_required_or_external_conditions": [
           "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "PENDING_REAL_NEW_PUBLICATION_AND_DESKTOP_NARROW_GUI",
+            "closure_assessment": "MANDATORY_REAL_GUI_COHORT_OPEN",
+            "remaining_required_or_external_conditions": [
+              "New genuine publication and owner-read cohort; formal actual desktop/narrow report and score verification."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT479_OLD_HISTORY_GUI_ONLY",
+          "evidence": [
+            "D:/DH-FULL-20261105/home-live05-2026-11-04T19-29-50-766Z/result.json",
+            "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Does not close genuine new specialist/reviewer/publication/owner-read cohort; original required fresh acceptance remains open."
+        },
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        }
       }
     },
     {
@@ -10127,25 +10370,46 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "scope_limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "live": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
         "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
         "remaining_required_or_external_conditions": [
-          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
           "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+              "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT520_CALENDAR_UI_SCOPED",
+          "evidence": [
+            "D:/DH-FULL-20261105/calendar-live04-2026-11-04T19-34-50-380Z/result.json",
+            "D:/DH-FULL-20261105/dec30-live01-2026-11-04T20-07-56-506Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        }
       }
     },
     {
@@ -10483,25 +10747,46 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "scope_limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "live": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
         "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
         "remaining_required_or_external_conditions": [
-          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
           "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+              "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT520_CALENDAR_UI_SCOPED",
+          "evidence": [
+            "D:/DH-FULL-20261105/calendar-live04-2026-11-04T19-34-50-380Z/result.json",
+            "D:/DH-FULL-20261105/dec30-live01-2026-11-04T20-07-56-506Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        }
       }
     },
     {
@@ -10839,25 +11124,46 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "scope_limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "live": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
         "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
         "remaining_required_or_external_conditions": [
-          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
           "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+              "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT520_CALENDAR_UI_SCOPED",
+          "evidence": [
+            "D:/DH-FULL-20261105/calendar-live04-2026-11-04T19-34-50-380Z/result.json",
+            "D:/DH-FULL-20261105/dec30-live01-2026-11-04T20-07-56-506Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        }
       }
     },
     {
@@ -11024,26 +11330,48 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "DIRECTIONAL_SCENARIOS_UNKNOWN_HISTORICAL_CONSENSUS_EMPTY",
+        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_DIRECTIONAL_SCENARIOS_UNKNOWN",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "scope_limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "live": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
         "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
         "remaining_required_or_external_conditions": [
-          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
           "Historical public consensus known_at/target data required before any directional scenario probability; remain null.",
           "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "DIRECTIONAL_SCENARIOS_UNKNOWN_HISTORICAL_CONSENSUS_EMPTY",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+              "Historical public consensus known_at/target data required before any directional scenario probability; remain null.",
+              "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT520_CALENDAR_UI_SCOPED",
+          "evidence": [
+            "D:/DH-FULL-20261105/calendar-live04-2026-11-04T19-34-50-380Z/result.json",
+            "D:/DH-FULL-20261105/dec30-live01-2026-11-04T20-07-56-506Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        }
       }
     },
     {
@@ -11381,25 +11709,46 @@
       "execution": {
         "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
         "tests": "PASS_CURRENT_AFFECTED_SCOPE",
-        "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+        "live": "CURRENT520_CALENDAR_DESKTOP390_VERIFIED_SOURCE_AND_DATA_LIMITS_RETAINED",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "FINAL_SCOPED"
         ],
-        "scope_limit": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+        "scope_limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
         "tier_limits": {
           "tests": "Reused original evidence retains its original count/version/limits; overlapping new groups are not summed.",
-          "live": "旧511事件/measurement/surprise逐对象保留；新代码/材料已变，PY108/UI90/MATERIAL只覆盖工程。19族8族min12、surprise0行及4域来源未复核不因选举补卡自动完成。",
+          "live": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage.",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
         "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
         "remaining_required_or_external_conditions": [
-          "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
           "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
-        ]
+        ],
+        "superseded_execution_observations": [
+          {
+            "observed_before_this_reconciliation": true,
+            "live": "ORIGINAL511_PRESERVED_NEW_CALENDAR_ENGINEERING_PASS_REAL_PAGE_PENDING",
+            "closure_assessment": "CURRENT_ENGINEERING_VERIFIED_LIVE_SEPARATE",
+            "remaining_required_or_external_conditions": [
+              "Actual adopted calendar desktop/narrow page; independent source-coverage gaps remain explicitly incomplete.",
+              "Independent source audit still has4 incomplete domains; only8 original families min12; no historical consensus rows or valid directional scenarios are invented."
+            ],
+            "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
+          }
+        ],
+        "latest_scoped_live_validation": {
+          "status": "PASS_CURRENT520_CALENDAR_UI_SCOPED",
+          "evidence": [
+            "D:/DH-FULL-20261105/calendar-live04-2026-11-04T19-34-50-380Z/result.json",
+            "D:/DH-FULL-20261105/dec30-live01-2026-11-04T20-07-56-506Z/result.json",
+            "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+          ],
+          "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        }
       }
     },
     {
@@ -12412,7 +12761,8 @@
           "MATERIAL",
           "PY108",
           "REUSE",
-          "UI90"
+          "UI90",
+          "RESEARCH_PREREQUISITES"
         ],
         "scope_limit": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
         "tier_limits": {
@@ -12420,10 +12770,26 @@
           "live": "PY108证明冻结/日期/兼容/准入等离线链，不证明真实child、互查、审核发表。不得用108PASS填真验。",
           "review": "This overlay is not a new real-publication or financial qualification verdict."
         },
-        "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+        "closure_assessment": "MANDATORY_REAL_RESEARCH_NOT_EXECUTED_CURRENT_ROUTE_UNCONFIRMED",
         "remaining_required_or_external_conditions": [
-          "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
-          "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+          "Genuine BTC/ETH specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read cohort remain not executed.",
+          "Manual4h has saved estimated10USD/3600s and method/account parameters under existing session authorization; do not impose new periodic paper/cadence/daily-budget prerequisites. Current route balance/availability remains unknown, not proven exhausted; no invented quota or blind paid retries."
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "superseded_execution_observations": [
+          {
+            "remaining_required_or_external_conditions": [
+              "Both actual specialists first turns, same-session cross-review, independent reviewer, publication and new owner-read chain; provider availability/budget remain external.",
+              "Provider availability and explicitly authorized budget; genuine dual-specialist independent turns/cross-review/reviewer/publication remain required."
+            ],
+            "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
+            "note": "Budget wording superseded by verified single4h parameters/current balance unknown; periodic choices are separate."
+          }
         ]
       }
     },
@@ -12780,8 +13146,16 @@
         "live": "not_started_account_cadence_daily_cost_and_working_model_route_prerequisites_unresolved; schedules0",
         "review": "real_two_slots_and_natural4h_score_open",
         "evidence": [
-          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json"
-        ]
+          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json",
+          "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json",
+          "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        }
       }
     },
     {
@@ -12791,9 +13165,29 @@
       "execution": {
         "code": "existing_horizon_contracts_preserved; six_cell_actual_acceptance_open",
         "tests": "no_new_dual_coin_three_horizon_publication",
-        "live": "not_executed_no_paid_periodic_authorization_parameters",
+        "live": "FRESH_SIX_CELL_PUBLICATION_AND_NATURAL_SCORING_NOT_EXECUTED; SINGLE4H_PARAMETERS_EXIST_CURRENT_BALANCE_UNKNOWN; PERIODIC_CONFIGURATION_SEPARATE",
         "review": "must_not_extrapolate4h_to24h72h",
-        "evidence": []
+        "evidence": [
+          "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json",
+          "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "superseded_execution_observations": [
+          {
+            "live": "not_executed_no_paid_periodic_authorization_parameters",
+            "note": "Earlier shorthand wrongly conflated new periodic configuration with single-run parameters; replaced without creating any new authorization requirement."
+          }
+        ],
+        "remaining_required_or_external_conditions": [
+          "BTC/ETH4h already have saved single-run estimated10USD/3600s limits and user_declared method/account parameters. Apply existing session authorization without imposing periodic paper/cadence/daily-budget prerequisites on manual4h.",
+          "Actual current model availability/balance remains unknown; historical credits error does not prove current zero. No undocumented quota probe or blind paid retry.",
+          "Fresh24h/72h publication and natural scoring remain unexecuted; historical4h requests do not establish those actual horizons. New recurring configuration remains a separate N01 scope."
+        ]
       }
     },
     {
@@ -12803,7 +13197,7 @@
       "execution": {
         "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
         "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
-        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "live": "PASS_CURRENT_BTC_ETH_HOME_DESKTOP390_HISTORY27; good_expired_probability_and_failures_visible; unselected_partition_no_leak; no_new_research",
         "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
@@ -12815,7 +13209,12 @@
           "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
-          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
         ]
       }
     },
@@ -12826,7 +13225,7 @@
       "execution": {
         "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
         "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
-        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "live": "PASS_CURRENT_BTC_ETH_HOME_DESKTOP390_HISTORY27; good_expired_probability_and_failures_visible; unselected_partition_no_leak; no_new_research",
         "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -12840,7 +13239,12 @@
           "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
-          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
         ]
       }
     },
@@ -12851,7 +13255,7 @@
       "execution": {
         "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
         "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
-        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "live": "PASS_CURRENT_BTC_ETH_HOME_DESKTOP390_HISTORY27; good_expired_probability_and_failures_visible; unselected_partition_no_leak; no_new_research",
         "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -12865,7 +13269,12 @@
           "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
-          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
         ]
       }
     },
@@ -12876,15 +13285,28 @@
       "execution": {
         "code": "implemented_batch1",
         "tests": "passed_scoped_integration",
-        "live": "paired_existing_partition_schedule0_not_enabled_verified; no_paper_created; budget_and_current_balance_unverified",
+        "live": "PASS_CURRENT_BTC_ETH_HOME_DESKTOP390_HISTORY27; good_expired_probability_and_failures_visible; unselected_partition_no_leak; no_new_research",
         "review": "approved_scoped",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
           "D:/DH-FULL-20261105/integration/vitest-final-result.json",
           "D:/DH-FULL-20261105/integration/typescript-final02-result.json",
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
-          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json"
-        ]
+          "D:\\DH-FULL-20261105\\state-phase02-maintenance.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json",
+          "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json",
+          "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        }
       }
     },
     {
@@ -12894,7 +13316,7 @@
       "execution": {
         "code": "implemented",
         "tests": "passed_scoped",
-        "live": "official_manual_stop_start_pass; second_actual_safe_stop_exit0_absent; sleep_logout_system_restart_automatic_recovery_unverified",
+        "live": "official_manual_safe_stop_restore_and_running_verified; sustained_sampling_observed; sleep_logout_reboot_automatic_recovery_not_tested",
         "review": "approved_scoped",
         "evidence": [
           "D:/DH-FULL-20261105/stop-race/result.json",
@@ -12931,9 +13353,9 @@
       "requirement": "中期选举入日历",
       "acceptance": "官方日期及有州级来源的关票阶段、计票/认证观察窗口；日期已知零样本仍显示",
       "execution": {
-        "code": "implemented_actual_routes_precision_phases_and_front_calendar_filters",
-        "tests": "new_filter_RED5_to31pass_plus_old_calendar4; merged151_and_types0",
-        "live": "phase_calendar02_pass; final_filter_and_narrow_calendar03_pending",
+        "code": "implemented_election_timing_source_phases_filters_and_generic_US_date_unknown_timezone",
+        "tests": "151_FE_and_typecheck_at479; focused_final12_and_actual_API_UI_date_pass",
+        "live": "PASS_market_all_upcoming_history_and_desktop390_filters; election_NVDA_BOJ_and_Dec30_visible; date_precision_and_unknown_direction_preserved",
         "review": "Root_non_author_filter5files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -12949,7 +13371,10 @@
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
           "D:\\DH-FULL-20261105\\calendar-filter-repair\\RESULT.md",
-          "D:\\DH-FULL-20261105\\calendar-filter-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\calendar-filter-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
         ]
       }
     },
@@ -12960,7 +13385,7 @@
       "execution": {
         "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
         "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
-        "live": "independent_incomplete_visible;12official_sources_scoped_reviewed;3phase_gaps_known;four_domains_not_cleared",
+        "live": "independent_incomplete_visible; second_official8_URL_pass_finds_Dec30_now_added; DOL_Broadcom_future_and_some_Michigan_clock_unknown; four_domains_not_cleared",
         "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -12976,7 +13401,9 @@
           "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
           "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
-          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\domain-review-02\\REVIEW.json",
+          "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
         ]
       }
     },
@@ -12985,9 +13412,9 @@
       "requirement": "时间精度与近期事件",
       "acceptance": "exact/date/window、辖区/时区、未知结束，最近7天及开放窗口可见；不得编全国统一结果发布时间",
       "execution": {
-        "code": "implemented_actual_routes_precision_phases_and_front_calendar_filters",
-        "tests": "new_filter_RED5_to31pass_plus_old_calendar4; merged151_and_types0",
-        "live": "phase_calendar02_pass; final_filter_and_narrow_calendar03_pending",
+        "code": "implemented_election_timing_source_phases_filters_and_generic_US_date_unknown_timezone",
+        "tests": "151_FE_and_typecheck_at479; focused_final12_and_actual_API_UI_date_pass",
+        "live": "PASS_market_all_upcoming_history_and_desktop390_filters; election_NVDA_BOJ_and_Dec30_visible; date_precision_and_unknown_direction_preserved",
         "review": "Root_non_author_filter5files_C0_I0",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -13003,7 +13430,10 @@
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
           "D:\\DH-FULL-20261105\\calendar-filter-repair\\RESULT.md",
-          "D:\\DH-FULL-20261105\\calendar-filter-repair\\root-review.json"
+          "D:\\DH-FULL-20261105\\calendar-filter-repair\\root-review.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
         ]
       }
     },
@@ -13012,9 +13442,9 @@
       "requirement": "选举影响概率的解释",
       "acceptance": "事实、机制假设、实证条件概率分开；无合适样本/模型时概率未知，不套经济数据三情景",
       "execution": {
-        "code": "implemented_route_auth_date_boundary_and_three_official_phase_gaps",
-        "tests": "115_python; affected_I1_fix50_python; merged_frontend130; full_typescript0",
-        "live": "actual_election_card_mechanism_hypothesis_and_unknown_direction_visible; no_verified_causal_probability_claim",
+        "code": "implemented_election_timing_source_phases_filters_and_generic_US_date_unknown_timezone",
+        "tests": "151_FE_and_typecheck_at479; focused_final12_and_actual_API_UI_date_pass",
+        "live": "PASS_market_all_upcoming_history_and_desktop390_filters; election_NVDA_BOJ_and_Dec30_visible; date_precision_and_unknown_direction_preserved",
         "review": "independent_phase_I1_fixed_C0_I0; nine_final_source_hashes_frozen",
         "evidence": [
           "D:/DH-FULL-20261105/integration/python01-result.json",
@@ -13028,7 +13458,10 @@
           "D:\\DH-FULL-20261105\\phase-gap-patch\\IMPLEMENTATION.md",
           "D:\\DH-FULL-20261105\\phase-gap-patch\\material-adoption.json",
           "D:\\DH-FULL-20261105\\integration-phase02\\vitest-result.json",
-          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json"
+          "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
         ]
       }
     },
@@ -13039,14 +13472,16 @@
       "execution": {
         "code": "stored_evidence_audit_done",
         "tests": "readonly_hash_and_publication_window_match",
-        "live": "BTC_original_owner13_current360_pass; ETH_prior8d3_pass; Nov2_BTC_original_missing_threshold_YAML_failclosed",
+        "live": "current479_BTC_and_ETH_original_analysis_probabilities_windows_scores_rendered; direct_BTC13_360_and_ETH13_8d3_evidence_scoped_reused; Nov2_original_failclosed",
         "review": "stored_publication_rows_separate_from_fully_authenticated_originals; no_new_forecast",
         "evidence": [
           "docs/diagnosis-2026-10-23/ELECTION_AND_FORECAST_REVIEW_2026-11-05.md",
           "D:/DH-FULL-20261105/forecast-followup-audit.json",
           "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json",
           "D:\\DH-FULL-20261105\\owner-readback\\btc-current02-after-client-repair-summary.json",
-          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\missing-file-read01\\actual-read-result.json"
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\missing-file-read01\\actual-read-result.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json"
         ]
       }
     },
@@ -13057,7 +13492,7 @@
       "execution": {
         "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
         "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
-        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "live": "PASS_CURRENT_BTC_ETH_HOME_DESKTOP390_HISTORY27; good_expired_probability_and_failures_visible; unselected_partition_no_leak; no_new_research",
         "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:\\DH-FULL-20261105\\home-live03-2026-11-04T18-09-01-827Z\\result.json",
@@ -13068,7 +13503,12 @@
           "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
-          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
         ]
       }
     },
@@ -13079,7 +13519,7 @@
       "execution": {
         "code": "two_stage_owner_bound_metadata_then_current_partition_priority_full; invalid_original_visible",
         "tests": "21files151pass; full_typescript0; Python21_related_and15_exact; admission_prior_retained",
-        "live": "home04_failed180s_legacy_original_FileNotFoundError; corrected_pipeline_live05_pending",
+        "live": "PASS_CURRENT_BTC_ETH_HOME_DESKTOP390_HISTORY27; good_expired_probability_and_failures_visible; unselected_partition_no_leak; no_new_research",
         "review": "Root_non_author13_source_files_C0_I0",
         "evidence": [
           "D:\\DH-FULL-20261105\\live-ui-route-fix\\REPORT.md",
@@ -13094,7 +13534,12 @@
           "D:\\DH-FULL-20261105\\integration-phase03\\typescript-result.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\two-stage-read-repair\\root-review.json",
           "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\result01.json",
-          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json"
+          "D:\\DH-FULL-20261105\\home-live04-2026-11-04T18-43-32-374Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-live05-2026-11-04T19-29-50-766Z\\result.json",
+          "D:\\DH-FULL-20261105\\home-eth-live06-2026-11-04T19-44-44-742Z\\result.json",
+          "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
+          "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
+          "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
         ]
       }
     },
@@ -13103,17 +13548,25 @@
       "requirement": "执行成本与全过程可复核",
       "acceptance": "仅修交付缺口；相关RED/GREEN、命令、退出码、SHA、证据、阻塞与未执行逐项记录，本地阶段提交",
       "execution": {
-        "code": "all45_original_and16_additions_accounted; source_commits_d89fe7e_8d3b491_360e2a1; next_checkpoint_pending",
+        "code": "all45_original_and16_additions_accounted; local_checkpoints_d89fe7e_8d3b491_360e2a1_47913ca; final_scoped_followup_in_this_commit",
         "tests": "RED_GREEN_exit_hash_records_preserved; failed_live_tests_not_relabelled",
-        "live": "paid_model0; failed_whole_home04_and_precise_original_diagnosis_preserved; no_holdout_repeat",
-        "review": "global_goal_incomplete; correct_original_negative_case_not_fabricated",
+        "live": "scoped_engineering_and_real_UI_pass; all_failures_preserved; no_project_paid_research_or_holdout_repeat; local_source_commits_retained",
+        "review": "whole_goal_active_incomplete; single_research_budget_and_route_precheck_separate_from_new_periodic_account_budget_pending",
         "evidence": [
           "D:\\DH-FULL-20261105\\execution-overlay.json",
           "D:\\DH-FULL-20261105\\execution-ledger-adoption.json",
           "D:\\DH-FULL-20261105\\owner-readback\\SUMMARY.json",
           "D:\\DH-FULL-20261105\\history-gaps\\monthly-check\\download\\coverage-assessment.json",
-          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\current-snapshot-resource-check.json"
-        ]
+          "D:\\DH-FULL-20261105\\analysis-response-diagnosis\\current-snapshot-resource-check.json",
+          "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json",
+          "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
+        ],
+        "research_preflight": {
+          "single_4h": "saved BTC/ETH single-run method/account parameters and estimated10USD-per-run/3600s limits verified; not a recurring or24h72h budget authorization",
+          "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
+          "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
+          "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        }
       }
     }
   ],
@@ -13123,7 +13576,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T19:22:37.084196+00:00",
+  "updated_at": "2026-11-04T20:23:58.649531+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -13192,6 +13645,26 @@
       "path": "D:/DH-FULL-20261105/ui-patch/review-fixes-01/RESULT.md",
       "sha256": "e7da8555942721c4b355aaad4f83eb9a35f293af0cf60df88e40bbe23837f556",
       "bytes": 1740
+    },
+    "FINAL_SCOPED": {
+      "path": "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json",
+      "sha256": "8e29fc084d1a11cc258ba55749d52df51955fefd4a6df25132204880e887a965",
+      "bytes": 2990
+    },
+    "RESEARCH_PREREQUISITES": {
+      "path": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json",
+      "sha256": "35577ec9bb64feb364cf9248b04420c4bc48c5d07ce7e7c4025c5cdf6da59adc",
+      "bytes": 3742
+    },
+    "FINAL_DATE_ROOT12": {
+      "path": "D:/DH-FULL-20261105/domain-review-02/root-focused-final-result.json",
+      "sha256": "f51c9cf6bc2a95575a7ce04cd873c3d4e665baf39aceccb44d892eed4e4a81f4",
+      "bytes": 447
+    },
+    "FINAL_520_ADOPTION": {
+      "path": "D:/DH-FULL-20261105/domain-review-02/root-adoption-review.json",
+      "sha256": "ce2c163f98e2210e28d5737386af248bf1fd05aca20940fd35dd5bf3b1ee4b4f",
+      "bytes": 926
     }
   },
   "execution_overlay": {

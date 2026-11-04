@@ -4172,3 +4172,14 @@ B事件/宏观日期/独立coverage与C固定摘要已实现，原511事件/测�
 home04并发上限真实生效仍180秒失败，单条analysis实际FileNotFoundError已精确RO定位旧53e9快照缺thresholds.v1.yaml，与R9反证一致。保留坏原件failclosed，不补造。新增同owner metadata-only/完整分段、真实分区优先与摘要显示失败；准入基准/条件参考保留，最终发表/建议/评分不在metadata冒认证。两套日历类别独立、控件前置、共享搜索/导航正确。
 
 最新合并21文件151前端及全tsc0，Python相关21/最终15、生产静态0；13文件及筛选5文件Root独审C0/I0。月ZIP两份200/校验严格匹配但Oct28均0行，不采用、不训练、不触唯一留出；另两类网络未知不重试。原27/2485/3及设置SHA相同、active0/schedule0；19:02:56官方stop0维护中，拟本次提交后官方恢复再180秒真实GUI。LLM0/优先级100保持，无付费研究/下单，目标仍未完成。
+
+
+### FULL-FINAL-SCOPED-20261105（2026-11-04T20:23:58.649531+00:00）
+
+本轮真实BTC首页home-live05、ETH首页及27行历史home-eth-live06、日历calendar-live04、新Dec30卡dec30-live01全部通过；桌面/390窄屏、原件1/metadata4并发、过期旧报告+最新失败/原件缺失、独立日历筛选均实测。四套业务写入尝试0、JS错误0。BTC原180秒概率等待门保留，浏览器总189.731秒另计。calendar-live03初始空rows来自未等加载的夹具，原FAIL保留，后续仅增loaded50屏障且不放松顺序断言。
+
+最终新增官方Dec30纪要日期，520材料SHAde818c7304bdde5b14b98b3fd78b234feb55d8b0ad762417b6a9f8ab8b9fa10b，known_at真实20:01:22Z。源未确认时区，API精确时刻null、phase null、方向/等级unknown、0样本，不显示原始14点；只修2行普通US未知时区文案避免套用选举。Root最终12项窄回归0，151及全tsc0对应47913ca，不冒重跑。源无Python后续变更，现有服务热读数据/前端已实际验证，无额外重启。
+
+当前原官方DEV六启用服务在线ownership verified，Evolution原禁用；连续5个自然5分钟采样证明采样驻留，不证明连续预测。睡眠/注销/重启自动恢复未验。原27Run/2485role/3artifact及设置SHA未变，active/link/schedule0，本轮项目收费研究/交易0；M1负结论、唯一留出attempt1不改。
+
+单次前置只读核实：BTC/ETH4h已有方法/账户及估算10美元每Run/3600秒模板，新周期缺四参数不能笼统阻塞单次；也不把历史模板扩成新的循环或24h/72h付费授权。实际codexai.club key存在、同历史credits路由，实时余额未知，未找到文档化免费quota GET，quota/model请求0。两真实槽、六组合新发表及自然到期评分等未验仍留账，目标active不关闭。FINAL_SCOPED_ACCEPTANCE.json、research-prerequisite-check/SUMMARY.json与全量45+16账本留证，本次本地提交不push。

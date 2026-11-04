@@ -15,7 +15,7 @@ const eventTime = (e: PositioningEvent) => {
     const place = e.source_timezone === 'America/Los_Angeles' ? '美国太平洋' : e.source_timezone === 'Asia/Tokyo' ? '日本' : e.source_timezone
     if (e.timing_detail?.kind === 'approximate_local_time') return `${dates} ${place}当地约${e.timing_detail.local_time}，精确公布时刻未知`
     if (e.timing_detail?.kind === 'after_stage') return `${dates} ${place}当地日期；官方仅称紧接业绩公开，没有独立公布时刻`
-    return `${dates}（${e.source_timezone ? `${e.source_timezone === 'Asia/Tokyo' ? '日本' : e.source_timezone}当地日期，具体时刻未定` : '美国各地当地日期，无统一北京时间'}）`
+    return `${dates}（${e.source_timezone ? `${e.source_timezone === 'Asia/Tokyo' ? '日本' : e.source_timezone}当地日期，具体时刻未定` : e.family === 'us_federal_election' ? '美国各地当地日期，无统一北京时间' : '官方日期；来源时区与精确发布时间尚未核实'}）`
   }
   if (e.time_precision === 'window') return `观察下界：${e.window_start_at ? time(e.window_start_at) : '未知'}（北京时间）；${e.window_end_at ? `观察结束：${time(e.window_end_at)}（北京时间）` : '结束未知'}，不代表结果精确发布时间`
   return e.scheduled_at ? `${time(e.scheduled_at)}（北京时间）` : '时刻未知'
@@ -46,7 +46,7 @@ function EventCard({ event: e }: { event: PositioningEvent }) {
   return <article className="product-card" aria-label={e.title}>
     <h3>{e.title}{e.phase && ` · ${phases[e.phase] ?? e.phase}`}</h3>
     <p>{eventTime(e)} · {states[e.card_state]}{e.jurisdiction && ` · 辖区 ${e.jurisdiction}`}</p>
-    {e.time_precision === 'date' && !e.source_timezone && e.jurisdiction === 'US' && <p className="product-muted">按保守日期范围保留，不代表投票或结果阶段仍在进行。</p>}
+    {e.time_precision === 'date' && !e.source_timezone && e.jurisdiction === 'US' && <p className="product-muted">{e.family === 'us_federal_election' ? '按保守日期范围保留，不代表投票或结果阶段仍在进行。' : '按保守日期范围保留，不代表事件阶段仍在进行。'}</p>}
     <p>目录优先级 {e.requested_grade}；实测等级 {e.grade ?? '未知'}。{e.volatility_context.sample_count} 个可用历史样本。</p>
     <p>市场一致预期：{e.consensus_status === 'expected_unknown' ? '预期未知' : String(e.consensus_value)}。{e.consensus_status === 'expected_unknown' && '当前不给出方向概率。'}{e.consensus_source_url && <a href={e.consensus_source_url} target="_blank" rel="noreferrer">公开预期来源</a>}{e.consensus_known_at && `（材料截至${time(e.consensus_known_at)}）`}</p>
     <p>历史波动相对同时段：{e.volatility_context.measured_vol_ratio === null ? '尚无足够数据' : `${e.volatility_context.measured_vol_ratio.toFixed(2)} 倍`}。</p>
