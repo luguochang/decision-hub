@@ -262,3 +262,10 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 用户要求复盘14小时及优化整个目标/计划。已核官方default实际absent/listeners[]、最后采样北京11-03 00:01；默认库周期任务/触发/关联Run均0，当前手填账户与新版paper周期入口未接通。5min采样、GET刷新、启用后每小时研究和4/24/72h预测期限不是同一件事。不能用电脑开着、旧running或Codex整改中推定自动预测可用。
 
 新计划在docs/diagnosis-2026-10-23/EXECUTION_PLAN_RESET_2026-11-04.md：先无人点击真实闭环和固定状态/事件覆盖，再分轨扩展期限、数据与科研；完整原T0–T9及45项保留，负结果不改成功，不无限尝试到合格。目标定义拟替换但旧goal仍paused，原计划和历史前缀保留。业务代码/服务/模型/调度配置未改，后台与预测尚未修复；全部核查/证据见D:/DH-pos-complete-20261101T155045Z/user-audit-20261104-plan/。仅文档本地提交，不push。
+
+
+## P0-RUNTIME-20261104 — 2026-11-04T15:42:59.092124+00:00
+
+官方DEV新launch 20261104T153521975Z、源码c30b79f，API/网页200、realtime/两研究lane/documents/historical新心跳online，Evolution明确禁用。一次隐藏OS任务无自动触发，watchdog.pause保留；不能推定系统重启可恢复。新23:39双币采集轮次发生但28指标全error/unknown：现有代理访问Binance/OKX均10054，直连也超时，已问用户线路状态，不手动盲重试/模型探测。P0仅服务恢复通过，行情阻塞，目标仍active。
+
+原26Run/2485角色元数据/3artifact及设置identity前后同；新增1条priority50 admitted无lease，未消费，输出/artifacts/links/Evolution计数未增，schedule/request/trigger0。首次pnpm PATH启动失败及Git CRLF检查失败完整保留并纠正。当前无新付费周期，paper账本0、现user_declared不假改。完整结果见P0_RUNTIME_RESULT_2026-11-04.md；证据D:/DH-P0-20261104/。仅文档追加与本地commit，不push，不重开P1–P4或旧T0–T9。

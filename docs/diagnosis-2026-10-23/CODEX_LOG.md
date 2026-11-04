@@ -4101,3 +4101,10 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 - P0启动前结果 2026-11-04T15:31:13.071196+00:00：精确采用5行DEV LLM0 guard和公开回归test；Main真实2PASS/0SKIP、Ruff0，Main脚本由实际unit AST完整Parser核验、三wrapper Parser0。生产SHA62653a78f04ce5fc1e0d527ec2f645efd20cca080b3825fa8b8551440e4523b6；非作者PATCH_REVIEW C0/I0。仅DEV显式0跳过Evolution及其Wait，保留disabled_roles元数据，不伪造心跳；其他分支原样。现官方恢复尚未执行，付费研究0；将clean本地提交后生成真实HEAD/pins，一次性OS任务启动原run-dev。
 
 - P0格式纠正 2026-11-04T15:31:53.333090+00:00：首git diff --cached --check因新test CRLF全部被判trailing whitespace而exit1；同批工具编排随后仍提交5e2219e，此检查未通过不能记PASS。保留原candidate/提交，不amend；仅新test转LF，Python AST完全同，生产5行SHA不变。重新验证后另追加提交再启动，未改Git配置或放宽检查。
+
+
+## P0-RUNTIME-20261104 — 2026-11-04T15:42:59.092124+00:00
+
+官方DEV新launch 20261104T153521975Z、源码c30b79f，API/网页200、realtime/两研究lane/documents/historical新心跳online，Evolution明确禁用。一次隐藏OS任务无自动触发，watchdog.pause保留；不能推定系统重启可恢复。新23:39双币采集轮次发生但28指标全error/unknown：现有代理访问Binance/OKX均10054，直连也超时，已问用户线路状态，不手动盲重试/模型探测。P0仅服务恢复通过，行情阻塞，目标仍active。
+
+原26Run/2485角色元数据/3artifact及设置identity前后同；新增1条priority50 admitted无lease，未消费，输出/artifacts/links/Evolution计数未增，schedule/request/trigger0。首次pnpm PATH启动失败及Git CRLF检查失败完整保留并纠正。当前无新付费周期，paper账本0、现user_declared不假改。完整结果见P0_RUNTIME_RESULT_2026-11-04.md；证据D:/DH-P0-20261104/。仅文档追加与本地commit，不push，不重开P1–P4或旧T0–T9。

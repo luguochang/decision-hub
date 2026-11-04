@@ -1,0 +1,53 @@
+# P0 恢复结果与剩余阻断
+
+记录：2026-11-04T15:42:59.092124+00:00。范围仅为2026-11-04修订计划的P0。原大目标已清除，当前新P0目标仍active；**服务恢复已通过，行情采集仍阻塞，P0不标全部完成**。不启动P1自然4h观察，不扩展旧性能、训练或回测。
+
+## 已验证的结果
+
+- 原官方 `infra/dsh/run-dev.ps1` 启动新launch `20261104T153521975Z`。运行源码HEAD `c30b79f93d526cd21b1d273217def889dce5c388`，启动时工作区干净，四份官方脚本SHA已核对；证据 `D:/DH-P0-20261104/accepted-source-pins.json`。后续本报告提交只含文档，不倒改本次启动来源。
+- 实查官方recorded/observed均running、ownership verified；supervisor PID `14080`、启动ticks `639294033178408668`。十个受管角色进程的PID和ticks、子进程及监听见 `observation-final.json`，不使用旧PID冒在线。
+- API `/health/ready`、`/v1/operations` 和网页入口均HTTP200。心跳如下（UTC，观测约北京时间23:39）；这只是本次在线验证，未证明长期稳定或所有数据源健康。
+
+| 服务 | 状态 | 最后心跳（UTC） |
+|---|---|---|
+| hub-api | online | 2026-11-04T15:39:49.955563Z |
+| hub-realtime-worker | online | 2026-11-04T15:39:51.221793Z |
+| hub-research-worker | online | 2026-11-04T15:39:51.458664Z |
+| hub-research-priority-worker | online | 2026-11-04T15:39:51.348685Z |
+| hub-documents | online | 2026-11-04T15:39:51.473180Z |
+| hub-historical-worker | online | 2026-11-04T15:39:49.939568Z |
+| hub-evolution-worker | offline | 2026-11-02T16:03:55.863060Z |
+
+Evolution由本次DEV显式LLM0策略禁用，实际未进入启动/补起列表，supervisor记录`disabled_roles=[evolution]`。Operations仍显示其旧offline行，未伪造心跳。realtime的mode仍为`fake`；positioning使用独立的公开行情采样器，采集质量必须另验，不能凭这个心跳把任何行情值当真实可用。
+
+## 新采集轮次已发生，但数据不可用
+
+新snapshot `snapshot-20261104T153915811423-d116fd14211d99df.json`，as_of `2026-11-04T15:39:15.811423+00:00`（北京时间23:39:15）；SHA256 `d116fd14211d99dfe3f4f33d2b225a840bcf2c83d055704b7be09c13f5d07d58`，pointer与内容哈希已逐字核验。晚于旧11月2日16:01:32 UTC，说明后台确实运行了新一轮，不代表采样成功。**BTC/ETH共28项metric全部error，source_times为空，状态unknown**，缺失/过期原因完整保留，不回填旧值或生成假概率。M1仍not_qualified。
+
+有界核查 `network-probe.json`：电脑既有HTTPS代理127.0.0.1:7890在监听；按采样器同样代理分别读取Binance/OKX公开时间接口，均ConnectError/WinError10054（连接重置）；当前会话直连Binance也ConnectTimeout。证据支持当前访问链路不可用，不能进一步断言是代理节点、远端站点或网络策略中的哪一层。不是缺前端工具路径，也没有证据归因codexai.club额度。未改系统代理/节点、证书或关闭TLS验证。已向用户询问现有线路状态；恢复前不进行手动轮询重试或付费模型测试，既有5分钟后台采集保留真实失败记录。
+
+## 历史保护与未发生的付费研究
+
+- 原26条Run完整行、2485份角色输出元数据、3份artifact完整行哈希均保持；账户分区标识与state_version相同。只读核对mode=ro/query_only1/total_changes0，证据`before-state.json`、`after-state.json`。
+- 恢复后Run计数26→27：新增 `run_fcd44af2f07f47d4915728435a3c76ba`，priority50/admitted、无lease。该记录在后台恢复后出现，未被研究通道消费；来源细分未在本轮继续诊断。旧priority50也未消费。不能写“Run完全无新增”。
+- 角色输出2485、artifacts3、DSH links20、Evolution jobs34均未增加；活动研究与活动link为0。周期schedule、review_schedule、risk request/trigger仍0。父LLM0、两个研究通道MIN_PRIORITY100保持，没有发起新的人工研究或周期付费任务；这些是本地执行证据，未查询远端账单，不能认证供应商实际扣费情况。
+
+## 启动修改、失败与驻留边界
+
+本地代码提交`5e2219e`：run-product仅新增5行DEV且显式LLM0的Evolution跳过分支，其他模式原块不改。生产SHA256 `62653a78f04ce5fc1e0d527ec2f645efd20cca080b3825fa8b8551440e4523b6`。新增2个回归测试覆盖DEV0、DEV1、DEV未设、正式0四种情况；真实Main测试2PASS/0SKIP、Ruff0、三个D包装脚本Parser0，原启动脚本由测试AST实际解析。候选真实RED/GREEN及非作者C0/I0见launch-patch与startup-preflight。
+
+首轮Git空白检查因新test的CRLF失败，但同批工具仍继续提交；这是执行编排失误，不记PASS。随后仅将新test转LF并验证Python AST相同，全部相关检查重过；纠正提交`c30b79f`，未amend/reset。原错误与前像保留。
+
+第一次OS任务在6秒内因未继承Codex的pnpm工具路径而exit1；原attempt01日志/launch/profile/host-terminal保留。只在D启动脚本补齐既有node/pnpm/git路径，Parser0后复用同一任务再次启动，没有新增第二个常驻任务或完整发布构建。实际采用插件缓存，未训练。
+
+当前任务 `DecisionHub-DEV-runtime-P0-20261104` 为当前用户Interactive/Limited、隐藏窗口、IgnoreNew、无执行时限、**XML核实触发器0**。初次task-observed把null数组计成1，原件保留，task-verified已纠正。该任务此刻Running，host-terminal尚未生成；`267009`表示运行中，不是退出码。运行宿主独立于此次工具会话，但未证明注销、睡眠/唤醒、系统重启后能自动恢复。未安装/恢复watchdog，watchdog.pause保留，安全停止/启动及中断恢复未新实测。旧11月2日实例退出原因仍UNKNOWN。
+
+## 账户、周期及下一步
+
+BTC/ETH仍为user_declared，模拟账户账本0；资金、保证金、模式、持仓未知保留未知。原API `POST /v1/decision-settings/paper-accounts` 可创建独立模拟账户，需初始模拟USDT、instrument_refs、execution_mode和simulation_acknowledged；创建时execution_enabled=false，后续绑定新的paper分区。不能把原账户类型直接改为paper绕过前置。详情见 `D:/DH-P0-20261104/account-next-step.md`。
+
+周期标的/期限、频率、费用上限与停止条件尚未收敛，本轮未启用。codexai.club旧credits错误只证明该路由曾不可用，未认证具体key/上游账户余额，未重试模型。
+
+P0剩余：访问线路恢复后由现有后台生成一轮有真实可用指标的snapshot，复核质量再结案。P1两个真实计划槽及一个自然4h评分、P2固定页面与选举补漏、P3双币三期限、P4原科研/数据要求均未据此冒完成。GUI本轮仅HTTP可达，未冒称页面交互验收。
+
+证据根：`D:/DH-P0-20261104/`。私有official-start.log含登录入口，不在本报告展示。全部修改与失败留本地，未push。
