@@ -1114,6 +1114,10 @@ try {
 
     # Candidate generation is automatic; activation still requires owner review.
     # Invalid evaluation inputs persist a waiting candidate, never a fake score.
+    if ($DevelopmentMode -and $env:DECISION_HUB_LLM_ENABLED -eq '0') {
+        $supervisorEntry | Add-Member -NotePropertyName disabled_roles -NotePropertyValue @('evolution') -Force
+        Write-Host 'EVOLUTION_WORKER=disabled (DevelopmentMode; DECISION_HUB_LLM_ENABLED=0)'
+    } else {
     $evolutionWorkerProcess = Start-ProductProcess -Name 'evolution-worker' -FilePath $uv `
         -ArgumentList @('run', 'python', '-m', 'apps.hub_worker.main', '--role', 'evolution', '--interval', '10') `
         -Environment ($common + $searchEnvironment + @{
@@ -1127,6 +1131,7 @@ try {
     Wait-ResearchWorkerReady -Process $evolutionWorkerProcess `
         -Url "http://127.0.0.1:$ApiPort/v1/operations" `
         -ServiceId 'hub-evolution-worker'
+    }
 
     Wait-ResearchWorkerReady -Process $researchWorkerProcess `
         -Url "http://127.0.0.1:$ApiPort/v1/operations"

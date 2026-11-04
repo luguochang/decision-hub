@@ -4088,3 +4088,14 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 - 验证：只读DB mode=ro/query_only/BEGIN/changes0，运行状态及latest snapshot SHA核验；本次业务实现/自动周期启用/服务启停/模型/训练/回测/API业务写均0，未跑与纯文档无关的测试。240冻结非文档文件与d1fa逐SHA同；只追加双日志并新建计划，历史前缀不改。
 - 证据：D:/DH-pos-complete-20261101T155045Z/user-audit-20261104-plan/ 的 EXECUTION_REVIEW.md、SCHEDULER_AUDIT.md/json、RUNTIME_AUDIT.json、REVISED_PLAN_DRAFT.md（45项映射）、REVISED_PLAN.md；原预测/日历审计另在user-audit-20261104-election。草案笼统重试/24h硬门由短版修正，草案仅作为审阅过程与映射附录，不覆盖短版执行口径。
 - 当前未完成：后台并未因本计划而启动，周期未开启，通道额度未恢复证明；新真实预测与24/72真实验收仍无新证据。计划可复核后再据实际授权推进，不能把文档修订称系统修好。仅本地文档提交，无push。
+
+
+### P0-RESTORE-PRE — 2026-11-04T15:21:09.144708+00:00
+- 用户已要求执行修订计划第一个目标，当前仅恢复/核清P0，不重开原T0–T9长目标。最新源码e2f70e0，文档已本地提交。
+- 有界离线诊断：旧launch退出原因UNKNOWN，无本次正常cleanup证据；watchdog脚本已有，但无已注册DecisionHub-DEV任务且watchdog.pause保留。不得归因电脑未开。
+- 唯一恢复前源码阻断：run-product.ps1:1117–1129硬写evolution LLM=1覆盖父级0，而其build在0时明确拒绝无provider，不能只改flag造成mandatory readiness失败。拟仅DEV且显式LLM_ENABLED=0时跳过该角色及其就绪等待，其他模式原样；API/realtime/research为本次验收范围，不能冒全部角色在线。
+- 先D-only有限真实PowerShell分支RED/GREEN、定向现有launcher回归与非作者审查，再按精确SHA采用；不全仓测试、不完整发布构建、不训练。预像SHA 5e401ed4ea33506e6fd22991762c22427fdf3f6459c191723790480d3ae73359。
+- 恢复拟用当前用户LeastPrivilege、无周期触发的一次性OS任务承载原官方run-dev及原D采样/资金费/history根，父LLM0/MIN_PRIORITY100保留，不触旧admitted50，不新设研究schedule或周期付费。原watchdog.pause不绕过，后续周期配置与账户前置单列。
+- 证据D:/DH-P0-20261104/，失败与未执行逐项记录；目前尚未恢复或调用模型。
+
+- P0启动前结果 2026-11-04T15:31:13.071196+00:00：精确采用5行DEV LLM0 guard和公开回归test；Main真实2PASS/0SKIP、Ruff0，Main脚本由实际unit AST完整Parser核验、三wrapper Parser0。生产SHA62653a78f04ce5fc1e0d527ec2f645efd20cca080b3825fa8b8551440e4523b6；非作者PATCH_REVIEW C0/I0。仅DEV显式0跳过Evolution及其Wait，保留disabled_roles元数据，不伪造心跳；其他分支原样。现官方恢复尚未执行，付费研究0；将clean本地提交后生成真实HEAD/pins，一次性OS任务启动原run-dev。
