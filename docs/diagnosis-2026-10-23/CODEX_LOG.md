@@ -4099,3 +4099,5 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 - 证据D:/DH-P0-20261104/，失败与未执行逐项记录；目前尚未恢复或调用模型。
 
 - P0启动前结果 2026-11-04T15:31:13.071196+00:00：精确采用5行DEV LLM0 guard和公开回归test；Main真实2PASS/0SKIP、Ruff0，Main脚本由实际unit AST完整Parser核验、三wrapper Parser0。生产SHA62653a78f04ce5fc1e0d527ec2f645efd20cca080b3825fa8b8551440e4523b6；非作者PATCH_REVIEW C0/I0。仅DEV显式0跳过Evolution及其Wait，保留disabled_roles元数据，不伪造心跳；其他分支原样。现官方恢复尚未执行，付费研究0；将clean本地提交后生成真实HEAD/pins，一次性OS任务启动原run-dev。
+
+- P0格式纠正 2026-11-04T15:31:53.333090+00:00：首git diff --cached --check因新test CRLF全部被判trailing whitespace而exit1；同批工具编排随后仍提交5e2219e，此检查未通过不能记PASS。保留原candidate/提交，不amend；仅新test转LF，Python AST完全同，生产5行SHA不变。重新验证后另追加提交再启动，未改Git配置或放宽检查。
