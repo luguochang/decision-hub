@@ -283,3 +283,12 @@ Full F3/C/事实提醒与建议分层在D实现，新source启动、完整两币
 用户已切换代理并要求再试。本次两项公开时间接口检查：Binance HTTP451，OKX ConnectError；不能把响应码解释成已证实的具体国家、节点或账户额度问题。随后读取原后台新一轮snapshot：2026-11-04T15:59:27.915097+00:00，SHA256 574bd9eee2ea6667e6c3ad658ad155327a54f88c06d1cad97992673729244dcc，双币仍各14项error、source_times为空、状态unknown，无有效行情，P0未完成。当前同launch 20261104T153521975Z继续running/ownership verified，API/网页HTTP200，六个已启用服务新心跳online，Evolution仍明确禁用。
 
 仅用户授权的公开接口重试和本地读取；无模型调用、手动采样tick、服务重启、源码/系统代理/节点变更或新付费周期。已告知当前线路仍不可用并询问再次切换；下一步仍是访问恢复后核对后台有效行情，不扩展其他支线。证据D:/DH-P0-20261104/proxy-retry-20261104T1558Z/initial-check.json及observation-proxy-retry01.json。前轮失败和blocked记录保留。
+
+
+## 再次切换代理后的重试 — 2026-11-05T00:18:10.412417+08:00（北京时间）
+
+本次公开Binance/OKX时间接口均ConnectError，没有沿用前次451判定。进一步仅检查一个普通HTTPS站点example.com，新系统代理127.0.0.1:7892同样SSL UNEXPECTED_EOF_WHILE_READING；7892由yeshayunCore监听，旧7890已无监听。证据支持当前新端口的HTTPS访问仍不可用，未确定节点/软件/协议中的具体原因，未关闭TLS校验或修改系统代理。
+
+新增运行前置事实：realtime原PID21784/启动ticks639294034204446461/restart_count0仍在运行；采样器和funding客户端构造时读取并缓存getproxies值，后续trust_env=False，不能自动接收端口变化（positioning_live.py:145、positioning_live_full.py:142、market/positioning.py:251）。根据原7890启动配置与无重启事实，后台仍应沿旧地址；不能将其旧快照当成新7892线路测试结果。切同端口节点无需为此重启，换端口后需受控重建采样器或刷新所属worker。
+
+未执行重启：新7892连普通HTTPS也失败，先重启不能解决该外部访问故障。待新端口可访问行情后，再沿原官方路径受控刷新并验证新有效采样；这项本地运行刷新明确保留未执行，不能写成只有科研门未过。当前后台任务Running，旧有5分钟采集继续保留失败。无模型调用/付费周期/源码变动，不扩大支线。全部原件D:/DH-P0-20261104/proxy-retry-20261104T161242Z/，本轮重试未完成P0。
