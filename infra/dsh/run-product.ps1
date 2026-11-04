@@ -64,6 +64,10 @@ if ($DevelopmentMode) {
     $env:DECISION_HUB_DEVELOPMENT_ROOT -or $env:DECISION_HUB_DEVELOPMENT_MODE -eq '1') {
     throw 'development_parameters_require_explicit_mode'
 }
+if ($DevelopmentMode) {
+    . (Join-Path $PSScriptRoot 'development-lifetime.ps1')
+    Initialize-DevelopmentLifetime
+}
 if ($EnableActionProduct -and -not $EnableSpotResearchV3) {
     throw 'action_product_spot_research_required'
 }

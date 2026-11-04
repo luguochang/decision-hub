@@ -344,3 +344,12 @@ home04并发上限真实生效仍180秒失败，单条analysis实际FileNotFound
 当前原官方DEV六启用服务在线ownership verified，Evolution原禁用；连续5个自然5分钟采样证明采样驻留，不证明连续预测。睡眠/注销/重启自动恢复未验。原27Run/2485role/3artifact及设置SHA未变，active/link/schedule0，本轮项目收费研究/交易0；M1负结论、唯一留出attempt1不改。
 
 单次前置只读核实：BTC/ETH4h已有方法/账户及估算10美元每Run/3600秒模板，新周期缺四参数不能笼统阻塞单次；也不把历史模板扩成新的循环或24h/72h付费授权。实际codexai.club key存在、同历史credits路由，实时余额未知，未找到文档化免费quota GET，quota/model请求0。两真实槽、六组合新发表及自然到期评分等未验仍留账，目标active不关闭。FINAL_SCOPED_ACCEPTANCE.json、research-prerequisite-check/SUMMARY.json与全量45+16账本留证，本次本地提交不push。
+
+
+### CONTINUATION01-SOURCE-CHECKPOINT（2026-11-04T20:49:50.906852+00:00）
+
+继续原45+16目标。DOL正式claims_arch逐次Nov25 08:30EST=13:30Z实证补到521，SHAcd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b；旧520及measurement/history/coverage保留，独立要求11+1，四域incomplete。真实claims-live04桌面/390/API通过/write0/pageerror0。前三次是检查脚本日期格式/同日locator歧义/未展开future组，原FAIL与修正原因保留，没有为过测改产品。DVOL官方4URL/2search仍无public-PIT证明，已有假设标注正确，不改数值/训练；FRED无新vintage确证。
+
+当前用户guarded watcher已安装登录+1min/最小权限/IgnoreNew/default无Resume，保留原startup安全preamble32pins/LLM0/min100，healthy返回already_running。真实旧owner crash留下残存子服务，watchdog正确blocked_status residual；未放宽自动孤儿门。官方Pause后按fault前immutable verified精确身份42项人工清理18实停24已退，再官方stop0及原任务恢复，launch204015950Z六启用服务在线、ownership verified。N07真实FAIL保留。候选DEV私有KILL_ON_JOB_CLOSE生命周期模块先nativeRED、最终5PASS/6.95s/Ruff0/PSparse0；现场Task与修后自动恢复待本地source冻结后验证，不冒已成功。付费模型/新Run/schedule均未开启，目标active。
+
+最终冻结补记：native-final-green.log为最终5PASS/6.10秒，前段6.95秒属于green02中间证据，重叠不叠加。三个最终SHA与source-freeze一致，Root非作者实际源码及证据复核C0/I0；真实Task/fault仍待执行。

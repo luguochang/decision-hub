@@ -1908,7 +1908,11 @@
         "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
         "remaining_required_or_external_conditions": [
           "Official open/close semantics remain unconfirmed; preserve conservative+1h assumption as limitation."
-        ]
+        ],
+        "latest_official_semantics_review": {
+          "path": "D:/DH-FULL-20261105/continuation01-data/RESULT.json",
+          "conclusion": "official OHLC/ms schema still does not prove start/end/final public availability; existing+1h assumption already disclosed; no numeric change or retraining"
+        }
       }
     },
     {
@@ -10409,6 +10413,14 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        },
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
         }
       }
     },
@@ -10786,6 +10798,14 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        },
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
         }
       }
     },
@@ -11163,6 +11183,14 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        },
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
         }
       }
     },
@@ -11371,6 +11399,14 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        },
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
         }
       }
     },
@@ -11748,6 +11784,14 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Original511 event/measurement/history identities retained; adopted520 calendar and current desktop390 routes/filter/date phases verified. Four independent source domains remain incomplete; only8 original families min12 and no historical consensus rows, so no invented directional scenario or full historical coverage."
+        },
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
         }
       }
     },
@@ -13314,10 +13358,10 @@
       "requirement": "原后台驻留与中断恢复",
       "acceptance": "原入口安全停止/启动、中断恢复、睡眠/重启边界各自实际验证或明确未验；旧PID不冒在线",
       "execution": {
-        "code": "implemented",
-        "tests": "passed_scoped",
-        "live": "official_manual_safe_stop_restore_and_running_verified; sustained_sampling_observed; sleep_logout_reboot_automatic_recovery_not_tested",
-        "review": "approved_scoped",
+        "code": "DEV_supervisor_private_noninheritable_kill_on_job_close_candidate_wired; official_recovery_guard_unchanged",
+        "tests": "isolated_native_RED_then5PASS_6.10s; Ruff0; PSparse0; actual_Task_nested_job_and_automatic_recovery_NOT_YET_TESTED",
+        "live": "guarded_current_user_logon_and_1min_task_installed; healthy_does_not_duplicate; actual_old_owner_crash_FAILED_residual; exact_prefault_trusted_operator_cleanup_and_official_restore_running_verified; watchdog_paused_for_fix",
+        "review": "frozen_code_Root_non_author_C0I0_and_independent_native_semantics_review; actual_Task_recovery_pending",
         "evidence": [
           "D:/DH-FULL-20261105/stop-race/result.json",
           "D:/DH-FULL-20261105/stop-race/root-review.json",
@@ -13327,7 +13371,11 @@
           "D:\\DH-FULL-20261105\\runtime-observation-phase02-maintenance.json",
           "D:\\DH-FULL-20261105\\runtime-observation-phase02-post-gui.json",
           "D:\\DH-FULL-20261105\\runtime-stop-phase03.json",
-          "D:\\DH-FULL-20261105\\background-sampling-window.json"
+          "D:\\DH-FULL-20261105\\background-sampling-window.json",
+          "D:/DH-FULL-20261105/continuation01-recovery/installed-result.json",
+          "D:/DH-FULL-20261105/runtime-observation-continuation01-after-crash01.json",
+          "D:/DH-FULL-20261105/runtime-observation-continuation01-manual-restore03.json",
+          "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/native-green02.log"
         ]
       }
     },
@@ -13375,7 +13423,15 @@
           "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
-        ]
+        ],
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        }
       }
     },
     {
@@ -13404,7 +13460,15 @@
           "D:\\DH-FULL-20261105\\integration-phase02\\typescript-result.json",
           "D:\\DH-FULL-20261105\\domain-review-02\\REVIEW.json",
           "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
-        ]
+        ],
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        }
       }
     },
     {
@@ -13434,7 +13498,15 @@
           "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
-        ]
+        ],
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        }
       }
     },
     {
@@ -13462,7 +13534,15 @@
           "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\domain-review-02\\root-adoption-review.json"
-        ]
+        ],
+        "latest_calendar_continuation": {
+          "events": 521,
+          "new_event": "initial_claims:2026-11-25T13:30:00+00:00:release",
+          "material_sha256": "cd8e57189fe30278079566e942ecd9bdce7a65fe0662a2a6f202dae20ea6fb1b",
+          "known_at": "2026-11-04T20:32:23.786929+00:00",
+          "limits": "only the explicit ETA holiday exception; not new measured samples, directional model, all Thursdays or four-domain completion",
+          "live": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json"
+        }
       }
     },
     {
@@ -13576,7 +13656,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T20:23:58.649531+00:00",
+  "updated_at": "2026-11-04T20:49:50.906852+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -13665,6 +13745,51 @@
       "path": "D:/DH-FULL-20261105/domain-review-02/root-adoption-review.json",
       "sha256": "ce2c163f98e2210e28d5737386af248bf1fd05aca20940fd35dd5bf3b1ee4b4f",
       "bytes": 926
+    },
+    "CONT01_EVENTS": {
+      "path": "D:/DH-FULL-20261105/continuation01-events/REVIEW.json",
+      "sha256": "e94711fef27b830ea495e81454db20c577fa4ddc06d71dc6c5780f92e50f3e0d",
+      "bytes": 5864
+    },
+    "CONT01_EVENT_ADOPTION": {
+      "path": "D:/DH-FULL-20261105/continuation01-events/root-adoption-review.json",
+      "sha256": "f04f4340e809f94c95157d7aacd87403b443c818fc10cfd3d87922984d70c69a",
+      "bytes": 664
+    },
+    "CONT01_EVENT_LIVE": {
+      "path": "D:/DH-FULL-20261105/claims-nov25-live04-2026-11-04T20-47-12-025Z/result.json",
+      "sha256": "ab9517c4872a0a05d1e70f6cbced09d7f5c2df174e0a36c3ae6c066887669d60",
+      "bytes": 2634
+    },
+    "CONT01_DVOL": {
+      "path": "D:/DH-FULL-20261105/continuation01-data/RESULT.json",
+      "sha256": "83e8ea7704f9cf14fd49914bca24602011ea311b6f1d4b0b9a504b51e7124c94",
+      "bytes": 2412
+    },
+    "CONT01_RECOVERY_FAILED": {
+      "path": "D:/DH-FULL-20261105/runtime-observation-continuation01-after-crash01.json",
+      "sha256": "4d7f64fb7e5a462fbfe3b8b822d7ebeb7b3980bbb23732db94c2ca67123a8110",
+      "bytes": 9729
+    },
+    "CONT01_MANUAL_RESTORED": {
+      "path": "D:/DH-FULL-20261105/runtime-observation-continuation01-manual-restore03.json",
+      "sha256": "d0d167d9e81864c3308d67d921cf3be34e510535b8117c219da4cbb33e3cc356",
+      "bytes": 9711
+    },
+    "CONT01_LIFETIME_FROZEN": {
+      "path": "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/source-freeze.json",
+      "sha256": "f9ee15a17a32ae55c656c8bfed9a29285f5744589b4ed2f47167c8525998eacd",
+      "bytes": 2372
+    },
+    "CONT01_LIFETIME_ROOT_REVIEW": {
+      "path": "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/root-frozen-review.json",
+      "sha256": "40687efbec2a4c92c8f58ba684cb6afb6491fe496522f67d55e507c273ae411f",
+      "bytes": 1400
+    },
+    "CONT01_LIFETIME_NATIVE5": {
+      "path": "D:/DH-FULL-20261105/continuation01-recovery/lifetime-fix/native-final-green.log",
+      "sha256": "aec72f45ab7182b6069bd1ebe2e809670979132d4d51f68de045ae0a05e6e4ef",
+      "bytes": 100
     }
   },
   "execution_overlay": {
