@@ -481,3 +481,13 @@ Python采样→临时保存→owner读取六故障及成功/partial/旧快照28�
 另修复T8真实边界：独立覆盖审计不再使用最近7天展示子集，而使用同family/known_at/https约束的完整集合；卡片7天、阶段检查、概率和原件不变。旧541/28在13:44/13:46的卡片94/93不变，覆盖都不再假报ECB缺失，四域仍未完成。相关回归先61PASS/6FAIL，旧代码私有复验同6FAIL，查明临时catalog的当前mtime晚于固定Nov5截止；只修fixturemtime并保留六篡改断言，未来mtime仍挡，最终原集合加控制68PASS/7.82s。生产/phase lint0，旧coverage测试13条诊断逐项未变，不冒全文件lint0。
 
 独立来源候选v2的FOMCMeeting→announcement被审查C1指出，revision03移除未证断言并明确公告阶段缺口。新46检查/18事实覆盖20族，实际17精度/阶段缺口另有1公告阶段未证；541与原28、四未完来源域保留。该候选尚未采用，Main仍28/541，完整材料/prompt尺寸预检未执行，context约34KB通过不替代整链。下一步提交并仅一次官方重载，等真实免费新样本核对HTTP及双币1440/390；无模型/研究/训练/留出调用，完整45+16目标active未完成。
+
+## 来源失败与日历误报的实际部署验收（2026-11-06）
+
+修复已本地提交716216e，官方启动20261105T181011310Z加载39生产pin，六启用服务online；三次有界观察在同一启动上由starting到online，没有因观察超时重启。guarded Resume返回already_running/attempts0。已用真实PID17328确认采样进程存活；先读旧快照无新字段，随后后台自然生成18:13:03Z新快照，全部28指标含原分类/hash。实际签名owner API200读回通过，7份可引用原响应文件SHA另只读核验。没有手动采样、研究或模型调用，也未改旧快照补字段。
+
+真实首页市场区BTC/ETH各1440与390四视图全部通过：每视图10个错误卡及2个清算行逐一核对，中文来源原因、错误值未知、响应引用或无引用未知均保持；展开细节的窄屏溢出检查通过。active stale与BTC已解除历史、原观测时间可见，原数字None仅显示为未知。8张截图保存、3张代表图人工查看；auth POST1、业务POST0、pageerror0。不发明display/ack回执，不把自动浏览器通过当人类阅读证明；原计划延后个人通知的边界保留。
+
+实际日历owner HTTP200仍93卡，误报的Oct29 ECB项从missing删除且旧卡仍不展示；真正四来源域incomplete保持。源码/测试非作者复核C0，原68通过及旧六fixture失败/mtime根因/修正/未来门控证据均保留。独立候选revision03的C1只在阶段事实范围关闭：46检查/18事实、17身份精度缺口之外公告阶段另有1未证；unresolved_source_requirements目前仅文档，生产audit不消费，不能把18降17当公告覆盖通过。候选未采用，Main仍原28/541，整材料/prompt预检未执行。
+
+采样仍没有恢复完整：本次02:12左右BTC2ok/2partial/10error、73缺口，ETH2ok/0partial/12error、81缺口，各14项且均unavailable；模型not_qualified。新原因可见不等于数据可用或预测价值。业务29Run/2518角色/3产物，active/link/schedules0，原27与原设置SHA保全。上游推理恢复未获确认，双币三期限新发表/自然评分和周期授权仍开放；完整45+16目标active未完成。证据D:/DH-FULL-20261105/resume09-source-visibility/ACCEPTANCE-live.json，预验收和所有失败原件不覆盖。

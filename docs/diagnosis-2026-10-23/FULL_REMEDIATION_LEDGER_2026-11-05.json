@@ -10662,9 +10662,9 @@
           "code_changed": false
         },
         "latest_resume09_coverage_boundary": {
-          "status": "LOCAL_AND_FROZEN_REAL_SOURCE_VERIFIED_LIVE_HTTP_PENDING",
+          "status": "PASS_ACTUAL_OWNER_HTTP_FALSE_MISSING_REMOVED_93CARDS_UNCHANGED",
           "source_sha256": "f46eebda9e3de9acf48d30ccb74a531100bedf8e4d43ad5d6b6258f8db10ddf3",
-          "evidence_registry_ref": "R09_CALENDAR_REAL_POSTFIX",
+          "evidence_registry_ref": "R09_CALENDAR_AFTER_API",
           "limit": "Onlyfalsemissing7day defect fixed; truecoverage, expectation, phaseprecision and directionalprobability requirements remainincomplete."
         }
       }
@@ -11077,9 +11077,9 @@
           "code_changed": false
         },
         "latest_resume09_coverage_boundary": {
-          "status": "LOCAL_AND_FROZEN_REAL_SOURCE_VERIFIED_LIVE_HTTP_PENDING",
+          "status": "PASS_ACTUAL_OWNER_HTTP_FALSE_MISSING_REMOVED_93CARDS_UNCHANGED",
           "source_sha256": "f46eebda9e3de9acf48d30ccb74a531100bedf8e4d43ad5d6b6258f8db10ddf3",
-          "evidence_registry_ref": "R09_CALENDAR_REAL_POSTFIX",
+          "evidence_registry_ref": "R09_CALENDAR_AFTER_API",
           "limit": "Onlyfalsemissing7day defect fixed; truecoverage, expectation, phaseprecision and directionalprobability requirements remainincomplete."
         }
       }
@@ -11492,9 +11492,9 @@
           "code_changed": false
         },
         "latest_resume09_coverage_boundary": {
-          "status": "LOCAL_AND_FROZEN_REAL_SOURCE_VERIFIED_LIVE_HTTP_PENDING",
+          "status": "PASS_ACTUAL_OWNER_HTTP_FALSE_MISSING_REMOVED_93CARDS_UNCHANGED",
           "source_sha256": "f46eebda9e3de9acf48d30ccb74a531100bedf8e4d43ad5d6b6258f8db10ddf3",
-          "evidence_registry_ref": "R09_CALENDAR_REAL_POSTFIX",
+          "evidence_registry_ref": "R09_CALENDAR_AFTER_API",
           "limit": "Onlyfalsemissing7day defect fixed; truecoverage, expectation, phaseprecision and directionalprobability requirements remainincomplete."
         }
       }
@@ -11738,9 +11738,9 @@
           "code_changed": false
         },
         "latest_resume09_coverage_boundary": {
-          "status": "LOCAL_AND_FROZEN_REAL_SOURCE_VERIFIED_LIVE_HTTP_PENDING",
+          "status": "PASS_ACTUAL_OWNER_HTTP_FALSE_MISSING_REMOVED_93CARDS_UNCHANGED",
           "source_sha256": "f46eebda9e3de9acf48d30ccb74a531100bedf8e4d43ad5d6b6258f8db10ddf3",
-          "evidence_registry_ref": "R09_CALENDAR_REAL_POSTFIX",
+          "evidence_registry_ref": "R09_CALENDAR_AFTER_API",
           "limit": "Onlyfalsemissing7day defect fixed; truecoverage, expectation, phaseprecision and directionalprobability requirements remainincomplete."
         }
       }
@@ -12153,9 +12153,9 @@
           "code_changed": false
         },
         "latest_resume09_coverage_boundary": {
-          "status": "LOCAL_AND_FROZEN_REAL_SOURCE_VERIFIED_LIVE_HTTP_PENDING",
+          "status": "PASS_ACTUAL_OWNER_HTTP_FALSE_MISSING_REMOVED_93CARDS_UNCHANGED",
           "source_sha256": "f46eebda9e3de9acf48d30ccb74a531100bedf8e4d43ad5d6b6258f8db10ddf3",
-          "evidence_registry_ref": "R09_CALENDAR_REAL_POSTFIX",
+          "evidence_registry_ref": "R09_CALENDAR_AFTER_API",
           "limit": "Onlyfalsemissing7day defect fixed; truecoverage, expectation, phaseprecision and directionalprobability requirements remainincomplete."
         }
       }
@@ -13661,9 +13661,9 @@
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         },
         "latest_resume09_source_visibility": {
-          "status": "LOCAL_VERIFIED_ACTUAL_NEW_SAMPLE_AND_PAGE_PENDING",
-          "evidence_registry_ref": "R09_PRELIVE_ACCEPTANCE",
-          "limit": "No source restoration, forecast, natural score or human acknowledgment claimed."
+          "status": "PASS_SCOPED_SIGNED_HTTP_NATURAL_SAMPLE_AND_FOUR_GUI_VIEWS",
+          "evidence_registry_ref": "R09_LIVE_ACCEPTANCE",
+          "limit": "Actual sourcecoverage unavailable and modelnotqualified; no newprediction orscore, no humanack claim."
         }
       }
     },
@@ -14049,7 +14049,10 @@
           "independent_families": 20,
           "actual_supported_fact_gaps": 17,
           "unverified_fomc_announcement_stage": 1,
-          "limits": "No fabricated timezone/phase; newcandidate fullprompt preflight stillunexecuted; Main retains28/541"
+          "limits": "No fabricated timezone/phase; newcandidate fullprompt preflight stillunexecuted; Main retains28/541",
+          "review": "C1_closed_scope_only",
+          "review_ref": "R09_FACTS_V3_REVIEW",
+          "extra_limit": "unresolved_source_requirements isdocumentary, runtime doesnotconsume it; announcementverification remainsopen inaddition to17identity gaps"
         }
       }
     },
@@ -14262,9 +14265,9 @@
           "evidence": "RESUME06_ROOT_REAL_GREEN"
         },
         "primary_live_blockers": [
-          "New-key configured route actual model finish reports no credits; link points upstream OpenAI, not a verified vendor wallet balance. No paid retry until availability change.",
-          "Data validity still partial;180 examined snapshots unknown and onlydata.stale, actual notification local file acceptance proven but display/ack unverified.",
-          "Automatic paid research schedules0; cycle parameters unconfirmed; full six-cell publication/natural scoring not done."
+          "Current model channel previously rejected inferencecredits; no confirmedrecovery, vendorwallet unverified.",
+          "Actual data stillunavailable/partial:22errorsof28 inverifiedsnapshot; complete liquidation/reference coverage notmet.",
+          "Automatic paid schedules0; cycleparametersunconfirmed, sixnewpublications/natural scores undone. Personalnotification/ack isnotanaddedoriginalgate."
         ],
         "latest_stale_delivery_evidence": {
           "local": "BTC outbox32/ETH33 provider_accepted once; precise subject and accepted timestamps match local jsonl32/33",
@@ -14291,15 +14294,20 @@
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         },
         "latest_resume09_source_visibility": {
-          "status": "LOCAL_VERIFIED_ACTUAL_NEW_SAMPLE_AND_PAGE_PENDING",
-          "evidence_registry_ref": "R09_PRELIVE_ACCEPTANCE",
-          "limit": "No source restoration, forecast, natural score or human acknowledgment claimed."
+          "status": "PASS_SCOPED_SIGNED_HTTP_NATURAL_SAMPLE_AND_FOUR_GUI_VIEWS",
+          "evidence_registry_ref": "R09_LIVE_ACCEPTANCE",
+          "limit": "Actual sourcecoverage unavailable and modelnotqualified; no newprediction orscore, no humanack claim."
         },
         "notification_scope_clarification": {
           "original_plan": "351/393 defer email/personal channels; T6 localOutbox plus T7 page display",
           "display_ack_zero": "Humanview unproved, not proofmessage lost and not a required new externalnotification subsystem",
-          "actual_page": "Existing active/resolved savedalerts to be checked with this phase"
-        }
+          "actual_page": "PASS BTC/ETH current savedstalealerts andBTCresolvedhistory at1440/390, originaltimes; no receiptinvented"
+        },
+        "superseded_notification_blocker_observation": [
+          "New-key configured route actual model finish reports no credits; link points upstream OpenAI, not a verified vendor wallet balance. No paid retry until availability change.",
+          "Data validity still partial;180 examined snapshots unknown and onlydata.stale, actual notification local file acceptance proven but display/ack unverified.",
+          "Automatic paid research schedules0; cycle parameters unconfirmed; full six-cell publication/natural scoring not done."
+        ]
       }
     },
     {
@@ -14385,9 +14393,9 @@
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         },
         "latest_resume09_source_visibility": {
-          "status": "LOCAL_VERIFIED_ACTUAL_NEW_SAMPLE_AND_PAGE_PENDING",
-          "evidence_registry_ref": "R09_PRELIVE_ACCEPTANCE",
-          "limit": "No source restoration, forecast, natural score or human acknowledgment claimed."
+          "status": "PASS_SCOPED_SIGNED_HTTP_NATURAL_SAMPLE_AND_FOUR_GUI_VIEWS",
+          "evidence_registry_ref": "R09_LIVE_ACCEPTANCE",
+          "limit": "Actual sourcecoverage unavailable and modelnotqualified; no newprediction orscore, no humanack claim."
         }
       }
     }
@@ -14398,7 +14406,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-05T18:06:43.502127+00:00",
+  "updated_at": "2026-11-05T18:17:26.174789+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -14975,6 +14983,102 @@
     "R09_STATE_BEFORE": {
       "path": "D:/DH-FULL-20261105/state-resume09-before-source-visibility.json",
       "sha256": "21f93a39ceb8487fe579427d20b5abb83f2561d3a762aaf5aa5da952d709ff37"
+    },
+    "R09_CALENDAR_REPORT": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/calendar-boundary/REPORT.json",
+      "sha256": "c39137caf00f6e3767196aa70c35ad5fc80cb9fb11c418d30a9d5ada4661c952"
+    },
+    "R09_CALENDAR_MANIFEST": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/calendar-boundary/FILES.json",
+      "sha256": "0714f25a4bc5a12bb66a852adb2879d010ed64d1f0c8eace37738599a124e19f"
+    },
+    "R09_CALENDAR_PEER": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/calendar-boundary-peer.json",
+      "sha256": "6a76950edb5d4dad8dab9562698f1c0e6f473202bf899c7d919ebd92d7bb54d1"
+    },
+    "R09_FACTS_V3_REVIEW": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/independent-facts-review-v3.json",
+      "sha256": "8ea61d9491c967869f8f3f0237d055128639da1e2f10ca00f02aca025dd3985a"
+    },
+    "R09_OFFICIAL_RELOAD": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/reload-complete.json",
+      "sha256": "6f594beda6248e62b29110149170c7187e1078b142d5deafca13a7c74ea575f8"
+    },
+    "R09_WORKER_PROCESS_LIVE": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/live-realtime-process.json",
+      "sha256": "34373a9ded6a607255caad4fc25cbec589d0e1cb12cb196c20be3254f28b3af1"
+    },
+    "R09_NATURAL_SAMPLE_WAIT": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/new-sample-observe-01.json",
+      "sha256": "4bc27d8d75220aec8d67e97280d6a80c30a84f3b413617a92b47a2704cd81bb1"
+    },
+    "R09_NATURAL_SAMPLE_NEW": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/new-sample-observe-02.json",
+      "sha256": "d91a04b062b5ad46a96bd9ce542b91f007ab4b2c74b94a682c8dfb2d90b208f0"
+    },
+    "R09_WATCHDOG_RESUMED": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/watchdog-resume.json",
+      "sha256": "55c478507af6bb0783fa3d06c724b1a3e6ad69191365c92f019a2bb59f3cee5b"
+    },
+    "R09_SOURCE_AFTER_API": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-api-after.json",
+      "sha256": "a689d4d4b335df092747d8a183a601db8c49aad71c1d5d2540ea6f23d28a037f"
+    },
+    "R09_CALENDAR_AFTER_API": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/calendar-api-after.json",
+      "sha256": "225c94da175c900a9bbcfd5f65585a340770258ceaed66142cd60b6e7c0e00ee"
+    },
+    "R09_ACTUAL_PAGE": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/result.json",
+      "sha256": "40dd8dc0a9d5c6cc54822c57200276d8eee1e742e0f56352020b398097d7569b"
+    },
+    "R09_FINAL_STATE": {
+      "path": "D:/DH-FULL-20261105/state-resume09-after-live.json",
+      "sha256": "c741c09f2c7806adfdb49b39047e61226c55577403c010aab3b176ce77c9ce9e"
+    },
+    "R09_PRECOMMIT_SCOPE": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/precommit.json",
+      "sha256": "1ae06c0f8e2a2efe96845c420e4941f654e5de0bd88e43bf10f079247824e234"
+    },
+    "R09_DOC_NEWLINE_FIX": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/doc-line-ending-correction.json",
+      "sha256": "6152e532e423618c46398318b716d598067e66c6812765a046ffcbe1a9c64dc8"
+    },
+    "R09_LIVE_ACCEPTANCE": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/ACCEPTANCE-live.json",
+      "sha256": "cc1860a633dc3708f5485db6257c9ea423acaa82e7c1c3e6e781826492b95241"
+    },
+    "R09_IMAGE_BTCUSDT_1440_failure_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/BTCUSDT-1440-failure.png",
+      "sha256": "8c3f2f2733cd388eb3dc2d78bbe741c1711eccd3536ebe6fda582bd647d1f7b6"
+    },
+    "R09_IMAGE_BTCUSDT_1440_alerts_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/BTCUSDT-1440-alerts.png",
+      "sha256": "eeb96f7abda998c747533e5e96c41438422cee3d88aff4d1afd000ec996d7e71"
+    },
+    "R09_IMAGE_ETHUSDT_1440_failure_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/ETHUSDT-1440-failure.png",
+      "sha256": "75bc168682d8a241a5b029b33b46f12fa10c70abaf69bc395ac1480477b9112c"
+    },
+    "R09_IMAGE_ETHUSDT_1440_alerts_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/ETHUSDT-1440-alerts.png",
+      "sha256": "377b8b30aac9406e59d23b4926a13e8a03c66f2dafd6fd7f9b918f66a2afb3f4"
+    },
+    "R09_IMAGE_BTCUSDT_390_failure_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/BTCUSDT-390-failure.png",
+      "sha256": "c4a4445503d45ab397c88032cc4dbba4b4555cb73016bb1db5a38daca4574968"
+    },
+    "R09_IMAGE_BTCUSDT_390_alerts_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/BTCUSDT-390-alerts.png",
+      "sha256": "4a055bb99de89f0f5b951e947b59f9aed7cad4b2b5d2602d9189180f92b8e128"
+    },
+    "R09_IMAGE_ETHUSDT_390_failure_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/ETHUSDT-390-failure.png",
+      "sha256": "5b89746d68e178c4892e2793af8ed2ed42cd9668367d381725e26dadd2d04fd8"
+    },
+    "R09_IMAGE_ETHUSDT_390_alerts_png": {
+      "path": "D:/DH-FULL-20261105/resume09-source-visibility/actual-page-2026-11-05T18-14-28-929Z/ETHUSDT-390-alerts.png",
+      "sha256": "0e4d75db8883a807b0e68c9cc61b965b9f01b12e6c6953df19dd4205d0ebf75c"
     }
   },
   "execution_overlay": {
@@ -14986,12 +15090,12 @@
   "completion_audit_status": "not_achieved",
   "blocking_audit_status": "resumed_upstream_rejection_turn2_meaningful_safe_source_calendar_progress",
   "proposed_goal_tracking_status": "active",
-  "latest_external_change": "After lossless materials repair and official reload, fresh BTC4h crossed material gate but actual model finish rejected credits. New credential disk binding checked; vendor wallet balance unverified. Same failed Run now authenticated HTTP200 and home1440/390 visible, no additional inference.",
+  "latest_external_change": "No confirmed upstream inference quota recovery. Free sampler continues but current22/28errors; newsource failure fields and existingalerts visibly verified, calendar falseECBmissing fixed; no newpaidcall.",
   "goal_tracking_status": "active",
   "resumed_blocked_audit": {
     "primary_condition": "upstream actual inference credit rejection after key rotation",
     "turns_observed_since_new_inference_rejection": 2,
-    "meaningful_safe_progress": "Sourcefailure existing enum/hash projection and knownNone UI fix47FE/28backend; T8known/visible audit boundary fix68affected includingcorrected oldmtimefixtures; commit/reload/livecheck pending. No paid retry.",
+    "meaningful_safe_progress": "Committed716216e, officially loaded39pins/6online; natural28metricfields signedHTTP and sevenrawSHAfiles; actualBTC/ETH1440/390 source/liqfailures andalerts passed; calendarHTTPfalseECBremoved,93cards/4incomplete domains unchanged. No modelretry.",
     "blocked_status_called": false
   },
   "superseded_goal_tracking_states": [
