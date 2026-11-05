@@ -263,3 +263,40 @@ it('未知来源编号即使与内置名称相同也使用通用提示并保留�
     for (const domain of domains) expect(detail.textContent).toContain(domain)
   })
 })
+
+it.each([
+  ['official_release_date', '官方发布日'],
+  ['preliminary', '初值'],
+  ['final', '终值'],
+])('阶段与计划：%s 在卡片标题中显示中文', async (phase, label) => {
+  await renderEvents([{ ...card('phase-label'), title: '阶段展示', phase }], host => {
+    const heading = host.querySelector('article h3')!
+    expect(heading.textContent).toBe(`阶段展示 · ${label}`)
+    expect(heading.textContent).not.toContain(phase)
+  })
+})
+
+it('阶段与计划：远期规则推导的声明计划常显中文说明，未带精确标记的旧卡保持原样', async () => {
+  const note = '按常规会议声明发布时间规则推导的计划；实际公布时间与结果尚未核验。'
+  const planned = { ...card('planned', 'not_due'), family: 'fomc', phase: 'announcement',
+    scheduled_at: '2026-12-09T19:00:00Z', gaps: ['planned_statement_rule_derived'],
+    protective_guidance: '应保持隐藏的远期通用保护指引' }
+  const unmarked = { ...planned, event_key: 'unmarked', gaps: [] }
+  const similar = { ...planned, event_key: 'similar', gaps: ['planned_statement_rule_derived_extra'] }
+  await renderEvents([planned, unmarked, similar], host => {
+    const future = host.querySelector<HTMLDetailsElement>('[data-event-window="future"]')!
+    expect(future.open).toBe(false)
+    const articles = future.querySelectorAll('article')
+    expect(articles).toHaveLength(3)
+    expect(coverageOutsideDetails(articles[0])).toContain(note)
+    expect(coverageOutsideDetails(articles[0])).not.toContain('planned_statement_rule_derived')
+    expect(articles[0].querySelector('details')?.textContent).toContain('planned_statement_rule_derived')
+    expect(coverageOutsideDetails(articles[1])).not.toContain(note)
+    expect(coverageOutsideDetails(articles[2])).not.toContain(note)
+    for (const article of articles) {
+      expect(article.textContent).not.toContain(planned.protective_guidance)
+      expect(article.textContent).toContain('预期未知')
+      expect(article.textContent).not.toContain('%')
+    }
+  })
+})

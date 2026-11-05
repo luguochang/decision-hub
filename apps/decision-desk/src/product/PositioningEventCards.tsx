@@ -9,6 +9,7 @@ const names = { above: '高于预期', in_line: '符合预期', below: '低于�
 const phases: Record<string, string> = { announcement: '利率决议', press_conference: '新闻发布会', borrowing_estimate: '借款预估', refunding: '再融资公告', earnings_call: '财报电话会', rule_derived_expiry: '季度到期（按官网规则推导）' }
 const states = { not_due: '尚未进入公布前72小时', released: '日程阶段时间已过（结果状态未核验）', volatility_only: '仅提供波动与保护指引', scenario_estimate: '历史情景频率，尚未校准', calendar_only: '日期已确认，具体时刻未定', window_open: '持续观察，进度未核验' }
 Object.assign(phases, { voting: '投票日', poll_close: '辖区关票', count_reporting: '计票、非正式结果与认证观察', earnings_release: '业绩公开（约数时刻）', written_commentary: '业绩书面评论', policy_meeting: '货币政策会议日期（决议时刻未知）' })
+Object.assign(phases, { official_release_date: '官方发布日', preliminary: '初值', final: '终值' })
 const eventTime = (e: PositioningEvent) => {
   if (e.time_precision === 'date') {
     const dates = `${e.scheduled_date}${e.scheduled_end_date ? `至${e.scheduled_end_date}` : ''}`
@@ -46,6 +47,7 @@ function EventCard({ event: e }: { event: PositioningEvent }) {
   return <article className="product-card" aria-label={e.title}>
     <h3>{e.title}{e.phase && ` · ${phases[e.phase] ?? e.phase}`}</h3>
     <p>{eventTime(e)} · {states[e.card_state]}{e.jurisdiction && ` · 辖区 ${e.jurisdiction}`}</p>
+    {e.gaps.includes('planned_statement_rule_derived') && <p className="product-muted">按常规会议声明发布时间规则推导的计划；实际公布时间与结果尚未核验。</p>}
     {e.time_precision === 'date' && !e.source_timezone && Boolean(e.jurisdiction?.trim()) && <p className="product-muted">{e.family === 'us_federal_election' ? '按保守日期范围保留，不代表投票或结果阶段仍在进行。' : '按保守日期范围保留，不代表事件阶段仍在进行。'}</p>}
     <p>目录优先级 {e.requested_grade}；实测等级 {e.grade ?? '未知'}。{e.volatility_context.sample_count} 个可用历史样本。</p>
     <p>市场一致预期：{e.consensus_status === 'expected_unknown' ? '预期未知' : String(e.consensus_value)}。{e.consensus_status === 'expected_unknown' && '当前不给出方向概率。'}{e.consensus_source_url && <a href={e.consensus_source_url} target="_blank" rel="noreferrer">公开预期来源</a>}{e.consensus_known_at && `（材料截至${time(e.consensus_known_at)}）`}</p>
