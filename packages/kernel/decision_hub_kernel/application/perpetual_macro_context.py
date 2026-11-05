@@ -16,7 +16,7 @@ from packages.provider_adapters.macro_market.macro_history import (
 from ..ports.market_path import aware_utc, canonical_hash
 from . import positioning_event_material
 from .macro_liquidity import macro_liquidity_dashboard
-from .positioning_event_cards import event_dashboard
+from .positioning_event_cards import event_dashboard, validate_event_title
 from .positioning_event_catalog import CATALOG_PATH, load_catalog
 from .positioning_event_coverage import COVERAGE_PATH
 from .positioning_event_timing import timing_fields, validate_stage_relations
@@ -55,6 +55,9 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
     sources: list[str] = []
     guidance: list[str] = []
     rows, expectations, scenarios = [], [], []
+    titles = {row['family']: row['title'] for row in dashboard['catalog']}
+    event_titles = {row['event_key']: row['title'] for row in dashboard['events']
+                    if row['title'] != titles[row['family']]}
     for event in dashboard['events']:
         # Family measurements live once in catalog; absent direction estimates stay explicit.
         gaps = [gap for gap in event['gaps'] if gap not in (
@@ -80,7 +83,7 @@ def _research_calendar(dashboard: dict[str, Any], material: dict[str, Any],
                         'source_url_index', 'guidance_index', 'gaps', 'time_precision',
                         'scheduled_date', 'source_timezone', 'jurisdiction', 'window_start_at',
                         'window_end_at', 'card_state', 'scheduled_end_date', 'timing_detail'],
-        events=rows,
+        events=rows, **({'event_titles': event_titles} if event_titles else {}),
         catalog_columns=columns, catalog=catalog, known_at=clocks, source_urls=sources,
         protective_guidance=guidance, uncovered_families=dashboard['uncovered_families'],
         coverage_audit=dashboard.get('coverage_audit'),
@@ -102,6 +105,28 @@ def _event_times(calendar: dict[str, Any]) -> list[str]:
         return [*clocks, *calendar['known_at'], *(row['consensus_known_at']
                 for row in calendar['expectations'])]
     return [*clocks, *(row['known_at'] for row in calendar['events'])]
+
+
+def _calendar_titles_valid(calendar: dict[str, Any]) -> bool:
+    if 'event_titles' not in calendar:
+        return True
+    titles = calendar['event_titles']
+    if not isinstance(titles, dict):
+        return False
+    try:
+        if calendar['schema_version'] == 'perpetual-research-event-calendar.v1':
+            rows = [dict(zip(calendar['events_columns'], row, strict=True))
+                    for row in calendar['events']]
+        else:
+            rows = calendar['events']
+        keys = {row['event_key'] for row in rows}
+        for key, title in titles.items():
+            if not isinstance(key, str) or key not in keys:
+                return False
+            validate_event_title(title)
+    except (ValueError, TypeError, KeyError):
+        return False
+    return True
 
 
 def _calendar_timing_valid(calendar: dict[str, Any]) -> bool:
@@ -203,6 +228,7 @@ def verify_macro_context(original: dict[str, Any], cutoff: datetime) -> None:
     # The body fixes preparation time; later admission is only its upper bound.
     prepared = aware_utc(datetime.fromisoformat(body['as_of']))
     if (canonical_hash(body) != original['material_sha256']
+        or not _calendar_titles_valid(body['event_catalog'])
         or not _calendar_timing_valid(body['event_catalog'])
         or prepared > aware_utc(cutoff)
         or aware_utc(datetime.fromisoformat(body['macro_liquidity']['as_of'])) != prepared

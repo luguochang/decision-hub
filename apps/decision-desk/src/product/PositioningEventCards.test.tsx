@@ -300,3 +300,56 @@ it('阶段与计划：远期规则推导的声明计划常显中文说明，未�
     }
   })
 })
+
+
+it.each([
+  ['release', '发布'], ['economic_projections', '经济预测摘要（含点阵图）'],
+  ['minutes', '会议纪要'], ['summary_of_opinions', '意见摘要'],
+  ['outlook_full_text', '完整经济展望'],
+])('新增来源阶段 %s 显示中文标题', async (phase, label) => {
+  await renderEvents([{ ...card('new-phase'), title: '来源事件', phase }], host => {
+    expect(host.querySelector('article h3')?.textContent).toBe(`来源事件 · ${label}`)
+  })
+})
+
+it('按公开规则推导的远期发布计划常显说明且只匹配完整缺口码', async () => {
+  const note = '按官方公开规则推导的发布计划；实际公布时间与结果尚未核验。'
+  const planned = { ...card('release-plan', 'not_due'), phase: 'release',
+    gaps: ['planned_release_rule_derived'] }
+  await renderEvents([planned, { ...planned, event_key: 'unmarked', gaps: [] },
+    { ...planned, event_key: 'similar', gaps: ['planned_release_rule_derived_extra'] }], host => {
+    const articles = host.querySelectorAll('article')
+    expect(coverageOutsideDetails(articles[0])).toContain(note)
+    expect(coverageOutsideDetails(articles[0])).not.toContain('planned_release_rule_derived')
+    expect(articles[0].querySelector('details')?.textContent).toContain('planned_release_rule_derived')
+    expect(coverageOutsideDetails(articles[1])).not.toContain(note)
+    expect(coverageOutsideDetails(articles[2])).not.toContain(note)
+  })
+})
+
+it('无约数时间的公司业绩公开阶段不暗示存在近似公布时刻', async () => {
+  const plain = { ...card('apple'), family: 'mega_earnings', title: '苹果（AAPL）财报',
+    phase: 'earnings_release', time_precision: 'date' as const, scheduled_at: null,
+    scheduled_date: '2026-11-17', source_timezone: 'America/Los_Angeles' }
+  await renderEvents([plain, { ...plain, event_key: 'approximate', title: '英伟达（NVDA）财报',
+    timing_detail: { kind: 'approximate_local_time', local_time: '13:20' } }], host => {
+    const headings = [...host.querySelectorAll('article h3')].map(heading => heading.textContent)
+    expect(headings).toContain('苹果（AAPL）财报 · 业绩公开')
+    expect(headings).toContain('英伟达（NVDA）财报 · 业绩公开（约数时刻）')
+  })
+})
+
+it('来源公司标题可直接搜索且不会显示同族其他公司', async () => {
+  const apple = { ...card('apple-search'), family: 'mega_earnings', title: '苹果（AAPL）财报' }
+  vi.mocked(positioningEventsApi.read).mockResolvedValue({ schema_version: 'positioning-events.v1',
+    as_of: at, events: [apple, { ...apple, event_key: 'amazon-search', title: '亚马逊（AMZN）财报' }],
+    catalog: [], uncovered_families: [] })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+  const host = document.createElement('div'), root = createRoot(host)
+  try {
+    await act(async () => root.render(<QueryClientProvider client={client}><PositioningEventCards search="AAPL" /></QueryClientProvider>))
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 30)) })
+    expect(host.querySelectorAll('article')).toHaveLength(1)
+    expect(host.querySelector('article h3')?.textContent).toBe('苹果（AAPL）财报')
+  } finally { await act(async () => root.unmount()); client.clear() }
+})

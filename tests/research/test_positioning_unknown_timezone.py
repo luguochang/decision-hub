@@ -1,8 +1,11 @@
 """Known official dates do not imply a known source timezone or release clock."""
 
 import json
+import os
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -25,7 +28,7 @@ from packages.kernel.decision_hub_kernel.ports.market_path import canonical_hash
 AT = datetime(2026, 11, 5, tzinfo=UTC)
 
 
-def event(**changes):
+def event(**changes: Any) -> dict[str, Any]:
     return dict(event_key="ecb:2026-12-17:policy_meeting:EA", family="ecb",
                 phase="policy_meeting", time_precision="date", scheduled_at=None,
                 scheduled_date="2026-12-17", scheduled_end_date="2026-12-18",
@@ -46,7 +49,7 @@ def test_ea_unknown_timezone_date_is_valid_and_bounds_remain_conservative():
 
 
 @pytest.mark.parametrize("jurisdiction", [None, "", "   ", 0, True])
-def test_unknown_timezone_requires_an_explicit_nonblank_jurisdiction(jurisdiction):
+def test_unknown_timezone_requires_an_explicit_nonblank_jurisdiction(jurisdiction: Any) -> None:
     with pytest.raises(ValueError):
         timing_fields(event(jurisdiction=jurisdiction))
 
@@ -59,7 +62,9 @@ def test_ea_approximate_clock_still_requires_actual_timezone():
         2026, 12, 18, 23, tzinfo=UTC)
 
 
-def test_real_api_and_macro_freeze_keep_ea_unknown_timezone_and_reject_future_clock(tmp_path):
+def test_real_api_and_macro_freeze_keep_ea_unknown_timezone_and_reject_future_clock(
+    tmp_path: Path,
+) -> None:
     path = tmp_path / "events.json"
     path.write_text(json.dumps({"events": [event()]}), encoding="utf-8")
     app = FastAPI()
@@ -74,6 +79,8 @@ def test_real_api_and_macro_freeze_keep_ea_unknown_timezone_and_reject_future_cl
     catalog.write_text(yaml.safe_dump({"schema_version": "event-catalog.v1", "catalog": [
         next(row.model_dump() for row in load_catalog() if row.family == "ecb")]}),
         encoding="utf-8")
+    publication_at = (AT - timedelta(hours=1)).timestamp()
+    os.utime(catalog, (publication_at, publication_at))
     body = freeze_macro_context(AT, macro_root=tmp_path / "absent", catalog_path=catalog,
                                 events_path=path)
     verify_macro_context(body, AT)

@@ -208,7 +208,9 @@ def expand_materials_view(
 ) -> dict[str, Any]:
     """Restore original catalog bytes after native-input provenance checks."""
     from .perpetual_catalog_view import expand_catalog_bodies
+    from .perpetual_macro_material_view import expand_macro_event_columns
 
+    view = expand_macro_event_columns(view, run_id=run_id)
     view = expand_catalog_bodies(view, run_id=run_id)
     if KEY not in view:
         return view
@@ -221,5 +223,6 @@ def expand_materials_view(
 def encode_materials_view(view: dict[str, Any]) -> dict[str, Any]:
     """Compose finite FOMC sharing with authenticated readable catalog objects."""
     from .perpetual_catalog_view import encode_catalog_bodies
+    from .perpetual_macro_material_view import encode_macro_event_columns
 
-    return encode_catalog_bodies(_encode_fomc_view(view))
+    return encode_macro_event_columns(encode_catalog_bodies(_encode_fomc_view(view)))

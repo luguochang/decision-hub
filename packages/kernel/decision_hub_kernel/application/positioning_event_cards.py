@@ -1,6 +1,7 @@
 """Read-only, point-in-time event projection from frozen public material."""
 
 import math
+import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, cast
@@ -150,6 +151,31 @@ def _consensus_available(consensus: dict[str, Any], as_of: datetime, scheduled: 
                 and timestamp(consensus['known_at']) <= min(as_of, scheduled))
 
 
+def validate_event_title(value: Any) -> str:
+    """Only bounded, single-line source labels may replace a catalog title."""
+    if (not isinstance(value, str) or not value.strip() or len(value) > 160
+        or any(unicodedata.category(char) in ("Cc", "Cf", "Cs", "Zl", "Zp") for char in value)):
+        raise ValueError("event_title_invalid")
+    return value
+
+
+def _card_state(timing: dict[str, Any], as_of: datetime, scheduled: datetime,
+                end: datetime | None, due: datetime | None, available: bool,
+                scenarios: list[dict[str, Any]]) -> str:
+    if timing["time_precision"] != "exact":
+        return ("window_open" if timing["time_precision"] == "window" and scheduled <= as_of
+                and (end is None or end > as_of) else "released" if
+                timing["time_precision"] == "window" and end is not None and end <= as_of
+                else "calendar_only")
+    if due is not None and as_of < due:
+        return "not_due"
+    if as_of >= scheduled:
+        return "released"
+    if available and all(s["probabilities"] is not None for s in scenarios):
+        return "scenario_estimate"
+    return "volatility_only"
+
+
 def _card(
     entry: CatalogEntry,
     event: dict[str, Any],
@@ -169,18 +195,7 @@ def _card(
     ) if exact and not election and "phase_measurement_unavailable" not in gaps else []
     if not available:
         scenarios = [s | {"probabilities": None} for s in scenarios]
-    state = "volatility_only"
-    if not exact:
-        state = ("window_open" if timing["time_precision"] == "window" and scheduled <= as_of
-                 and (end is None or end > as_of) else "released" if
-                 timing["time_precision"] == "window" and end is not None and end <= as_of
-                 else "calendar_only")
-    elif due is not None and as_of < due:
-        state = "not_due"
-    elif as_of >= scheduled:
-        state = "released"
-    elif available and all(s["probabilities"] is not None for s in scenarios):
-        state = "scenario_estimate"
+    state = _card_state(timing, as_of, scheduled, end, due, available, scenarios)
     measurement = _measurement(entry, material, as_of)
     if "phase_measurement_unavailable" in gaps:
         measurement = dict(measured_grade=None, measured_vol_ratio=None, sample_count=0,
@@ -193,7 +208,7 @@ def _card(
     return dict(
         event_key=event["event_key"],
         family=entry.family,
-        title=entry.title,
+        title=validate_event_title(event["event_title"]) if "event_title" in event else entry.title,
         phase=event.get("phase"),
         **timing,
         known_at=timestamp(event["known_at"]).isoformat(),
