@@ -1,5 +1,20 @@
 # 全量整改进展与证据
 
+## 原11序列历史版本、单位核验及全61项续接裁决（2026-11-06）
+
+实际从官方ALFRED表单取得24个历史ZIP，汇成原11序列12843条日期版本、10666个序列×观测日期，286条缺失保留null。请求发现期2022-01-01..2026-09-30，未触October留出；实际观测终点分序列为Sep23/25/29/30，不能统称经济观测覆盖至Sep30。HY当前入口明确仅3年，实际下界2023-11-06，原2022-01-01..2023-11-05缺口保持。6日度源明示每次450版本日期，按448选项+2边界完成18批，HY另2批；原失败保留，没有缩原要求冒完整。
+
+独立复核发现WTREGEN/WRESBAL的历史源单位于2025-11-13由十亿美元改百万美元。按版本起日而非观测日期匹配README单位区间，402对归一值精确相等；两者是周均，WALCL才是周三水平。单位元数据重叠反例先RED、最小gate修复后拒绝，11份实际12843行重算与原候选完全相同。467项固定原件逐hash匹配；24ZIP的实际请求/README日期全集/raw/合并版本和缺失值独立核验。仅证明这批D候选证据，不宣称通用生产下载器完成。
+
+全部source_day_timezone/known_at仍未知，当前真实fred_time资格器逐行保持historical/system/minute false；未赋历史入库时间、未准入线上、未训练/M2/重跑留出。精确官方网页回退也已实际完成：IORB当前为businessday16:30 Eastern发布下一businessday利率，H15当前日16:15句无时区，HY官网确认3年限制，Cboe为日收盘；ALFRED官方定义只到日期闭区间，所开原文/检索仍无明确时区。H41虽有Eastern及假日规则，官方2025延迟通知证明不能将计划钟点当每次实际首次公开。网页抽取没有nativeHTTP状态，不写200，实际请求UTC窗与短摘录另存。
+
+后台同launch20261105T210138772Z，官方ownership verified、六启用服务online、ready/operations/desk三HTTP200。21:49冻结行情仍Binance451/Bybit403及ConnectError，系统7892代理刷新路径正确，未发现可复现采集器缺陷；21:59新快照两币仍unknown。29Run/2518角色/3产物及设置与本轮前逐项相同，active/link/schedules0。没有新增真实推理/研究/付费周期/订单；此前上游credits拒绝恢复仍未确认，不推定具体钱包余额。
+
+原45+16范围/非execution字段与负研究结论不变。本轮属于实际进展；全61独立审计又发现此前遗漏的精确网页回退，补做后才终判：无已确立的后续具体安全实现/免费数据动作，剩余真实发表、自然评分及原数据/周期验收需额度、行情线路、合法完整历史与源钟点或用户周期参数。不是全目标完成。相同推理恢复条件连续6轮未确认（不是6次付费重试）；本次提交及最终guard完成后按审计建议调用blocked，停止无变化自动续跑，后台免费采样保持。账本此刻记录App active及proposed blocked，实际工具终态以D:/DH-FULL-20261105/resume14-closing/GOAL_STATUS_RECEIPT.json为准；恢复依真实相关外部变化或新发现原需求缺陷，不用重复状态/大回归替代验收。
+
+证据：resume14-closing/ACCEPTANCE.json、resume14-macro-source/DATA_FILES.json与peer-review/FINAL_DATA_REVIEW.json、resume14-full-scope-audit/RESULT.json。全部初次参数守门/源限制/HY编码/单位反例及审计provisional纠正留存。
+
+
 ## T9.2 官方历史版本真实小样本与日期对照（2026-11-06）
 
 沿实际ALFRED表单匿名POST一次，WALCL、观察2026-09-16..09-23、vintage2026-09-25，HTTP200/application/zip、990字节、CRC正常；README与CSV证实两条原值。实际表单只有Excel/压缩CSV，按其CSV选项执行，旧帮助的tab文本选项不存在，未猜参数。另一次有界负对照仅把vintage改为09-16，HTTP200但返回明确无观测HTML，未产ZIP/CSV，未返回后期两值；没有补造空行。Root独立复核原始字节、请求只改版本日及原正例封存SHA。
