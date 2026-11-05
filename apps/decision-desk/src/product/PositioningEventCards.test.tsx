@@ -119,3 +119,147 @@ it('投票日期和开放计票窗口可见，未知概率与名单外覆盖缺�
     expect(host.querySelectorAll('article')).toHaveLength(2)
   } finally { await act(async () => root.unmount()); client.clear() }
 })
+
+async function renderCoverage(audit: PositioningEvents['coverage_audit'], verify: (host: HTMLDivElement) => void, catalog: PositioningEvents['catalog'] = []) {
+  vi.mocked(positioningEventsApi.read).mockResolvedValue({ schema_version: 'positioning-events.v1', as_of: at,
+    events: [], catalog, uncovered_families: [], ...(audit ? { coverage_audit: audit } : {}) })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+  const host = document.createElement('div'), root = createRoot(host)
+  try {
+    await act(async () => root.render(<QueryClientProvider client={client}><PositioningEventCards /></QueryClientProvider>))
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)) }); verify(host)
+  } finally { await act(async () => root.unmount()); client.clear() }
+}
+const coverage = (reasons: string[], status: 'incomplete' | 'verified' = 'incomplete'): NonNullable<PositioningEvents['coverage_audit']> => ({
+  status, manifest_as_of: at, review_window: { start: '2026-11-01', end: '2026-12-31' },
+  missing_event_keys: [], unregistered_families: [], unreviewed_or_stale_sources: [], reasons,
+})
+const coverageOutsideDetails = (audit: Element) => {
+  const visible = audit.cloneNode(true) as Element
+  visible.querySelectorAll('details').forEach(detail => detail.remove())
+  return visible.textContent
+}
+
+it('决议阶段来源未确认时常显中文限制，并将原始缺口编号保留在关闭的详情中', async () => {
+  const reason = 'coverage_source_requirement_unresolved:official-stage-unverified:fomc:2026-12-09:announcement'
+  await renderCoverage(coverage([reason]), host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    const visible = coverageOutsideDetails(audit)
+    for (const text of ['尚未完成', 'FOMC', '决议', '尚未独立确认', '会议日期', '新闻发布会']) expect(visible).toContain(text)
+    expect(visible).not.toContain(reason)
+    const detail = audit.querySelector('details')!
+    expect(detail).not.toBeNull(); expect(detail.open).toBe(false)
+    expect(detail.textContent).toContain(reason)
+    expect(audit.querySelector('time')).toBeNull()
+    expect(audit.textContent).not.toContain('%')
+  })
+})
+
+it('其他来源缺口和未来才知的材料使用通用中文计数，不投射FOMC阶段或具体时刻', async () => {
+  const reasons = ['coverage_source_requirement_unresolved:unknown-source:release',
+    'coverage_source_requirement_not_known_at_cutoff', 'coverage_source_requirement_invalid']
+  await renderCoverage(coverage(reasons), host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    const visible = coverageOutsideDetails(audit)
+    expect(visible).toContain('3条来源核验提示')
+    expect(visible).toContain('来源事项尚未确认')
+    expect(visible).not.toContain('FOMC')
+    for (const reason of reasons) {
+      expect(visible).not.toContain(reason)
+      expect(audit.querySelector('details')?.textContent).toContain(reason)
+    }
+    expect(audit.querySelector('time')).toBeNull()
+    expect(audit.textContent).not.toContain('%')
+  })
+})
+
+it('旧覆盖响应和旧限制原因保持兼容，缺失审计仍显示未知限制', async () => {
+  await renderCoverage(coverage([], 'verified'), host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    expect(audit.textContent).toContain('已核对清单范围')
+    expect(audit.textContent).toContain('仅覆盖已核对清单范围')
+    expect(audit.querySelector('details')).toBeNull()
+  })
+  await renderCoverage(coverage(['coverage_requirement_not_known_at_cutoff:legacy:event']), host => {
+    expect(coverageOutsideDetails(host.querySelector('[data-independent-event-coverage]')!))
+      .toContain('coverage_requirement_not_known_at_cutoff:legacy:event')
+  })
+  await renderCoverage(undefined, host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    expect(audit.textContent).toContain('尚未完成')
+    expect(audit.textContent).toContain('独立必查清单不可用')
+  })
+})
+
+it('必查日程核对不一致同时说明可能缺失日程或日期、阶段未匹配', async () => {
+  await renderCoverage({ ...coverage([]), missing_event_keys: ['identity:date-or-phase'] }, host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    expect(coverageOutsideDetails(audit)).toContain('日程缺失或日期、阶段核对不一致：1项')
+    expect(audit.querySelector('details')?.textContent).toContain('identity:date-or-phase')
+  })
+})
+
+const catalogFamily = (family: string, title: string): PositioningEvents['catalog'][number] => ({
+  family, title, publisher: '官方来源', frequency: '按日程', beijing_time: '尚未核实', requested_grade: 'S',
+  measured_grade: null, measured_vol_ratio: null, average_btc_impact: null, sample_count: 0,
+  source_url: 'https://example.org/calendar', coverage: {},
+})
+const rawDetail = (audit: Element, title: string) => [...audit.querySelectorAll('details')]
+  .find(detail => detail.querySelector('summary')?.textContent === title)
+
+it('17条日程缺失或不一致默认显示目录中文类别和数量，所有原码完整保留在关闭详情', async () => {
+  const keys = [...Array.from({ length: 12 }, (_, i) => `cpi:fixture-${i}`),
+    ...Array.from({ length: 3 }, (_, i) => `fomc:fixture-${i}`), 'outside:unknown', 'unrecognized']
+  const catalog = [catalogFamily('cpi', '美国 CPI'), catalogFamily('fomc', '美联储 FOMC 决议与发布会')]
+  await renderCoverage({ ...coverage([]), missing_event_keys: keys }, host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    const visible = coverageOutsideDetails(audit)
+    for (const text of ['日程缺失或日期、阶段核对不一致：17项', '美国 CPI12项',
+      '美联储 FOMC 决议与发布会3项', '其他待核对事项2项']) expect(visible).toContain(text)
+    const detail = rawDetail(audit, '日程核对缺口原码')!
+    expect(detail).toBeDefined(); expect(detail.open).toBe(false)
+    expect(detail.querySelectorAll('li')).toHaveLength(17)
+    for (const key of keys) { expect(visible).not.toContain(key); expect(detail.textContent).toContain(key) }
+    expect(audit.querySelector('time')).toBeNull()
+    expect(audit.textContent).not.toContain('%')
+  }, catalog)
+})
+
+it('未知编号和相似前缀不会猜测事件族，待核对事项数量与全部原码保持一致', async () => {
+  const keys = ['unknown:one', 'another', 'cpi_extra:two', 'cpi']
+  await renderCoverage({ ...coverage([]), missing_event_keys: keys }, host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    const visible = coverageOutsideDetails(audit)
+    expect(visible).toContain('日程缺失或日期、阶段核对不一致：4项（其他待核对事项4项）')
+    expect(visible).not.toContain('美国 CPI')
+    const detail = rawDetail(audit, '日程核对缺口原码')!
+    expect(detail.querySelectorAll('li')).toHaveLength(4)
+    for (const key of keys) expect(detail.textContent).toContain(key)
+  }, [catalogFamily('cpi', '美国 CPI')])
+})
+
+it('四类来源域显示中文，未知来源按实际条数提示且全部来源原码保留在关闭详情', async () => {
+  const domains = ['macro_monetary', 'fiscal', 'major_earnings', 'crypto_structure', 'unknown_domain', 'another_domain']
+  await renderCoverage({ ...coverage([]), unreviewed_or_stale_sources: domains }, host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    const visible = coverageOutsideDetails(audit)
+    for (const text of ['未检查或已过期来源：6项', '宏观与货币政策', '财政与国债融资',
+      '重要公司财报', '加密市场结构', '其他待核对来源2项']) expect(visible).toContain(text)
+    const detail = rawDetail(audit, '来源域核对原码')!
+    expect(detail).toBeDefined(); expect(detail.open).toBe(false)
+    expect(detail.querySelectorAll('li')).toHaveLength(6)
+    for (const domain of domains) { expect(visible).not.toContain(domain); expect(detail.textContent).toContain(domain) }
+    expect(audit.querySelector('time')).toBeNull()
+  })
+})
+
+it('未知来源编号即使与内置名称相同也使用通用提示并保留实际数量', async () => {
+  const domains = ['constructor', 'toString', '__proto__']
+  await renderCoverage({ ...coverage([]), unreviewed_or_stale_sources: domains }, host => {
+    const audit = host.querySelector('[data-independent-event-coverage]')!
+    expect(coverageOutsideDetails(audit)).toContain('未检查或已过期来源：3项（其他待核对来源3项）')
+    const detail = rawDetail(audit, '来源域核对原码')!
+    expect(detail.querySelectorAll('li')).toHaveLength(3)
+    for (const domain of domains) expect(detail.textContent).toContain(domain)
+  })
+})

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { settingsApi } from '../api/decisionSettings'
-import { positioningEventsApi, type PositioningEvent } from '../api/positioningEvents'
+import { positioningEventsApi, type PositioningEvent, type PositioningEvents } from '../api/positioningEvents'
 import { signalPercent } from './PositioningSummary'
 
 const time = (value: string) => new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
@@ -72,6 +72,36 @@ function upcoming(event: PositioningEvent, asOf: string) {
   }
   return Boolean(event.scheduled_at && new Date(event.scheduled_at) >= new Date(asOf))
 }
+const sourceRequirement = (reason: string) => reason.startsWith('coverage_source_requirement_')
+const coverageReason = (reason: string) => /^coverage_source_requirement_unresolved:official-stage-unverified:fomc:\d{4}-\d{2}-\d{2}:announcement$/.test(reason)
+  ? 'FOMC利率决议、声明或公告阶段尚未独立确认；会议日期或新闻发布会不能证明该阶段。'
+  : sourceRequirement(reason) ? '来源事项尚未确认' : reason
+const reviewDomains = new Map<string, string>([['macro_monetary', '宏观与货币政策'], ['fiscal', '财政与国债融资'], ['major_earnings', '重要公司财报'], ['crypto_structure', '加密市场结构']])
+const coverageFamilyTitle = (key: string, catalog: PositioningEvents['catalog']) => catalog
+  .find(item => key.startsWith(`${item.family}:`))?.title.trim() || '其他待核对事项'
+
+function coverageItemSummary(values: string[], label: (value: string) => string, empty = '无已确认缺项') {
+  if (values.length === 0) return empty
+  const counts = new Map<string, number>()
+  values.forEach(value => { const title = label(value); counts.set(title, (counts.get(title) ?? 0) + 1) })
+  return `${values.length}项（${[...counts].map(([title, count]) => `${title}${count}项`).join('、')}）`
+}
+
+function CoverageRawDetails({ title, values }: { title: string; values: string[] }) {
+  return values.length > 0 && <details><summary>{title}</summary><ul>{values.map((value, index) => <li key={`${index}:${value}`}>{value}</li>)}</ul></details>
+}
+
+function IndependentEventCoverage({ audit, catalog }: { audit: PositioningEvents['coverage_audit']; catalog: PositioningEvents['catalog'] }) {
+  const sourceReasons = audit?.reasons.filter(sourceRequirement) ?? []
+  return <section data-independent-event-coverage aria-label="独立重大事件覆盖检查" role="status">
+    <strong>独立重大事件覆盖：{audit?.status === 'verified' ? '已核对清单范围（不保证穷尽突发事件）' : '尚未完成'}</strong>
+    {!audit && <p>独立必查清单不可用，目录内覆盖不能证明重大事件完整。</p>}
+    {audit && <><p>日程缺失或日期、阶段核对不一致：{coverageItemSummary(audit.missing_event_keys, key => coverageFamilyTitle(key, catalog))}；未登记事件族：{audit.unregistered_families.join('、') || '无已确认缺项'}。</p><p>未检查或已过期来源：{coverageItemSummary(audit.unreviewed_or_stale_sources, domain => reviewDomains.get(domain) ?? '其他待核对来源', '无')}；检查限制：{audit.reasons.map(coverageReason).join('、') || '仅覆盖已核对清单范围'}。</p>
+      <CoverageRawDetails title="日程核对缺口原码" values={audit.missing_event_keys} />
+      <CoverageRawDetails title="来源域核对原码" values={audit.unreviewed_or_stale_sources} /></>}
+    {sourceReasons.length > 0 && <><p>{sourceReasons.length}条来源核验提示。</p><CoverageRawDetails title="来源核对缺口原码" values={sourceReasons} /></>}
+  </section>
+}
 export function PositioningEventCards({ scope = 'all', search = '', family = 'all', onFamilyChange }: { scope?: 'all' | 'upcoming' | 'history'; search?: string; family?: string; onFamilyChange?: (family: string) => void }) {
   const [session, setSession] = useState(() => ({ owner: signedOwner(), epoch: 0 }))
   useEffect(() => {
@@ -110,11 +140,7 @@ export function PositioningEventCards({ scope = 'all', search = '', family = 'al
     {owner && query.data && <>
       <p className="product-muted">精确日程在公布前72小时展示预案；日期已确认但时刻未知的事件单列。保留最近7天记录及结束未知的观察窗口。缺少适配样本与模型时方向概率未知。</p>
       {query.data.events.length === 0 && <p>暂无可核对的官方日程。</p>}
-      <section data-independent-event-coverage aria-label="独立重大事件覆盖检查" role="status">
-        <strong>独立重大事件覆盖：{query.data.coverage_audit?.status === 'verified' ? '已核对清单范围（不保证穷尽突发事件）' : '尚未完成'}</strong>
-        {!query.data.coverage_audit && <p>独立必查清单不可用，目录内覆盖不能证明重大事件完整。</p>}
-        {query.data.coverage_audit && <><p>缺日程：{query.data.coverage_audit.missing_event_keys.join('、') || '无已确认缺项'}；未登记事件族：{query.data.coverage_audit.unregistered_families.join('、') || '无已确认缺项'}。</p><p>未检查或已过期来源：{query.data.coverage_audit.unreviewed_or_stale_sources.join('、') || '无'}；检查限制：{query.data.coverage_audit.reasons.join('、') || '仅覆盖已核对清单范围'}。</p></>}
-      </section>
+      <IndependentEventCoverage audit={query.data.coverage_audit} catalog={catalog} />
       <p data-event-coverage-summary>共{events.length}项官方日程：72小时内{active.length}项，日期或持续观察{calendar.length}项，远期{future.length}项，最近已发生{released.length}项。{gaps.length > 0 && <strong>{gaps.length}项事件存在数据或预测缺口，展开对应日程可核对全部记录。</strong>}</p>
       <section data-event-window="72h" aria-label="72小时内重要事件"><h3>72小时内需关注（{active.length}项）</h3>
         {active.length ? active.map(event => <EventCard key={event.event_key} event={event} />) : <p className="product-muted">当前没有进入72小时窗口的预案；远期日程仍可在下方查看。</p>}</section>

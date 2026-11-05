@@ -491,3 +491,15 @@ Python采样→临时保存→owner读取六故障及成功/partial/旧快照28�
 实际日历owner HTTP200仍93卡，误报的Oct29 ECB项从missing删除且旧卡仍不展示；真正四来源域incomplete保持。源码/测试非作者复核C0，原68通过及旧六fixture失败/mtime根因/修正/未来门控证据均保留。独立候选revision03的C1只在阶段事实范围关闭：46检查/18事实、17身份精度缺口之外公告阶段另有1未证；unresolved_source_requirements目前仅文档，生产audit不消费，不能把18降17当公告覆盖通过。候选未采用，Main仍原28/541，整材料/prompt预检未执行。
 
 采样仍没有恢复完整：本次02:12左右BTC2ok/2partial/10error、73缺口，ETH2ok/0partial/12error、81缺口，各14项且均unavailable；模型not_qualified。新原因可见不等于数据可用或预测价值。业务29Run/2518角色/3产物，active/link/schedules0，原27与原设置SHA保全。上游推理恢复未获确认，双币三期限新发表/自然评分和周期授权仍开放；完整45+16目标active未完成。证据D:/DH-FULL-20261105/resume09-source-visibility/ACCEPTANCE-live.json，预验收和所有失败原件不覆盖。
+
+## 来源未证事项参与覆盖判定与46项清单采用（2026-11-06；线上待验）
+
+补齐原T8/N10缺口：unresolved_source_requirements不再只是文档；任何仍列入的项都阻止verified，不接受单改status字符串清绿。缺字段/空列表旧语义保持，坏结构/非法ID/未来known_at返回通用未确认原因，不投影自由原文或未来ID。既有required/domain/window逻辑只等价抽函数，当前函数均≤60行。前端默认显示中文类别/数量，17个日期阶段核对项与四来源域可读，未知类别通用提示，原编号全在关闭详情保留；FOMC明确“会议或发布会不等于已证公告阶段”，不给钟点或方向概率。
+
+实际RED保留；Python新模块及9相关模块136PASS/4.63s，Ruff/定向Pyright0。UI旧7文件28PASS、可读摘要3文件19PASS与最终卡片13PASS是重合阶段不相加；最终只改展示后未重跑全量UI/tsc。原121行测试字节前缀保留。原型名称边界constructor/toString/__proto__实测RED后使用Map修复。非作者后端及最终可读前端复核C0。
+
+新候选预检不是拼旧签名Run：一次正式公共采集5GET全200且无重试，随后全新私有Run259834...用真实18:28快照、明确18:32:17.979505冻结时钟走生产entry→Taskfactory→认证材料/bundle reader→完整策略与root renderer。5451字节监测上下文保留，真实missing_features仍unavailable；材料253150/256000，完整Host提交文本17770策略+2分隔+311280研究体=329052/1200000。2850字节余量只证明此完整冻结请求可容纳，未来材料仍受原门控。旧311948等记录仅研究正文，不能单独证明完整Host策略前缀。
+
+最初paper-only命令与旧user_declared设置不符、私有archive路径、较小未来快照分支均保留；不能用248524的小分支替代完整监测样本。独立读回C0证明实际业务库无新私有Run/5采集ID、旧admission原文/hash不变、原541与15封存件不变。没有调用Host、模型或真实研究；私有预检不算事前预测、额度恢复、发表或六组合验收。
+
+完整预检后小索引已由182011...采用reviewed9ab586...材料，原28增至46源检查/20族，原541及测量/历史/收据/限制全部不改。17项日期/阶段身份缺口另有1公告阶段未证、四域incomplete仍在；实际旧backend HTTP200显示17项但尚无未证阶段reason，已保存待一次官方重载复验。完整45+16仍active未完成。只读重验旋转密钥仍匹配；最后真实Run仍00:37额度拒绝，无恢复确认、active/schedules0；同一未恢复条件本轮第3次，待已授权本地工作及线上验收结束后再作最终阻塞审计，不以局部通过标完整。
