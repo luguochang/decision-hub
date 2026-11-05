@@ -119,6 +119,8 @@ def _metric(row: PositioningSnapshotV1) -> dict[str, Any]:
         period_end=row.period_end.isoformat() if row.period_end else None,
         fetched_at=row.fetched_at.isoformat(),
         source_url=row.source_url,
+        error_code=row.error_code,
+        raw_sha256=row.raw_sha256,
         coverage=dict(
             start=row.coverage_start.isoformat() if row.coverage_start else None,
             end=row.coverage_end.isoformat() if row.coverage_end else None,

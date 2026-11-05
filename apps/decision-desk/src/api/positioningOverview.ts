@@ -5,6 +5,8 @@ import { positioningCrowdingSchema, positioningFullObservationSchema, positionin
 
 const date = z.string().datetime({ offset: true })
 const decimal = z.string().refine(value => value.trim() !== '' && Number.isFinite(Number(value)), '指标须为有限数值')
+const sourceError = z.enum(['provider_timeout', 'provider_rate_limited', 'provider_upstream_unavailable',
+  'provider_request_rejected', 'provider_transport_unavailable', 'provider_output_invalid'])
 const alert = z.object({ rule_id: z.string(), state: z.string(), observed_at: date, message: z.string() }).strict()
 const observationAlert = alert.extend({ alarm_kind: z.literal('positioning_observation'), observation_message: z.string(),
   protection: z.object({ status: z.literal('not_qualified'), message: z.null(), qualification_ref: z.null(),
@@ -14,6 +16,7 @@ const instrument = z.object({ instrument_id: z.string(), symbol: z.enum(['BTCUSD
   reference_probabilities: positioningProbabilitiesSchema.nullable().optional(), tail: positioningTailSchema,
   crowding: positioningCrowdingSchema, state: z.string(), metrics: z.array(z.object({ venue: z.string(), metric: z.string(),
     value: decimal.nullable(), status: z.enum(['ok', 'partial', 'error']), period_end: date.nullable(), fetched_at: date,
+    error_code: sourceError.nullable().optional(), raw_sha256: z.string().regex(/^[a-f0-9]{64}$/).nullable().optional(),
     source_url: z.string().url(), coverage: z.record(z.unknown()).nullable().optional() }).strict()),
   alerts: z.array(alert), gaps: z.array(z.string()),
 }).strict()

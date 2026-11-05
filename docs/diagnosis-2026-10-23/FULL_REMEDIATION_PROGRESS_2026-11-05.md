@@ -1,5 +1,16 @@
 # 全量整改进展与证据
 
+## 公共来源失败原因与日历覆盖边界修复（2026-11-06；线上待验）
+
+实际签名owner API200的21条错误指标全部缺error_code/raw_sha256，采集typed原件却已有六类原因。positioning_live._metric仅透传这两个原字段，不返error_message；前端可选严格枚举/64hex保持旧快照未知，错误卡中文区别超时/限流/上游不可用/拒绝/连接/响应无效，SHA仅原响应引用，不猜451或余额。清算partial及未知值保持。现有告警数字字段None仅显示为未知，原消息、active/resolved与观测时点不动。原计划351/393延后个人通知，display/ack0不再被当强制新增通知闭环条件；实际页面仍须验证。
+
+Python采样→临时保存→owner读取六故障及成功/partial/旧快照28项通过6.02s（与16重叠）；前端schema/卡片/告警47项通过13.29s。RED与一次筛选命令错误保留。Root与非作者交叉复核C0/P0，生产仅两字段AST增量、原测试字节/行序保留。完整tsc未在本阶段重跑，不冒称当前全量类型已过。
+
+另修复T8真实边界：独立覆盖审计不再使用最近7天展示子集，而使用同family/known_at/https约束的完整集合；卡片7天、阶段检查、概率和原件不变。旧541/28在13:44/13:46的卡片94/93不变，覆盖都不再假报ECB缺失，四域仍未完成。相关回归先61PASS/6FAIL，旧代码私有复验同6FAIL，查明临时catalog的当前mtime晚于固定Nov5截止；只修fixturemtime并保留六篡改断言，未来mtime仍挡，最终原集合加控制68PASS/7.82s。生产/phase lint0，旧coverage测试13条诊断逐项未变，不冒全文件lint0。
+
+独立来源候选v2的FOMCMeeting→announcement被审查C1指出，revision03移除未证断言并明确公告阶段缺口。新46检查/18事实覆盖20族，实际17精度/阶段缺口另有1公告阶段未证；541与原28、四未完来源域保留。该候选尚未采用，Main仍28/541，完整材料/prompt尺寸预检未执行，context约34KB通过不替代整链。下一步提交并仅一次官方重载，等真实免费新样本核对HTTP及双币1440/390；无模型/研究/训练/留出调用，完整45+16目标active未完成。
+
+
 ## 额度拒绝固定展示的线上闭环与剩余边界（2026-11-06）
 
 源码e837ce8已本地提交，38项生产pin随官方启动20261105T172457822Z加载，六启用服务online；guarded watchdog Resume返回already_running/attempts0，没有重复启动。实际签名owner对同一失败Run187c34d7...的metadata GET200，failure_cause为provider_credits_rejected并带00:36:53原件时点/output/hash；原failed/dsh_turn_error与reason/最终概率/action/score null保持。没有再次模型调用、研究提交、补造预测、训练或下单。

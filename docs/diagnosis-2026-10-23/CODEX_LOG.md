@@ -4310,3 +4310,32 @@ N02三期限源代码核对确认v3入场→v6发表→v2评分都支持4/24/72�
 最终业务29Run/2518角色/3产物，active/link/schedules0，原27行与原设置SHA不变。100份前验收证据独立复核匹配，另登记本次实际HTTP、双宽度图片、入口失败/诊断、重载与数据保全证据共14份；不是叠加测试数。证据：D:/DH-FULL-20261105/resume08-quota-integration/ACCEPTANCE-live.json。原预验收与今晚复盘封存件均不覆盖。
 
 验收范围仍限于额度原因展示；完整目标未完成。独立复核与收尾记录：D:/DH-FULL-20261105/resume08-quota-integration/FINAL_HANDOFF.json。
+
+### POS-N15-SOURCE-VISIBILITY-01 2026-11-05T17:44:07.636888+00:00 公共来源失败原因展示的实证排查与修复登记
+- 目的：同typed原件已有六类error_code/raw_sha256，被positioning_live._metric和前端strict schema丢弃，当前用户只能看到本次读取失败。补足原N15来源失败原原因可见；不把投影修复当网络恢复或预测有效。
+- 拟改文件：packages/kernel/decision_hub_kernel/application/positioning_live.py、tests/market_risk/test_positioning_live.py；apps/decision-desk/src/api/positioningOverview.ts、apps/decision-desk/src/product/ResearchSignalBoard.tsx及对应既有测试。仅已有固定error枚举和可空raw SHA进入页面，不返任意error_message、账户或通道余额，不从通用拒绝码猜451。
+- 方案：先RED再最小投影和中文映射，旧快照缺字段兼容未知；已知告警数值None仅显示为未知，原告警不改。Root独立复核，再按空闲正式流程加载，等真实免费新采样验证API与BTC/ETH桌面390。禁止修改旧快照或注入字段冒充真实采集。
+- 尚待核对：真实API是否完整保留新字段、自然采样及页面；现有raw_sha仅证明原响应引用，不能单凭它声称内容已由前端重验。
+- 范围澄清：原计划351/393明确延后邮件等个人通知；display/ack0只说明人类查看未证，不是原需求强制新增回执系统。现有监测告警与本地Outbox需实际页面证明，不创建新外部发送支线。
+- 当前状态：业务29Run/2518角色/3产物、active/link/schedules0，原27与原设置SHA保全；真实上游额度拒绝仍在，未进行任何付费重试。代码尚未改，测试未执行。证据与后续失败/通过记录放D:/DH-FULL-20261105/resume09-source-visibility/。
+
+### POS-T8-COVERAGE-BOUNDARY-01 2026-11-05T17:52:40.215697+00:00 展示窗口不得缩窄独立来源覆盖审计
+- 排查：独立DASHBOARD-BOUNDARY-v2实证同一541/28原件在2026-11-05T13:44Z完整/页面审计missing均空，13:46Z事件退出7天展示后whole仍空、dashboard误报Oct29 ECB发布会missing；卡片94降93是既定展示行为，不是丢失数据。
+- 拟改文件：packages/kernel/decision_hub_kernel/application/positioning_event_cards.py及tests/decision_product/test_event_coverage_and_poll.py。先保留family/known_at/source_https过滤形成完整known集合，卡片仍用calendar_visible原7天；coverage只使用完整known集合。原stage检查/概率/测量/窗口/日历原件不改。
+- 验收：先真实边界RED，修复后边界前后卡片窗口不变且不误报；真正移除、错误阶段/时刻、未来known_at控制仍报缺失。实际owner API重载前后单列证据；不把未知时区的来源事实改为精确时间，不为清绿扩大窗口或删除要求。
+- 状态：代码尚未改，Root已登记后交独立实现者；新证据D:/DH-FULL-20261105/resume09-source-visibility/calendar-boundary/。完整目标仍active，付费研究不重试。
+
+### POS-T8-FIXTURE-CLOCK-01 2026-11-05T18:01:56.596398+00:00 相关回归的固定截止时刻与新建夹具时钟不一致
+- 实测：T8相关四文件67例先61PASS/6FAIL，6例均在rehashed_cross_item_commentary寻找RELEASE时StopIteration，原失败保留。根因是夹具新建catalog未设mtime、截止固定2026-11-05，当前Nov6导致正确触发event_catalog_not_known_at_cutoff。实现者先用修复前dashboard独立私有进程复验同6失败，再修fixture，不据此更改生产门槛。
+- 拟增加测试文件所有权：tests/research/test_positioning_phase_dates.py。仅给用于历史截止的临时catalog设置明确早于AT的mtime，原六个篡改输入和ValueError断言保持；增加或复用未来mtime仍不可见控制。保留旧文件与断言AST证据。
+- 约束：不改freeze_macro_context时间判断，不回写实际事件、日历或研究时钟，不跳过或删除六例；用同一受影响集合复验。新输出D:/DH-FULL-20261105/resume09-source-visibility/calendar-boundary/，本条是测试夹具修正登记，生产行为未因此放宽。
+
+## 公共来源失败原因与日历覆盖边界修复（2026-11-06；线上待验）
+
+实际签名owner API200的21条错误指标全部缺error_code/raw_sha256，采集typed原件却已有六类原因。positioning_live._metric仅透传这两个原字段，不返error_message；前端可选严格枚举/64hex保持旧快照未知，错误卡中文区别超时/限流/上游不可用/拒绝/连接/响应无效，SHA仅原响应引用，不猜451或余额。清算partial及未知值保持。现有告警数字字段None仅显示为未知，原消息、active/resolved与观测时点不动。原计划351/393延后个人通知，display/ack0不再被当强制新增通知闭环条件；实际页面仍须验证。
+
+Python采样→临时保存→owner读取六故障及成功/partial/旧快照28项通过6.02s（与16重叠）；前端schema/卡片/告警47项通过13.29s。RED与一次筛选命令错误保留。Root与非作者交叉复核C0/P0，生产仅两字段AST增量、原测试字节/行序保留。完整tsc未在本阶段重跑，不冒称当前全量类型已过。
+
+另修复T8真实边界：独立覆盖审计不再使用最近7天展示子集，而使用同family/known_at/https约束的完整集合；卡片7天、阶段检查、概率和原件不变。旧541/28在13:44/13:46的卡片94/93不变，覆盖都不再假报ECB缺失，四域仍未完成。相关回归先61PASS/6FAIL，旧代码私有复验同6FAIL，查明临时catalog的当前mtime晚于固定Nov5截止；只修fixturemtime并保留六篡改断言，未来mtime仍挡，最终原集合加控制68PASS/7.82s。生产/phase lint0，旧coverage测试13条诊断逐项未变，不冒全文件lint0。
+
+独立来源候选v2的FOMCMeeting→announcement被审查C1指出，revision03移除未证断言并明确公告阶段缺口。新46检查/18事实覆盖20族，实际17精度/阶段缺口另有1公告阶段未证；541与原28、四未完来源域保留。该候选尚未采用，Main仍28/541，完整材料/prompt尺寸预检未执行，context约34KB通过不替代整链。下一步提交并仅一次官方重载，等真实免费新样本核对HTTP及双币1440/390；无模型/研究/训练/留出调用，完整45+16目标active未完成。

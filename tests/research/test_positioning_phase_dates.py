@@ -215,6 +215,7 @@ def test_commentary_cannot_point_to_call_or_a_different_official_item(change):
 )
 def test_macro_verify_rejects_rehashed_cross_item_commentary(tmp_path, field, value):
     import json
+    import os
 
     import yaml
 
@@ -234,6 +235,8 @@ def test_macro_verify_rejects_rehashed_cross_item_commentary(tmp_path, field, va
         ),
         encoding="utf-8",
     )
+    publication_at = (AT - timedelta(hours=1)).timestamp()
+    os.utime(catalog, (publication_at, publication_at))
     comment = stage(
         "written_commentary",
         event_key=COMMENT,
@@ -269,3 +272,37 @@ def test_macro_verify_rejects_rehashed_cross_item_commentary(tmp_path, field, va
     )
     with pytest.raises(ValueError):
         verify_macro_context(body, AT)
+
+
+def test_future_catalog_publication_is_unavailable_at_cutoff(tmp_path):
+    import json
+    import os
+
+    import yaml
+
+    catalog = tmp_path / "catalog.yaml"
+    catalog.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "event-catalog.v1",
+                "catalog": [
+                    next(
+                        row.model_dump() for row in load_catalog() if row.family == "mega_earnings"
+                    )
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    publication_at = (AT + timedelta(seconds=1)).timestamp()
+    os.utime(catalog, (publication_at, publication_at))
+    events = tmp_path / "events.json"
+    events.write_text(json.dumps({"events": [stage()]}), encoding="utf-8")
+    body = freeze_macro_context(
+        AT, macro_root=tmp_path / "missing", catalog_path=catalog, events_path=events
+    )
+    assert datetime.fromtimestamp(catalog.stat().st_mtime, UTC) > AT
+    assert body["event_catalog"]["events"] == []
+    assert body["event_gaps"] == ["event_catalog_unavailable:ValueError"]
+    assert "catalog" not in body["event_sources"]
+    verify_macro_context(body, AT)

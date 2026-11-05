@@ -19,6 +19,12 @@ const sides: Record<string, string> = { long: '多仓', short: '空头仓位', f
 const metricNames: Record<string, string> = { oi_value: '未平仓名义金额', funding_rate: '资金费率', global_ls_ratio: '全体账户多空比',
   top_ls_ratio: '大户持仓多空比', taker_ratio: '主动买卖量比', basis: '期现基差', dvol: 'DVOL波动率', liq_long_1h: '1小时多头爆仓', liq_short_1h: '1小时空头爆仓' }
 const knownMetrics = ['oi_value', 'funding_rate', 'global_ls_ratio', 'top_ls_ratio', 'taker_ratio', 'basis', 'dvol']
+type Metric = PositioningOverview['instruments'][number]['metrics'][number]
+const sourceErrorLabels: Record<NonNullable<Metric['error_code']>, string> = {
+  provider_timeout: '来源请求超时', provider_rate_limited: '来源请求频率受限',
+  provider_upstream_unavailable: '来源上游暂不可用', provider_request_rejected: '来源拒绝本次请求',
+  provider_transport_unavailable: '来源连接不可用', provider_output_invalid: '来源返回内容不符合要求',
+}
 function modelReason(reason: string) {
   if (/[\u3400-\u9fff]/.test(reason)) return reason
   if (/bootstrap|confidence/.test(reason)) return '按月块抽样的优势区间未达到验证门槛。'
@@ -89,15 +95,27 @@ function LatestResearch({ rows, owner, epoch, loading }: { rows: AnalysisRowValu
       {previous && <details><summary>上一份历史研究（不替代最近一次）</summary><p>{signalTime(previous.run.created_at)} · {statuses[previous.run.status]}</p><a href={`#/report?run=${encodeURIComponent(previous.run.run_id)}`}>查看上一份原报告</a></details>}
     </div></>
 }
+function MetricFailure({ row }: { row: Metric }) {
+  if (row.status !== 'error') return null
+  return <><p>{row.error_code ? `失败原因：${sourceErrorLabels[row.error_code]}` : '失败原因未知（本条记录未提供分类）。'}</p>
+    <details><summary>失败记录与原始响应引用</summary><p>失败分类原码：<code>{row.error_code ?? '未知'}</code>。</p>
+      {row.raw_sha256 ? <><p>原始响应 SHA256：<code>{row.raw_sha256}</code></p><p>服务端保存的原始响应引用；页面未重新核验其内容。</p></>
+        : <p>原始响应引用未知；本条记录没有可引用的原始响应。</p>}
+    </details></>
+}
 function MarketMetrics({ value }: { value: PositioningOverview['instruments'][number] | undefined }) {
   const rows = knownMetrics.flatMap(metric => value?.metrics.filter(row => row.metric === metric) ?? [])
   const missing = knownMetrics.filter(metric => !rows.some(row => row.metric === metric))
   return <><div className="signal-market-metrics">{rows.map(row => <article key={`${row.venue}:${row.metric}`}><h4>{metricNames[row.metric]} · {row.venue}</h4>
     <strong>{row.value === null ? '未知' : Number(row.value).toLocaleString('zh-CN', { maximumFractionDigits: 6 })}</strong>
     <small>{row.status === 'error' ? '本次读取失败' : row.status === 'partial' ? '覆盖不完整' : '已保存观测'} · 数据时段 {signalTime(row.period_end)}</small>
-    <small>收到时间 {signalTime(row.fetched_at)} · <a href={row.source_url} target="_blank" rel="noreferrer">来源</a></small></article>)}</div>
+    <small>收到时间 {signalTime(row.fetched_at)} · <a href={row.source_url} target="_blank" rel="noreferrer">来源</a></small><MetricFailure row={row} /></article>)}</div>
     {missing.length > 0 && <p>未知指标：{missing.map(metric => metricNames[metric]).join('、')}。</p>}
-    {value?.metrics.filter(row => row.metric.startsWith('liq_')).map(row => <details key={`${row.venue}:${row.metric}`}><summary>{metricNames[row.metric]} · {row.value ?? '未知'}{row.status === 'partial' ? '（窗口覆盖不完整）' : ''}</summary><p>仅实时风险参考，不进入方向模型；未覆盖时不能当零。</p><p>观测 {signalTime(row.period_end)}；收到 {signalTime(row.fetched_at)}</p><pre>{JSON.stringify(row.coverage ?? null, null, 2)}</pre></details>)}</>
+    {value?.metrics.filter(row => row.metric.startsWith('liq_')).map(row => <details key={`${row.venue}:${row.metric}`}><summary>{metricNames[row.metric]} · {row.value ?? '未知'}{row.status === 'partial' ? '（窗口覆盖不完整）' : ''}</summary><p>仅实时风险参考，不进入方向模型；未覆盖时不能当零。</p><p>观测 {signalTime(row.period_end)}；收到 {signalTime(row.fetched_at)}</p><MetricFailure row={row} /><pre>{JSON.stringify(row.coverage ?? null, null, 2)}</pre></details>)}</>
+}
+function displayAlertMessage(message: string) {
+  if (!/[\u3400-\u9fff]/.test(message)) return '已记录风险条件变化，详情见评估原件。'
+  return message.replace(/((?:^|[。；，])(?:多头(?:拥挤)?分位|空头(?:拥挤)?分位|资金费z|账户比分位|OI变化分位)=)None(?=[。；，]|$)/g, '$1未知')
 }
 function MonitoringAlerts({ alerts }: { alerts: PositioningOverview['instruments'][number]['alerts'] | undefined }) {
   return <section aria-label="监测告警与历史"><h4>监测告警与历史</h4>
@@ -105,7 +123,7 @@ function MonitoringAlerts({ alerts }: { alerts: PositioningOverview['instruments
       <p className="product-muted">告警状态以上方监测时点为准；已解除记录仍保留为历史。</p>
       {alerts.map(alert => <article className={`signal-alert${alert.state === 'resolved' ? ' signal-alert-resolved' : ''}`} data-alert-state={alert.state} key={`${alert.rule_id}:${alert.observed_at}`}>
         <strong>{alert.state === 'active' ? '当前告警（未解除）' : alert.state === 'resolved' ? '已解除（历史告警）' : '告警状态未知'}</strong>
-        <p>{/[\u3400-\u9fff]/.test(alert.message) ? alert.message : '已记录风险条件变化，详情见评估原件。'}</p>
+        <p>{displayAlertMessage(alert.message)}</p>
         {'alarm_kind' in alert && alert.alarm_kind === 'positioning_observation' && <p className="signal-reference">基础风险观测已记录；当前状态尚无合格的操作保护建议。</p>}
         <small>原告警观测时间（北京时间）：<time dateTime={alert.observed_at}>{signalTime(alert.observed_at)}</time>。</small>
         {alert.state === 'resolved' && <p className="product-muted">此处保留当时的提醒，不表示这项告警当前仍在触发。</p>}

@@ -156,3 +156,99 @@ def test_primary_source_requires_recent_period_and_receipt_but_funding_allows_8h
         for row in rows
     ]
     assert module.source_times(funding, as_of=NOW)["binance"] is None
+
+
+@pytest.mark.parametrize(
+    ("fault", "expected_code"),
+    [
+        (503, "provider_upstream_unavailable"),
+        (429, "provider_rate_limited"),
+        (403, "provider_request_rejected"),
+        ("timeout", "provider_timeout"),
+        ("connection", "provider_transport_unavailable"),
+        ("invalid", "provider_output_invalid"),
+    ],
+)
+def test_source_failure_metadata_reaches_saved_owner_overview(
+    tmp_path: Path, fault: int | str, expected_code: str
+) -> None:
+    from packages.kernel.decision_hub_kernel.application.positioning_runtime import (
+        PositioningRuntimeStore,
+    )
+
+    raw = b'{"private_error_text":"leave original in archive"}'
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        if fault == "timeout":
+            raise httpx.ReadTimeout("private upstream message", request=request)
+        if fault == "connection":
+            raise httpx.ConnectError("private upstream message", request=request)
+        return httpx.Response(fault if isinstance(fault, int) else 200, content=raw)
+
+    sampler = api().PositioningLiveSampler(
+        root=tmp_path / "capture",
+        history_root=tmp_path / "missing",
+        model_index=tmp_path / "missing.json",
+        transport=httpx.MockTransport(respond),
+        clock=lambda: NOW,
+    )
+    result = asyncio.run(sampler("BTCUSDT"))
+    store = PositioningRuntimeStore(tmp_path / "saved")
+    store.save([result], as_of=NOW)
+    overview = store.overview("source-owner", as_of=NOW)
+    expected_sha = None if fault in {"timeout", "connection"} else hashlib.sha256(raw).hexdigest()
+    assert overview["owner_id"] == "source-owner"
+    metrics = overview["instruments"][0]["metrics"]
+    assert len(metrics) == 14
+    for row in metrics:
+        assert row["status"] == "error" and row["value"] is None and row["period_end"] is None
+        assert row["error_code"] == expected_code
+        assert row["raw_sha256"] == expected_sha
+        assert "error_message" not in row
+    assert "private upstream message" not in json.dumps(overview)
+    assert "leave original in archive" not in json.dumps(overview)
+
+
+@pytest.mark.parametrize(("status", "metric"), [("ok", "oi_value"), ("partial", "liq_long_1h")])
+def test_successful_source_metadata_keeps_value_status_and_coverage(
+    status: str, metric: str
+) -> None:
+    from packages.kernel.decision_hub_kernel.ports.positioning import PositioningSnapshotV1
+
+    source = PositioningSnapshotV1.model_validate(
+        dict(
+            symbol="BTCUSDT", venue="okx", metric=metric, status=status, unit="USDT",
+            value="12.5", period_end=NOW, fetched_at=NOW, source_url="https://example.test/public",
+            raw_sha256="a" * 64, coverage_start=NOW - timedelta(minutes=30), coverage_end=NOW,
+        )
+    )
+    row = api()._metric(source)
+    assert row == {
+        "venue": "okx", "metric": metric, "value": "12.5", "status": status,
+        "period_end": NOW.isoformat(), "fetched_at": NOW.isoformat(),
+        "source_url": "https://example.test/public", "error_code": None, "raw_sha256": "a" * 64,
+        "coverage": {"start": (NOW - timedelta(minutes=30)).isoformat(), "end": NOW.isoformat()}
+        if metric == "liq_long_1h" else None,
+    }
+    assert "error_message" not in row
+
+
+def test_legacy_metric_metadata_is_not_invented_or_written_back(tmp_path: Path) -> None:
+    from packages.kernel.decision_hub_kernel.application.positioning_runtime import (
+        PositioningRuntimeStore,
+    )
+
+    legacy = {
+        "venue": "okx", "metric": "oi_value", "value": None, "status": "error",
+        "period_end": None, "fetched_at": NOW.isoformat(),
+        "source_url": "https://example.test/public", "coverage": None,
+    }
+    store = PositioningRuntimeStore(tmp_path)
+    store.save([dict(symbol="BTCUSDT", as_of=NOW.isoformat(), metrics=[legacy])], as_of=NOW)
+    pointer = (tmp_path / "latest.json").read_bytes()
+    saved = tmp_path / json.loads(pointer)["file"]
+    before = saved.read_bytes()
+    overview = store.overview("source-owner", as_of=NOW)
+    assert overview["instruments"][0]["metrics"] == [legacy]
+    assert (tmp_path / "latest.json").read_bytes() == pointer
+    assert saved.read_bytes() == before

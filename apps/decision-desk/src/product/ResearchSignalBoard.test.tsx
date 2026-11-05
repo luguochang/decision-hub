@@ -169,6 +169,75 @@ const alertSnapshot = (state: string) => ({ schema_version: 'positioning-overvie
   instruments: [{ instrument_id: 'okx:BTC-USDT-SWAP', symbol: 'BTCUSDT', as_of: '2026-11-01T01:00:00Z', status: 'not_qualified', model_version: 'm1',
     probabilities: null, reference_probabilities: null, tail: positioning.tail, crowding: positioning.crowding, state: 'unknown', metrics: [], gaps: [],
     alerts: [{ rule_id: 'data.stale', state, observed_at: '2026-11-01T00:00:00Z', message: '主要交易所数据曾超时，请核对采集。' }] }] })
+const metricSnapshot = (metric: object) => {
+  const value = alertSnapshot('active'); Object.assign(value.instruments[0], { metrics: [metric] }); return value
+}
+const failedSourceMetric = () => ({ venue: 'binance', metric: 'oi_value', status: 'error', value: null,
+  period_end: null, fetched_at: '2026-11-01T00:00:00Z', source_url: 'https://example.test/open-interest' })
+function sourceResponse(value: unknown) {
+  vi.stubGlobal('fetch', vi.fn(async input => new Response(JSON.stringify(String(input).endsWith('/positioning') ? value : {}), { status: String(input).endsWith('/positioning') ? 200 : 503 })))
+}
+it.each([
+  ['provider_timeout', '来源请求超时'], ['provider_rate_limited', '来源请求频率受限'],
+  ['provider_upstream_unavailable', '来源上游暂不可用'], ['provider_request_rejected', '来源拒绝本次请求'],
+  ['provider_transport_unavailable', '来源连接不可用'], ['provider_output_invalid', '来源返回内容不符合要求'],
+])('首页来源失败%s有中文原因、空值和原始响应引用，不推断HTTP状态', async (error_code, label) => {
+  owner = 'owner'
+  sourceResponse(metricSnapshot({ ...failedSourceMetric(), error_code, raw_sha256: 'd'.repeat(64) }))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const card = host.querySelector('#signal-market .signal-market-metrics article')!
+    expect(card.querySelector('strong')?.textContent).toBe('未知')
+    expect(card.textContent).toContain(label); expect(card.textContent).toContain('本次读取失败')
+    expect(card.textContent).toContain('原始响应 SHA256'); expect(card.textContent).toContain('d'.repeat(64))
+    expect(card.textContent).toContain('页面未重新核验其内容')
+    expect(card.textContent).not.toMatch(/HTTP\s*451|余额|付费/)
+  })
+})
+it('旧失败指标缺分类仍显示未知；空响应引用不冒充已获得原件', async () => {
+  owner = 'owner'
+  for (const metric of [failedSourceMetric(), { ...failedSourceMetric(), error_code: null, raw_sha256: null }]) {
+    sourceResponse(metricSnapshot(metric))
+    await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+      const card = host.querySelector('#signal-market .signal-market-metrics article')!
+      expect(card.textContent).toContain('失败原因未知'); expect(card.querySelector('strong')?.textContent).toBe('未知')
+      expect(card.textContent).toContain('原始响应引用未知'); expect(card.textContent).not.toContain('原始响应 SHA256')
+    })
+  }
+})
+it('部分覆盖保留原数值和覆盖状态，不误标成失败', async () => {
+  owner = 'owner'
+  sourceResponse(metricSnapshot({ ...failedSourceMetric(), status: 'partial', value: '2.5', error_code: 'provider_timeout', raw_sha256: null }))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const card = host.querySelector('#signal-market .signal-market-metrics article')!
+    expect(card.querySelector('strong')?.textContent).toBe('2.5'); expect(card.textContent).toContain('覆盖不完整')
+    expect(card.textContent).not.toContain('本次读取失败'); expect(card.textContent).not.toContain('失败原因')
+  })
+})
+it('清算指标的失败同样保留原因和未知值，不把窗口缺失当成零', async () => {
+  owner = 'owner'
+  sourceResponse(metricSnapshot({ ...failedSourceMetric(), metric: 'liq_long_1h', error_code: 'provider_transport_unavailable', raw_sha256: null }))
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const detail = Array.from(host.querySelectorAll('#signal-market details')).find(row => row.querySelector('summary')?.textContent?.includes('1小时多头爆仓'))!
+    expect(detail.querySelector('summary')?.textContent).toContain('未知')
+    expect(detail.textContent).toContain('来源连接不可用'); expect(detail.textContent).toContain('原始响应引用未知')
+    expect(detail.textContent).toContain('未覆盖时不能当零')
+  })
+})
+it.each(['active', 'resolved'])('告警%s只将已知数字字段None显示为未知，保留原文、状态和观测时点', async state => {
+  owner = 'owner'
+  const value = alertSnapshot(state), message = 'None研究所与名称=NoneOther保持。多头分位=None，空头分位=None，资金费z=None。多头拥挤分位=None，空头拥挤分位=None；账户比分位=None，OI变化分位=None。方向与操作优势未知。'
+  value.instruments[0].alerts[0].message = message
+  sourceResponse(value)
+  await render(<ProductPages scene="home" onNavigate={vi.fn()} />, host => {
+    const alert = host.querySelector(`#signal-market [data-alert-state="${state}"]`)!
+    expect(alert.textContent).toContain('None研究所与名称=NoneOther保持')
+    expect(alert.textContent).toContain('多头分位=未知，空头分位=未知，资金费z=未知')
+    expect(alert.textContent).toContain('多头拥挤分位=未知，空头拥挤分位=未知；账户比分位=未知，OI变化分位=未知')
+    expect(alert.querySelector('time')?.dateTime).toBe('2026-11-01T00:00:00Z')
+    expect(alert.textContent).toContain(state === 'active' ? '当前告警' : '已解除')
+    expect(value.instruments[0].alerts[0].message).toBe(message)
+  })
+})
 it.each([['active', '当前告警'], ['resolved', '已解除'], ['unrecognized', '状态未知']])('告警%s显示中文状态及原观测时间，解除记录明确标为历史', async (state, label) => {
   owner = 'owner'
   vi.stubGlobal('fetch', vi.fn(async input => new Response(JSON.stringify(String(input).endsWith('/positioning') ? alertSnapshot(state) : {}), { status: String(input).endsWith('/positioning') ? 200 : 503 })))

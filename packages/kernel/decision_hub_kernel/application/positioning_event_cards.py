@@ -240,14 +240,14 @@ def event_dashboard(
 ) -> dict[str, Any]:
     cutoff = timestamp(as_of)
     entries = {r.family: r for r in catalog}
-    events = [
+    known_events = [
         e
         for e in material.get("events", [])
         if e.get("family") in entries
         and timestamp(e["known_at"]) <= cutoff
-        and calendar_visible(e, cutoff)
         and e.get("source_url", "").startswith("https://")
     ]
+    events = [e for e in known_events if calendar_visible(e, cutoff)]
     validate_stage_relations(events)
     cards = [_card(entries[e["family"]], e, material, cutoff) for e in events]
     cards.sort(key=calendar_sort_key)
@@ -260,7 +260,7 @@ def event_dashboard(
         catalog=projected,
         events=cards,
         uncovered_families=sorted(set(entries) - covered),
-        coverage_audit=audit_coverage(catalog, events,
+        coverage_audit=audit_coverage(catalog, known_events,
             load_coverage_manifest() if coverage_manifest is None else coverage_manifest, cutoff),
     )
 
