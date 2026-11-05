@@ -816,6 +816,16 @@
           "published_forecast": false,
           "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
           "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -5483,6 +5493,16 @@
           "published_forecast": false,
           "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
           "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -5861,6 +5881,16 @@
           "published_forecast": false,
           "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
           "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -9858,6 +9888,16 @@
           "published_forecast": false,
           "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
           "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -10201,6 +10241,16 @@
           "published_forecast": false,
           "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
           "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -13155,6 +13205,16 @@
           "published_forecast": false,
           "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
           "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -13557,8 +13617,18 @@
           "material_limit_failure": "did_not_recur; real DSH/model_input recorded",
           "real_model_result": "provider_finish authenticated no credits; vendor wallet balance unknown",
           "published_forecast": false,
-          "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
-          "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+          "failure_visibility": "PASS actual owner HTTP and home1440/390 on official e837ce8 boot; same existing failed Run, no new model call",
+          "evidence": "QUOTA_UI_LIVE_ACCEPTANCE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -13628,10 +13698,20 @@
           "material_limit_failure": "did_not_recur; real DSH/model_input recorded",
           "real_model_result": "provider_finish authenticated no credits; vendor wallet balance unknown",
           "published_forecast": false,
-          "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
-          "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+          "failure_visibility": "PASS actual owner HTTP and home1440/390 on official e837ce8 boot; same existing failed Run, no new model call",
+          "evidence": "QUOTA_UI_LIVE_ACCEPTANCE"
         },
-        "horizon_source_audit": "Current v6/v2 path supports all three horizons; legacy unsupported test must remain. No new local implementation gap proven; six real acceptance cells remain unexecuted."
+        "horizon_source_audit": "Current v6/v2 path supports all three horizons; legacy unsupported test must remain. No new local implementation gap proven; six real acceptance cells remain unexecuted.",
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
+        }
       }
     },
     {
@@ -14152,8 +14232,18 @@
           "material_limit_failure": "did_not_recur; real DSH/model_input recorded",
           "real_model_result": "provider_finish authenticated no credits; vendor wallet balance unknown",
           "published_forecast": false,
-          "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
-          "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+          "failure_visibility": "PASS actual owner HTTP and home1440/390 on official e837ce8 boot; same existing failed Run, no new model call",
+          "evidence": "QUOTA_UI_LIVE_ACCEPTANCE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     },
@@ -14226,8 +14316,18 @@
           "material_limit_failure": "did_not_recur; real DSH/model_input recorded",
           "real_model_result": "provider_finish authenticated no credits; vendor wallet balance unknown",
           "published_forecast": false,
-          "failure_visibility": "fixed typed provider_credits_rejected classification,25FE/14existingPython/8frozen/6latest/tsc0; live API/page pending reload",
-          "evidence": "QUOTA_UI_ACCEPTANCE_PRELIVE"
+          "failure_visibility": "PASS actual owner HTTP and home1440/390 on official e837ce8 boot; same existing failed Run, no new model call",
+          "evidence": "QUOTA_UI_LIVE_ACCEPTANCE"
+        },
+        "latest_resume08_quota_ui": {
+          "status": "PASS_EXISTING_FAILED_RUN_VISIBILITY_NOT_FRESH_FORECAST",
+          "source_head": "e837ce875fc9b3eae0db489252b3e4e3c0974af8",
+          "launch_id": "20261105T172457822Z",
+          "http": "owner authenticated200, same dsh_turn_error and null final fields",
+          "page": "home1440/390 actual display, original wrong-entry failures retained",
+          "new_model_calls": 0,
+          "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
+          "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
         }
       }
     }
@@ -14238,7 +14338,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-05T17:19:31.531135+00:00",
+  "updated_at": "2026-11-05T17:34:26.789034+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -14691,6 +14791,62 @@
     "QUOTA_AFTER_STATE": {
       "path": "D:/DH-FULL-20261105/state-resume07-after-fixed-real-attempt.json",
       "sha256": "935a04fb275d4a112a7eb3054c0c30140a403e88a438aab47cd903873ed6ede0"
+    },
+    "QUOTA_PRECOMMIT_SCOPE": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/precommit-check.json",
+      "sha256": "883129c945ae2cc540d46b8558851fc6003038aade1054758a45835e840a8b2e"
+    },
+    "QUOTA_DOCS_PEER_FINAL": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/peer-evidence-audit.json",
+      "sha256": "8f12a23be1c83abc7bdef465b5c284436cb11110743eff0352b5aad0f72eb924"
+    },
+    "QUOTA_OFFICIAL_RELOAD": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/reload-complete.json",
+      "sha256": "eea4e9e97b45f0a021dca1fc43f85cb4bdf759493d3e4dd17450ad3af50d08a3"
+    },
+    "QUOTA_WATCHDOG_RESUMED": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/watchdog-resume.json",
+      "sha256": "6db1096831737c413425b76af267ffe4f957bcc42e2ee5a96979a8d4e3239dd9"
+    },
+    "QUOTA_HTTP_AFTER": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/root-live-metadata-after.json",
+      "sha256": "6cf65681e545ae62578556f3df198ad409c38469ec434585dc79658320f03858"
+    },
+    "QUOTA_PAGE_ENTRY_FAILURE": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/actual-page-2026-11-05T17-26-40-970Z/result.json",
+      "sha256": "315715d6ab8058ffd46f879bce080ad1f7e15d688513b23685dfdfe86c6383d2"
+    },
+    "QUOTA_PAGE_ENTRY_DIAG": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/page-diagnosis-2026-11-05T17-29-52-814Z/result.json",
+      "sha256": "cc214f83d76c266315731f0b9e4835905e23468903de55e91d5cc2d277e415a9"
+    },
+    "QUOTA_PAGE_ENTRY_CORRECTED": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/page-check-entry-correction.json",
+      "sha256": "e66ac14c38b36291646bf3e42457a6081c522fe7fcbe6a402778d1badf13fc83"
+    },
+    "QUOTA_AUX_CHECK_NOTES": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/auxiliary-check-notes.json",
+      "sha256": "ef5bc1eff9c046fcfccff47ce08cb5d20b1e91a7b72499b7719fa93631997269"
+    },
+    "QUOTA_PAGE_PASS": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/actual-page-2026-11-05T17-31-09-068Z/result.json",
+      "sha256": "2a1513a2e5758359a24c9df307c9ac17acaeef6122d89ab2d6679c52c6cb2661"
+    },
+    "QUOTA_PAGE_DESKTOP": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/actual-page-2026-11-05T17-31-09-068Z/fixed-quota-desktop.png",
+      "sha256": "9e5fd00112781be1fd747c6722b4a2f29119a1ef8206476ce5d289b6b0ed5e0d"
+    },
+    "QUOTA_PAGE_NARROW": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/actual-page-2026-11-05T17-31-09-068Z/fixed-quota-narrow.png",
+      "sha256": "5ad89ac7776cf23df0dfb860945f04b111f71578629a6fc5efe4a8fdd17a8d86"
+    },
+    "QUOTA_UI_LIVE_ACCEPTANCE": {
+      "path": "D:/DH-FULL-20261105/resume08-quota-integration/ACCEPTANCE-live.json",
+      "sha256": "f6b4e01ecb286bb1653968ca3012492650189810ad5aad139c23226b72cab552"
+    },
+    "QUOTA_FINAL_STATE": {
+      "path": "D:/DH-FULL-20261105/state-resume08-after-live-page.json",
+      "sha256": "e125764b38feec07b289d0ea1a1578d3c77a58ab65a8298559f04e54378f0a1b"
     }
   },
   "execution_overlay": {
@@ -14700,14 +14856,22 @@
     "scope": "45项执行层；原category/status逐项保持。新页面、阶段日历及原owner本次实际验证另列，不以旧证据替代。"
   },
   "completion_audit_status": "not_achieved",
-  "blocking_audit_status": "passed_four_consecutive_goal_turns",
+  "blocking_audit_status": "resumed_upstream_rejection_turn1_safe_live_visibility_progress",
   "proposed_goal_tracking_status": "active",
-  "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response",
+  "latest_external_change": "After lossless materials repair and official reload, fresh BTC4h crossed material gate but actual model finish rejected credits. New credential disk binding checked; vendor wallet balance unverified. Same failed Run now authenticated HTTP200 and home1440/390 visible, no additional inference.",
   "goal_tracking_status": "active",
   "resumed_blocked_audit": {
     "primary_condition": "upstream actual inference credit rejection after key rotation",
     "turns_observed_since_new_inference_rejection": 1,
-    "meaningful_safe_progress": "Quota refusal visibility repair still completing live validation",
+    "meaningful_safe_progress": "Authenticated quota refusal fix committed e837ce8, officially loaded with38 pins; same failed Run live HTTP and1440/390 home passed. No new paid retry; fresh full research still external-blocked.",
     "blocked_status_called": false
-  }
+  },
+  "superseded_goal_tracking_states": [
+    {
+      "superseded_at": "2026-11-05T17:34:26.789034+00:00",
+      "blocking_audit_status": "passed_four_consecutive_goal_turns",
+      "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response",
+      "reason": "Retain historical prior blocked audit/source-failure observation; current resumed upstream-inference rejection audit is separate."
+    }
+  ]
 }
