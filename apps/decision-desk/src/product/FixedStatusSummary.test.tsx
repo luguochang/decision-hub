@@ -237,3 +237,34 @@ it('metadata已核分区的旧artifact仍未核发表时间，已读概率保持
     expect(page.host.textContent).toContain('报告原件仍待核验')
   } finally { await page.close() }
 })
+
+
+it('认证额度拒绝在固定摘要显示时点并保留原失败码，不推断余额', async () => {
+  const row = rows('quota')[0]
+  row.run.status = 'failed'; row.run.artifact_id = null
+  row.detail = { ...row.detail, run_status: 'failed', error_code: 'dsh_turn_error', final_probabilities: null,
+    failure_cause: { code: 'provider_credits_rejected', known_at: at,
+      source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } } as AnalysisRecord
+  const page = await mount(records([row]))
+  try {
+    expect(page.host.textContent).toContain('推理通道／上游报告额度不足')
+    expect(page.host.textContent).toContain('服务商账户余额未独立核验')
+    expect(page.host.textContent).toContain('dsh_turn_error')
+    expect(page.host.textContent).toContain('记录时点：2026/11/1')
+    expect(page.host.querySelector('[data-published-run]')).toBeNull()
+    signedOwner = 'another'
+    await page.render(records([row], signedOwner))
+    expect(page.host.textContent).not.toContain('推理通道／上游报告额度不足')
+  } finally { await page.close() }
+})
+
+it('泛化失败码无法证明额度拒绝，继续显示额度未知', async () => {
+  const row = rows('unknown-quota')[0]
+  row.run.status = 'failed'; row.run.artifact_id = null
+  row.detail = { ...row.detail, run_status: 'failed', error_code: 'dsh_turn_error', final_probabilities: null } as AnalysisRecord
+  const page = await mount(records([row]))
+  try {
+    expect(page.host.textContent).toContain('当前额度未核验')
+    expect(page.host.textContent).not.toContain('推理通道／上游报告额度不足')
+  } finally { await page.close() }
+})

@@ -24,6 +24,11 @@ const schema = z.object({ owner_id: z.string(), run_id: z.string(), run_status: 
   final_probabilities: probabilities, action: z.object({ action: z.string(), target_side: z.string() }).strict().nullable(),
   positioning: positioningSchema.nullable().optional(),
   reason: z.string().nullable(), valid_until: z.string().datetime({ offset: true }).nullable(), gaps: z.array(z.string()),
+  failure_cause: z.object({ code: z.literal('provider_credits_rejected'),
+    known_at: z.string().datetime({ offset: true }), source_ref: z.object({
+      output_id: z.string().regex(/^model_finish_[a-f0-9]{40}$/),
+      payload_hash: z.string().regex(/^[a-f0-9]{64}$/),
+    }).strict() }).strict().nullable().optional(),
   error_code: z.string().nullable(), report_error: z.string().nullable(), score_error: z.string().nullable(),
   score: z.object({ status: z.enum(['not_due', 'pending', 'unsupported', 'observed']), result: resultSchema.nullable() }).passthrough().nullable(),
 }).strict()

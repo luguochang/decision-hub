@@ -1,6 +1,17 @@
 # 全量整改进展与证据
 
 
+## 修复后真实推理拒绝与固定区域额度原因（2026-11-06）
+
+无损材料修复747f74f/67fefbf及37生产pin已官方加载，六启用服务online。新BTC4h Run187c34d7...越过原材料门，形成真实dsh_prompt/model_input记录，但00:36:53 provider_finish报“You have no credits remaining”，00:37:42业务failed/dsh_turn_error。input/output/total usage0、cost null，不据此声称账单0。该消息指向platform.openai.com上游账单页，不能当作codexai.club钱包余额0的证明；只读审计source/env/store新指纹与官方默认CredentialFile绑定匹配，无旧磁盘候选，但未读Authorization/进程环境作请求级证明。没有失败后再次模型/额度ping，已异步请用户让服务商确认上游可用性。
+
+实际owner metadata-only HTTP200只给dsh_turn_error，没有额度具体原因，前端固定摘要也无法识别。此为原N15/额度阻断可见范围内实证缺口。本次复用同Run认证input/finish只读reader，新增optional failure_cause：固定枚举provider_credits_rejected、known_at和原件output/hash。保留原失败码和状态、reason/最终概率/action/score全null，不返原文/URL/余额值。身份检查先于读取；只选账本唯一最新finish再认证，较新非credits、坏schema/原件、时间缺失或并列都保持未知，不回落旧正例。审查C1已修，最终静态C0/I0。
+
+Root在真正Main frontend先2FAIL/23PASS（schema拒新字段、摘要缺文案），采用后25PASS；既有Python分析14PASS、最终Main八冻结私有库复验PASS、六latest控制PASS，完整前端6GB tsc --noEmit exit0。先前实现者8例GREEN257.02s、旧准备链人工停止、初次C1及项目lint差异均保留，不叠加测试数。Root只按项目规则格式化新helper/test、拆测试支持≤60行，生产函数body AST与封存审查一致，原断言保留。实际DEV mode=ro无mock读取已返回分类及认证ref。尚待本次源码提交/重载后的实际HTTP和1440/390页面验收，不能提前宣称线上可见。
+
+N02三期限源代码核对确认v3入场→v6发表→v2评分都支持4/24/72，legacy非4h unsupported只是旧协议回退，不能删断言伪装支持。现有六格合成评分不代替真实发表和自然到期。原45+16与科学负结论保留，全目标active未完成。最新业务29Run/2518角色/3产物，active/link/schedules0，原27行与原设置SHA不变；当前没有研究/待自然评分目标可等待。
+
+
 ## 今晚真实跌幅、预测缺口与材料超限修复（2026-11-06 北京时间）
 
 今晚约19点至午夜OKX永续分钟K线：BTC80278.5→76000（−5.33%），ETH2419.88→2251.04（−6.98%），加速在22:30后。是不同取样窗口的区间变化，不是24h；事后复盘不算事前命中。核查的180份当日UTC公开快照均unavailable/unknown，仅data.stale；告警存在不证明送达。此前新Run/发表0、自动研究计划0，预测核心价值尚未真实兑现，原45+16及全部科学负结论保留。

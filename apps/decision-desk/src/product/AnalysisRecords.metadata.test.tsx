@@ -118,3 +118,26 @@ it('显式metadata响应不得夹带最终概率或建议，默认full不能接�
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body('current-old', owner, true)), { status: 200 })))
   await expect(analysisRecordsApi.read('current-old')).rejects.toThrow('perpetual_analysis_full_scope_required')
 })
+
+
+it('metadata-only接受固定额度拒绝元数据并保持最终字段为空', async () => {
+  const raw = { ...body('quota', owner, true), error_code: 'dsh_turn_error',
+    failure_cause: { code: 'provider_credits_rejected', known_at: '2026-11-01T00:00:00Z',
+      source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } }
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(raw), { status: 200 })))
+  const row = await analysisRecordsApi.read('quota', undefined, undefined, 'metadata_only')
+  expect(row.failure_cause).toEqual(raw.failure_cause)
+  expect(row.reason).toBeNull(); expect(row.final_probabilities).toBeNull()
+})
+
+it.each(['raw_message', 'unknown_code', 'final_reason', 'other_owner'])('额度元数据拒绝非法边界：%s', async damage => {
+  const raw = { ...body('quota', owner, true), failure_cause: {
+    code: 'provider_credits_rejected', known_at: '2026-11-01T00:00:00Z',
+    source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } }
+  if (damage === 'raw_message') Object.assign(raw.failure_cause, { message: 'private' })
+  if (damage === 'unknown_code') raw.failure_cause.code = 'anything'
+  if (damage === 'final_reason') raw.reason = 'prediction'
+  if (damage === 'other_owner') raw.owner_id = 'other-owner'
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(raw), { status: 200 })))
+  await expect(analysisRecordsApi.read('quota', undefined, undefined, 'metadata_only')).rejects.toThrow()
+})

@@ -77,7 +77,8 @@ function PublicationSummary({ rows, unverified, owner, loading, readFailed, now 
         <p>{reportFailure.detail?.report_error === 'FileNotFoundError' ? '资料缺失；保留原件失败状态。' : '原报告当前未能核验。'} 已核验的历史发表仍保留。</p>
         <details><summary>报告读取原码</summary>{code(reportFailure.detail?.report_error ?? reportFailure.error) ?? '读取失败'}</details>
         <a href={`#/report?run=${encodeURIComponent(reportFailure.run.run_id)}`}>查看失败原报告</a></div>}
-      <p>当前额度未核验。{lastFailure && /credits|quota/.test(failureCode(lastFailure) ?? '') && '最近通道记录包含额度错误，不代表已核实具体账户余额。'}</p>
+      <p>当前额度未核验。</p>
+      {lastFailure?.detail?.failure_cause?.code === 'provider_credits_rejected' && <p>推理通道／上游报告额度不足；服务商账户余额未独立核验。记录时点：{signalTime(lastFailure.detail.failure_cause.known_at)}。<a href={`#/runs?run=${encodeURIComponent(lastFailure.run.run_id)}`}>核对额度拒绝原任务</a></p>}
     </>}<p>研究试算；金融资格未通过，发表概率不授予交易权限。方向、路径尾部、保护先触和含成本盈利概率分别核验；缺项保持未知。</p>
   </article>
 }

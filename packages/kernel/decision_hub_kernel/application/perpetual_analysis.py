@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from ..persistence.db import RunRecord, StudyRecord
 from .perpetual_forecast_basis import compare_probabilities
 from .perpetual_research_binding import read_perpetual_admission_identity_in_session
+from .provider_failure_visibility import read_provider_failure_in_session
 
 
 @contextmanager
@@ -115,6 +116,9 @@ class PerpetualAnalysisQuery:
                 admission["context"]["horizon"],
             )
             result.update(admission_ref=reference, partition=admission["partition"])
+            failure_cause = read_provider_failure_in_session(session, run)
+            if failure_cause is not None:
+                result["failure_cause"] = failure_cause
             result["baseline_probabilities"] = _baseline(admission)
             if "positioning_conditional" in admission:
                 from .perpetual_positioning_source import positioning_projection
