@@ -4252,3 +4252,15 @@ A/C最终12源/测试冻结，Root非作者review C0/I0。原ECB人工16→17勘
 详细审计：D:/DH-FULL-20261105/continuation03-final/GOAL_BLOCKED_AUDIT.json；本轮窄验CONTINUATION03_ACCEPTANCE.json。原45类别/状态、16新增及所有失败/未执行均保留，完成情况以逐项execution及scope限制为准。
 
 Root本轮审计辅助脚本首次字典漏值SyntaxError发生于执行前，未改Main/索引；纠正后单次atomic热采用，旧封包SHA恒定。没有把六格NOT_EXECUTED冒PASS，没有读取额外账户状态补齐，也不把余额未知写成0。最终提交/34源一致校验后调用goal blocked；不再推进未授权周期或新分支。
+
+## 密钥更换与单次研究实测（2026-11-05 22:22 北京时间）
+
+用户提供的新codexai.club密钥已替换实际DEV凭据记录及启动所用配置，两处回读一致且不同于旧密钥。新密钥请求模型目录HTTP200，未带密钥的反例HTTP401，当前gpt-6.1-sol在目录中；这证明鉴权通过，不证明当前余额或推理额度。没有保存、打印或提交密钥正文。
+
+实际通道apiKeyEnv=OPENAI_API_KEY优先读取启动环境，因此在RO确认无活动研究后完成一次官方DEV停止/启动，当前launch20261105T141707046Z、实际boot源码41ae936，六启用服务online；全局LLM0及周期调度未改。恢复守护Resume返回already_running。启动观察脚本一次20s status-dev子进程超时保留为失败，后续直接接口与supervisor实证通过，不冒充该观察器成功。
+
+沿原user_declared模板仅提交一次BTC4h，新UUID与当前owner/settings/hash均认证、本地合同校验PASS；POST返回409 perpetual_research_source_unavailable，失败发生在公开数据收集、没有创建新Run及模型调用。不是再次余额错误，未付费ping、未重试提交。27个Run/2485角色/3产物及原设置SHA不变，active/link/schedules均0，未生成新预测或自然评分。
+
+完整45+16范围与此前未完成项保留，原目标仍blocked。本次更换已完成，实际推理可用性尚未验证；最新实测阻断为行情数据源不可用，新周期参数仍未定。不会以鉴权成功或旧报告替代研究验收。证据：D:/DH-FULL-20261105/key-rotation-20261105T141140Z/ACCEPTANCE.json。
+
+表述补充：上条“没有保存密钥正文”指未在文档、日志、证据或Git中保存；密钥已按用户授权写入原有本地凭据配置。

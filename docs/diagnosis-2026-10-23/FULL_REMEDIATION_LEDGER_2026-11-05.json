@@ -786,6 +786,12 @@
           "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
           "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "new_key_authentication": "passed",
+          "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
+          "new_probabilities": false
         }
       }
     },
@@ -5418,7 +5424,13 @@
             "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
             "note": "Budget wording superseded by verified single4h parameters/current balance unknown; periodic choices are separate."
           }
-        ]
+        ],
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "new_key_authentication": "passed",
+          "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
+          "new_probabilities": false
+        }
       }
     },
     {
@@ -5766,7 +5778,13 @@
             "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
             "note": "Budget wording superseded by verified single4h parameters/current balance unknown; periodic choices are separate."
           }
-        ]
+        ],
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "new_key_authentication": "passed",
+          "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
+          "new_probabilities": false
+        }
       }
     },
     {
@@ -9733,6 +9751,12 @@
           "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
           "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "new_key_authentication": "passed",
+          "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
+          "new_probabilities": false
         }
       }
     },
@@ -10046,6 +10070,12 @@
           "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
           "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "new_key_authentication": "passed",
+          "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
+          "new_probabilities": false
         }
       }
     },
@@ -12970,7 +13000,13 @@
             "closure_assessment": "MANDATORY_REAL_RESEARCH_EXTERNAL_PREREQUISITE",
             "note": "Budget wording superseded by verified single4h parameters/current balance unknown; periodic choices are separate."
           }
-        ]
+        ],
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "new_key_authentication": "passed",
+          "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
+          "new_probabilities": false
+        }
       }
     },
     {
@@ -13337,10 +13373,17 @@
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
         },
         "primary_live_blockers": [
-          "codexai.club historical credits failure has no new recovery evidence; current balance unknown, actual key and route unchanged; no blind paid retry",
-          "new automatic research cycle still lacks confirmed paper seed/account, enabled combinations, cadence, daily cost/stop conditions; no unbudgeted recurring activation"
+          "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
+          "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
         ],
-        "local_command_preflight": "six NOT_EXECUTED; saved extracts omit complete expected settings revision/state; no invented fields or Run; fetch fresh readonly settings after resumption, not user-entered internal ids"
+        "local_command_preflight": "Prior six-combination audit was NOT_EXECUTED; this turn fresh current-owner BTC4h V1 local contract PASS, other five combinations remain NOT_EXECUTED; current settings revision/state obtained through authenticated readonly current API, not user-entered IDs",
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "authentication": "new key200/no key401",
+          "actual_research": "blocked before Run by public data source unavailable",
+          "balance": "unknown",
+          "cyclic_parameters": "unchanged/unconfirmed"
+        }
       }
     },
     {
@@ -13374,10 +13417,17 @@
           "Fresh24h/72h publication and natural scoring remain unexecuted; historical4h requests do not establish those actual horizons. New recurring configuration remains a separate N01 scope."
         ],
         "primary_live_blockers": [
-          "codexai.club historical credits failure has no new recovery evidence; current balance unknown, actual key and route unchanged; no blind paid retry",
-          "new automatic research cycle still lacks confirmed paper seed/account, enabled combinations, cadence, daily cost/stop conditions; no unbudgeted recurring activation"
+          "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
+          "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
         ],
-        "local_command_preflight": "six NOT_EXECUTED; saved extracts omit complete expected settings revision/state; no invented fields or Run; fetch fresh readonly settings after resumption, not user-entered internal ids"
+        "local_command_preflight": "Prior six-combination audit was NOT_EXECUTED; this turn fresh current-owner BTC4h V1 local contract PASS, other five combinations remain NOT_EXECUTED; current settings revision/state obtained through authenticated readonly current API, not user-entered IDs",
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "authentication": "new key200/no key401",
+          "actual_research": "blocked before Run by public data source unavailable",
+          "balance": "unknown",
+          "cyclic_parameters": "unchanged/unconfirmed"
+        }
       }
     },
     {
@@ -13901,10 +13951,17 @@
         "latest_continuation": "actual_recovery_and521calendar_pass; no_paid_research_or_training; full_goal_still_open",
         "latest_cost_evidence": "default4GB OOM155.469s retained; known6GB profile149.657s0; added priority test warranted final-source coverage154.125s0; no full151/training/holdout repeat; live01 route harnessFAIL retained, live02 actual pass",
         "primary_live_blockers": [
-          "codexai.club historical credits failure has no new recovery evidence; current balance unknown, actual key and route unchanged; no blind paid retry",
-          "new automatic research cycle still lacks confirmed paper seed/account, enabled combinations, cadence, daily cost/stop conditions; no unbudgeted recurring activation"
+          "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
+          "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
         ],
-        "local_command_preflight": "six NOT_EXECUTED; saved extracts omit complete expected settings revision/state; no invented fields or Run; fetch fresh readonly settings after resumption, not user-entered internal ids"
+        "local_command_preflight": "Prior six-combination audit was NOT_EXECUTED; this turn fresh current-owner BTC4h V1 local contract PASS, other five combinations remain NOT_EXECUTED; current settings revision/state obtained through authenticated readonly current API, not user-entered IDs",
+        "latest_key_rotation_retry": {
+          "evidence": "KEY_ROTATION_ACCEPTANCE",
+          "authentication": "new key200/no key401",
+          "actual_research": "blocked before Run by public data source unavailable",
+          "balance": "unknown",
+          "cyclic_parameters": "unchanged/unconfirmed"
+        }
       }
     }
   ],
@@ -13914,7 +13971,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-04T22:32:58.591357+00:00",
+  "updated_at": "2026-11-05T14:28:35.197241+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -14183,6 +14240,38 @@
       "path": "D:/DH-FULL-20261105/continuation03-final/root-adoption-review.json",
       "sha256": "56f07e05ee41c91c882d65899f18ba43e2da0dc377119bdae599aa98eaaf1c4b",
       "bytes": 978
+    },
+    "KEY_ROTATION_ACCEPTANCE": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/ACCEPTANCE.json",
+      "sha256": "aa7e1329cd34647edd3b83c98142b693b598f2243e32f5940267fc17e9831cb1"
+    },
+    "KEY_CONFIG_ROTATION": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/rotation-receipt.json",
+      "sha256": "7500ccfe8eb2b7309c45ea36a18d2231d6d264afd71148222dfc1018dd3343e5"
+    },
+    "KEY_CATALOG_AUTH": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/catalog-authentication.json",
+      "sha256": "307993dfc5cf971e3e43a6a83f77c2660425b0b39ddfb4c59f2a19978e34a346"
+    },
+    "KEY_CATALOG_CONTROL": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/catalog-auth-control.json",
+      "sha256": "6627df028c6b5282e678fc2d0c6cea16f682772279e639a3bc5125465ff3f718"
+    },
+    "KEY_RELOAD_STATE": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/current-startup-state.json",
+      "sha256": "a556f2b72df116f500d7f945290bc01c29c2e3d155502e56b3d4ca3e550f1a3d"
+    },
+    "KEY_COMMAND_PREFLIGHT": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/preflight.json",
+      "sha256": "a04b395d406c1b311441a468cff6fc905e42ae5838b946be6166fd855af2d1d8"
+    },
+    "KEY_RESEARCH_ATTEMPT": {
+      "path": "D:/DH-FULL-20261105/key-rotation-20261105T141140Z/research-attempt.json",
+      "sha256": "8d4e438dbef438bd753755212640a7fd8dd9a54f440925dc79019740462de668"
+    },
+    "KEY_AFTER_STATE": {
+      "path": "D:/DH-FULL-20261105/state-key-rotation-after-research-20261105.json",
+      "sha256": "6ba14e915fbbcf3d9d4761240f91d090d3443a0244b8b3713e33e8f14c6220a6"
     }
   },
   "execution_overlay": {
@@ -14193,5 +14282,6 @@
   },
   "completion_audit_status": "not_achieved",
   "blocking_audit_status": "passed_four_consecutive_goal_turns",
-  "proposed_goal_tracking_status": "blocked_after_commit"
+  "proposed_goal_tracking_status": "blocked_after_commit",
+  "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response"
 }
