@@ -1,7 +1,20 @@
 # 全量整改进展与证据
 
 
-## 密钥更换与单次研究实测（2026-11-05 22:22 北京时间）
+## 目标恢复后的行情归因与六组合执行准备（2026-11-05）
+
+用户将完整目标恢复active，上一轮属实质进展：已更换密钥、正反鉴权和官方重载并保存一次真实准入失败。本轮按新阻塞审计第1轮计，保持active；不沿用此前四轮门槛直接标blocked，不标完成。
+
+原BTC4h请求的首个1m行情页三条raw_capture（现有内部重连）均ConnectError、HTTP状态null；最后完成14:21:15.404985Z吻合原409，确认这次不是归档文件OSError。另做一次同源免费GET，实际HTTPX确实选择Windows代理127.0.0.1:7892，0.718秒连接错误，未获HTTP响应；代理TCP端口在监听。不能把它归因为模型额度、未走代理或已证源码bug，也没有改代理设置或扩重试。已发异步请求请用户切换可访问OKX的线路，尚无回复。
+
+从当前签名owner只读取得双币设置引用/状态，BTC/ETH×4h/24h/72h共6命令合同及_settings当前设置一致检查全部PASS，SQLite mode=ro/query_only/total_changes0。它们不证明数据/Host/配额准入、方法适用、付费授权、真实研究、发表或评分。Root第一次辅助连接URI漏file scheme失败在任何case之前；另立attempt02修正creator后通过，原失败保留。初次公开采集元数据查询误含其它host，输出保护拒绝后才改精确端点，只读无业务变更。
+
+下一真实双币4h已按原六个核心T项建立同Run验收表：冻结全文/独立首轮/同session互查/宏观whole-lifetime外采0/独审发表/owner读回/桌面与390原分母/自然到期评分。全部真实阶段仍NOT_EXECUTED，不拿旧报告或静态marker填通过；原45+16、有效负科研与条件项保留。当前27Run/2485角色/3产物及原设置SHA不变，active/link/schedules0，本轮无研究POST/模型调用或训练、无生产代码修改，不重复旧GUI/类型/发布套件。恢复行情后才用新命令沿真实研究主线前进。
+
+本轮证据：D:/DH-FULL-20261105/resume04-final/ACCEPTANCE.json；六组合D:/DH-FULL-20261105/resume04-local-contracts/attempt02/RESULT.json；下一cohort D:/DH-FULL-20261105/resume04-cohort/ACCEPTANCE_PLAN.json。
+
+
+## 上一检查点：密钥更换与单次研究实测（2026-11-05 22:22 北京时间）
 
 用户提供的新codexai.club密钥已替换实际DEV凭据记录及启动所用配置，两处回读一致且不同于旧密钥。新密钥请求模型目录HTTP200，未带密钥的反例HTTP401，当前gpt-6.1-sol在目录中；这证明鉴权通过，不证明当前余额或推理额度。密钥正文仅写入原有本地凭据配置，未写入文档、日志、证据或Git。
 

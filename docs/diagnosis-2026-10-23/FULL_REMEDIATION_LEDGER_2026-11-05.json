@@ -792,6 +792,11 @@
           "new_key_authentication": "passed",
           "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
           "new_probabilities": false
+        },
+        "latest_resume04_evidence": {
+          "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
+          "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
+          "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
         }
       }
     },
@@ -5430,6 +5435,11 @@
           "new_key_authentication": "passed",
           "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
           "new_probabilities": false
+        },
+        "latest_resume04_evidence": {
+          "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
+          "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
+          "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
         }
       }
     },
@@ -5784,6 +5794,11 @@
           "new_key_authentication": "passed",
           "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
           "new_probabilities": false
+        },
+        "latest_resume04_evidence": {
+          "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
+          "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
+          "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
         }
       }
     },
@@ -9757,6 +9772,11 @@
           "new_key_authentication": "passed",
           "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
           "new_probabilities": false
+        },
+        "latest_resume04_evidence": {
+          "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
+          "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
+          "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
         }
       }
     },
@@ -10076,6 +10096,11 @@
           "new_key_authentication": "passed",
           "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
           "new_probabilities": false
+        },
+        "latest_resume04_evidence": {
+          "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
+          "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
+          "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
         }
       }
     },
@@ -13006,6 +13031,11 @@
           "new_key_authentication": "passed",
           "actual_research": "NOT_EXECUTED: one POST rejected 409 perpetual_research_source_unavailable before creating Run",
           "new_probabilities": false
+        },
+        "latest_resume04_evidence": {
+          "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
+          "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
+          "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
         }
       }
     },
@@ -13376,13 +13406,20 @@
           "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
           "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
         ],
-        "local_command_preflight": "Prior six-combination audit was NOT_EXECUTED; this turn fresh current-owner BTC4h V1 local contract PASS, other five combinations remain NOT_EXECUTED; current settings revision/state obtained through authenticated readonly current API, not user-entered IDs",
+        "local_command_preflight": "All six BTC/ETH ×4h/24h/72h commands PASS pure parser + current readonly saved-settings identity; current authenticated API refs/state used. No source/Host/quota admission or actual research/fees/publication/scoring proven.",
         "latest_key_rotation_retry": {
           "evidence": "KEY_ROTATION_ACCEPTANCE",
           "authentication": "new key200/no key401",
           "actual_research": "blocked before Run by public data source unavailable",
           "balance": "unknown",
           "cyclic_parameters": "unchanged/unconfirmed"
+        },
+        "latest_resume04": {
+          "evidence": "RESUME04_ACCEPTANCE",
+          "source": "Original BTC4h 3 raw capture ConnectError/null HTTP status match409; current one public GET through actual Windows proxy also ConnectError",
+          "next_cohort": "RESUME04_NEXT_COHORT",
+          "model_and_balance": "Not rechecked; inference remains unverified",
+          "goal": "active; first resumed blocked audit turn, not complete"
         }
       }
     },
@@ -13420,13 +13457,20 @@
           "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
           "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
         ],
-        "local_command_preflight": "Prior six-combination audit was NOT_EXECUTED; this turn fresh current-owner BTC4h V1 local contract PASS, other five combinations remain NOT_EXECUTED; current settings revision/state obtained through authenticated readonly current API, not user-entered IDs",
+        "local_command_preflight": "All six BTC/ETH ×4h/24h/72h commands PASS pure parser + current readonly saved-settings identity; current authenticated API refs/state used. No source/Host/quota admission or actual research/fees/publication/scoring proven.",
         "latest_key_rotation_retry": {
           "evidence": "KEY_ROTATION_ACCEPTANCE",
           "authentication": "new key200/no key401",
           "actual_research": "blocked before Run by public data source unavailable",
           "balance": "unknown",
           "cyclic_parameters": "unchanged/unconfirmed"
+        },
+        "latest_resume04": {
+          "evidence": "RESUME04_ACCEPTANCE",
+          "source": "Original BTC4h 3 raw capture ConnectError/null HTTP status match409; current one public GET through actual Windows proxy also ConnectError",
+          "next_cohort": "RESUME04_NEXT_COHORT",
+          "model_and_balance": "Not rechecked; inference remains unverified",
+          "goal": "active; first resumed blocked audit turn, not complete"
         }
       }
     },
@@ -13954,13 +13998,20 @@
           "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
           "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
         ],
-        "local_command_preflight": "Prior six-combination audit was NOT_EXECUTED; this turn fresh current-owner BTC4h V1 local contract PASS, other five combinations remain NOT_EXECUTED; current settings revision/state obtained through authenticated readonly current API, not user-entered IDs",
+        "local_command_preflight": "All six BTC/ETH ×4h/24h/72h commands PASS pure parser + current readonly saved-settings identity; current authenticated API refs/state used. No source/Host/quota admission or actual research/fees/publication/scoring proven.",
         "latest_key_rotation_retry": {
           "evidence": "KEY_ROTATION_ACCEPTANCE",
           "authentication": "new key200/no key401",
           "actual_research": "blocked before Run by public data source unavailable",
           "balance": "unknown",
           "cyclic_parameters": "unchanged/unconfirmed"
+        },
+        "latest_resume04": {
+          "evidence": "RESUME04_ACCEPTANCE",
+          "source": "Original BTC4h 3 raw capture ConnectError/null HTTP status match409; current one public GET through actual Windows proxy also ConnectError",
+          "next_cohort": "RESUME04_NEXT_COHORT",
+          "model_and_balance": "Not rechecked; inference remains unverified",
+          "goal": "active; first resumed blocked audit turn, not complete"
         }
       }
     }
@@ -13971,7 +14022,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-05T14:28:35.197241+00:00",
+  "updated_at": "2026-11-05T14:51:16.275089+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -14272,6 +14323,38 @@
     "KEY_AFTER_STATE": {
       "path": "D:/DH-FULL-20261105/state-key-rotation-after-research-20261105.json",
       "sha256": "6ba14e915fbbcf3d9d4761240f91d090d3443a0244b8b3713e33e8f14c6220a6"
+    },
+    "RESUME04_ACCEPTANCE": {
+      "path": "D:/DH-FULL-20261105/resume04-final/ACCEPTANCE.json",
+      "sha256": "776deb829207661c37167ef716994d9324ec293e1e26e597e26aac2040c78e7c"
+    },
+    "RESUME04_SIX_CURRENT_CONTRACTS": {
+      "path": "D:/DH-FULL-20261105/resume04-local-contracts/attempt02/RESULT.json",
+      "sha256": "5be5ecbed3be47188677484778bec8693e486d468bb6b1ab886f34c4a73c4218"
+    },
+    "RESUME04_FIRST_HELPER_FAILED": {
+      "path": "D:/DH-FULL-20261105/resume04-local-contracts/FAILED01.json",
+      "sha256": "05184198551a53d03b6656892259abd7fa9c55d86b25c0828cc1da966fbe3c0b"
+    },
+    "RESUME04_PUBLIC_GET": {
+      "path": "D:/DH-FULL-20261105/resume04-market/single-public-get.json",
+      "sha256": "e4b80d0addea7dcfdd487ab1d3a61468398210f3728053b67c5f52ac98d7369f"
+    },
+    "RESUME04_SOURCE_PATH": {
+      "path": "D:/DH-FULL-20261105/resume04-market/source-path-findings.json",
+      "sha256": "a0aeff0a5765bc1138265a40312c7a23cb0f09ccca68ad5bf2fef467d2cd6f2b"
+    },
+    "RESUME04_ORIGINAL_FAILURES": {
+      "path": "D:/DH-FULL-20261105/resume04-market/original-attempt-captures.json",
+      "sha256": "441fb5de4b82a732e9e150f6f276894f8eba5201c4595685c38e3ffe48ee9668"
+    },
+    "RESUME04_NEXT_COHORT": {
+      "path": "D:/DH-FULL-20261105/resume04-cohort/ACCEPTANCE_PLAN.json",
+      "sha256": "2b4e1c9c1cc8ba7b8a65765f2e07bf951ff355f44e7fa18612390836520030e9"
+    },
+    "RESUME04_STATE": {
+      "path": "D:/DH-FULL-20261105/state-resume04-final-state.json",
+      "sha256": "fa285bdb71805920bcacf0efb4141f9c55cb96fcfa03bcd5fa46f2f903efbf5a"
     }
   },
   "execution_overlay": {
@@ -14282,6 +14365,12 @@
   },
   "completion_audit_status": "not_achieved",
   "blocking_audit_status": "passed_four_consecutive_goal_turns",
-  "proposed_goal_tracking_status": "blocked_after_commit",
-  "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response"
+  "proposed_goal_tracking_status": "active",
+  "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response",
+  "goal_tracking_status": "active",
+  "resumed_blocked_audit": {
+    "turn": 1,
+    "same_condition": "mandatory public market connection fails before Run",
+    "update_goal_blocked_called": false
+  }
 }
