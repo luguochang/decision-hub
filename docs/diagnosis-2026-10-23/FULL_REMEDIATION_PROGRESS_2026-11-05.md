@@ -1,5 +1,12 @@
 # 全量整改进展与证据
 
+## T9.2 官方历史版本真实小样本与日期对照（2026-11-06）
+
+沿实际ALFRED表单匿名POST一次，WALCL、观察2026-09-16..09-23、vintage2026-09-25，HTTP200/application/zip、990字节、CRC正常；README与CSV证实两条原值。实际表单只有Excel/压缩CSV，按其CSV选项执行，旧帮助的tab文本选项不存在，未猜参数。另一次有界负对照仅把vintage改为09-16，HTTP200但返回明确无观测HTML，未产ZIP/CSV，未返回后期两值；没有补造空行。Root独立复核原始字节、请求只改版本日及原正例封存SHA。
+
+这只验证该WALCL样本和日期对照。抓取UTC、HTTP Date、文件生成时刻、观测日期与vintage分别保留；不推定历史日内发布时间，不证明11序列历史、修订区间、全PIT或M2资格。无生产导入/源码变化/研究/模型/训练/October留出操作，未重复大套件。旧超时和此前未执行记录保留为历史，本次实际结果已更新T9.2当前执行栏；原45+16非execution字段与负研究结论保持，全目标active/未完成。后续只沿已验证官方路径核对原其余序列/版本与真实发布时间，推理恢复仍待确认、不盲重试。证据D:/DH-FULL-20261105/resume13-alfred-sample/RESULT.json、negative-control-vintage-2026-09-16/CONTROL_RESULT.json及resume13-alfred-record/ROOT_PAIR_READBACK.json。
+
+
 ## 22条新源日程、71项独立保护与完整材料容量：实际验收（2026-11-06）
 
 代码02a3e47已官方单次加载，launch20261105T210138772Z、真实PID23632/21:01:29.4202078Z、40生产pin。首观察API已在线而五worker尚在启动，第二观察同一身份六服务全online；未按观察未就绪重启。freewatchdog Resume实际already_running/attempts0。停止阶段外层执行0、嵌套LASTEXITCODE未给数字，以官方stopped回执及旧ownerabsent另证终态，数据日志保留。

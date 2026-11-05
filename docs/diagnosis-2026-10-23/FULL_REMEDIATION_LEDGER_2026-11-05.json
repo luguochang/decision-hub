@@ -12972,9 +12972,26 @@
           ]
         },
         "next_official_PIT_form_sample": {
+          "status": "SAMPLE_RETRIEVED_AND_DATE_NEGATIVE_CONTROL_OBSERVED",
+          "evidence_registry_ref": "R13_ALFRED_SAMPLE_RESULT",
+          "control_evidence_ref": "R13_ALFRED_CONTROL_RESULT",
+          "not_full_historical_or_intraday_qualification": true
+        },
+        "superseded_before_actual_ALFRED_sample": {
           "status": "UNTRIED_DOCUMENTED_SAFE_ROUTE",
           "evidence_registry_ref": "R12_PIT_FORM_AVAILABLE",
           "not_historical_sample_or_intraday_qualification": true
+        },
+        "latest_actual_ALFRED_day_vintage_sample": {
+          "source": "Official anonymous form-derived POST; actual available ZippedCSV format",
+          "rows": 2,
+          "series": "WALCL",
+          "vintage_date": "2026-09-25",
+          "control": "Sep16 vintage same range returned explicit no-observation HTML; no ZIP/CSV produced",
+          "review_ref": "R13_ALFRED_ROOT_PAIR",
+          "production_adoption": false,
+          "intraday_or_11series_or_PIT_or_M2_qualified": false,
+          "remaining": "Other original series/vintages, revisions and release-time evidence remain unverified"
         }
       }
     },
@@ -14646,7 +14663,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-05T21:13:30.217641+00:00",
+  "updated_at": "2026-11-05T21:28:44.698447+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -15855,6 +15872,62 @@
     "R12_IMAGE_market_390_apple_release_png": {
       "path": "D:/DH-FULL-20261105/resume12-live/page-2026-11-05T21-05-26-981Z/market-390-apple-release.png",
       "sha256": "2107b0e855bf49115f61221485397e257bb448b401eabe4bd79474b82cf4d8a4"
+    },
+    "R13_ALFRED_FORM": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/form-direct.html",
+      "sha256": "ee95671640f2521d10e97446e2ab9729c20ea3be71d6dc5173b57f37e1ff7848"
+    },
+    "R13_ALFRED_CONTROLS": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/form-controls.json",
+      "sha256": "d472436fd431ffcb9792fb4e3c0346c2cfb242efcfdf3ce5019a85e3bfac8fb0"
+    },
+    "R13_ALFRED_SAMPLE_REQUEST": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/sample-request.json",
+      "sha256": "24e0bf48d945329f16c020723c1893c0f590f45d14ca17023ddfacb38dd675da"
+    },
+    "R13_ALFRED_SAMPLE_BODY": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/sample-request.body",
+      "sha256": "875b054390fff26088a8e81231599baf03aee36f48f22fd5a9911e552a9884fe"
+    },
+    "R13_ALFRED_SAMPLE_RESULT": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/RESULT.json",
+      "sha256": "c251f3dfc548e6f4559f5845fce1a7b0a603aadb3be4cfd05580928ca2806252"
+    },
+    "R13_ALFRED_SAMPLE_ZIP": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/sample-response.bin",
+      "sha256": "bbc3bfd24a8b0ee9fc7e5e778441b2aa9518d477d725cfc8aa9cfe909e2f69a6"
+    },
+    "R13_ALFRED_SAMPLE_README": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/README.txt",
+      "sha256": "78757a89bebb6645349c1d1e9009ee1b26d452f2b8a587e8cf2475bb360b1d5a"
+    },
+    "R13_ALFRED_SAMPLE_CSV": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/vintages_starting_2026-09-25.csv",
+      "sha256": "839b480fb2828ac1fad713f8b0b184984399619020fc7b04d5de8c3a6dcab6b6"
+    },
+    "R13_ALFRED_ROOT_POSITIVE": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/ROOT_POSITIVE_READBACK.json",
+      "sha256": "d0cfbbe724c5bac99760c1fcd2fcec000765577cb3030313586a5e739fc98b55"
+    },
+    "R13_ALFRED_CONTROL_REQUEST": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/negative-control-vintage-2026-09-16/control-request.json",
+      "sha256": "ed18e23a3b7e1ed690ca96cf9aa5d39d201e794d274896b6b4c42c735af2f9f1"
+    },
+    "R13_ALFRED_CONTROL_BODY": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/negative-control-vintage-2026-09-16/control-request.body",
+      "sha256": "5a9d0560f3ecdbef27091e3a9356fb87e55ff1944bf1d661675193a0c0f4e59f"
+    },
+    "R13_ALFRED_CONTROL_RESULT": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/negative-control-vintage-2026-09-16/CONTROL_RESULT.json",
+      "sha256": "868c1b344b2d2193f150dfcd3b3c987f9ba37fdb28c523d01e327830b67f74ff"
+    },
+    "R13_ALFRED_CONTROL_RESPONSE": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-sample/negative-control-vintage-2026-09-16/control-response.bin",
+      "sha256": "d79be7f6c852714d0a0bc48d8d3a12673765531fb0d86687ca642a5accc7783a"
+    },
+    "R13_ALFRED_ROOT_PAIR": {
+      "path": "D:/DH-FULL-20261105/resume13-alfred-record/ROOT_PAIR_READBACK.json",
+      "sha256": "08af79474a190305ac6e2d4af1d386de83f1b7e60ea4a0de0e68c0510c958229"
     }
   },
   "execution_overlay": {
@@ -15864,18 +15937,18 @@
     "scope": "45项执行层；原category/status逐项保持。新页面、阶段日历及原owner本次实际验证另列，不以旧证据替代。"
   },
   "completion_audit_status": "not_achieved",
-  "blocking_audit_status": "primaryinference_condition_turn5_overallimpassefalse_verifiedALFREDformrouteavailable",
+  "blocking_audit_status": "inference_condition_turn5_overallimpassefalse_official_historical_route_now_payload_verified",
   "proposed_goal_tracking_status": "active",
-  "latest_external_change": "564/71sourcecalendar+losslesscodec officiallyloaded40pins/6online;actualAPI4views passed. OfficialALFREDform/help readable, small historicalsample download remainsuntried; inference recovery unconfirmed.",
+  "latest_external_change": "Official ALFRED historical WALCL two-row vintage sample downloaded; September16-vintage no-observation control observed. No source/model/production changes; all61 requirements and fullPIT limits preserved.",
   "goal_tracking_status": "active",
   "resumed_blocked_audit": {
     "primary_condition": "upstream actual inference credit rejection after key rotation",
     "turns_observed_since_new_inference_rejection": 5,
-    "meaningful_safe_progress": "22sourceevents+2sourceguards,titleprojection,lossless3426overflowfix,actualboot/API/4views; new officialPITform route documented",
+    "meaningful_safe_progress": "Actual anonymous ALFRED WALCL historical payload plus early-vintage no-observation control, independently read back",
     "blocked_status_called": false,
     "overall_impasse": false,
-    "reason_status_not_blocked": "Newgenuineuntriedsafeofficialhistoricalsample route fororiginalT9.2 stillavailable; not just repeatedstatus or sourceguess",
-    "available_next_action_evidence_ref": "R12_PIT_FORM_AVAILABLE"
+    "reason_status_not_blocked": "Verified official historical payload route can advance remaining original-series/vintage evidence; no paid inference retry required",
+    "available_next_action_evidence_ref": "R13_ALFRED_SAMPLE_RESULT"
   },
   "superseded_goal_tracking_states": [
     {

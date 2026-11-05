@@ -4426,3 +4426,9 @@ home/market各1440/390四视图通过，每视图核11种代表事件，20图保
 完整未签署材料69版259426超256000被真门控拒绝，五重复事件列共享可读值后同输入253662，最终71版253742/256000、余2258；完整Host329688/1200000。全文/sourceSHA/Run引用、41,150字节完整宏观上下文、5451字节监测和17770策略前缀逐项还原。只有有限未签署演练，不是新admission/Taskfactory/Run，不保证任意未来输入；原门控不变，不删数据、不隐式压成不可读黑盒。134展示后端、25卡片、100容量及旧codec相关测试分别通过（组间不相加），定向静态0。夹具原14断言和既有未来拒绝保留；所有RED/失败/旧候选留存，独立整批C0/I0/M0。
 
 实际29Run/2518角色/3产物及设置与本轮前逐项相同，active/link/schedules0。没有新增真实研究、模型、周期或订单；最后credits拒绝仍待恢复确认，具体钱包余额未推断。全45+16保持active/未完成，双币三期限新发表/自然评分、预算周期、完整数据/PIT/共识/未来来源及预测增益仍开放。独立逐项审计找到T9.2新的安全动作：官方ALFRED表单与帮助可读，此前历史样本提交未试，可先取WALCL九月小样本核README/字节/hash，避开October留出、不训练，不把表单可见当下载/PIT通过。故同一推理条件虽第五轮未恢复，当前仍非整体僵局。证据resume12-live/ACCEPTANCE.json、FULL_SCOPE_AUDIT.json及NEXT_ACTION.json。
+
+## T9.2 官方历史版本真实小样本与日期对照（2026-11-06）
+
+沿实际ALFRED表单匿名POST一次，WALCL、观察2026-09-16..09-23、vintage2026-09-25，HTTP200/application/zip、990字节、CRC正常；README与CSV证实两条原值。实际表单只有Excel/压缩CSV，按其CSV选项执行，旧帮助的tab文本选项不存在，未猜参数。另一次有界负对照仅把vintage改为09-16，HTTP200但返回明确无观测HTML，未产ZIP/CSV，未返回后期两值；没有补造空行。Root独立复核原始字节、请求只改版本日及原正例封存SHA。
+
+这只验证该WALCL样本和日期对照。抓取UTC、HTTP Date、文件生成时刻、观测日期与vintage分别保留；不推定历史日内发布时间，不证明11序列历史、修订区间、全PIT或M2资格。无生产导入/源码变化/研究/模型/训练/October留出操作，未重复大套件。旧超时和此前未执行记录保留为历史，本次实际结果已更新T9.2当前执行栏；原45+16非execution字段与负研究结论保持，全目标active/未完成。后续只沿已验证官方路径核对原其余序列/版本与真实发布时间，推理恢复仍待确认、不盲重试。证据D:/DH-FULL-20261105/resume13-alfred-sample/RESULT.json、negative-control-vintage-2026-09-16/CONTROL_RESULT.json及resume13-alfred-record/ROOT_PAIR_READBACK.json。
