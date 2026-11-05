@@ -142,3 +142,4 @@ N02三期限源代码核对确认v3入场→v6发表→v2评分都支持4/24/72�
 
 最终业务29Run/2518角色/3产物，active/link/schedules0，原27行与原设置SHA不变。100份前验收证据独立复核匹配，另登记本次实际HTTP、双宽度图片、入口失败/诊断、重载与数据保全证据共14份；不是叠加测试数。证据：D:/DH-FULL-20261105/resume08-quota-integration/ACCEPTANCE-live.json。原预验收与今晚复盘封存件均不覆盖。
 
+验收范围仍限于额度原因展示；完整目标未完成。独立复核与收尾记录：D:/DH-FULL-20261105/resume08-quota-integration/FINAL_HANDOFF.json。
