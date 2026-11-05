@@ -113,7 +113,7 @@ def _binding(view: dict[str, Any], index: int, row: dict[str, Any]) -> dict[str,
     )
 
 
-def encode_materials_view(view: dict[str, Any]) -> dict[str, Any]:
+def _encode_fomc_view(view: dict[str, Any]) -> dict[str, Any]:
     """Share only the proven identical canonical FOMC originals, or keep legacy bytes."""
     if KEY in view:
         raise ValueError(_ERROR)
@@ -198,7 +198,7 @@ def _expand(view: dict[str, Any], run_id: str | None) -> dict[str, Any]:
     expanded["review_originals"]["originals"][index]["body_json"] = _canonical(wrapper)
     # Exact re-encoding rejects unused/foreign entries and altered identities.
     # Expansion is fixed at two stages and one coverage; there is no recursive resolver.
-    if _canonical(encode_materials_view(expanded)) != _canonical(view):
+    if _canonical(_encode_fomc_view(expanded)) != _canonical(view):
         raise ValueError(_ERROR)
     return expanded
 
@@ -207,9 +207,19 @@ def expand_materials_view(
     view: dict[str, Any], *, run_id: str | None = None,
 ) -> dict[str, Any]:
     """Restore original catalog bytes after native-input provenance checks."""
+    from .perpetual_catalog_view import expand_catalog_bodies
+
+    view = expand_catalog_bodies(view, run_id=run_id)
     if KEY not in view:
         return view
     try:
         return _expand(view, run_id)
     except (KeyError, TypeError, ValueError, RecursionError, OverflowError) as exc:
         raise ValueError(_ERROR) from exc
+
+
+def encode_materials_view(view: dict[str, Any]) -> dict[str, Any]:
+    """Compose finite FOMC sharing with authenticated readable catalog objects."""
+    from .perpetual_catalog_view import encode_catalog_bodies
+
+    return encode_catalog_bodies(_encode_fomc_view(view))

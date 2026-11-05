@@ -437,3 +437,15 @@ Root本轮审计辅助脚本首次字典漏值SyntaxError发生于执行前，�
 下一真实双币4h已按原六个核心T项建立同Run验收表：冻结全文/独立首轮/同session互查/宏观whole-lifetime外采0/独审发表/owner读回/桌面与390原分母/自然到期评分。全部真实阶段仍NOT_EXECUTED，不拿旧报告或静态marker填通过；原45+16、有效负科研与条件项保留。当前27Run/2485角色/3产物及原设置SHA不变，active/link/schedules0，本轮无研究POST/模型调用或训练、无生产代码修改，不重复旧GUI/类型/发布套件。恢复行情后才用新命令沿真实研究主线前进。
 
 本轮证据：D:/DH-FULL-20261105/resume04-final/ACCEPTANCE.json；六组合D:/DH-FULL-20261105/resume04-local-contracts/attempt02/RESULT.json；下一cohort D:/DH-FULL-20261105/resume04-cohort/ACCEPTANCE_PLAN.json。
+
+## 今晚真实跌幅、预测缺口与材料超限修复（2026-11-06 北京时间）
+
+今晚约19点至午夜OKX永续分钟K线：BTC80278.5→76000（−5.33%），ETH2419.88→2251.04（−6.98%），加速在22:30后。是不同取样窗口的区间变化，不是24h；事后复盘不算事前命中。核查的180份当日UTC公开快照均unavailable/unknown，仅data.stale；告警存在不证明送达。此前新Run/发表0、自动研究计划0，预测核心价值尚未真实兑现，原45+16及全部科学负结论保留。
+
+行情出现实际外部恢复：BTC与ETH永续1m均HTTP200/code0/300条，因而不再沿用“线路未变”结题。单次新BTC4h请求0efd3d4c-2d01-4c16-a5cb-c451e24d700e被接纳，新Run3a7b4e8d...在00:02:47失败，确切cause是perpetual_research_materials_oversized，provider_attempts空、DSH link无。Root与独立实现者均以该Run冻结材料离线复现262585>256000。没有付费ping或失败后直接重试。
+
+本次最小修复在显示副本中将canonical且SHA匹配的完整catalog body_json转为可读JSON对象，反向canonical还原原字符串；event_agenda/FOMC特殊原协议保留，原件目录、顺序、refs/SHA和整个展开view逐项相同。真实材料降至252132，原256000门不变；完整Root prompt311948字节在现有Host1.2MB范围内，specialist选择结果不变。独立审查C0/I0。Root只给新helper补类型与格式，函数body AST与审查候选相同。新增repo回归先RED（代表材料308811超限；其余5例缺新协议），采用后纯27通过；随后同一组含7个saved数据库原件认证和角色读取共75项全部通过188.24秒，不与27/候选38相加。
+
+Ruff首次发现新helper1条E501已修；既有perpetual_profile仍10条历史E501，与前件逐条位置偏移比对相同，未冒称全文件lint零。新helper/codec/回归测试lint通过。28Run/2495角色/3产物及原27行/原设置SHA保全，active/link/schedules0。今晚复盘在ELECTION报告附录；生产修复提交后官方重载，再用新命令作真实复验，不重放旧Run，不把离线通过当发表/自然评分。完整目标active未完成。
+
+补充送达核对：BTC/ETH data.stale各有一次local outbox32/33接受及notifications.jsonl32/33精确落盘，未发现投递丢失。display/ack回执均0，local文件接受不能当作用户可见或已读；现快照_alert_view不含alert_id、页面MonitoringAlerts仅渲染，尚无这条路径的可见回执。缺回执不反推用户肯定未看见，不新增外部通知通道。证据RESUME07_STALE_LOCAL_DELIVERY。

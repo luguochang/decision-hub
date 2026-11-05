@@ -797,6 +797,17 @@
           "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
           "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
           "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
+        },
+        "latest_real_failure_and_repair": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -1411,7 +1422,12 @@
         "closure_assessment": "OPEN_DATA_OR_EXTERNAL_CONDITION",
         "remaining_required_or_external_conditions": [
           "Need genuine complete liquidation coverage/reference hours; missing data stays unknown."
-        ]
+        ],
+        "latest_observed_effective_coverage": {
+          "scope": "180 snapshots on2026-11-05UTC examined, both symbols unavailable/unknown",
+          "alarm": "data.stale only; not pre-event direction prediction or confirmed user delivery",
+          "evidence": "RESUME06_CHEAP_MONITOR"
+        }
       }
     },
     {
@@ -5392,8 +5408,8 @@
       ],
       "original_evidence_ref": "D:\\DH-FULL-20261105\\original-requirements.json#T5.2",
       "execution": {
-        "code": "VERIFIED_CURRENT_AFFECTED_IMPLEMENTATION",
-        "tests": "PASS_CURRENT_AFFECTED_SCOPE",
+        "code": "CURRENT_REAL_INPUT_OVERFLOW_REPRODUCED_AND_LOSSLESS_VIEW_FIXED",
+        "tests": "PASS_AFFECTED75_WITH_SAVED_IDENTITY_REAL_INPUT_REPLAY",
         "live": "NOT_REACHED_CURRENT_CHILD_REVIEW_PUBLICATION",
         "review": "INDEPENDENT_VERSION_AND_EVIDENCE_REUSE_REVIEWED",
         "evidence_registry_refs": [
@@ -5440,6 +5456,17 @@
           "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
           "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
           "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
+        },
+        "latest_real_failure_and_repair": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -5799,6 +5826,17 @@
           "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
           "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
           "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
+        },
+        "latest_real_failure_and_repair": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -9777,6 +9815,17 @@
           "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
           "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
           "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
+        },
+        "latest_real_failure_and_repair": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -10101,6 +10150,17 @@
           "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
           "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
           "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
+        },
+        "latest_real_failure_and_repair": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -13036,6 +13096,17 @@
           "current_contracts": "RESUME04_SIX_CURRENT_CONTRACTS",
           "next_same_Run_acceptance": "RESUME04_NEXT_COHORT",
           "real_execution": "NOT_REACHED; mandatory market source connection error before Run"
+        },
+        "latest_real_failure_and_repair": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -13403,8 +13474,9 @@
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
         },
         "primary_live_blockers": [
-          "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
-          "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
+          "Price collection partially recovered; one real BTC4h failed at material encoding before Provider. Lossless view repaired and75 affected integration tests passed, awaiting official reload/new real Run.",
+          "Required multi-venue inputs remain unavailable in180 examined snapshots; data.stale alarm exists, delivery not yet verified.",
+          "Automatic paid research schedules0; new cycle parameters still unconfirmed; authorized single4h template remains separate."
         ],
         "local_command_preflight": "All six BTC/ETH ×4h/24h/72h commands PASS pure parser + current readonly saved-settings identity; current authenticated API refs/state used. No source/Host/quota admission or actual research/fees/publication/scoring proven.",
         "latest_key_rotation_retry": {
@@ -13420,6 +13492,17 @@
           "next_cohort": "RESUME04_NEXT_COHORT",
           "model_and_balance": "Not rechecked; inference remains unverified",
           "goal": "active; first resumed blocked audit turn, not complete"
+        },
+        "latest_resume06": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -13454,8 +13537,9 @@
           "Fresh24h/72h publication and natural scoring remain unexecuted; historical4h requests do not establish those actual horizons. New recurring configuration remains a separate N01 scope."
         ],
         "primary_live_blockers": [
-          "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
-          "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
+          "Price collection partially recovered; one real BTC4h failed at material encoding before Provider. Lossless view repaired and75 affected integration tests passed, awaiting official reload/new real Run.",
+          "Required multi-venue inputs remain unavailable in180 examined snapshots; data.stale alarm exists, delivery not yet verified.",
+          "Automatic paid research schedules0; new cycle parameters still unconfirmed; authorized single4h template remains separate."
         ],
         "local_command_preflight": "All six BTC/ETH ×4h/24h/72h commands PASS pure parser + current readonly saved-settings identity; current authenticated API refs/state used. No source/Host/quota admission or actual research/fees/publication/scoring proven.",
         "latest_key_rotation_retry": {
@@ -13471,6 +13555,17 @@
           "next_cohort": "RESUME04_NEXT_COHORT",
           "model_and_balance": "Not rechecked; inference remains unverified",
           "goal": "active; first resumed blocked audit turn, not complete"
+        },
+        "latest_resume06": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
         }
       }
     },
@@ -13964,7 +14059,29 @@
           "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
-        ]
+        ],
+        "latest_resume06": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
+        },
+        "primary_live_blockers": [
+          "Price collection partially recovered; one real BTC4h failed at material encoding before Provider. Lossless view repaired and75 affected integration tests passed, awaiting official reload/new real Run.",
+          "Required multi-venue inputs remain unavailable in180 examined snapshots; data.stale alarm exists, delivery not yet verified.",
+          "Automatic paid research schedules0; new cycle parameters still unconfirmed; authorized single4h template remains separate."
+        ],
+        "latest_stale_delivery_evidence": {
+          "local": "BTC outbox32/ETH33 provider_accepted once; precise subject and accepted timestamps match local jsonl32/33",
+          "display_or_ack_receipts": 0,
+          "interpretation": "Local file delivery proven; not proof of system popup/external channel/user display or read. Missing receipts do not prove user never saw snapshot.",
+          "evidence": "RESUME07_STALE_LOCAL_DELIVERY"
+        }
       }
     },
     {
@@ -13995,8 +14112,9 @@
         "latest_continuation": "actual_recovery_and521calendar_pass; no_paid_research_or_training; full_goal_still_open",
         "latest_cost_evidence": "default4GB OOM155.469s retained; known6GB profile149.657s0; added priority test warranted final-source coverage154.125s0; no full151/training/holdout repeat; live01 route harnessFAIL retained, live02 actual pass",
         "primary_live_blockers": [
-          "Latest single4h attempt rejected409 perpetual_research_source_unavailable before model call/Run; balance and real inference availability remain unverified",
-          "New recurring cycle parameters remain unconfirmed; this does not block the existing manual4h template"
+          "Price collection partially recovered; one real BTC4h failed at material encoding before Provider. Lossless view repaired and75 affected integration tests passed, awaiting official reload/new real Run.",
+          "Required multi-venue inputs remain unavailable in180 examined snapshots; data.stale alarm exists, delivery not yet verified.",
+          "Automatic paid research schedules0; new cycle parameters still unconfirmed; authorized single4h template remains separate."
         ],
         "local_command_preflight": "All six BTC/ETH ×4h/24h/72h commands PASS pure parser + current readonly saved-settings identity; current authenticated API refs/state used. No source/Host/quota admission or actual research/fees/publication/scoring proven.",
         "latest_key_rotation_retry": {
@@ -14012,6 +14130,23 @@
           "next_cohort": "RESUME04_NEXT_COHORT",
           "model_and_balance": "Not rechecked; inference remains unverified",
           "goal": "active; first resumed blocked audit turn, not complete"
+        },
+        "latest_resume06": {
+          "actual_failed_run": "run_3a7b4e8df1884fc99679d77da249c0fb",
+          "cause": "perpetual_research_materials_oversized before DSH/provider; no inference",
+          "replay_before_bytes": 262585,
+          "replay_after_bytes": 252132,
+          "unchanged_limit": 256000,
+          "originals_and_full_decoded_view_equal": true,
+          "local_integration": "75 passed including saved database identity and specialist selectors; pure27 overlaps",
+          "actual_fixed_retry": "NOT_EXECUTED: official reload pending",
+          "evidence": "RESUME06_ROOT_REAL_GREEN"
+        },
+        "latest_stale_delivery_evidence": {
+          "local": "BTC outbox32/ETH33 provider_accepted once; precise subject and accepted timestamps match local jsonl32/33",
+          "display_or_ack_receipts": 0,
+          "interpretation": "Local file delivery proven; not proof of system popup/external channel/user display or read. Missing receipts do not prove user never saw snapshot.",
+          "evidence": "RESUME07_STALE_LOCAL_DELIVERY"
         }
       }
     }
@@ -14022,7 +14157,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-05T14:51:16.275089+00:00",
+  "updated_at": "2026-11-05T16:26:25.513573+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -14355,6 +14490,66 @@
     "RESUME04_STATE": {
       "path": "D:/DH-FULL-20261105/state-resume04-final-state.json",
       "sha256": "fa285bdb71805920bcacf0efb4141f9c55cb96fcfa03bcd5fa46f2f903efbf5a"
+    },
+    "RESUME06_RECOVERED_SOURCE": {
+      "path": "D:/DH-FULL-20261105/resume06/fresh-source-check.json",
+      "sha256": "3f8bfbe3136242b1cb1a218735ea648cb9cc0868a3a522cf2a73793fadc0583c"
+    },
+    "RESUME06_RECOVERED_ETH": {
+      "path": "D:/DH-FULL-20261105/resume06/eth-1m-source-check.json",
+      "sha256": "97dd4bbaf0d88e3e509eb6706af75efa31aead08bc058fdc1c469b8f856ebf95"
+    },
+    "RESUME06_MARKET_CALCULATION": {
+      "path": "D:/DH-FULL-20261105/resume06/tonight-market-calculation.json",
+      "sha256": "565b475d3021f772158258935ed89e8e17413bfc14452287f429548060242983"
+    },
+    "RESUME06_CHEAP_MONITOR": {
+      "path": "D:/DH-FULL-20261105/resume06/cheap-monitor-readonly.json",
+      "sha256": "0bc2c57b70c81cb90c05a0ee4675e11111d3d2fd2e594510c14a01a6419aa98d"
+    },
+    "RESUME06_ACTUAL_BTC_RECEIPT": {
+      "path": "D:/DH-FULL-20261105/resume06-real-btc/research-receipt.json",
+      "sha256": "0e159555eedf7f6420ad7593abec66bba17bed901411fc75487c9ba858ad446f"
+    },
+    "RESUME06_ACTUAL_BTC_FAILED": {
+      "path": "D:/DH-FULL-20261105/resume06-real-btc/progress02.json",
+      "sha256": "579071a6cdbf1bad08cbb084ae3a4444d83b877d4fc0e40b018db94134ea1db6"
+    },
+    "RESUME06_FAILURE_REPLAY": {
+      "path": "D:/DH-FULL-20261105/resume06-method-failure/replay-result.json",
+      "sha256": "8edca80f2fa9b11d81ac37a487b43cda1114d70caaef7ae60431127a306ea53f"
+    },
+    "RESUME06_ROOT_REAL_RED": {
+      "path": "D:/DH-FULL-20261105/resume06-method-failure/root-red-replay.json",
+      "sha256": "6ba691eac4771023242511fdcc48f7a379aac8997575082f667b54f71a26275e"
+    },
+    "RESUME06_ROOT_REAL_GREEN": {
+      "path": "D:/DH-FULL-20261105/resume06-integration/root-replay-green.json",
+      "sha256": "43613d7e3e59fac2e38c5ac718295ed968f1eea6b291bc267aa5875ffdb809e4"
+    },
+    "RESUME06_INTEGRATION75": {
+      "path": "D:/DH-FULL-20261105/resume06-integration/final-tests.json",
+      "sha256": "c4c0d669af8c4ea3c0cd6b41b9ae3dd2d266868c18f44d9c5366cb2210a17061"
+    },
+    "RESUME06_ROOT_POSTREVIEW": {
+      "path": "D:/DH-FULL-20261105/resume06-integration/root-postreview-check.json",
+      "sha256": "4dc66fc5410fa74e9333e2e43315f168ca78780dd1e9253ee42fb347a46485e7"
+    },
+    "RESUME06_PROFILE_LINT_BASELINE": {
+      "path": "D:/DH-FULL-20261105/resume06-integration/ruff-comparison.json",
+      "sha256": "9e002885a159f4a59eed957a4c5cb64150307161eb162416a22b447a1ff31747"
+    },
+    "RESUME06_AFTER_STATE": {
+      "path": "D:/DH-FULL-20261105/state-resume06-after-btc-method-failure.json",
+      "sha256": "facc34d05c704697bbe9ae6aedc1f0a6a154ef800784167b0bb31cc5e4398a4c"
+    },
+    "RESUME06_NIGHT_REVIEW": {
+      "path": "D:/DH-FULL-20261105/resume06/TONIGHT_REVIEW_2026-11-05.md",
+      "sha256": "412053365f23afa930b8a17ec2d09d61712b5e9067f55b4c62fe867ff1b52f54"
+    },
+    "RESUME07_STALE_LOCAL_DELIVERY": {
+      "path": "D:/DH-FULL-20261105/resume07-notifications/TARGETED_DELIVERY.json",
+      "sha256": "eb1ac56c26a552be038fa0a8112a2ea7cad6ed99ddf197154eb57a927e9dd9e5"
     }
   },
   "execution_overlay": {
@@ -14369,8 +14564,9 @@
   "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response",
   "goal_tracking_status": "active",
   "resumed_blocked_audit": {
-    "turn": 1,
-    "same_condition": "mandatory public market connection fails before Run",
-    "update_goal_blocked_called": false
+    "reset_by_actual_external_change": true,
+    "change": "BTC/ETH swap1m HTTP200/code0 and actual BTC4h admission, then locally repairable material overflow",
+    "turns_at_impasse": 0,
+    "reason": "Meaningful safe action available: official reload and new real research after observed RED/GREEN"
   }
 }
