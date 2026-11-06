@@ -4477,3 +4477,43 @@ Root新配置的模型专属DECISION_HUB_MODEL_HTTP_PROXY传给了Python；Windo
 官方Initialize-DevelopmentPlugin局部编译通过，最终plugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5，15artifact逐SHA同；旧15编译原件及中间B845产物留存。首次全类型检查4GB OOM、D配置类型定位/工作目录失败、类型两诊断均保留，不冒全插件类型通过；8GB仅检查器资源，业务预算不改。候选Vitest误扩84.45s自然worker-exit失败、stopattempt无ownedroots，原harness/解码/缺prefix失败不当机制RED或PASS。当前全部初错、命令、输出与边界在D:/DH-FULL-20261106/resume15-context-fix-candidate、context-fix-review及resume15-mainline。
 
 原61非execution/旧执行与registry/N08、CODEX_LOG和进度旧前缀保持；新阻塞审计0，App旧blocked与用户继续执行区分。下一步仅guarded官方新boot/新BTC4h一次，验证实际终态发表后再其余五格及自然评分；自动周期参数仍待用户明确，不默认计划/下单，不重训或重跑唯一October留出。
+
+
+## 2026-11-06：真实BTC4h终态、发表阻塞与小时源有界恢复
+
+本轮沿用户“继续目标”授权推进原61项，未重置或缩减目标。新Run `run_3ced24c908c84155a34b8eb51b2cf75f` 在冻结源码092a059、新plugin465b558e…的官方DEV上真实运行。压缩后保护inbox已实际物化，严格原件reader通过；宏观/持仓首轮和互查共4份输出已交付。这些局部通过不等于发表。
+
+Native于05:26:07.791Z completed，其最终JSON却明确status=blocked、finalized=false；worker于05:26:48Z以research_perpetual_repair_unsupported失败，artifact=null且lease释放。实际有3次prepare尝试（首次成本原件引用被拒）、2次独立审核、0次finalize；第二次仍needs_revision，缺匹配OKX永续参考价和完整数值保护。后续补证因closing reserve被拒，自动repair又被既有决策v2安全策略拒绝；不得删门、补造数值或把拒绝改名成功。无新发表窗口，也无自然评分窗口。
+
+本Run的Task/execution/method预算均为应用估算上限10美元、3600秒；实际金额未报告，保持unknown，不能写0。实际25份原件、材料246619/256000字节、完整Host325668字节与签名/实际模型输入一致。它没有direction_base_rate，不能借前一Run的26份/available替代；精确首个小时源GET在0.589375秒以ConnectError失败，可选采集返回None，原准入已缺该字段，不是压缩或模型预算删掉基准率。旧Run原件不补写。
+
+小时源最小修复只允许整个60秒collection共享1次ConnectError额外恢复，同页游标不变、每次新CaptureBatch保留失败/成功原件；成功页仍仅1个有效ID。15秒请求、25页、解析、reader和取消规则不变，外部网络0。候选15PASS、peer C0；官方停止launch20261106T042206001Z后才采纳2文件，Main新15PASS5.61秒、原reader13PASS28.91秒。此处仅记录代码采纳和离线通过；后续本地提交、官方重启及新源码实际加载由Root补记，不据测试宣布来源恢复或新研究成功。
+
+05:36的原首页1440/390显示本次失败及原任务入口，0业务写入/0页面错误，Root已目视两图。该时点服务在线，但免费采样BTC/ETH均0有效/14失败、各77缺口，周期0；当前DEV随后已按官方入口停止。其余5个人工格仍未执行，发表链阻塞时先不继续付费跑格。JSON/HTML离线导出核验仅已准备，尚未执行，不能报PASS。
+
+原45+16未完成；日历两域、历史时钟/PIT、M1有效负结论、M2未合格、新周期参数及其他原缺口均保留。N08整项不变。App历史blocked与用户本次继续授权分别记录，新终态后的fresh impasse=0，不沿用旧credits六轮、不改目标为complete。
+
+原件及逐字SHA-256（完整路径亦登记于ledger的同名execution证据）：
+
+- `R15_TERMINAL_052648_FINAL_RESPONSE`：`D:\DH-FULL-20261106\resume15-terminal-handoff-diagnosis\NATIVE_FINAL_RESPONSE.txt`；SHA-256 `f5b9e158ed5443e260a522cace77c0468bf41fed9c56863d3487b153de5ea0c1`。
+- `R15_TERMINAL_052648_FINAL_DIAGNOSIS`：`D:\DH-FULL-20261106\resume15-terminal-handoff-diagnosis\RESULT.json`；SHA-256 `af10407179dad7c469aa7bdadaf316fe4a49ff771d802f51d9770e415605c0b6`。
+- `R15_TERMINAL_052648_COMPACTION_LIVE`：`D:\DH-FULL-20261106\resume15-fixed-compaction-live\RESULT.json`；SHA-256 `6fd0796a508f610a2ce1b567394e27870e197697360eb53ba0360bca70e83fc5`。
+- `R15_TERMINAL_052648_MATERIAL_READBACK`：`D:\DH-FULL-20261106\resume15-fixed-run-readback\RESULT.json`；SHA-256 `3aa7cd90b03a7b0cc1735950c098d527977f165804ccaba3f81388cb95ee36c5`。
+- `R15_TERMINAL_052648_BASE_RATE_CAUSE`：`D:\DH-FULL-20261106\resume15-direction-base-rate-read\RESULT.json`；SHA-256 `82c5565ece644f20124e845aed92b52abd324d1eb2898d468cfa8716e37bcca2`。
+- `R15_TERMINAL_052648_HOURLY_PEER`：`D:\DH-FULL-20261106\resume15-hourly-recovery-peer\RESULT.json`；SHA-256 `d9b930c0941d271848cfaceec0d1cf2abb91d763f0ba090d976abfcf82c7e5c3`。
+- `R15_TERMINAL_052648_HOURLY_MAIN15`：`D:\DH-FULL-20261106\resume15-hourly-recovery-adoption\MAIN_TEST.log`；SHA-256 `a8e50516d6dbd82bf4d92767ab3ea5ed0ce83e8947ee6c32a433d196a2a3a017`。
+- `R15_TERMINAL_052648_HOURLY_READER13`：`D:\DH-FULL-20261106\resume15-hourly-recovery-adoption\ORIGINAL_READER_TEST.log`；SHA-256 `ac6f8c336ad2e48a03d07a09cc80e18009ceead16d37ce12b1cb79410a0713f5`。
+- `R15_TERMINAL_052648_OFFICIAL_STOP`：`D:\DH-FULL-20261106\resume15-hourly-recovery-adoption\OFFICIAL_STOP_RECEIPT.json`；SHA-256 `298563a61dc117fba771c6cd1d87ad77667189548724dd91b17470b104e0ef26`。
+- `R15_TERMINAL_052648_FAILURE_PAGE`：`D:\DH-FULL-20261106\resume15-mainline\actual-page-2026-11-06T05-36-20-777Z\result.json`；SHA-256 `5f6614f310c22291da61dbfca5547994950a1fbd838375f2ba07d634bd52089f`。
+- `R15_TERMINAL_052648_EXPORT_PREPARATION`：`D:\DH-FULL-20261106\resume15-publication-readback\PREPARATION.json`；SHA-256 `1b9cba518ed7eff9d74993a36391bac4c747879317e76523fdfa704b90680752`。
+
+
+## 2026-11-06：恢复修复已提交并实际加载；后续验收仍开放
+
+小时历史采集恢复已本地提交 `98d28bcf71b2454cbc3758090c6be9acd74f05cd`，未push。Main针对性15项、原reader13项及独立复核15项均通过。官方DEV新launch `20261106T054754572Z` 已加载：Hub/DSH均ready，6个启用服务online，evolution禁用；实际API/realtime无model-only代理变量，DSH Node保留direct。SDK原件source_commit为0a53fb55…，plugin仍465b558e…，两者不冒充Main提交。
+
+有界免费实测仅确认BTC小时历史首page在05:45:22Z返回200、100条已确认数据、1.124秒，无重试；不能据此宣称双币14指标全部恢复。本次没有新增付费研究、发表或评分。前述停止、旧采样失败截图及未通过审查的Run继续保留。
+
+取证确认已有OKX `perp_trade_price`能力，实际前四次相关调用取的是Gate/Huobi现货；唯一正确OKX成交价请求到了收尾期才发起，并在提供方请求前被拒绝。下一步需优化prepare/review前的匹配参考价与数值保护准备顺序；这项尚未实现和实跑验收，不能只重复原提示词便声称完成。五个剩余人工格、发表后API/导出验收、自然评分和周期参数均仍开放。
+
+部署、源实测与能力取证的不可变原件及SHA-256登记为R15_HOURLY_SOURCE_COMMIT、R15_HOURLY_MAIN_VERIFICATION、R15_HOURLY_ACTUAL_RELOAD、R15_HOURLY_DSH_READINESS、R15_HOURLY_ACTUAL_PROXY_SCOPE、R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE、R15_EXISTING_REFERENCE_CAPABILITY；全部原45+16范围、旧执行证据和N08保持。

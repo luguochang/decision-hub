@@ -358,6 +358,41 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "05:36首页1440/390真实显示最新research_perpetual_repair_unsupported失败及原任务入口；原件无artifact，不把旧报告或Native completed当新发表。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_FINAL_DIAGNOSIS",
+            "R15_TERMINAL_052648_FAILURE_PAGE"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -701,6 +736,41 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "新Run与Native终态分别保留：Native05:26:07.791Z completed，但最终JSON blocked/finalizedfalse；worker05:26:48Z failed/research_perpetual_repair_unsupported、artifactnull、lease释放。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_FINAL_RESPONSE",
+            "R15_TERMINAL_052648_FINAL_DIAGNOSIS"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -5926,6 +5996,55 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "真实压缩后的保护inbox物化与严格原件reader已通过；macro/positioning独立首轮和互查4份输出交付。3次prepare尝试、2次独审、0次finalize；第二次needs_revision，未发表。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_COMPACTION_LIVE",
+            "R15_TERMINAL_052648_PEER_DELIVERY",
+            "R15_TERMINAL_052648_REVIEW_ATTEMPTS",
+            "R15_TERMINAL_052648_FINAL_DIAGNOSIS"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。",
+          "actual_budget_and_material": {
+            "max_estimated_cost_usd": 10.0,
+            "total_deadline_seconds": 3600,
+            "actual_cost_usd": null,
+            "actual_cost_status": "unknown",
+            "catalog_originals": 25,
+            "material_bytes": 246619,
+            "material_limit": 256000,
+            "full_Host_prompt_bytes": 325668,
+            "direction_base_rate": "absent_in_this_original_admission",
+            "positioning": "unavailable/direction_base_rate_unavailable"
+          }
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -6775,6 +6894,42 @@
             "D:/DH-FULL-20261105/home-eth-live06-2026-11-04T19-44-44-742Z/result.json"
           ],
           "limit": "ETH direct owner13 belongs to8d3, BTC direct owner13 to360e2a after a new idle official launch.479 verifies analysis projection/history GUI for both, not a fresh479 direct report13 repetition. InitialBTC120s timeout and Nov2 bad53e9 original remain retained/failclosed."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "第二次独审要求匹配OKX永续参考价、明确数值保护和重审条件；补证触及closing reserve被拒绝，决策v2既有安全策略拒绝自动repair。保留拒绝，不删门、不编概率或保护数值。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_REVIEW_ATTEMPTS",
+            "R15_TERMINAL_052648_FINAL_RESPONSE",
+            "R15_TERMINAL_052648_FINAL_DIAGNOSIS"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -15024,6 +15179,41 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "本次仅一次受控BTC4h人工研究且失败；周期仍0，两个真实自动计划槽和自然4h评分未完成，不能用人工链局部进展替代。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_FINAL_DIAGNOSIS",
+            "R15_TERMINAL_052648_FAILURE_PAGE"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -15220,6 +15410,41 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "本次BTC4h无发表窗口；其余5个人工BTC/ETH×4h/24h/72h格仍未执行。当前发表链阻塞，先按原件处理，不继续付费跑其他格；无自然到期评分窗口。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_FINAL_RESPONSE",
+            "R15_TERMINAL_052648_EXPORT_PREPARATION"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -15495,6 +15720,42 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "首页1440/390实际失败记录和未核验发表状态可见，0业务写入/0页面错误，Root已目视两图；不以失败创建时间替换发表时间。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_FAILURE_PAGE",
+            "R15_TERMINAL_052648_FAILURE_DESKTOP",
+            "R15_TERMINAL_052648_FAILURE_NARROW"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -16323,6 +16584,41 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "05:36观测时服务在线，BTC/ETH均0有效/14失败、各77缺口，周期0；不宣称采样或预测恢复。随后已官方停止DEV，代码采纳与运行部署分开。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_FAILURE_PAGE",
+            "R15_TERMINAL_052648_OFFICIAL_STOP"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。"
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     },
@@ -16551,6 +16847,59 @@
           ],
           "full_goal_complete": false,
           "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
+        },
+        "resume15_actual_terminal_20261106T052648Z": {
+          "recorded_at_utc": "2026-11-06T05:47:40.881846+00:00",
+          "status": "真实终态失败；相关局部工程已验，发表与全目标未完成",
+          "summary": "本批实际终态、预算/原件/独审拒绝及局部修复均有hash证据；小时源恢复Main15PASS5.61s、原reader13PASS28.91s、独立peer C0，未冒充真实源恢复。实际金额unknown，非0。",
+          "run_id": "run_3ced24c908c84155a34b8eb51b2cf75f",
+          "evidence_registry_refs": [
+            "R15_TERMINAL_052648_MATERIAL_READBACK",
+            "R15_TERMINAL_052648_BASE_RATE_CAUSE",
+            "R15_TERMINAL_052648_HOURLY_CANDIDATE",
+            "R15_TERMINAL_052648_HOURLY_PEER",
+            "R15_TERMINAL_052648_HOURLY_ADOPTION",
+            "R15_TERMINAL_052648_HOURLY_MAIN15",
+            "R15_TERMINAL_052648_HOURLY_READER13",
+            "R15_TERMINAL_052648_OFFICIAL_STOP"
+          ],
+          "scope_limit": "旧记录、原资格和非execution字段不变；不关闭原45+16，不回填旧Run，不增加付费重试或改门槛。",
+          "actual_budget_and_material": {
+            "max_estimated_cost_usd": 10.0,
+            "total_deadline_seconds": 3600,
+            "actual_cost_usd": null,
+            "actual_cost_status": "unknown",
+            "catalog_originals": 25,
+            "material_bytes": 246619,
+            "material_limit": 256000,
+            "full_Host_prompt_bytes": 325668,
+            "direction_base_rate": "absent_in_this_original_admission",
+            "positioning": "unavailable/direction_base_rate_unavailable"
+          }
+        },
+        "resume15_hourly_actual_reload_20261106": {
+          "at": "2026-11-06T05:55:20.398546+00:00",
+          "source_commit": "98d28bcf71b2454cbc3758090c6be9acd74f05cd",
+          "actual_launch": "20261106T054754572Z",
+          "offline_Main_tests": "15 passed in5.61s; original reader13 passed in28.91s",
+          "six_enabled_services_online": true,
+          "model_public_proxy_scope": "actual3groups passed",
+          "DSH_ready": true,
+          "SDK_source_commit": "0a53fb55bea101816fa226bb964ae2bed71c343b",
+          "plugin_build_hash": "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+          "public_history_check": "one current BTC firstpage200/100closes/1.124s; not whole sampler recovery",
+          "reference_capability": "existing perp_trade_price not requested early; not a missing adapter",
+          "new_research_or_publication": false,
+          "remaining_five_manual_cells": "not executed; no blind paid retry",
+          "evidence_refs": [
+            "R15_HOURLY_SOURCE_COMMIT",
+            "R15_HOURLY_MAIN_VERIFICATION",
+            "R15_HOURLY_ACTUAL_RELOAD",
+            "R15_HOURLY_DSH_READINESS",
+            "R15_HOURLY_ACTUAL_PROXY_SCOPE",
+            "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
+            "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
         }
       }
     }
@@ -16561,7 +16910,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-06T04:20:27.133191+00:00",
+  "updated_at": "2026-11-06T05:55:20.398546+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -18142,6 +18491,102 @@
     "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW": {
       "path": "D:\\DH-FULL-20261106\\resume15-driver-review\\RESULT.json",
       "sha256": "3f7ddd1f476d3647d6cf13439a84886cf3f03e3e0b29c4a94f10e170e767e7e6"
+    },
+    "R15_TERMINAL_052648_FINAL_RESPONSE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-terminal-handoff-diagnosis\\NATIVE_FINAL_RESPONSE.txt",
+      "sha256": "f5b9e158ed5443e260a522cace77c0468bf41fed9c56863d3487b153de5ea0c1"
+    },
+    "R15_TERMINAL_052648_FINAL_DIAGNOSIS": {
+      "path": "D:\\DH-FULL-20261106\\resume15-terminal-handoff-diagnosis\\RESULT.json",
+      "sha256": "af10407179dad7c469aa7bdadaf316fe4a49ff771d802f51d9770e415605c0b6"
+    },
+    "R15_TERMINAL_052648_REVIEW_ATTEMPTS": {
+      "path": "D:\\DH-FULL-20261106\\resume15-terminal-handoff-diagnosis\\REVIEW_AND_PREPARATION_SUMMARY.json",
+      "sha256": "2cd9bb96616c454270693faddcf42413d9c262fae13ee6249799559c8a015150"
+    },
+    "R15_TERMINAL_052648_COMPACTION_LIVE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-fixed-compaction-live\\RESULT.json",
+      "sha256": "6fd0796a508f610a2ce1b567394e27870e197697360eb53ba0360bca70e83fc5"
+    },
+    "R15_TERMINAL_052648_PEER_DELIVERY": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\btc4h-attempt04\\PEER_STAGE_01.json",
+      "sha256": "9798e544918c31d78e269156e2c6a6218953a3f57bb02621475af9fbfd3eaede"
+    },
+    "R15_TERMINAL_052648_MATERIAL_READBACK": {
+      "path": "D:\\DH-FULL-20261106\\resume15-fixed-run-readback\\RESULT.json",
+      "sha256": "3aa7cd90b03a7b0cc1735950c098d527977f165804ccaba3f81388cb95ee36c5"
+    },
+    "R15_TERMINAL_052648_BASE_RATE_CAUSE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-direction-base-rate-read\\RESULT.json",
+      "sha256": "82c5565ece644f20124e845aed92b52abd324d1eb2898d468cfa8716e37bcca2"
+    },
+    "R15_TERMINAL_052648_HOURLY_CANDIDATE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-candidate\\RESULT.json",
+      "sha256": "67196e0278740245400c57f356e11dd08930f9bb5aa5f1932052f1f75f7b5be2"
+    },
+    "R15_TERMINAL_052648_HOURLY_PEER": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-peer\\RESULT.json",
+      "sha256": "d9b930c0941d271848cfaceec0d1cf2abb91d763f0ba090d976abfcf82c7e5c3"
+    },
+    "R15_TERMINAL_052648_HOURLY_ADOPTION": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\MAIN_ADOPTION.json",
+      "sha256": "4d9e262d6bd971ad8f4893dc3fd616d08e76ba9d33af7cf391766c3425e79729"
+    },
+    "R15_TERMINAL_052648_HOURLY_MAIN15": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\MAIN_TEST.log",
+      "sha256": "a8e50516d6dbd82bf4d92767ab3ea5ed0ce83e8947ee6c32a433d196a2a3a017"
+    },
+    "R15_TERMINAL_052648_HOURLY_READER13": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\ORIGINAL_READER_TEST.log",
+      "sha256": "ac6f8c336ad2e48a03d07a09cc80e18009ceead16d37ce12b1cb79410a0713f5"
+    },
+    "R15_TERMINAL_052648_OFFICIAL_STOP": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\OFFICIAL_STOP_RECEIPT.json",
+      "sha256": "298563a61dc117fba771c6cd1d87ad77667189548724dd91b17470b104e0ef26"
+    },
+    "R15_TERMINAL_052648_FAILURE_PAGE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\actual-page-2026-11-06T05-36-20-777Z\\result.json",
+      "sha256": "5f6614f310c22291da61dbfca5547994950a1fbd838375f2ba07d634bd52089f"
+    },
+    "R15_TERMINAL_052648_FAILURE_DESKTOP": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\actual-page-2026-11-06T05-36-20-777Z\\terminal-handoff-failure-desktop.png",
+      "sha256": "ba8de39cd04f573372bf1b33ce4e0a542b54f8a435cee3f25c889579a46bbff5"
+    },
+    "R15_TERMINAL_052648_FAILURE_NARROW": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\actual-page-2026-11-06T05-36-20-777Z\\terminal-handoff-failure-narrow.png",
+      "sha256": "405fd32e3d381c151c65faaa0c01a1cc5aa7aed0a1302f7f8423ec759af17ebc"
+    },
+    "R15_TERMINAL_052648_EXPORT_PREPARATION": {
+      "path": "D:\\DH-FULL-20261106\\resume15-publication-readback\\PREPARATION.json",
+      "sha256": "1b9cba518ed7eff9d74993a36391bac4c747879317e76523fdfa704b90680752"
+    },
+    "R15_HOURLY_SOURCE_COMMIT": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\SOURCE_COMMIT.json",
+      "sha256": "b57705c383c0ee182bcb82e6bb5d2a984546f9831ad241b9c96fe6eb112dbabc"
+    },
+    "R15_HOURLY_MAIN_VERIFICATION": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\MAIN_VERIFICATION.json",
+      "sha256": "6d9c3c0e8dcd710613d1bf1c222a70a765954b0b9f27254332b33b6622a3c6fe"
+    },
+    "R15_HOURLY_ACTUAL_RELOAD": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\ACTUAL_RELOAD_VERIFIED.json",
+      "sha256": "0cf8377a013716c2d7ad8257e514df8c15931d7693f5df8e7bf8502c638ac0aa"
+    },
+    "R15_HOURLY_DSH_READINESS": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\DSH_READINESS.json",
+      "sha256": "1617d4800a8b67bfece3f27e0d527b378d894c762fd63d81bbcf60cbf3215c3f"
+    },
+    "R15_HOURLY_ACTUAL_PROXY_SCOPE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-source-admission\\ACTUAL_HOURLY_RECOVERY_PROXY_SCOPE.json",
+      "sha256": "779b136f840c8c42388d5e1ce83a1327aa488a452010295cc8fe089e95497110"
+    },
+    "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-current-public-source-check\\RESULT.json",
+      "sha256": "c9f50dd8bc267006888c8c44f2c6b21a41774cc535bb6ee9d67eee3b3a6aacfc"
+    },
+    "R15_EXISTING_REFERENCE_CAPABILITY": {
+      "path": "D:\\DH-FULL-20261106\\resume15-reference-capability-read\\RESULT.json",
+      "sha256": "c450cc93b7589b31d9b8a96ebdd27d2b52f1f8bc92bea3076c467420eff2dd59"
     }
   },
   "execution_overlay": {
@@ -18151,25 +18596,25 @@
     "scope": "45项执行层；原category/status逐项保持。新页面、阶段日历及原owner本次实际验证另列，不以旧证据替代。"
   },
   "completion_audit_status": "not_achieved",
-  "blocking_audit_status": "R15_LOCAL_CONTEXT_REPAIR_VERIFIED;CONTROLLED_BOOT_AND_FRESH_REAL_FACTORY_AVAILABLE",
+  "blocking_audit_status": "R15_ACTUAL_NATIVE_COMPLETED_BUT_UNAPPROVED_NO_FINALIZE; HOURLY_RECOVERY_MAIN28PASS_AND_ACTUAL_RELOAD_VERIFIED; NEXT_PREPARATION_SEQUENCE_REPAIR_OPEN",
   "proposed_goal_tracking_status": "active",
-  "latest_external_change": "Public/model route now actually recovered; Run5243failed postcompaction context validation without publication. Production pending-inbox timing RED reproduced, strict-preserving repair Main8/affectedtypes0/localbuild passed; official boot and once-only BTC4h revalidation next.",
+  "latest_external_change": "Real Run3ced ended without artifact after needs_revision; preserved approved/finalize/time gates. One bounded free hourly source recovery committed98d28bc and officially loaded; six services online. Existing OKX trade field was requested too late, not absent capability. No further paid Run.",
   "goal_tracking_status": "blocked",
   "resumed_blocked_audit": {
-    "primary_condition": "Postcompaction native context gate failure; controlled mechanism repaired and locally verified, actual new boot/research still required",
+    "primary_condition": "Current research preparation/reference-price sequence failed actual review; concrete local plan optimization and source fixes remain available",
     "consecutive_goal_turns_at_impasse_since_resume": 0,
     "old_six_credit_rejection_turns_reused": false,
     "user_explicitly_resumed": true,
-    "meaningful_safe_progress": "Correctedruntimeprocessscopeandoriginalfactory/modeltoolsactualverified;actualmaterials/providerbytesandall10committedinputsverified;terminalfailure/ownerAPI/homeproved;concretelocalnativeboundaryreplayandrepairavailable",
+    "meaningful_safe_progress": "Actual compaction handoff/firstpass/peer proved; exact no-finalize terminal reason and real UI preserved; hourly recovery Main15+reader13/peer15 and official deployment passed",
     "blocked_status_called_since_resume": false,
     "overall_impasse": false,
-    "available_next_action_evidence_ref": "R15_ACTUAL_PIPELINE_FORENSICS",
+    "available_next_action_evidence_ref": "R15_EXISTING_REFERENCE_CAPABILITY",
     "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
     "reason_current_App_status_still_blocked": "LastactualtoolreceiptisblockedandnosupportedresumeAPI;explicituserresumeauthorizescontinuedexecutionwithoutrecreatingorshrinkinggoal",
     "recommended_execution_status": "continue_authorized_work",
-    "pending_followup": "Guarded official local plugin boot and original factory real terminal; no full-goal completion",
+    "pending_followup": "Close early reference/protection preparation gap; five manual cells, publication/export/score/periodic parameters remain open",
     "observed_turns_not_paid_retries": true,
-    "latest_actual_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME"
+    "latest_actual_outcome_ref": "R15_TERMINAL_052648_FINAL_DIAGNOSIS"
   },
   "superseded_goal_tracking_states": [
     {
@@ -18237,9 +18682,35 @@
         "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved."
       },
       "new_actual_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME"
+    },
+    {
+      "superseded_at": "2026-11-06T05:55:20.398546+00:00",
+      "reason": "Retain previous checkpoint metadata verbatim; real protected-context handoff passed, new real Run failed after needs_revision/no finalize, verified bounded source repair loaded.",
+      "prior_top_level_values": {
+        "updated_at": "2026-11-06T04:20:27.133191+00:00",
+        "blocking_audit_status": "R15_LOCAL_CONTEXT_REPAIR_VERIFIED;CONTROLLED_BOOT_AND_FRESH_REAL_FACTORY_AVAILABLE",
+        "latest_external_change": "Public/model route now actually recovered; Run5243failed postcompaction context validation without publication. Production pending-inbox timing RED reproduced, strict-preserving repair Main8/affectedtypes0/localbuild passed; official boot and once-only BTC4h revalidation next.",
+        "resumed_blocked_audit": {
+          "primary_condition": "Postcompaction native context gate failure; controlled mechanism repaired and locally verified, actual new boot/research still required",
+          "consecutive_goal_turns_at_impasse_since_resume": 0,
+          "old_six_credit_rejection_turns_reused": false,
+          "user_explicitly_resumed": true,
+          "meaningful_safe_progress": "Correctedruntimeprocessscopeandoriginalfactory/modeltoolsactualverified;actualmaterials/providerbytesandall10committedinputsverified;terminalfailure/ownerAPI/homeproved;concretelocalnativeboundaryreplayandrepairavailable",
+          "blocked_status_called_since_resume": false,
+          "overall_impasse": false,
+          "available_next_action_evidence_ref": "R15_ACTUAL_PIPELINE_FORENSICS",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "reason_current_App_status_still_blocked": "LastactualtoolreceiptisblockedandnosupportedresumeAPI;explicituserresumeauthorizescontinuedexecutionwithoutrecreatingorshrinkinggoal",
+          "recommended_execution_status": "continue_authorized_work",
+          "pending_followup": "Guarded official local plugin boot and original factory real terminal; no full-goal completion",
+          "observed_turns_not_paid_retries": true,
+          "latest_actual_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME"
+        },
+        "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved. LatestactualpipelineRun5243hasmodel/toolprogressbutfaileduncommittedandnopublication;localnativecontextreplay/repairavailable.ExactcompactionraceremainsunprovedpendingRED.Newimpassecount0;Appactualblockedandexplicituser-resumedexecutionremainseparate."
+      }
     }
   ],
-  "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved. LatestactualpipelineRun5243hasmodel/toolprogressbutfaileduncommittedandnopublication;localnativecontextreplay/repairavailable.ExactcompactionraceremainsunprovedpendingRED.Newimpassecount0;Appactualblockedandexplicituser-resumedexecutionremainseparate.",
+  "goal_status_record_basis": "User explicitly resumed original61; actual App goal receipt remains blocked with no supported resume API. Execution continues, no goal recreation or fake completion. Old metadata preserved in superseded history. Fresh impasse0; real native-context fix passed, real3ced Run lacked approved/finalized report. Source recovery is verified; no predictive success claimed.",
   "goal_tool_receipt_expected_at": null,
   "execution_tracking_status": "resumed_in_progress",
   "goal_tool_last_actual_receipt_ref": "R15_LAST_ACTUAL_GOAL_RECEIPT"
