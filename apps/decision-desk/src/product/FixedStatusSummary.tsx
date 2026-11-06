@@ -15,6 +15,8 @@ const samePartition = (a: DecisionSettingsPartitionV1, b: DecisionSettingsPartit
   a.account_kind === b.account_kind && a.account_id === b.account_id && a.instrument_id === b.instrument_id && a.profile_ref === b.profile_ref
 const code = (value: string | null | undefined) => value && /^[A-Za-z][A-Za-z0-9_]{0,159}$/.test(value) ? value : null
 const failureCode = (row?: AnalysisRowValue) => code(row?.detail?.error_code) ?? code(row?.run.failure?.error_code) ?? code(row?.run.failure?.cause_code)
+const failureExplanation = (value: string | null) => value === 'research_perpetual_repair_unsupported'
+  ? '报告未完成交付，本轮未发表，不能自动续补。原始原因：' : ''
 const failed = (row: AnalysisRowValue) => row.detail?.run_status === 'failed' || row.run.status === 'failed'
 const runNames: Record<string, string> = { admitted: '已接收', queued: '排队中', researching: '研究中', running: '研究中', retry_wait: '等待重试', completed: '研究完成', degraded: '受限完成', research_only: '仅供研究', failed: '研究失败', rejected: '未通过审核', cancelled: '已取消', unsupported_protocol: '协议暂不支持', pending_admission: '等待准入' }
 
@@ -72,7 +74,7 @@ function PublicationSummary({ rows, unverified, owner, loading, readFailed, now 
         <a href={`#/report?run=${encodeURIComponent(published.run.run_id)}`}>查看这份发表原报告</a>
       </div>}
       <p>{latest && !latest.detail?.partition ? '历史研究（账户分区未保存）' : unverifiedNewer || readFailed ? '已核验历史研究' : '最近一次研究'}：{latest ? runNames[latest.detail?.run_status ?? latest.run.status] ?? '状态未知' : '暂无记录'}{latest && ` · 发起 ${signalTime(latest.run.created_at)}`}。</p>
-      {lastFailure && <div data-failed-run={lastFailure.run.run_id}><strong>{lastFailure.detail?.partition ? '最近研究失败' : '历史研究失败（账户分区未保存）'}</strong><p>发起 {signalTime(lastFailure.run.created_at)}；最后更新 {signalTime(lastFailure.run.updated_at)}；原因：{failureCode(lastFailure) ?? '请核对原任务'}。</p><a href={`#/runs?run=${encodeURIComponent(lastFailure.run.run_id)}`}>查看失败原任务</a></div>}
+      {lastFailure && <div data-failed-run={lastFailure.run.run_id}><strong>{lastFailure.detail?.partition ? '最近研究失败' : '历史研究失败（账户分区未保存）'}</strong><p>发起 {signalTime(lastFailure.run.created_at)}；最后更新 {signalTime(lastFailure.run.updated_at)}；原因：{failureExplanation(failureCode(lastFailure))}{failureCode(lastFailure) ?? '请核对原任务'}。</p><a href={`#/runs?run=${encodeURIComponent(lastFailure.run.run_id)}`}>查看失败原任务</a></div>}
       {reportFailure && <div data-report-failed-run={reportFailure.run.run_id}><strong>{reportFailure.detail?.partition ? '报告原件核验失败' : '历史报告原件核验失败（账户分区未保存）'}</strong>
         <p>{reportFailure.detail?.report_error === 'FileNotFoundError' ? '资料缺失；保留原件失败状态。' : '原报告当前未能核验。'} 已核验的历史发表仍保留。</p>
         <details><summary>报告读取原码</summary>{code(reportFailure.detail?.report_error ?? reportFailure.error) ?? '读取失败'}</details>
