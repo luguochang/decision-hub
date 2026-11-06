@@ -466,6 +466,17 @@ $modelTransportEnvironment = @{
     DECISION_HUB_MODEL_TRANSPORT_UPSTREAM_ROOT = (Join-Path $repoRoot '.cache\dsh-upstream\source')
     DECISION_HUB_MODEL_OS_PROXY_READ = 'unavailable'
 }
+# urllib treats any inherited *_PROXY key as generic proxy configuration.
+# Keep this model-only setting out of Python children and shared search values.
+if ($searchEnvironment.ContainsKey('DECISION_HUB_MODEL_HTTP_PROXY')) {
+    $modelTransportEnvironment['DECISION_HUB_MODEL_HTTP_PROXY'] = $searchEnvironment['DECISION_HUB_MODEL_HTTP_PROXY']
+    $searchEnvironment.Remove('DECISION_HUB_MODEL_HTTP_PROXY')
+} elseif ($null -ne $env:DECISION_HUB_MODEL_HTTP_PROXY) {
+    $modelTransportEnvironment['DECISION_HUB_MODEL_HTTP_PROXY'] = $env:DECISION_HUB_MODEL_HTTP_PROXY
+}
+if (Test-Path -LiteralPath Env:DECISION_HUB_MODEL_HTTP_PROXY) {
+    Remove-Item -LiteralPath Env:DECISION_HUB_MODEL_HTTP_PROXY
+}
 try {
     $modelOsProxy = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction Stop
     $modelTransportEnvironment['DECISION_HUB_MODEL_OS_PROXY_READ'] = 'static_registry'

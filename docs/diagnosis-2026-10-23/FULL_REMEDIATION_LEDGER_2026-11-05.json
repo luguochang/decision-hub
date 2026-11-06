@@ -269,7 +269,47 @@
             ],
             "note": "Retained historical execution overlay; newer scoped evidence below supersedes only the stated acceptance, not original status."
           }
-        ]
+        ],
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        }
       }
     },
     {
@@ -523,6 +563,46 @@
             "D:/DH-FULL-20261105/FINAL_SCOPED_ACCEPTANCE.json"
           ],
           "limit": "Current479 GUI verifies original history27, frozen priors/final columns, windows, observed scores and failures for saved owner partitions. Fresh publication cohort remains separate underT0.3/T5.2/T5.3/T7.6/T7.7/T9.3."
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -826,6 +906,62 @@
           "new_model_calls": 0,
           "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          },
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -5518,6 +5654,46 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -5906,6 +6082,46 @@
           "new_model_calls": 0,
           "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -9922,6 +10138,62 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          },
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -10275,6 +10547,62 @@
           "new_model_calls": 0,
           "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          },
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -10710,6 +11038,45 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "calendar_current_limit": {
+            "status": "RETAINED_CURRENT_SCOPE_NOT_NEW_DOMAIN_AUDIT",
+            "events": 564,
+            "independent_requirements": 71,
+            "incomplete_domains": [
+              "macro_monetary",
+              "major_earnings"
+            ],
+            "evidence_registry_refs": [
+              "R12_ACCEPTANCE",
+              "R15_ACTUAL_RUN_MATERIALS"
+            ],
+            "historical_four_domain_text_retained_as_prior": true,
+            "directional_consensus_or_measurement_qualification_unchanged": true
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -11145,6 +11512,45 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "calendar_current_limit": {
+            "status": "RETAINED_CURRENT_SCOPE_NOT_NEW_DOMAIN_AUDIT",
+            "events": 564,
+            "independent_requirements": 71,
+            "incomplete_domains": [
+              "macro_monetary",
+              "major_earnings"
+            ],
+            "evidence_registry_refs": [
+              "R12_ACCEPTANCE",
+              "R15_ACTUAL_RUN_MATERIALS"
+            ],
+            "historical_four_domain_text_retained_as_prior": true,
+            "directional_consensus_or_measurement_qualification_unchanged": true
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -11580,6 +11986,45 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "calendar_current_limit": {
+            "status": "RETAINED_CURRENT_SCOPE_NOT_NEW_DOMAIN_AUDIT",
+            "events": 564,
+            "independent_requirements": 71,
+            "incomplete_domains": [
+              "macro_monetary",
+              "major_earnings"
+            ],
+            "evidence_registry_refs": [
+              "R12_ACCEPTANCE",
+              "R15_ACTUAL_RUN_MATERIALS"
+            ],
+            "historical_four_domain_text_retained_as_prior": true,
+            "directional_consensus_or_measurement_qualification_unchanged": true
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -11846,6 +12291,45 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "calendar_current_limit": {
+            "status": "RETAINED_CURRENT_SCOPE_NOT_NEW_DOMAIN_AUDIT",
+            "events": 564,
+            "independent_requirements": 71,
+            "incomplete_domains": [
+              "macro_monetary",
+              "major_earnings"
+            ],
+            "evidence_registry_refs": [
+              "R12_ACCEPTANCE",
+              "R15_ACTUAL_RUN_MATERIALS"
+            ],
+            "historical_four_domain_text_retained_as_prior": true,
+            "directional_consensus_or_measurement_qualification_unchanged": true
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -12281,6 +12765,45 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "calendar_current_limit": {
+            "status": "RETAINED_CURRENT_SCOPE_NOT_NEW_DOMAIN_AUDIT",
+            "events": 564,
+            "independent_requirements": 71,
+            "incomplete_domains": [
+              "macro_monetary",
+              "major_earnings"
+            ],
+            "evidence_registry_refs": [
+              "R12_ACCEPTANCE",
+              "R15_ACTUAL_RUN_MATERIALS"
+            ],
+            "historical_four_domain_text_retained_as_prior": true,
+            "directional_consensus_or_measurement_qualification_unchanged": true
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -13415,6 +13938,46 @@
           "new_model_calls": 0,
           "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -13847,6 +14410,52 @@
           "valid_source_recovery": false,
           "periodic_plans": 0,
           "not_advance_prediction_or_gain": true
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          },
+          "plans_and_matrix": {
+            "periodic_plans_created": 0,
+            "two_unattended_slots_verified": false,
+            "six_cell_new_publication_and_natural_scoring_complete": false,
+            "periodic_parameters": "Stillseparatependingpaperseed/account,enabledcombinations,cadence,dailybudget/stopconditions;donotblockalready-authorizedmanual4hwiththeseparameters."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -13929,6 +14538,52 @@
           "new_model_calls": 0,
           "evidence_registry_ref": "QUOTA_UI_LIVE_ACCEPTANCE",
           "remaining": "Upstream quota, partial sources, no cycle, six real publications/natural scores and predictive value remain unclosed."
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "research": {
+            "status": "ACTUAL_GATE_PASS_RUN88_FAILED_TRANSPORT;NEXT_ORIGINAL_REQUEST_REJECTED_SOURCE_BEFORE_RUN_MODEL",
+            "actual_run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "material_gate": "246567/256000;25originalslosslessexact;Host325616/integrityequal;Task/execution/method10USDestimated3600sequal",
+            "new_request_id": "84708739-1656-43eb-8e2a-06458fcdbf4f",
+            "new_request_result": "409perpetual_research_source_unavailable;Run0/model0;originalclose_unaccepted200andGET200",
+            "fresh_publication_or_natural_score": false,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_RUN_MATERIALS",
+              "R15_FAILED_RUN_TERMINAL",
+              "R15_BTC4H_SOURCE_REJECTION",
+              "R15_BTC4H_REJECTED_COMMAND_CLOSURE",
+              "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH"
+            ],
+            "remaining": "ActualBTC/ETHspecialistfirstturns/crossreview/independentreview/publication/newowner25/desktop390/naturalscoresunclosed;source-networkfollowuppending.Manual4hparametersremainseparatefromperiodic/24h72hauthorization."
+          },
+          "plans_and_matrix": {
+            "periodic_plans_created": 0,
+            "two_unattended_slots_verified": false,
+            "six_cell_new_publication_and_natural_scoring_complete": false,
+            "periodic_parameters": "Stillseparatependingpaperseed/account,enabledcombinations,cadence,dailybudget/stopconditions;donotblockalready-authorizedmanual4hwiththeseparameters."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -13996,6 +14651,46 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -14026,7 +14721,47 @@
           "D:\\DH-FULL-20261105\\calendar-live04-2026-11-04T19-34-50-380Z\\result.json",
           "D:\\DH-FULL-20261105\\dec30-live01-2026-11-04T20-07-56-506Z\\result.json",
           "D:\\DH-FULL-20261105\\FINAL_SCOPED_ACCEPTANCE.json"
-        ]
+        ],
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        }
       }
     },
     {
@@ -14057,6 +14792,52 @@
           "route": "current credential present on codexai.club; same route as historical credits error; current balance UNKNOWN; no documented free quota GET confirmed; no paid retry",
           "periodic": "paper seed/account, enabled combinations, cadence and daily cost/stop conditions separate and still unresolved",
           "evidence": "D:/DH-FULL-20261105/research-prerequisite-check/SUMMARY.json"
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          },
+          "plans_and_matrix": {
+            "periodic_plans_created": 0,
+            "two_unattended_slots_verified": false,
+            "six_cell_new_publication_and_natural_scoring_complete": false,
+            "periodic_parameters": "Stillseparatependingpaperseed/account,enabledcombinations,cadence,dailybudget/stopconditions;donotblockalready-authorizedmanual4hwiththeseparameters."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -14094,6 +14875,50 @@
           "new_runtime": "running/verified/6online/3HTTP200/new free snapshot",
           "watchdog": "resumed_already_running; ready/result0/pausefalse",
           "limits": "unchanged OS lifetime bytes reuse prior idle-crash proof; sleep/logout/reboot/busyRun still unverified"
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "runtime": {
+            "status": "PASS_THIS_OFFICIAL_STOP_START_SIX_ONLINE;PRIOR_IDLE_CRASH_PROOF_REUSED",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "guarded_sources": 41,
+            "watchdog": "Resumealready_running/attempts0",
+            "evidence_registry_refs": [
+              "R15_OFFICIAL_STOP_RECEIPT",
+              "R15_OFFICIAL_STATUS_AFTER_RELOAD",
+              "R15_ACTUAL_RELOAD_READINESS",
+              "R15_WATCHDOG_RESUME"
+            ],
+            "not_verified": [
+              "sleep",
+              "logout",
+              "system_reboot",
+              "busyRun_recovery"
+            ],
+            "no_repeat_crash_injection": true
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -14573,6 +15398,46 @@
             "macro_monetary",
             "major_earnings"
           ]
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     },
@@ -14688,6 +15553,56 @@
           "all61_audit_ref": "R14_ALL61_FINAL_AUDIT",
           "status_at_precommit": "EVIDENCE_RECORDED_LOCAL_COMMIT_AND_FINAL_GUARD_PENDING",
           "final_handoff_expected_at": "D:\\DH-FULL-20261105\\resume14-closing\\FINAL_HANDOFF.json"
+        },
+        "latest_resume15": {
+          "recorded_at_utc": "2026-11-06T02:47:48.108203+00:00",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "failure_visibility": {
+            "status": "PASS_SCOPED_ACTUAL_AUTHENTICATED_FAILURE_API_HOME_1440_390",
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "launch": "20261106T023418326Z",
+            "run_id": "run_88d7463d41524172a3784a2c01ce972b",
+            "cause": "provider_transport_failed",
+            "original_failed_error_and_null_business_fields_preserved": true,
+            "evidence_registry_refs": [
+              "R15_INDEPENDENT_REVIEW",
+              "R15_MAIN_NODE_TESTS",
+              "R15_MAIN_PYTHON_TESTS",
+              "R15_OWNER_FAILURE_METADATA",
+              "R15_HOME_TRANSPORT_LIVE"
+            ],
+            "scope_limit": "Exactconnectionreason/time/originalfailedRunlink;notnewforecastornewfullhistorycohort.Pageatcheckstillreportedoldreportoriginalpending;priorhistoryverificationretainedasdatedprior."
+          },
+          "recording": {
+            "source_commit": "2fd593aef22bbeca1333b03b985d0fd23e7fb238",
+            "necessary_scoped_groups": "MainNode14/FE32/Python3;independentC0I0M0;groupsnotsummed",
+            "old_credits_blocked_audit_archived": true,
+            "new_consecutive_impasse_count": 0,
+            "actual_App_tool_status": "blocked;nosupportedresumeAPI",
+            "execution_status": "resumed_in_progress",
+            "pending_final_network_followup": true,
+            "new_full_goal_completion_claim": false
+          }
+        },
+        "latest_resume15_scope_correction": {
+          "recorded_at_utc": "2026-11-06T03:03:38.733907+00:00",
+          "root_cause": "The process-wide model-only *_PROXY variable suppressed Windows urllib registry fallback and forced public HTTPX clients direct. Actual API/realtime process whitelist and offline counterfactual prove the interaction. This was an integration defect in the just-adopted route configuration, not a new credits refusal.",
+          "actual_source_pair": "Exact failed OKX history URL: current system proxy200/code0/300rows; direct DNS11004. Two unauthenticated free GETs, no model.",
+          "repair": "Move selected file-priority/inherited model proxy key to dedicated DSH modelTransportEnvironment, remove only that key from shared search and launcher process before managed Python children. Standard/public proxy values, Windows registry, capture timeouts/retries/data gates unchanged.",
+          "validation": "Main5PASS2.69s, independent5PASS3.33s/C0I0M0; production one launcher+11lines. Existing Node14/FE32/Python3 evidence retained; no unchanged full-suite repeat.",
+          "actual_reload_and_new_factory": "pending_after_this_commit; not claimed passed",
+          "evidence_registry_refs": [
+            "R15_SOURCE_SCOPE_DIAGNOSIS",
+            "R15_SOURCE_EXACT_FREE_PAIR",
+            "R15_SCOPE_OFFLINE_REPRODUCTION",
+            "R15_MODEL_SCOPE_CANDIDATE",
+            "R15_MODEL_SCOPE_REVIEW",
+            "R15_MAIN_MODEL_SCOPE_TESTS",
+            "R15_SIX_CELL_PREFLIGHT",
+            "R15_ROOT_LEDGER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
         }
       }
     }
@@ -14698,7 +15613,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-05T22:12:19.732419+00:00",
+  "updated_at": "2026-11-06T03:03:38.733907+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -16059,6 +16974,142 @@
     "R14_ALL61_PROVISIONAL": {
       "path": "D:/DH-FULL-20261105/resume14-full-scope-audit/PROVISIONAL_RESULT.json",
       "sha256": "0ea68d95eb9d172d2adc483770169ed843c9f5d4fb586bd7a28400b43bcfbec9"
+    },
+    "R15_RESUMPTION_CONTEXT": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt01/RESUMPTION_CONTEXT.json",
+      "sha256": "bea470c5cb635939430be40444149f33c7648505d42c8ab7c0c04b1bd19843f6"
+    },
+    "R15_LAST_ACTUAL_GOAL_RECEIPT": {
+      "path": "D:/DH-FULL-20261105/resume14-closing/GOAL_STATUS_RECEIPT.json",
+      "sha256": "b78822f3ee389f5731676eff8ef54da50603d0789ee9affad2d4d884a77d19b7"
+    },
+    "R15_ACTUAL_RUN_MATERIALS": {
+      "path": "D:/DH-FULL-20261106/resume15-preflight-peer/ACTUAL_RUN_READBACK03.json",
+      "sha256": "96775cb0ed8f2a7b21002df4f4db4d5139fffed60d44f8cada28e182cdd0b36d"
+    },
+    "R15_FAILED_RUN_TERMINAL": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/progress-03-after-cancel.json",
+      "sha256": "86f94e77e1f20657c889c30a9ea327efd93cc6cd302a97b9503cc5d33408fc3c"
+    },
+    "R15_NATIVE_TERMINAL_ORIGINALS": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/NATIVE_TERMINAL_ORIGINALS.json",
+      "sha256": "3b777ef32e387bcd7fa431a18359f7971fdcc6bda0f4c8fab60513cf076addd5"
+    },
+    "R15_CANCEL_NO_POST": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/CANCEL_CONNECTION_LOOP.json",
+      "sha256": "150f9a3d2a9540a24c3938f409d7b37321a82ae184fcd1de82d16ac14e802e10"
+    },
+    "R15_NODE_DIRECT_PROOF": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/NODE_DIRECT_PROOF.json",
+      "sha256": "11abb7b14e8e7a9c2fa7ade4ac066928ff98d6d24b03391fff12bae746c49279"
+    },
+    "R15_MAIN_NODE_TESTS": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/MAIN_NODE_TESTS.log",
+      "sha256": "aab7e9e5da83fe0503a0d9a836d8bf16d3d7a976f6dc98ef208a31998cf55ca7"
+    },
+    "R15_MAIN_PYTHON_TESTS": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/MAIN_PYTHON_TESTS.log",
+      "sha256": "87d8a82742fbf069ca18b99d162bfab0d5eb02d77b4820b7fb465ed7f432333e"
+    },
+    "R15_INDEPENDENT_REVIEW": {
+      "path": "D:/DH-FULL-20261106/resume15-review/FINAL_REVIEW.json",
+      "sha256": "91c0dac80b6308222ceed5981b9577de9b88e38312dd78a54a6cc2cfceebcb1a"
+    },
+    "R15_PRIVATE_MODEL_ROUTE_CONFIG": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/PRIVATE_ROUTE_CONFIG.json",
+      "sha256": "f417e0cdff6dbeab5f08de346e54fb12a88940c26b8ef9b95bbb49a5eaa25cba"
+    },
+    "R15_PINS_BEFORE_RELOAD": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/PINS_BEFORE_RELOAD.json",
+      "sha256": "5bd6f465a1b749c3be486a14b976d6ac04e5f34e6aeaf34d0566d61d1753156e"
+    },
+    "R15_OFFICIAL_STOP_RECEIPT": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/OFFICIAL_STOP_RECEIPT.json",
+      "sha256": "ea70a025266660142bc9214ca19779301dcad2f7d8fe0afc7023186c8ee70122"
+    },
+    "R15_OFFICIAL_STATUS_AFTER_RELOAD": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/OFFICIAL_STATUS_AFTER_RELOAD.json",
+      "sha256": "c107918ca5f1085a891d0942440eb59cd82ed86146d2945fa2cd7030e7f2bee5"
+    },
+    "R15_ACTUAL_BOOTSTRAP_MODEL_ROUTE": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/ACTUAL_BOOTSTRAP_MODEL_ROUTE.json",
+      "sha256": "018b98327cef7d9f75fb531515af002ee3ed2b2f0d5a399e2d9980ff755c89b6"
+    },
+    "R15_ACTUAL_RELOAD_READINESS": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/ACTUAL_RELOAD_READINESS.json",
+      "sha256": "ce3770422731c97a2054da68a0aee3dab94ee4cd0843d1cafc1c2a958bb18f97"
+    },
+    "R15_WATCHDOG_RESUME": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/WATCHDOG_RESUME.json",
+      "sha256": "40d9ba9aca000502300e06d47d5bea95160bafcfe12f224be6c32083b3f29146"
+    },
+    "R15_OWNER_FAILURE_METADATA": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/ACTUAL_OWNER_FAILURE_METADATA.json",
+      "sha256": "685810c18985dd90e9a7435f761df11938701fbafec2408b1a433fea8a41c8bb"
+    },
+    "R15_HOME_TRANSPORT_LIVE": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/actual-page-2026-11-06T02-36-23-380Z/result.json",
+      "sha256": "d68c24edb2ba22b298bad3f6660d5a12392f2abd907310677a99e28138ad6e72"
+    },
+    "R15_HOME_TRANSPORT_DESKTOP_IMAGE": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/actual-page-2026-11-06T02-36-23-380Z/fixed-transport-desktop.png",
+      "sha256": "6c8b4abacfab543d45bbf5762719f04bc1e2f38f02bc6906ddc154ef3ec16884"
+    },
+    "R15_HOME_TRANSPORT_NARROW_IMAGE": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/actual-page-2026-11-06T02-36-23-380Z/fixed-transport-narrow.png",
+      "sha256": "0b53cd2444d9616f88d32beae8a3bdaa0ac852e9a7e635cf11534a5017b68c9b"
+    },
+    "R15_BTC4H_SOURCE_REJECTION": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt02/research-attempt.json",
+      "sha256": "fb9898a68b7160b87e959c44bdb83fef60393a0e5caa1ff36a87ba75cbbc6078"
+    },
+    "R15_BTC4H_REJECTED_COMMAND_CLOSURE": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt02/ORIGINAL_COMMAND_CLOSURE.json",
+      "sha256": "cf7bc8d88d939386cafd71918ff75e533d189d5862800235859f7999652319ed"
+    },
+    "R15_BTC4H_NO_RESEARCH_MODEL_DISPATCH": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt02/NO_RESEARCH_MODEL_DISPATCH.json",
+      "sha256": "f67668b871a83ee2aee1d77206d1e0351093476bbe8269778a252f2821cc3bf0"
+    },
+    "R15_BTC4H_ATTEMPT02_CONTEXT": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt02/RESUMPTION_CONTEXT.json",
+      "sha256": "b8243549a06f145d98d35492d86df86058f9395077d67d1ff5174280ecff5f39"
+    },
+    "R15_CURRENT_EXECUTION_SNAPSHOT": {
+      "path": "D:/DH-FULL-20261106/resume15-scope-review/candidate/CURRENT_EXECUTION_SNAPSHOT.json",
+      "sha256": "dc5785c460616da553d95c10e12909a5c5a2dcaa4ed27e82eac26ffa6c916d1a"
+    },
+    "R15_SOURCE_SCOPE_DIAGNOSIS": {
+      "path": "D:\\DH-FULL-20261106\\resume15-source-admission\\RESULT.json",
+      "sha256": "3cebe6c1b0db80ff46e21462e90fecbdde02ca1a4efb98f9f3c927dca4a70c6d"
+    },
+    "R15_SOURCE_EXACT_FREE_PAIR": {
+      "path": "D:\\DH-FULL-20261106\\resume15-source-admission\\EXACT_ENDPOINT_PAIR.json",
+      "sha256": "33e4a15e4d4b2aa0a018386c4bd29aba0315261ee159a7da72bcb8f71a105eba"
+    },
+    "R15_SCOPE_OFFLINE_REPRODUCTION": {
+      "path": "D:\\DH-FULL-20261106\\resume15-source-admission\\OFFLINE_PROXY_SCOPE_REPRODUCTION.json",
+      "sha256": "9cb49f0d577bb64320ee38b3a31d67ec2da88e7db69bb4bf059c1d6fdafab554"
+    },
+    "R15_MODEL_SCOPE_CANDIDATE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-model-scope-candidate\\RESULT.json",
+      "sha256": "89d5a9d68d7276a9a32a0bd3c35b6b336c4237c72c80e8dfe98a6c11af41383a"
+    },
+    "R15_MODEL_SCOPE_REVIEW": {
+      "path": "D:\\DH-FULL-20261106\\resume15-model-scope-review\\FINAL_REVIEW.json",
+      "sha256": "46793e8cbca922151d32dbeae6c834653df1b8a63c33ef0bb92d05071ace4d04"
+    },
+    "R15_MAIN_MODEL_SCOPE_TESTS": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\MAIN_MODEL_SCOPE_TESTS.log",
+      "sha256": "570941925b8e02fd0ff861673999352213b9f29821d4c8dcf29bdf697db1c63b"
+    },
+    "R15_SIX_CELL_PREFLIGHT": {
+      "path": "D:\\DH-FULL-20261106\\resume15-six-cell-preflight\\RESULT.json",
+      "sha256": "08de3d357e5da38c82e2a385351a894ce4790847ff782c57443329985594e592"
+    },
+    "R15_ROOT_LEDGER_REVIEW": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\ROOT_LEDGER_CANDIDATE_REVIEW.json",
+      "sha256": "4626492bb7706f242b56fab693b6f93a610e42f31fdbe07dcb32eedd1a36ef01"
     }
   },
   "execution_overlay": {
@@ -16068,26 +17119,23 @@
     "scope": "45项执行层；原category/status逐项保持。新页面、阶段日历及原owner本次实际验证另列，不以旧证据替代。"
   },
   "completion_audit_status": "not_achieved",
-  "blocking_audit_status": "FINAL_ALL61_OVERALL_IMPASSE_AFTER_REQUIRED_R14_CLOSEOUT_PENDING_GOAL_TOOL",
-  "proposed_goal_tracking_status": "blocked",
-  "latest_external_change": "Original11series12843dateversions+unitfix captured; exactsourcefallbacks done, no PIT/liveinput/inference recovery. Final61audit finds no post-closeout concrete safe action; proposedblocked after required commit/guard, nevercomplete.",
-  "goal_tracking_status": "active",
+  "blocking_audit_status": "R15_CONCRETE_LAUNCHER_SCOPE_DEFECT_REPRODUCED_AND_PATCH_VERIFIED; OFFICIAL_RELOAD_AND_NEW_FACTORY_PENDING",
+  "proposed_goal_tracking_status": "active",
+  "latest_external_change": "Actual public proxy200 vs direct DNS failure plus process/offline proof exposed model-only flag leaking into Python; minimal launcher scope repair Main5PASS/peerC0, preparing controlled reload. No fresh forecast published.",
+  "goal_tracking_status": "blocked",
   "resumed_blocked_audit": {
-    "primary_condition": "upstream actual inference credit rejection after key rotation",
-    "turns_observed_since_new_inference_rejection": 6,
-    "meaningful_safe_progress": "Original11historicaldateversions,402unittransitioncontrols,allnamedsourcefallbacks and live/full61evidence completed",
-    "blocked_status_called": false,
-    "overall_impasse": true,
-    "reason_status_not_blocked": "Only requiredcurrentcloseout remains; independentfull61audit now recommendsblocked after commit/guard. PriorALFREDroute and exactsourcefallbacks actuallyexecuted, not just ruled out.",
-    "available_next_action_evidence_ref": null,
-    "recommended_status_after_closeout": "blocked",
-    "final_audit_evidence_ref": "R14_ALL61_FINAL_AUDIT",
-    "waiting_conditions": [
-      "Actualupstreaminferenceavailability",
-      "Validmarketinput/lawfulfullhistoricaldata/sourceclocks",
-      "Confirmedperiodicparameters",
-      "Realpublicationthenmaturity"
-    ],
+    "primary_condition": "Local model proxy scope interaction reproduced; verified repair and official runtime validation are concrete available actions",
+    "consecutive_goal_turns_at_impasse_since_resume": 0,
+    "old_six_credit_rejection_turns_reused": false,
+    "user_explicitly_resumed": true,
+    "meaningful_safe_progress": "Actualmaterialbudgetproof;localmodel-onlydirect/typedfailurefix;officialreload/API/homepass;sourcegate409andoriginalcommandclosurecaptured;source-networkdiagnosisavailable",
+    "blocked_status_called_since_resume": false,
+    "overall_impasse": false,
+    "available_next_action_evidence_ref": "R15_BTC4H_SOURCE_REJECTION",
+    "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+    "reason_current_App_status_still_blocked": "LastactualtoolreceiptisblockedandnosupportedresumeAPI;explicituserresumeauthorizescontinuedexecutionwithoutrecreatingorshrinkinggoal",
+    "recommended_execution_status": "continue_authorized_work",
+    "pending_followup": "Official corrected-scope reload, exact runtime env and fresh original owner factory; actual terminal/publication/scoring still open",
     "observed_turns_not_paid_retries": true
   },
   "superseded_goal_tracking_states": [
@@ -16096,8 +17144,44 @@
       "blocking_audit_status": "passed_four_consecutive_goal_turns",
       "latest_external_change": "User supplied replacement credential; securely rotated and authenticated; one real4h admission blocked at source collection, not a new credits response",
       "reason": "Retain historical prior blocked audit/source-failure observation; current resumed upstream-inference rejection audit is separate."
+    },
+    {
+      "superseded_at": "2026-11-06T02:47:48.108203+00:00",
+      "reason": "R15explicituserresumefollowedsamekey/modeldirectrecoveryandnewactualTRANSPORTrootcause;retainallpriorR14precloseout/6credits-turnvaluesverbatim;oldactualblockedreceiptisregisteredseparately.",
+      "prior_top_level_values": {
+        "updated_at": "2026-11-05T22:12:19.732419+00:00",
+        "completion_audit_status": "not_achieved",
+        "blocking_audit_status": "FINAL_ALL61_OVERALL_IMPASSE_AFTER_REQUIRED_R14_CLOSEOUT_PENDING_GOAL_TOOL",
+        "proposed_goal_tracking_status": "blocked",
+        "latest_external_change": "Original11series12843dateversions+unitfix captured; exactsourcefallbacks done, no PIT/liveinput/inference recovery. Final61audit finds no post-closeout concrete safe action; proposedblocked after required commit/guard, nevercomplete.",
+        "goal_tracking_status": "active",
+        "resumed_blocked_audit": {
+          "primary_condition": "upstream actual inference credit rejection after key rotation",
+          "turns_observed_since_new_inference_rejection": 6,
+          "meaningful_safe_progress": "Original11historicaldateversions,402unittransitioncontrols,allnamedsourcefallbacks and live/full61evidence completed",
+          "blocked_status_called": false,
+          "overall_impasse": true,
+          "reason_status_not_blocked": "Only requiredcurrentcloseout remains; independentfull61audit now recommendsblocked after commit/guard. PriorALFREDroute and exactsourcefallbacks actuallyexecuted, not just ruled out.",
+          "available_next_action_evidence_ref": null,
+          "recommended_status_after_closeout": "blocked",
+          "final_audit_evidence_ref": "R14_ALL61_FINAL_AUDIT",
+          "waiting_conditions": [
+            "Actualupstreaminferenceavailability",
+            "Validmarketinput/lawfulfullhistoricaldata/sourceclocks",
+            "Confirmedperiodicparameters",
+            "Realpublicationthenmaturity"
+          ],
+          "observed_turns_not_paid_retries": true
+        },
+        "goal_status_record_basis": "App goal active while this required closeout is prepared; callblocked only after cleancommit/finalguard. Actual terminal tool receipt is separate.",
+        "goal_tool_receipt_expected_at": "D:\\DH-FULL-20261105\\resume14-closing\\GOAL_STATUS_RECEIPT.json"
+      },
+      "actual_prior_goal_tool_receipt_ref": "R15_LAST_ACTUAL_GOAL_RECEIPT",
+      "old_count_not_reused_in_new_audit": true
     }
   ],
-  "goal_status_record_basis": "App goal active while this required closeout is prepared; callblocked only after cleancommit/finalguard. Actual terminal tool receipt is separate.",
-  "goal_tool_receipt_expected_at": "D:\\DH-FULL-20261105\\resume14-closing\\GOAL_STATUS_RECEIPT.json"
+  "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved.",
+  "goal_tool_receipt_expected_at": null,
+  "execution_tracking_status": "resumed_in_progress",
+  "goal_tool_last_actual_receipt_ref": "R15_LAST_ACTUAL_GOAL_RECEIPT"
 }

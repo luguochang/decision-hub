@@ -338,3 +338,12 @@ home-live05实际BTC通过：当前资料范围优先，原件核验失败（Fil
 修后新boot205156536Z通过实际Task嵌套后，只做一次受控故障；42/42由系统清理，原watchdog20:56:15Z真实launched/attempt1/gate acknowledged，新205618102Z自然恢复。Root无手动start，官方终态和held-owner观察一致，前后业务旧行与设置全同。首次遗留residual的失败、人工按故障前trusted身份恢复、native RED/中间绿色及三次GUI夹具失败均保留。所有终态、原件SHA、命令、退出码和未验边界见CONTINUATION01_ACCEPTANCE及continuation01-recovery/final-independent。此节不关闭全目标。
 
 补充送达核对：BTC/ETH data.stale各有一次local outbox32/33接受及notifications.jsonl32/33精确落盘，未发现投递丢失。display/ack回执均0，local文件接受不能当作用户可见或已读；现快照_alert_view不含alert_id、页面MonitoringAlerts仅渲染，尚无这条路径的可见回执。缺回执不反推用户肯定未看见，不新增外部通知通道。证据RESUME07_STALE_LOCAL_DELIVERY。
+
+
+## 2026-11-06 原目标恢复与真实研究通路修正
+
+原45+16项保持，当前结果见账本latest_resume15及scope_correction。新run88实际材料246567/256000、25原件还原与Task/execution/method10USD估算/3600s通过，但Windows代理连接重置导致真实failed；不计发表。模型显式direct与鉴真TRANSPORT失败原因已局部修复/重载，原失败摘要实际1440/390通过。后续新请求在行情采集前置409，未入Run/模型，已原接口关闭未接纳命令并保留回执。
+
+已查明该409是新模型专属代理变量跨传给Python压掉Windows系统代理回退；同精确行情地址代理200/300行、直连DNS失败及无网单变量对照闭合。launcher最小作用域修正Main5例与独审通过，修后实际进程/行情及新完整研究仍待下一次受控重载验收。旧失败和旧审查遗漏完整记录，原负研究/时点缺口/唯一留出不改。
+
+下一步只沿原owner factory逐格推进BTC/ETH×4h/24h/72h、互查独审发表和自然评分；每格独立新采集与实际预算核验，不把旧4h或私有夹具当新六格。自动周期两槽仍需用户周期参数，不从手动单次授权推定。当前calendar564/71，macro_monetary与major_earnings两域仍未完整；历史PIT/M2与其他长期资格分别开放。本轮阻塞审计从0重计，不沿用已恢复推理之前的旧六轮条件；完整目标未达。

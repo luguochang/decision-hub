@@ -4457,3 +4457,12 @@ home/market各1440/390四视图通过，每视图核11种代表事件，20图保
 模型路径和连接失败可见性已完成最小实现：仅模型显式DECISION_HUB_MODEL_HTTP_PROXY=direct可绕开当前Windows代理，默认/行情路线、TLS与失败不自动回退保持。failure_cause只从鉴真且唯一最新的结构化TRANSPORT finish分类，旧credits分支与状态/概率/评分不变。D候选先RED/GREEN并独审C0/I0/M0；Main必要回归Node14/14、FE32/32、后端3/3（125.07s）通过。实际Node加载同网络源码的32输出上限请求HTTP200/response.completed/OK；这只是网络证明，不能冒真实研究发表，reported token及未知费用原样保存。
 
 本次恢复重新从阻塞审计0开始，不继承旧6轮credits条件；App目标徽标仍是旧blocked元数据且工具无resume动作，实际按用户继续原45+16项授权执行，不重建或缩目标。下一步固定为一次官方DEV停启、实页/真实owner读回、原factory新BTC4h；不做无变化全回归或全发布。原run88 failed及所有负证据保留，当前尚无本轮新发表。证据D:/DH-FULL-20261106/resume15-mainline/MAIN_PYTHON_TESTS.log、NODE_DIRECT_PROOF.json及resume15-review。
+
+
+## 2026-11-06 模型专属代理作用域集成缺陷纠正
+
+2fd593a已做一次官方停启，新launch20261106T023418326Z六服务online、Node实际model_env/direct；原run88鉴真失败API及首页1440/390原因/时间/原任务链接通过且Root目视。新请求84708739在collect_window首步HTTP409/perpetual_research_source_unavailable，3次raw ConnectError均无头/体，未新增Run/模型调用；原close_unaccepted200并GET同，30Run/2551role/3artifact保留。不是把该请求写成研究成功，也不是新credits报错。
+
+Root新配置的模型专属DECISION_HUB_MODEL_HTTP_PROXY传给了Python；Windows urllib把任意*_PROXY识为环境代理，非空自定义dict压掉registry回退，HTTPX丢弃非标准scheme后实际直连。同精确URL当前系统代理200/300行，直连DNS11004；actual API/realtime白名单env与无网只切一flag对照闭合。此前独审漏掉此跨语言副作用，旧报告保留，本次明确纠正。最小launcher修复仅+11行：file含空值优先/继承次序移入既有DSH专用modelTransportEnvironment，从sharedsearch和ambient精确移除此key；标准/public代理、系统registry及采集数据门不改。
+
+新5例实际PowerShell AST/子Python无网TDD先4FAIL/1PASS，Main最终5PASS2.69s、独立5PASS3.33s/C0I0M0；初次CRLF包装与SetEnvironmentVariable空key失败均保存、断言不改。未重复旧Node14/FE32/Python3及全构建。原45+16账本仅execution追加，旧六轮阻塞完整归历史，本轮0且有具体可执行修复，App实际blocked/无resume API与用户继续执行分开写，不伪造状态变化。下一步为修后官方重载、actual进程env与原factory真实BTC4h，未声明新发表/自然评分或全目标完成；双币三期限现有user_declared/v1v2路径已核，不强加周期或M2门。证据D:/DH-FULL-20261106/resume15-source-admission、resume15-model-scope-candidate、resume15-model-scope-review及resume15-mainline/MAIN_MODEL_SCOPE_TESTS.log。
