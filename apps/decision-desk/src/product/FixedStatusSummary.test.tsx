@@ -268,3 +268,42 @@ it('泛化失败码无法证明额度拒绝，继续显示额度未知', async (
     expect(page.host.textContent).not.toContain('推理通道／上游报告额度不足')
   } finally { await page.close() }
 })
+
+it('认证连接失败在固定摘要给出模型网络检查提示，保留失败码且不推断额度或地域', async () => {
+  const row = rows('transport')[0]
+  row.run.status = 'failed'; row.run.artifact_id = null
+  row.detail = { ...row.detail, run_status: 'failed', error_code: 'dsh_turn_error', final_probabilities: null,
+    failure_cause: { code: 'provider_transport_failed', known_at: at,
+      source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } } as AnalysisRecord
+  const page = await mount(records([row]))
+  try {
+    expect(page.host.textContent).toContain('模型连接失败')
+    expect(page.host.textContent).toContain('检查当前模型网络或代理')
+    expect(page.host.textContent).toContain('dsh_turn_error')
+    expect(page.host.textContent).toContain('记录时点：2026/11/1')
+    expect(page.host.textContent).toContain('当前额度未核验')
+    expect(page.host.textContent).not.toMatch(/额度不足|余额不足|地域/)
+    expect(page.host.querySelector('[data-published-run]')).toBeNull()
+    const link = Array.from(page.host.querySelectorAll('a')).find(item => item.textContent === '核对连接失败原任务')
+    expect(link?.getAttribute('href')).toBe('#/runs?run=transport')
+    signedOwner = 'another'
+    await page.render(records([row], signedOwner))
+    expect(page.host.textContent).not.toContain('模型连接失败')
+  } finally { await page.close() }
+})
+
+it('较新未知失败覆盖旧连接失败，不保留旧连接结论', async () => {
+  const older = rows('old-transport')[0], latest = rows('new-unknown')[0]
+  older.run = { ...older.run, status: 'failed', artifact_id: null }
+  older.detail = { ...older.detail, error_code: 'dsh_turn_error', final_probabilities: null,
+    failure_cause: { code: 'provider_transport_failed', known_at: at,
+      source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } } as AnalysisRecord
+  latest.run = { ...latest.run, status: 'failed', artifact_id: null, created_at: '2026-11-02T00:00:00Z' }
+  latest.detail = { ...latest.detail, error_code: 'dsh_turn_error', final_probabilities: null } as AnalysisRecord
+  const page = await mount(records([older, latest]))
+  try {
+    expect(page.host.querySelector('[data-failed-run="new-unknown"]')).not.toBeNull()
+    expect(page.host.textContent).not.toContain('模型连接失败')
+    expect(page.host.textContent).toContain('当前额度未核验')
+  } finally { await page.close() }
+})

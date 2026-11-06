@@ -204,7 +204,7 @@ export function bootstrapProviderTransport(env = process.env) {
       new URL(route.origin).hostname) : null
   const [source, rawProxy] = choices.find(([, value]) => value)
     ?? (windowsProxy ? ['windows_static', windowsProxy] : ['direct', null])
-  const proxy = validateProxy(rawProxy)
+  const proxy = source === 'model_env' && rawProxy === 'direct' ? null : validateProxy(rawProxy)
   const diagnostic = boundedDiagnostic(env.DECISION_HUB_MODEL_TRANSPORT_DIAGNOSTICS)
   let dispatcher
   let dependency = null

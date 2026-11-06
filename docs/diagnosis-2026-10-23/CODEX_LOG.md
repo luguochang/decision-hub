@@ -4446,3 +4446,14 @@ home/market各1440/390四视图通过，每视图核11种代表事件，20图保
 原45+16范围/非execution字段与负研究结论不变。本轮属于实际进展；全61独立审计又发现此前遗漏的精确网页回退，补做后才终判：无已确立的后续具体安全实现/免费数据动作，剩余真实发表、自然评分及原数据/周期验收需额度、行情线路、合法完整历史与源钟点或用户周期参数。不是全目标完成。相同推理恢复条件连续6轮未确认（不是6次付费重试）；本次提交及最终guard完成后按审计建议调用blocked，停止无变化自动续跑，后台免费采样保持。账本此刻记录App active及proposed blocked，实际工具终态以D:/DH-FULL-20261105/resume14-closing/GOAL_STATUS_RECEIPT.json为准；恢复依真实相关外部变化或新发现原需求缺陷，不用重复状态/大回归替代验收。
 
 证据：resume14-closing/ACCEPTANCE.json、resume14-macro-source/DATA_FILES.json与peer-review/FINAL_DATA_REVIEW.json、resume14-full-scope-audit/RESULT.json。全部初次参数守门/源限制/HY编码/单位反例及审计provisional纠正留存。
+
+## 2026-11-06 原目标恢复与模型连接路径纠正（实施前）
+
+用户明确继续原完整目标；同密钥/gpt-6.1-sol直连小请求已completed/OK。原入口一次接纳BTC4h run88d7463d…，真实Task/execution/method预算均10USD估算/3600s，实际材料246567/256000、Host325616与本次prompt SHA匹配，原25份材料精确还原，未把旧unsigned演练替代本次准入。持仓材料仍unavailable/direction_base_rate_unavailable，不能冒完整信号。
+
+本Run随后多个实际model finish均TRANSPORT/Connection error，01:48:09Z业务failed/dsh_turn_error、lease空/linkfailed，并保存native terminal/census原件；拟cancel前再次核到已终态，因此cancel POST0。实际同Run/dispatch/input transport日志均windows_static、ECONNRESET、无响应头，和成功直连探针路径不同，不归为余额拒绝。拟最小修复仅模型可显式direct选择、原默认代理/TLS/无重定向及行情路线保持，不做付费失败自动回退；并按原N15把认证连接失败原因显示在原固定摘要，旧状态/未知/历史不造值。先D候选RED/GREEN、必要局部回归、独立复核，终态后才采用Main/单次官方重载/新请求验收；不全构建、不训练或触唯一October留出、不默认周期或下单。证据D:/DH-FULL-20261106/resume15-mainline及两候选目录。
+
+
+模型路径和连接失败可见性已完成最小实现：仅模型显式DECISION_HUB_MODEL_HTTP_PROXY=direct可绕开当前Windows代理，默认/行情路线、TLS与失败不自动回退保持。failure_cause只从鉴真且唯一最新的结构化TRANSPORT finish分类，旧credits分支与状态/概率/评分不变。D候选先RED/GREEN并独审C0/I0/M0；Main必要回归Node14/14、FE32/32、后端3/3（125.07s）通过。实际Node加载同网络源码的32输出上限请求HTTP200/response.completed/OK；这只是网络证明，不能冒真实研究发表，reported token及未知费用原样保存。
+
+本次恢复重新从阻塞审计0开始，不继承旧6轮credits条件；App目标徽标仍是旧blocked元数据且工具无resume动作，实际按用户继续原45+16项授权执行，不重建或缩目标。下一步固定为一次官方DEV停启、实页/真实owner读回、原factory新BTC4h；不做无变化全回归或全发布。原run88 failed及所有负证据保留，当前尚无本轮新发表。证据D:/DH-FULL-20261106/resume15-mainline/MAIN_PYTHON_TESTS.log、NODE_DIRECT_PROOF.json及resume15-review。

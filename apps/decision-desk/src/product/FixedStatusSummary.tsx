@@ -79,6 +79,7 @@ function PublicationSummary({ rows, unverified, owner, loading, readFailed, now 
         <a href={`#/report?run=${encodeURIComponent(reportFailure.run.run_id)}`}>查看失败原报告</a></div>}
       <p>当前额度未核验。</p>
       {lastFailure?.detail?.failure_cause?.code === 'provider_credits_rejected' && <p>推理通道／上游报告额度不足；服务商账户余额未独立核验。记录时点：{signalTime(lastFailure.detail.failure_cause.known_at)}。<a href={`#/runs?run=${encodeURIComponent(lastFailure.run.run_id)}`}>核对额度拒绝原任务</a></p>}
+      {lastFailure?.detail?.failure_cause?.code === 'provider_transport_failed' && <p>模型连接失败；检查当前模型网络或代理。记录时点：{signalTime(lastFailure.detail.failure_cause.known_at)}。<a href={`#/runs?run=${encodeURIComponent(lastFailure.run.run_id)}`}>核对连接失败原任务</a></p>}
     </>}<p>研究试算；金融资格未通过，发表概率不授予交易权限。方向、路径尾部、保护先触和含成本盈利概率分别核验；缺项保持未知。</p>
   </article>
 }

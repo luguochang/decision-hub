@@ -22,28 +22,36 @@ class FailureSource(TypedDict):
     payload_hash: str
 
 
+FailureCode = Literal["provider_credits_rejected", "provider_transport_failed"]
+
+
 class FailureCause(TypedDict):
-    code: Literal["provider_credits_rejected"]
+    code: FailureCode
     known_at: str
     source_ref: FailureSource
 
 
-def _credits_refusal(original: ProviderFinishOriginal) -> bool:
+def _failure_code(original: ProviderFinishOriginal) -> FailureCode | None:
     submit = original.submit
     if submit.status != "error" or submit.error_code != "dsh_provider_failed":
-        return False
+        return None
     body = strict_json(submit.finish_json)
     finish = body.get("finish") if isinstance(body, dict) else None
     reason = finish.get("reason") if isinstance(finish, dict) else None
     failure = reason.get("failure") if isinstance(reason, dict) else None
-    return bool(
-        isinstance(reason, dict)
-        and reason.get("kind") == "error"
-        and isinstance(failure, dict)
-        and failure.get("code") == "PI_AI_ERROR"
+    if not isinstance(reason, dict) or reason.get("kind") != "error":
+        return None
+    if not isinstance(failure, dict):
+        return None
+    if failure.get("code") == "TRANSPORT":
+        return "provider_transport_failed"
+    if (
+        failure.get("code") == "PI_AI_ERROR"
         and isinstance(failure.get("message"), str)
         and failure["message"].startswith("You have no credits remaining.")
-    )
+    ):
+        return "provider_credits_rejected"
+    return None
 
 
 def read_provider_failure_in_session(session: Session, run: RunRecord) -> FailureCause | None:
@@ -84,15 +92,16 @@ def read_provider_failure_in_session(session: Session, run: RunRecord) -> Failur
         if finished is None:
             return None
         value, reference = finished
+        failure_code = _failure_code(value)
         if (
             reference.output_id != row.output_id
             or reference.payload_hash != row.payload_hash
             or value.submit.run_id != run.run_id
-            or not _credits_refusal(value)
+            or failure_code is None
         ):
             return None
         return {
-            "code": "provider_credits_rejected",
+            "code": failure_code,
             "known_at": value.known_at.isoformat().replace("+00:00", "Z"),
             "source_ref": {
                 "output_id": reference.output_id,

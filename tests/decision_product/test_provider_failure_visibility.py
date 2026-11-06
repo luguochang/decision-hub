@@ -37,6 +37,7 @@ pytestmark = pytest.mark.usefixtures("forbid_external_connections")
 def original(
     active: Any,
     message: str = "You have no credits remaining. Add credits at https://invalid.example/private",
+    *, failure_code: str = "PI_AI_ERROR",
 ) -> tuple[Any, Any, Any]:
     setup, payload = active
     service = ProviderInputReceiptService(setup.database)
@@ -45,7 +46,7 @@ def original(
         {
             "finish": {
                 "type": "finish",
-                "reason": {"kind": "error", "failure": {"code": "PI_AI_ERROR", "message": message}},
+                "reason": {"kind": "error", "failure": {"code": failure_code, "message": message}},
             },
             "usage_chunks": [],
         },

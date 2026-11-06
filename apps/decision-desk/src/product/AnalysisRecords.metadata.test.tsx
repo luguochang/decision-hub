@@ -141,3 +141,26 @@ it.each(['raw_message', 'unknown_code', 'final_reason', 'other_owner'])('额度�
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(raw), { status: 200 })))
   await expect(analysisRecordsApi.read('quota', undefined, undefined, 'metadata_only')).rejects.toThrow()
 })
+
+it('metadata-only接受认证连接失败，保持原失败码和最终字段为空', async () => {
+  const raw = { ...body('transport', owner, true), error_code: 'dsh_turn_error',
+    failure_cause: { code: 'provider_transport_failed', known_at: '2026-11-01T00:00:00Z',
+      source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } }
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(raw), { status: 200 })))
+  const row = await analysisRecordsApi.read('transport', undefined, undefined, 'metadata_only')
+  expect(row.failure_cause).toEqual(raw.failure_cause)
+  expect(row.error_code).toBe('dsh_turn_error')
+  expect([row.reason, row.final_probabilities, row.action, row.score]).toEqual([null, null, null, null])
+})
+
+it.each(['raw_message', 'unknown_code', 'bad_ref', 'other_owner'])('连接元数据保持严格边界：%s', async damage => {
+  const raw = { ...body('transport', owner, true), failure_cause: {
+    code: 'provider_transport_failed', known_at: '2026-11-01T00:00:00Z',
+    source_ref: { output_id: 'model_finish_' + 'a'.repeat(40), payload_hash: 'b'.repeat(64) } } }
+  if (damage === 'raw_message') Object.assign(raw.failure_cause, { message: 'private' })
+  if (damage === 'unknown_code') raw.failure_cause.code = 'TRANSPORT'
+  if (damage === 'bad_ref') raw.failure_cause.source_ref.payload_hash = 'invalid'
+  if (damage === 'other_owner') raw.owner_id = 'other-owner'
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(raw), { status: 200 })))
+  await expect(analysisRecordsApi.read('transport', undefined, undefined, 'metadata_only')).rejects.toThrow()
+})
