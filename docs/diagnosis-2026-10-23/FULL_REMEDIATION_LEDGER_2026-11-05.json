@@ -393,6 +393,36 @@
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
           ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
+          ]
         }
       }
     },
@@ -770,6 +800,36 @@
             "R15_HOURLY_ACTUAL_PROXY_SCOPE",
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
           ]
         }
       }
@@ -6045,6 +6105,36 @@
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
           ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
+          ]
         }
       }
     },
@@ -6929,6 +7019,36 @@
             "R15_HOURLY_ACTUAL_PROXY_SCOPE",
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
           ]
         }
       }
@@ -15214,6 +15334,36 @@
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
           ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
+          ]
         }
       }
     },
@@ -15444,6 +15594,36 @@
             "R15_HOURLY_ACTUAL_PROXY_SCOPE",
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
           ]
         }
       }
@@ -15755,6 +15935,36 @@
             "R15_HOURLY_ACTUAL_PROXY_SCOPE",
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
           ]
         }
       }
@@ -16619,6 +16829,36 @@
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
           ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
+          ]
         }
       }
     },
@@ -16899,6 +17139,36 @@
             "R15_HOURLY_ACTUAL_PROXY_SCOPE",
             "R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE",
             "R15_EXISTING_REFERENCE_CAPABILITY"
+          ]
+        },
+        "resume15_preparation_plan_20261106": {
+          "at": "2026-11-06T06:19:29.573366+00:00",
+          "scope": "Phase1 preparation declaration completeness only; not new pricing, freshness or approval gate",
+          "implementation_status": "D candidates in progress; not implemented/adopted or tested in Main",
+          "ui_change": "local commit7dedcd4;17component tests and actual1440/390 passed; raw code and original failedRun link retained",
+          "sampling_status": "some valid metrics restored; multiple errors/partial remain; per-original snapshot clocks",
+          "quote_preflight": "oneGET200/exactSWAPdecoder passed, provider/receipt difference4.664865s retained; independent zero-tolerance check not a production rejection or cause attribution",
+          "age_policy": "no uniform research reference max_age found; no600default, execution5s/admission120s not borrowed",
+          "paid_research_since_failed_Run": 0,
+          "goal_complete": false,
+          "original_remaining_manual_cells": [
+            "BTC24h",
+            "BTC72h",
+            "ETH4h",
+            "ETH24h",
+            "ETH72h"
+          ],
+          "evidence_refs": [
+            "R15_PHASE1_PRECHECK_SCOPE",
+            "R15_PHASE1_DESIGN_DECISION",
+            "R15_PHASE1_ADOPTED_DESIGN",
+            "R15_PHASE1_ADOPTED_PLAN",
+            "R15_REFERENCE_AGE_AUTHORITY",
+            "R15_PERP_TRADE_PREFLIGHT",
+            "R15_PERP_TRADE_PREFLIGHT_SCOPE",
+            "R15_HANDOFF_VISIBILITY_COMMIT",
+            "R15_SAMPLING_AFTER_SOURCE_RELOAD",
+            "R15_ACTUAL_WATCHDOG_RESUME"
           ]
         }
       }
@@ -18587,6 +18857,46 @@
     "R15_EXISTING_REFERENCE_CAPABILITY": {
       "path": "D:\\DH-FULL-20261106\\resume15-reference-capability-read\\RESULT.json",
       "sha256": "c450cc93b7589b31d9b8a96ebdd27d2b52f1f8bc92bea3076c467420eff2dd59"
+    },
+    "R15_PHASE1_PRECHECK_SCOPE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-prepare-precheck-scope\\RESULT.json",
+      "sha256": "32d86872aa3b40eb4e9524e3ae8cdfda6226b06557834e69de1777d83a41bceb"
+    },
+    "R15_PHASE1_DESIGN_DECISION": {
+      "path": "D:\\DH-FULL-20261106\\resume15-typed-protection-design\\PHASE1_RESULT.json",
+      "sha256": "912a1eddd188025effd8533596bc79a00f582e5170b5aefe667ed534c6efc9cf"
+    },
+    "R15_PHASE1_ADOPTED_DESIGN": {
+      "path": "D:\\DH-FULL-20261106\\resume15-phase1-plan-adoption\\PREPARATION_DECLARATION_DESIGN_2026-11-06.md",
+      "sha256": "afb609791d8f2d5674cafdda2a04a5038542175b43a4832d9fd0309f34e46dcb"
+    },
+    "R15_PHASE1_ADOPTED_PLAN": {
+      "path": "D:\\DH-FULL-20261106\\resume15-phase1-plan-adoption\\PREPARATION_DECLARATION_PLAN_2026-11-06.md",
+      "sha256": "e089573a7b1f27b9dcd1273d6f27809c4e4761556dc5f229b290d1c814aecf4b"
+    },
+    "R15_REFERENCE_AGE_AUTHORITY": {
+      "path": "D:\\DH-FULL-20261106\\resume15-reference-age-authority\\RESULT.json",
+      "sha256": "7a9fa37d06ac481e8fd616111e2b054539d610098a0d7942f914bc502f397fd0"
+    },
+    "R15_PERP_TRADE_PREFLIGHT": {
+      "path": "D:\\DH-FULL-20261106\\resume15-current-perp-trade-check\\RESULT.json",
+      "sha256": "309d493c50b367398dd8bbf24b7de17f63b5a605d4f514941c42cb1b0aba8f5a"
+    },
+    "R15_PERP_TRADE_PREFLIGHT_SCOPE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-current-perp-trade-check\\ASSESSMENT.json",
+      "sha256": "ed8da9454461939353fc94123afb4c2495061c36d2ddb01c81d17f7bbd285e8b"
+    },
+    "R15_HANDOFF_VISIBILITY_COMMIT": {
+      "path": "D:\\DH-FULL-20261106\\resume15-handoff-visibility\\VERIFIED_COMMIT.json",
+      "sha256": "e413fb9065e48eae0f0f28a17924471372c63a741322871bdf24052726d3fe39"
+    },
+    "R15_SAMPLING_AFTER_SOURCE_RELOAD": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\SAMPLING_SUMMARY.json",
+      "sha256": "dec6de3b85dda3ccdc17b632005cf6cfe3feb2f502f81d93075fde6e0af3177d"
+    },
+    "R15_ACTUAL_WATCHDOG_RESUME": {
+      "path": "D:\\DH-FULL-20261106\\resume15-hourly-recovery-adoption\\WATCHDOG_RESUME.json",
+      "sha256": "1d7569e1e27b2f624477ff80f8ec3c68b2f875e009cea242cb234aaec9555886"
     }
   },
   "execution_overlay": {

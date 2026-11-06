@@ -394,3 +394,14 @@ Native于05:26:07.791Z completed，其最终JSON却明确status=blocked、finali
 取证确认已有OKX `perp_trade_price`能力，实际前四次相关调用取的是Gate/Huobi现货；唯一正确OKX成交价请求到了收尾期才发起，并在提供方请求前被拒绝。下一步需优化prepare/review前的匹配参考价与数值保护准备顺序；这项尚未实现和实跑验收，不能只重复原提示词便声称完成。五个剩余人工格、发表后API/导出验收、自然评分和周期参数均仍开放。
 
 部署、源实测与能力取证的不可变原件及SHA-256登记为R15_HOURLY_SOURCE_COMMIT、R15_HOURLY_MAIN_VERIFICATION、R15_HOURLY_ACTUAL_RELOAD、R15_HOURLY_DSH_READINESS、R15_HOURLY_ACTUAL_PROXY_SCOPE、R15_CURRENT_PUBLIC_HISTORY_FIRST_PAGE、R15_EXISTING_REFERENCE_CAPABILITY；全部原45+16范围、旧执行证据和N08保持。
+
+
+## 2026-11-06：首轮准备声明校验定稿，未发表状态说明已验证
+
+首页失败说明已本地提交7dedcd4，新增“报告未完成交付，本轮未发表，不能自动续补”；原错误码、时点和原任务入口保留。原组件17项通过（13.86秒），真实1440/390页面通过，0业务写入/0页面错误，Root已目视。恢复后已见部分有效采样，仍有多项失败/部分值；按带原时点的快照记录，不以单接口200宣称全部源恢复。原watchdog恢复检查already_running/attempts0。
+
+已将PREPARATION_DECLARATION_DESIGN_2026-11-06.md与PREPARATION_DECLARATION_PLAN_2026-11-06.md登记为本轮小阶段：只核新冻结策略下open声明完整性、类型、候选与已有引用绑定，缺项在付费reviewer前返回。保留旧Run/no-policy原文与哈希；不新建价格引擎、通用decoder、新API或统一年龄规则，所有原来源/时钟/独审/approved/finalize/收尾保留/执行门不变。三子任务当前仅D候选实现中，未测试或采用到Main，不称已完成。完整数值/原件比较仅为后续选项，不扩成本轮必做范围。
+
+真实ticker单次预检200且现有SWAP decoder通过，但provider时间比receipt晚4.664865秒；原值与哈希保留。独立零容差检查不等于Gateway或生产拒绝，也不能认定PC或提供方谁钟错。现有系统没有统一研究P_ref最大年龄字段，作者的600秒不能变默认；执行簿5秒及准入120秒各守本范围，不移作新研究拒绝条件。
+
+本轮后续仍先本地RED/GREEN/独审，再原授权单次实跑。BTC24h、BTC72h、ETH4h、ETH24h、ETH72h仍各未执行，不能以新增局部测试替代；发表后导出与自然评分仍待真实原件。原61项与N08保持，goal_complete=false。证据登记R15_PHASE1_*、R15_REFERENCE_AGE_AUTHORITY、R15_PERP_TRADE_PREFLIGHT*、R15_HANDOFF_VISIBILITY_COMMIT、R15_SAMPLING_AFTER_SOURCE_RELOAD、R15_ACTUAL_WATCHDOG_RESUME。
