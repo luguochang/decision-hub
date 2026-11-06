@@ -65,6 +65,37 @@ import { readChildResearchSources, declaredChildResearchDelivery } from './child
 import { SpecialistExchangeCoordinator,makeSpecialistTemplate,type ActiveSpecialistRoot } from './specialist-exchange.js'
 import type {SpecialistFreshness} from './specialist-sources.js'
 
+function appendClaimedSubagentDeliveries(
+  claimed: readonly import('@deepseek-ai/dsh-session').UserMessage[],
+  decision: Extract<PreStepDecisionPublic, { kind: 'enter' }>, session: ModelAgentLineage['session'],
+): Extract<PreStepDecisionPublic, { kind: 'enter' }> {
+  const notifications = decision.messages.filter(message => message.source.kind === 'subagent-report'
+    || message.source.kind === 'subagent-settled')
+  if (!notifications.length) return decision
+  const identities = new Set(notifications.map(message => message.id))
+  if (providerCanonicalJson(claimed.filter(message => identities.has(message.id))) !== providerCanonicalJson(notifications)) {
+    throw new HubClientError('research_provider_native_context_invalid', false)
+  }
+  if (!session?.header || session.header.parentSession !== undefined || !session.events
+    || typeof session.append !== 'function') throw new HubClientError('research_provider_native_context_invalid', false)
+  for (const message of notifications) {
+    const original = claimed.filter(item => item.id === message.id)
+    if (original.length !== 1 || providerCanonicalJson(original[0]) !== providerCanonicalJson(message)
+      || decision.messages.filter(item => item.id === message.id).length !== 1) {
+      throw new HubClientError('research_provider_native_context_invalid', false)
+    }
+  }
+  // These are already claimed SDK inbox messages. Materialize their exact native
+  // originals before projecting evidence; the SDK must not append them twice.
+  for (const message of notifications) {
+    const event = session.append('user/message', message, { surfaceOp: 'append' })
+    if (event.type !== 'user/message' || providerCanonicalJson(event.data) !== providerCanonicalJson(message)) {
+      throw new HubClientError('research_provider_native_context_invalid', false)
+    }
+  }
+  return { ...decision, messages: decision.messages.filter(message => !notifications.includes(message)) }
+}
+
 function censusAgent(agent: ModelAgentLineage | undefined): NativeCensusAgent | undefined {
   const session = agent?.session
   if (!agent || !session || session.id !== agent.id || !session.header
@@ -1881,7 +1912,7 @@ export class DecisionHubHostBridge {
 
   private async retainedPreStep(payload: { agent: ModelAgentLineage; messages: import('@deepseek-ai/dsh-session').UserMessage[];
     turn: number; step: number; signal: AbortSignal }, next: () => Promise<PreStepDecisionPublic>): Promise<PreStepDecisionPublic> {
-    const decision = await next()
+    let decision = await next()
     if (decision.kind === 'reject' || this.config.runtimeMode !== 'live') return decision
     const agent = payload.agent, correlation = this.correlations.getSession(agent.id)
     if (this.taskSkills && !this.taskSkills.observed(agent)) {
@@ -2016,6 +2047,7 @@ export class DecisionHubHostBridge {
         current()
         return await finish({ ...decision, messages: [...decision.messages, message] }, request)
       }
+      decision = appendClaimedSubagentDeliveries(payload.messages, decision, agent.session)
       let context = await this.readSynthesisReviewContext(agent, `research-request:${binding.runId}`,
         controller.signal, link, expiresAt - Date.now(), undefined, undefined, { refresh: true })
       for (;;) {

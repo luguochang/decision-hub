@@ -141,6 +141,8 @@ export interface NativeSessionPublic {
   readonly events?: readonly NativeSessionEventPublic[]
   deriveMessages?(): import('@deepseek-ai/dsh-llm').Message[]
   append?: {
+    (type: 'user/message', data: import('@deepseek-ai/dsh-session').UserMessage,
+      options: { surfaceOp: 'append' }): NativeSessionEventPublic
     (type: 'compaction/prune', data: { shadowedRange: { start: number; end: number };
       shadowedSeqs: number[]; shadowedTokenCount: number }): NativeSessionEventPublic
     (type: 'user/message', data: import('@deepseek-ai/dsh-session').UserMessage,

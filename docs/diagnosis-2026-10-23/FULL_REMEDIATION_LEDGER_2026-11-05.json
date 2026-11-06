@@ -309,6 +309,55 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -603,6 +652,55 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -962,6 +1060,80 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          },
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -5694,6 +5866,66 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -6122,6 +6354,66 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -10194,6 +10486,80 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          },
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -10603,6 +10969,80 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          },
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -13978,6 +14418,66 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -14456,6 +14956,74 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          },
+          "periodic_and_matrix": {
+            "new_periodic_plans": 0,
+            "two_unattended_slots_verified": false,
+            "six_manual_authorized": true,
+            "six_cell_live_acceptance_complete": false,
+            "user_periodic_parameters_requested": true,
+            "no_paper_conversion_or_recurring_budget_inferred": true
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -14584,6 +15152,74 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_research_pipeline": {
+            "status": "ACTUAL_SOURCE_FACTORY_MATERIAL_PROVIDER_TOOL_PROGRESS;FAILED_UNCOMMITTED_NO_PUBLICATION",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "source_commit": "6def7154be0f55d7588d2242bc9885d699a2813a",
+            "launch": "20261106T030533346Z",
+            "materials": "26originals253091/256000;Host332140deliveredexactlytoprovider;directionbaserateavailable;positioningunavailable/missing_features",
+            "budget": "Task/execution/methodestimated10USD/3600sverified;providerbilledUSDunknown",
+            "model_progress": "RealHTTP200/SDKstreamsandmultiplecompletedmodeltool-callturns;all10committedinputsPASSproductionROreader;notacreditsrefusal",
+            "terminal": {
+              "native": "research_provider_native_context_invalid",
+              "worker": "research_perpetual_synthesis_uncommitted"
+            },
+            "artifact": null,
+            "lease_released": true,
+            "fresh_publication": false,
+            "natural_score": false,
+            "remaining": "Independentreview/finalpublication/newowner25wholecohort/naturalscoringnotclosed;otherfivecellsliveunexecuted;originalsixmanualauthorized,periodicparametersseparate.",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_REQUEST",
+              "R15_ACTUAL_PIPELINE_TERMINAL",
+              "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET",
+              "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ]
+          },
+          "periodic_and_matrix": {
+            "new_periodic_plans": 0,
+            "two_unattended_slots_verified": false,
+            "six_manual_authorized": true,
+            "six_cell_live_acceptance_complete": false,
+            "user_periodic_parameters_requested": true,
+            "no_paper_conversion_or_recurring_budget_inferred": true
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -14691,6 +15327,55 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -14761,6 +15446,55 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -14838,6 +15572,63 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          },
+          "periodic_and_matrix": {
+            "new_periodic_plans": 0,
+            "two_unattended_slots_verified": false,
+            "six_manual_authorized": true,
+            "six_cell_live_acceptance_complete": false,
+            "user_periodic_parameters_requested": true,
+            "no_paper_conversion_or_recurring_budget_inferred": true
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -14919,6 +15710,51 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_model_proxy_scope": {
+            "status": "PASS_ACTUAL_PROCESS_SCOPE02",
+            "launch": "20261106T030533346Z",
+            "Python_API_realtime_model_key_absent": true,
+            "DSH_Node_direct_retained": true,
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_PROXY_SCOPE"
+            ],
+            "no_new_sleep_reboot_busy_recovery_claim": true
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -15438,6 +16274,55 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     },
@@ -15603,6 +16488,69 @@
           ],
           "full_goal_complete": false,
           "six_cell_scope": "Original user-authorized BTC/ETH x4h/24h/72h manual validation remains; v1 for4h and v2 for24h/72h with current user_declared accounts. Per-Run budgets require actual readback. No periodic plans or paper conversion inferred."
+        },
+        "latest_resume15_actual_pipeline": {
+          "recorded_at_utc": "2026-11-06T03:48:45.579538+00:00",
+          "current_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME",
+          "actual_failure_visibility": {
+            "status": "PASS_NEW_FAILED_RUN_OWNER_API_HOME_1440_390",
+            "run_id": "run_5243ae5591e84a71916f019827ccdad8",
+            "business_status": "failed",
+            "worker_error": "research_perpetual_synthesis_uncommitted",
+            "old_credits_or_transport_cause_revived": false,
+            "artifact": null,
+            "new_probability_or_score": false,
+            "scope_limit": "NewfailedRunstatusandnohistoricalcausefallback;notnewpublicationorfullhistoryacceptance",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE",
+              "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390"
+            ]
+          },
+          "pending_local_native_repair": {
+            "native_failure": "research_provider_native_context_invalid",
+            "before_next_provider_submission": true,
+            "exact_TS_throw_and_compaction_child_report_race": "specific_hypothesis_unproven_until_actual_offline_RED",
+            "ten_committed_inputs_pass_original_reader": true,
+            "reader_guards_unchanged": true,
+            "repair_status": "LocalRED/minimalfix/necessaryGREENandpeerinprogressbyotheragent;notyetclaimedprovenorfixed",
+            "evidence_registry_refs": [
+              "R15_ACTUAL_PIPELINE_FORENSICS",
+              "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY"
+            ],
+            "next_impasse_count": 0,
+            "full_goal_complete": false
+          }
+        },
+        "latest_resume15_context_fix": {
+          "recorded_at_utc": "2026-11-06T04:20:27.133191+00:00",
+          "status": "MAIN_SCOPED_TESTS_TYPES_AND_LOCAL_PLUGIN_BUILD_PASS;ACTUAL_NEW_BOOT_AND_PUBLICATION_PENDING",
+          "recorded_failed_run": "run_5243ae5591e84a71916f019827ccdad8",
+          "controlled_mechanism": "Actual observed seq505 protection then507-510 report/settled then513 protectedmessage, replayed with production fixture/producers and SDK order; actual strict substantive gate at retained-context358 rejects stale delivered-output projection. This is controlled mechanism replay, not complete real SDK archive replay.",
+          "minimal_repair": "Only existing Root prompt branch: materialize exact matched claimed SDK report/settled via same official append metadata and order, remove consumed decision messages after successful writes, then original fresh projection and strict verify. No global historical message-ID ban.",
+          "production_scope": "bridge helper+onecall; dsh-public official append overload; generated identity and required3compiled artifacts. Enter-only helper type corrected after actual scoped TS diagnostics; normal caller reject guard unchanged.",
+          "verification": {
+            "Main_final_cases": "8PASS9.47s",
+            "independent": "11PASS11.85s;8controlled+3real sparse boundary assertions, not full real replay",
+            "affected_strict_types": "exit0/diagnostics0;3roots+dependencies;whole-plugin earlier OOM not a pass",
+            "official_local_build": "passed/15artifactSHA;finalplugin465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5",
+            "actual_boot_or_new_research": "not_executed_at_this_record"
+          },
+          "unmodified_boundaries": "Strict retained/specialist/native/modeldispatch/provider reader, source/Run/hash guards, materials/caps/deadlines/retries, financial qualification, original negative findings and unique October holdout.",
+          "all_failures_retained": "Mis-expanded candidate suite84.45s natural worker exits; attempted stop had no owned roots. Missing facade fields/wrapper decode/sparse prefix refusal kept separate from exact gate RED. Main whole-type OOM/setup/return-type errors preserved and corrected without claiming whole type suite pass.",
+          "evidence_registry_refs": [
+            "R15_CONTEXT_FIX_CANDIDATE",
+            "R15_CONTEXT_EXACT_GATE_RED",
+            "R15_CONTEXT_FIX_INDEPENDENT_REVIEW",
+            "R15_CONTEXT_TYPE_CORRECTION_REVIEW",
+            "R15_MAIN_CONTEXT8_FINAL",
+            "R15_MAIN_CONTEXT_SCOPED_TYPES",
+            "R15_OFFICIAL_PLUGIN_BUILD_FINAL",
+            "R15_PLUGIN_BUILD_FINAL_HASHES",
+            "R15_PLUGIN_OLD_LIB_PREIMAGES",
+            "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW"
+          ],
+          "full_goal_complete": false,
+          "next": "Commit exact reviewed sources/generated artifacts/records; guarded official single boot; fresh once-only BTC4h factory then actual terminal/publication before other5manual cells. Periodic parameters still unanswered."
         }
       }
     }
@@ -15613,7 +16561,7 @@
     "科研有效负结果保留，不重跑唯一留出",
     "45+16全部必要项有证据才关闭完整目标"
   ],
-  "updated_at": "2026-11-06T03:03:38.733907+00:00",
+  "updated_at": "2026-11-06T04:20:27.133191+00:00",
   "execution_evidence_registry": {
     "REUSE": {
       "path": "D:\\DH-FULL-20261105\\reuse-overlay.json",
@@ -17110,6 +18058,90 @@
     "R15_ROOT_LEDGER_REVIEW": {
       "path": "D:\\DH-FULL-20261106\\resume15-mainline\\ROOT_LEDGER_CANDIDATE_REVIEW.json",
       "sha256": "4626492bb7706f242b56fab693b6f93a610e42f31fdbe07dcb32eedd1a36ef01"
+    },
+    "R15_ACTUAL_PIPELINE_OUTCOME": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt03/RUN_OUTCOME_CHECKPOINT.json",
+      "sha256": "57e68a782a684a6330812be2e81a4e2830dc149439f65a8d501e1ca2e96e4ddd"
+    },
+    "R15_ACTUAL_PIPELINE_FORENSICS": {
+      "path": "D:/DH-FULL-20261106/resume15-context-forensics/RESULT.json",
+      "sha256": "46ef3a2736c9ea30bdc41fad51d63b3c15093620c18b00e499d1fda6fe8b3269"
+    },
+    "R15_ACTUAL_PIPELINE_REQUEST": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt03/research-receipt.json",
+      "sha256": "393b5c289c5db2e09f33b846381d397ff4c99207a984ccc9a61c616b25577105"
+    },
+    "R15_ACTUAL_PIPELINE_TERMINAL": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt03/NATIVE_STAGE_READBACK.json",
+      "sha256": "6c685c86b67ffdc71de3257ea15af25c719b4eece23e928038705a56ff878be5"
+    },
+    "R15_ACTUAL_PIPELINE_ORIGINALS": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt03/NATIVE_STAGE_ORIGINALS.json",
+      "sha256": "1c52e237577c4435b4030060b5c382ebc673a4a49b7aac3b161cbc7cdcdff741"
+    },
+    "R15_ACTUAL_PIPELINE_ACTUAL_OWNER_FAILURE": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/btc4h-attempt03/ACTUAL_FAILED_OWNER_METADATA.json",
+      "sha256": "6c2c3fe28f7e1157d8b65de7c7bf8ee2569acd473539e91ae45dc9a430425a67"
+    },
+    "R15_ACTUAL_PIPELINE_MATERIAL_AND_BUDGET": {
+      "path": "D:/DH-FULL-20261106/resume15-new-run-readback/RESULT.json",
+      "sha256": "59ff0393882685b3cfa6a6540adf49e78a8cb78ccb162cbc1b9ca9dc1c741bd3"
+    },
+    "R15_ACTUAL_PIPELINE_DELIVERED_CONTENT": {
+      "path": "D:/DH-FULL-20261106/resume15-new-run-readback/DELIVERED_CONTENT_PROOF.json",
+      "sha256": "d6b9bb5fbf1d4802dc9cca3516ec0c7add460b8ad0255e58edd59f6720609601"
+    },
+    "R15_ACTUAL_PIPELINE_ACTUAL_PROXY_SCOPE": {
+      "path": "D:/DH-FULL-20261106/resume15-source-admission/ACTUAL_RELOADED_PROXY_SCOPE02.json",
+      "sha256": "f33a5906f80432cb6b6b11a7d1d133ab2ed9bab5adf969ab5cae95e666e69571"
+    },
+    "R15_ACTUAL_PIPELINE_COMMITTED_INPUT_REPLAY": {
+      "path": "D:/DH-FULL-20261106/resume15-context-replay/COMMITTED_INPUT_REPLAY.json",
+      "sha256": "c784d06112b101265d0b4a393f846d14943857fdbbc3b4ce7f2952ca6ec1ad18"
+    },
+    "R15_ACTUAL_PIPELINE_FAILURE_HOME_1440_390": {
+      "path": "D:/DH-FULL-20261106/resume15-mainline/actual-page-2026-11-06T03-32-03-245Z/result.json",
+      "sha256": "39900ee52e404cf774a3464454d35dc84c2305aa8ba65edc2d3cce0742cd0f2d"
+    },
+    "R15_CONTEXT_FIX_CANDIDATE": {
+      "path": "D:\\DH-FULL-20261106\\resume15-context-fix-candidate\\RESULT.json",
+      "sha256": "e6fad14eb893caad6759174f5082a46539808945753c7bffb27dfd2124240ba8"
+    },
+    "R15_CONTEXT_EXACT_GATE_RED": {
+      "path": "D:\\DH-FULL-20261106\\resume15-context-fix-candidate\\evidence\\RED04_EXACT_GATE.log",
+      "sha256": "213a7aa0b9f5998ba4d095d1087f020a559d0d81812b41871b9f18d82963fda1"
+    },
+    "R15_CONTEXT_FIX_INDEPENDENT_REVIEW": {
+      "path": "D:\\DH-FULL-20261106\\resume15-context-fix-review\\FINAL_REVIEW.json",
+      "sha256": "4b64db4c6d349a8f96d9f6613c9c345c7112974b8fe7ff43f8cbcbdc444bf024"
+    },
+    "R15_CONTEXT_TYPE_CORRECTION_REVIEW": {
+      "path": "D:\\DH-FULL-20261106\\resume15-context-fix-review\\MAIN_TYPE_NARROWING_REVIEW.json",
+      "sha256": "64116d665032eabd47b08259c468f4358e32c9c49bf6b93203e8e757c1e505d0"
+    },
+    "R15_MAIN_CONTEXT8_FINAL": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\MAIN_PENDING_CONTEXT_TESTS_FINAL.log",
+      "sha256": "65792e0060b2fc541867df3eea9316c12cb2e04780dbf77156b52abc732716c6"
+    },
+    "R15_MAIN_CONTEXT_SCOPED_TYPES": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\MAIN_CONTEXT_SCOPED_TYPECHECK_RECEIPT.json",
+      "sha256": "45fb835ed0b2aaebde7ae4facf5c3610545313b63970eb2cf51d6105ef611327"
+    },
+    "R15_OFFICIAL_PLUGIN_BUILD_FINAL": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\OFFICIAL_LOCAL_PLUGIN_BUILD_FINAL.json",
+      "sha256": "003ad01b3042e552bd303bf5d4ec5ba0fe411a92522ae955cc7d994d0606daf0"
+    },
+    "R15_PLUGIN_BUILD_FINAL_HASHES": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\PLUGIN_BUILD_ROOT_VERIFICATION_FINAL.json",
+      "sha256": "bd85e03092a2378ef105fa604db597cb3d34f6cbc1978c2a5c0768146dc3f065"
+    },
+    "R15_PLUGIN_OLD_LIB_PREIMAGES": {
+      "path": "D:\\DH-FULL-20261106\\resume15-mainline\\PLUGIN_LIB_BEFORE_CONTEXT_BUILD.json",
+      "sha256": "096f32e72e2bab5de8ffb2b077237def41e4fbc86a37cc00e09e98ea819409dc"
+    },
+    "R15_FIVE_REMAINING_CELL_DRIVER_REVIEW": {
+      "path": "D:\\DH-FULL-20261106\\resume15-driver-review\\RESULT.json",
+      "sha256": "3f7ddd1f476d3647d6cf13439a84886cf3f03e3e0b29c4a94f10e170e767e7e6"
     }
   },
   "execution_overlay": {
@@ -17119,24 +18151,25 @@
     "scope": "45项执行层；原category/status逐项保持。新页面、阶段日历及原owner本次实际验证另列，不以旧证据替代。"
   },
   "completion_audit_status": "not_achieved",
-  "blocking_audit_status": "R15_CONCRETE_LAUNCHER_SCOPE_DEFECT_REPRODUCED_AND_PATCH_VERIFIED; OFFICIAL_RELOAD_AND_NEW_FACTORY_PENDING",
+  "blocking_audit_status": "R15_LOCAL_CONTEXT_REPAIR_VERIFIED;CONTROLLED_BOOT_AND_FRESH_REAL_FACTORY_AVAILABLE",
   "proposed_goal_tracking_status": "active",
-  "latest_external_change": "Actual public proxy200 vs direct DNS failure plus process/offline proof exposed model-only flag leaking into Python; minimal launcher scope repair Main5PASS/peerC0, preparing controlled reload. No fresh forecast published.",
+  "latest_external_change": "Public/model route now actually recovered; Run5243failed postcompaction context validation without publication. Production pending-inbox timing RED reproduced, strict-preserving repair Main8/affectedtypes0/localbuild passed; official boot and once-only BTC4h revalidation next.",
   "goal_tracking_status": "blocked",
   "resumed_blocked_audit": {
-    "primary_condition": "Local model proxy scope interaction reproduced; verified repair and official runtime validation are concrete available actions",
+    "primary_condition": "Postcompaction native context gate failure; controlled mechanism repaired and locally verified, actual new boot/research still required",
     "consecutive_goal_turns_at_impasse_since_resume": 0,
     "old_six_credit_rejection_turns_reused": false,
     "user_explicitly_resumed": true,
-    "meaningful_safe_progress": "Actualmaterialbudgetproof;localmodel-onlydirect/typedfailurefix;officialreload/API/homepass;sourcegate409andoriginalcommandclosurecaptured;source-networkdiagnosisavailable",
+    "meaningful_safe_progress": "Correctedruntimeprocessscopeandoriginalfactory/modeltoolsactualverified;actualmaterials/providerbytesandall10committedinputsverified;terminalfailure/ownerAPI/homeproved;concretelocalnativeboundaryreplayandrepairavailable",
     "blocked_status_called_since_resume": false,
     "overall_impasse": false,
-    "available_next_action_evidence_ref": "R15_BTC4H_SOURCE_REJECTION",
+    "available_next_action_evidence_ref": "R15_ACTUAL_PIPELINE_FORENSICS",
     "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
     "reason_current_App_status_still_blocked": "LastactualtoolreceiptisblockedandnosupportedresumeAPI;explicituserresumeauthorizescontinuedexecutionwithoutrecreatingorshrinkinggoal",
     "recommended_execution_status": "continue_authorized_work",
-    "pending_followup": "Official corrected-scope reload, exact runtime env and fresh original owner factory; actual terminal/publication/scoring still open",
-    "observed_turns_not_paid_retries": true
+    "pending_followup": "Guarded official local plugin boot and original factory real terminal; no full-goal completion",
+    "observed_turns_not_paid_retries": true,
+    "latest_actual_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME"
   },
   "superseded_goal_tracking_states": [
     {
@@ -17178,9 +18211,35 @@
       },
       "actual_prior_goal_tool_receipt_ref": "R15_LAST_ACTUAL_GOAL_RECEIPT",
       "old_count_not_reused_in_new_audit": true
+    },
+    {
+      "superseded_at": "2026-11-06T03:48:45.579538+00:00",
+      "reason": "Actualcorrected-scopebootandfreshfactory/modelpipelineprogressnowobserved;retainpriorpending-scopecheckpointverbatimashistory,notfalsecompletedforecast.",
+      "prior_top_level_values": {
+        "updated_at": "2026-11-06T03:03:38.733907+00:00",
+        "blocking_audit_status": "R15_CONCRETE_LAUNCHER_SCOPE_DEFECT_REPRODUCED_AND_PATCH_VERIFIED; OFFICIAL_RELOAD_AND_NEW_FACTORY_PENDING",
+        "latest_external_change": "Actual public proxy200 vs direct DNS failure plus process/offline proof exposed model-only flag leaking into Python; minimal launcher scope repair Main5PASS/peerC0, preparing controlled reload. No fresh forecast published.",
+        "resumed_blocked_audit": {
+          "primary_condition": "Local model proxy scope interaction reproduced; verified repair and official runtime validation are concrete available actions",
+          "consecutive_goal_turns_at_impasse_since_resume": 0,
+          "old_six_credit_rejection_turns_reused": false,
+          "user_explicitly_resumed": true,
+          "meaningful_safe_progress": "Actualmaterialbudgetproof;localmodel-onlydirect/typedfailurefix;officialreload/API/homepass;sourcegate409andoriginalcommandclosurecaptured;source-networkdiagnosisavailable",
+          "blocked_status_called_since_resume": false,
+          "overall_impasse": false,
+          "available_next_action_evidence_ref": "R15_BTC4H_SOURCE_REJECTION",
+          "current_execution_snapshot_ref": "R15_CURRENT_EXECUTION_SNAPSHOT",
+          "reason_current_App_status_still_blocked": "LastactualtoolreceiptisblockedandnosupportedresumeAPI;explicituserresumeauthorizescontinuedexecutionwithoutrecreatingorshrinkinggoal",
+          "recommended_execution_status": "continue_authorized_work",
+          "pending_followup": "Official corrected-scope reload, exact runtime env and fresh original owner factory; actual terminal/publication/scoring still open",
+          "observed_turns_not_paid_retries": true
+        },
+        "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved."
+      },
+      "new_actual_outcome_ref": "R15_ACTUAL_PIPELINE_OUTCOME"
     }
   ],
-  "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved.",
+  "goal_status_record_basis": "Userexplicitlyresumedfulloriginalgoal;executioncontinues.LastactualApptoolreceiptremainsblocked,nosupportedresumeAPIexists;proposedactiveisanintention,notafabricatedtooltransition.OldR14six-turnaudit/precommitvaluesarchivedverbatim;newimpassecount0,meaningfulsource-networkfollowupavailable.Fullgoalnotachieved. LatestactualpipelineRun5243hasmodel/toolprogressbutfaileduncommittedandnopublication;localnativecontextreplay/repairavailable.ExactcompactionraceremainsunprovedpendingRED.Newimpassecount0;Appactualblockedandexplicituser-resumedexecutionremainseparate.",
   "goal_tool_receipt_expected_at": null,
   "execution_tracking_status": "resumed_in_progress",
   "goal_tool_last_actual_receipt_ref": "R15_LAST_ACTUAL_GOAL_RECEIPT"
