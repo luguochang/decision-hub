@@ -62,16 +62,25 @@ async def collect_hourly_history(source, *, inst_id: str) -> CollectedHourlyHist
         after = _millis(end)
         public_url(inst_id, after)
         acquisition, ids = uuid4().hex, []
+        recovery_remaining = 1
         async with CapturingAsyncClient(timeout=15, follow_redirects=False) as client:
             for sequence in range(MAX_PAGES):
-                batch = CaptureBatch(
-                    f"{VERSION}:{inst_id}:{acquisition}:{sequence}",
-                    VERSION,
-                    source.archive,
-                    source.lineage.record_capture,
-                )
-                with capture_scope(batch):
-                    response = await client.get(public_url(inst_id, after))
+                for _ in range(2):
+                    batch = CaptureBatch(
+                        f"{VERSION}:{inst_id}:{acquisition}:{sequence}",
+                        VERSION,
+                        source.archive,
+                        source.lineage.record_capture,
+                    )
+                    try:
+                        with capture_scope(batch):
+                            response = await client.get(public_url(inst_id, after))
+                    except httpx.ConnectError:
+                        if not recovery_remaining:
+                            raise
+                        recovery_remaining -= 1
+                    else:
+                        break
                 response.raise_for_status()
                 if len(batch.captures) != 1:
                     raise ValueError("perp_hourly_one_capture_required")
