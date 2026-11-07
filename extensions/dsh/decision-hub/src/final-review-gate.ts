@@ -10,6 +10,7 @@ import { actionReviewRequestV2Schema, researchDecisionSynthesisV2Schema, actionR
 import { bodyHash, canonicalJson, parsePerpetualReviewPacket, parsePerpetualSynthesis, textHash, validatePerpetualAuthorization, validatePerpetualReviewOriginals, reviewOriginalsFromPrompt, modelAssumptionsFromPrompt, perpetualFindingsFromOutput, primaryPerpetualSynthesis, primaryPerpetualReviewPacket, type PerpetualSynthesis, type PerpetualReviewPacket, type PreviousPerpetualReview } from './perpetual-synthesis-protocol.js'
 import { perpetualPrepareArgumentsV1Schema, perpetualPrepareArgumentsV2Schema, perpetualFinalizeArgumentsV1Schema, perpetualPreparationResultV1Schema, perpetualPreparationResultV2Schema, perpetualPreparationWitnessV1Schema, perpetualPreparationWitnessV2Schema, type DecisionReviewOriginalsV1, type PerpetualPreparationWitnessV1, type PerpetualPreparationWitnessV2 } from '@decision-hub/contracts-ts'
 import { assertCurrentPerpetualPublicationCostBinding, preparePerpetualSynthesis } from './perpetual-preparation.js'
+import { assertProtectionLegacySubmissionAllowed } from './perpetual-protection-declaration.js'
 import { authenticatedChildResearchSources, type ChildResearchSource, type PendingEvidenceDelivery } from './host/child-research-context.js'
 import { hasExactReviewerPrompt } from './reviewer-system-snapshot.js'
 import { finalizedCoverageSchema, type ChildEvidenceSource, type FinalizedChildSelection } from './finalized-coverage.js'
@@ -1082,6 +1083,9 @@ function perpetualCall(context: SynthesisReviewContext, call: SessionEventLike):
     if (canonical(Object.keys(args).sort()) !== canonical(['candidate', 'review_request'])) return null
     const candidate = parsePerpetualSynthesis(args.candidate), packet = parsePerpetualReviewPacket(args.review_request, candidate)
     perpetualAdmission(context, candidate, packet, call)
+    if (candidate.schema_version === 'research-decision-synthesis.v2') {
+      assertProtectionLegacySubmissionAllowed({ catalog: context.perpetualReviewOriginals, binding: context.perpetualBinding }, candidate)
+    }
     return { call, candidate, packet }
   } catch { return null }
 }

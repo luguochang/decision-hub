@@ -1,8 +1,8 @@
 import { defineTool as Zt, parameterSchemaSpecToJsonSchema as Qt } from "@deepseek-ai/dsh-tools";
-import { p as I, a as Xt, b as es, s as ts, c as ss, d as Ae, e as L, f as is, m as Me, q as rt, g as j, h as Tt, n as F, i as ns, j as Dt, k as Ne, l as rs, o as os, r as as, t as Ot, u as ds, v as cs, w as ls, x as us, y as hs, z as ot, A as _s, B as fs, C as ps, D as ms, E as gs, F as ws, H as v, M as vs, G as ys, I as bs, J as Ss, K as Is, L as qs, N as xs, O as ks, P as As, Q as Es, R as H, T as Cs, S as Rs, U as Ts, V as z, W as at, X as ze, Y as dt, Z as Ds, _ as Os, $ as Ms, a0 as Ns, a1 as js, a2 as Bs, a3 as Hs, a4 as te, a5 as ct, a6 as $s, a7 as Ps, a8 as Fs, a9 as Ls, aa as zs } from "./provider-input-mYdKiKMn.js";
+import { p as I, a as Xt, b as es, s as ts, c as ss, d as Ae, e as L, f as is, m as Me, q as rt, g as j, h as Tt, n as F, i as ns, j as Dt, k as Ne, l as rs, o as os, r as as, t as Ot, u as ds, v as cs, w as ls, x as us, y as hs, z as ot, A as _s, B as fs, C as ps, D as ms, E as gs, F as ws, H as v, M as vs, G as ys, I as bs, J as Ss, K as Is, L as qs, N as xs, O as ks, P as As, Q as Es, R as H, T as Cs, S as Rs, U as Ts, V as z, W as at, X as ze, Y as dt, Z as Ds, _ as Os, $ as Ms, a0 as Ns, a1 as js, a2 as Bs, a3 as Hs, a4 as te, a5 as ct, a6 as $s, a7 as Ps, a8 as Fs, a9 as Ls, aa as zs } from "./provider-input-DQkS8JMQ.js";
 import { createHash as X, timingSafeEqual as Us, randomUUID as Ee } from "node:crypto";
-import { r as Js, a as Ks, o as se, b as Ws, u as Vs, s as W, l as st, d as ge, c as oe, e as Gs, n as Ye, f as Ys, Z as Zs, g as lt, h as Qs, i as Xs, j as ei, k as ti, m as si, p as ii, q as ni, t as ri, v as ut, w as oi } from "./baseline-transport-CMVYRXyy.js";
-import { p as Ue } from "./synthesis-tool-schema-CZ1FsJUV.js";
+import { r as Js, a as Ks, o as se, b as Ws, u as Vs, s as W, l as st, d as ge, c as oe, e as Gs, n as Ye, f as Ys, Z as Zs, g as lt, h as Qs, i as Xs, j as ei, k as ti, m as si, p as ii, q as ni, t as ri, v as ut, w as oi } from "./baseline-transport-C5o3igSG.js";
+import { p as Ue } from "./synthesis-tool-schema-BlhoaPaw.js";
 import $ from "@deepseek-ai/schemastery";
 import { realpath as ai } from "node:fs/promises";
 import { isDeepStrictEqual as di } from "node:util";
@@ -2093,7 +2093,7 @@ function ln(s, e, t, i) {
   }), I(t.deriveMessages()) !== I(r.map((h) => h === d ? l : h))) throw pe();
   return !0;
 }
-const ae = "465b558e4934af2a2fdf6bc41f5cd539ff239b9334d6e735ce0eaa41a37ef8a5";
+const ae = "0fed581521e89c3bc2ac3e067c56c332546f19f4dbf3ed00f27f7326e600c862";
 function un(s, e, t) {
   const i = e.messages.filter((r) => r.source.kind === "subagent-report" || r.source.kind === "subagent-settled");
   if (!i.length) return e;

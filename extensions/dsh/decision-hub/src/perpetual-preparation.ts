@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { bodyHash, canonicalJson, parsePerpetualSynthesis, parsePerpetualReviewPacket, validatePerpetualReviewOriginals } from './perpetual-synthesis-protocol.js'
 import { primaryPerpetualSynthesis, type PerpetualSynthesis } from './perpetual-synthesis-protocol.js'
 import { prepareEventPerpetualSynthesis } from './perpetual-event-preparation.js'
+import { validateProtectionCompleteness } from './perpetual-protection-declaration.js'
 
 export interface PerpetualPreparationOptions {
   request_id: string
@@ -85,6 +86,7 @@ export function preparePerpetualSynthesis(raw: unknown, options: PerpetualPrepar
 
 export function prepareOrdinaryPerpetualSynthesis(raw: unknown, options: PerpetualPreparationOptions) {
   const draft: PerpetualSynthesisDraftV1 = perpetualSynthesisDraftV1Schema.parse(raw), catalog = options.review_originals
+  validateProtectionCompleteness({ draft, catalog, binding: options.binding })
   const server = (role: string): any => {
     const rows = catalog.originals.filter(row => row.source_kind === 'server_material' && row.role === role)
     if (rows.length !== 1) throw new Error('decision_hub_preparation_server_original_missing')

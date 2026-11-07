@@ -1,18 +1,18 @@
 import { createHash as b } from "node:crypto";
-import { F as q, G as S } from "./baseline-transport-CMVYRXyy.js";
+import { F as q, G as S } from "./baseline-transport-C5o3igSG.js";
 import { defineTool as I, parameterSchemaSpecToJsonSchema as C } from "@deepseek-ai/dsh-tools";
-import { ar as p, as as E, d as w, at as z, au as P, av as m, aw as T, ax as A, ay as j, az as N, ac as k, aA as F, aB as O, aC as D, aD as H, ah as J, aq as y, aE as R, aF as L } from "./provider-input-mYdKiKMn.js";
-import { s as B, a as G, d as M } from "./synthesis-tool-schema-CZ1FsJUV.js";
-const $ = "decision-hub-synthesis-tool", x = ["tools"], Y = "decision_hub_synthesis_submit", g = 1e6, U = {
+import { ar as p, as as E, d as w, at as P, au as z, av as m, aw as A, ax as T, ay as j, az as N, aA as O, ac as k, aB as F, aC as R, aD as D, aE as H, ah as J, aq as y, aF as L, aG as B } from "./provider-input-DQkS8JMQ.js";
+import { s as G, a as M, d as Y } from "./synthesis-tool-schema-BlhoaPaw.js";
+const x = "decision-hub-synthesis-tool", ee = ["tools"], U = "decision_hub_synthesis_submit", g = 1e6, V = {
   candidate: {
-    ...B,
+    ...G,
     required: !0,
     description: "The complete research-synthesis-candidate.v1 object. It must use the exact request_id and Evidence IDs from the canonical request and successful research results. Follow every nested field in this schema. horizons is a top-level sibling of causal_case. Every causal link requires both confirmation and invalidation. Put a mechanism explanation inside statement; do not replace the required fields with new keys. Lists of IDs must be unique. The canonical validator additionally enforces non-empty strings, probability bounds, list bounds and timezone-aware datetimes. Missing facts remain missing; do not invent evidence or calibrated probabilities."
   }
 };
-function V(n = {}) {
+function W(n = {}) {
   const l = I({
-    name: Y,
+    name: U,
     description: "For decision_v2, prepare one complete authored draft and call the independent foreground reviewer. A genuine needs_revision/rejected result includes concrete findings: within the SAME original Task/gen/tool/child/deadline budgets, gather allowed evidence, revise the complete draft, prepare it again and obtain a NEW independent child review. Preserve every old attempt. Only finalize the latest approved prepared_call_id; old approvals never authorize changed packets. Product code computes references; never calculate SHA256 or copy nested packets. The following single-review instructions apply to legacy protocols. Freeze the complete final Decision Hub research synthesis after all approved evidence work is complete. A final-review-required error freezes this exact candidate; use the single budgeted reviewer, then resubmit unchanged. Invalid schema must be corrected inside this DSH session; this Tool does not fetch data, publish, notify, or trade.",
     // Preserve the original raw arguments for provider attestation and the
     // existing representation-only normalizer. The visible nested contract
@@ -48,11 +48,11 @@ function V(n = {}) {
       if (i.action !== void 0) {
         const t = i.action === "prepare" ? E.parse(i) : S.parse(i), a = await n.reviewContext(e.agent, t.request_id, e.signal, e.callId);
         if (w(a.request.output_schema_ref) !== "decision_v2") throw new Error("decision_hub_cross_protocol_preparation");
-        if (n.providerInput && await n.providerInput(a, e.agent.id, e.callId, i, e.signal), e.signal.throwIfAborted(), t.action === "prepare") return z(a, i, e.callId);
-        const c = P(a, t.prepared_call_id, e.callId), u = m(a, c.candidate, c.review_request, e.callId), v = T(a);
+        if (n.providerInput && await n.providerInput(a, e.agent.id, e.callId, i, e.signal), e.signal.throwIfAborted(), t.action === "prepare") return P(a, i, e.callId);
+        const c = z(a, t.prepared_call_id, e.callId), u = m(a, c.candidate, c.review_request, e.callId), v = A(a);
         if (v.evidence.length === 0) return { schema_version: "decision-hub-synthesis-tool-result.v4", ...c, review_gate: u };
         if (u.status !== "matched" || u.reason !== "exact_target") throw new Error("decision_hub_finalized_coverage_review_required");
-        const _ = A(a, e.callId, v);
+        const _ = T(a, e.callId, v);
         if (_ === null) throw new Error("decision_hub_finalized_coverage_missing");
         const f = { schema_version: "decision-hub-synthesis-tool-result.v5", ...c, review_gate: u, coverage_delivery: _ };
         if (Buffer.byteLength(JSON.stringify(f), "utf8") > g)
@@ -65,7 +65,7 @@ function V(n = {}) {
       if (w(o.request.output_schema_ref) === "decision_v2") {
         const t = j(r), a = N(i.review_request, t);
         if (t.schema_version !== "research-decision-synthesis.v2" || a.schema_version !== "action-review-request.v2") throw new Error("decision_hub_perpetual_event_prepare_required");
-        return n.providerInput && await n.providerInput(o, e.agent.id, e.callId, i, e.signal), e.signal.throwIfAborted(), {
+        return n.providerInput && await n.providerInput(o, e.agent.id, e.callId, i, e.signal), e.signal.throwIfAborted(), O({ catalog: o.perpetualReviewOriginals, binding: o.perpetualBinding }, t), {
           schema_version: "decision-hub-synthesis-tool-result.v3",
           candidate: t,
           review_request: a,
@@ -76,23 +76,23 @@ function V(n = {}) {
       const s = k(o.request.output_schema_ref, r, p);
       e.signal.throwIfAborted(), n.providerInput && (await n.providerInput(o, e.agent.id, e.callId, i, e.signal), e.signal.throwIfAborted());
       const h = F(o, s, e.callId, p);
-      return { schema_version: O(s) ? "decision-hub-synthesis-tool-result.v2" : "decision-hub-synthesis-tool-result.v1", candidate: s, review_gate: h };
+      return { schema_version: R(s) ? "decision-hub-synthesis-tool-result.v2" : "decision-hub-synthesis-tool-result.v1", candidate: s, review_gate: h };
     }
-  }), d = C(U);
-  return { ...l, parameters: n.reviewContext === void 0 ? { ...d } : { ...G(M(d)) } };
+  }), d = C(V);
+  return { ...l, parameters: n.reviewContext === void 0 ? { ...d } : { ...M(Y(d)) } };
 }
-function ee(n) {
-  n.tools.register(V({
-    reviewContext: (l, d, i, e) => L(n.root, l, d, i, e),
-    providerInput: (l, d, i, e, r) => R(n.root, l, d, i, e, r)
+function te(n) {
+  n.tools.register(W({
+    reviewContext: (l, d, i, e) => B(n.root, l, d, i, e),
+    providerInput: (l, d, i, e, r) => L(n.root, l, d, i, e, r)
   }));
 }
 export {
-  Y as SYNTHESIS_TOOL_NAME,
-  ee as apply,
-  V as createSynthesisToolDefinition,
-  x as inject,
-  $ as name,
+  U as SYNTHESIS_TOOL_NAME,
+  te as apply,
+  W as createSynthesisToolDefinition,
+  ee as inject,
+  x as name,
   p as normalizeSynthesisCandidate
 };
 //# sourceMappingURL=synthesis-tool.js.map

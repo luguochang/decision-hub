@@ -13,6 +13,7 @@ import {
   type finalizedPerpetualSynthesisToolResultSchema,
 } from './final-review-gate.js'
 import { buildFinalizedCoverage } from './finalized-coverage.js'
+import { assertProtectionLegacySubmissionAllowed } from './perpetual-protection-declaration.js'
 import { verifySynthesisProviderInput } from './host/provider-input.js'
 import { isDecisionCandidate, parseSynthesisCandidate, type SynthesisCandidate } from './synthesis-protocol.js'
 import { decisionSynthesisToolParameters, perpetualSynthesisToolParameters, synthesisCandidateToolSchema } from './synthesis-tool-schema.js'
@@ -149,6 +150,7 @@ export function createSynthesisToolDefinition(config: SynthesisToolConfig = {}):
         if (candidate.schema_version !== 'research-decision-synthesis.v2' || packet.schema_version !== 'action-review-request.v2') throw new Error('decision_hub_perpetual_event_prepare_required')
         if (config.providerInput) await config.providerInput(context, exec.agent.id, exec.callId, args, exec.signal)
         exec.signal.throwIfAborted()
+        assertProtectionLegacySubmissionAllowed({ catalog: context.perpetualReviewOriginals, binding: context.perpetualBinding }, candidate)
         return { schema_version: 'decision-hub-synthesis-tool-result.v3', candidate, review_request: packet,
           review_gate: evaluatePerpetualFinalReviewGate(context, candidate, packet, exec.callId) }
       }

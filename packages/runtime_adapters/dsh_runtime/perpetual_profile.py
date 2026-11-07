@@ -120,6 +120,65 @@ def _root_material_view(materials):
     return encode_materials_view(share_catalog_originals(rendered, materials))
 
 
+def _protection_declaration_authoring(materials):
+    entry = materials.get("policies", {}).get("prepare_protection_policy")
+    if (
+        not isinstance(entry, dict)
+        or entry.get("body", {}).get("declaration_codec")
+        != "perpetual-protection-declaration.v1"
+    ):
+        return ""
+    original = {"ref": "<EXACT_ADMITTED_REF>", "hash": "<EXACT_ADMITTED_SHA256>"}
+    template = {
+        "schema_version": "perpetual-protection-declaration.v1",
+        "candidate_id": "<CURRENT_CANDIDATE_ID>", "instrument_id": "<FROZEN_INSTRUMENT_ID>",
+        "instrument_ref": {"ref": "<FROZEN_INSTRUMENT_REF>", "hash": "<FROZEN_INSTRUMENT_SHA256>"},
+        "reference": {
+            "price_type": "<FROZEN_PERMITTED_PRICE_TYPE>", "evidence_ref": original,
+            "value": "<AUTHOR_PRICE_FROM_ORIGINAL>", "provider_observed_at": "<ORIGINAL_UTC_Z>",
+            "received_at": "<ORIGINAL_RECEIPT_UTC_Z>",
+            "declared_max_age_seconds": "<AUTHOR_POSITIVE_INTEGER_REPLACE_WITHOUT_QUOTES>",
+            "age_rationale": "<AUTHOR_AGE_REASON>",
+        },
+        "stop_loss": "<AUTHOR_STOP_LOSS>", "take_profit": "<AUTHOR_TAKE_PROFIT>",
+        "distances": {"stop_loss_fraction": "<AUTHOR_SL_FRACTION>",
+                      "take_profit_fraction": "<AUTHOR_TP_FRACTION>",
+                      "rationale": "<AUTHOR_DISTANCE_REASON>", "basis_refs": [original]},
+        "narrative": "<AUTHOR_TIME_EXIT_INVALIDATION_APPLICABILITY>",
+    }
+    return (
+        "The authenticated frozen prepare_protection_policy applies only to ordinary open "
+        "candidates (also primary_draft inside an event wrapper). For every such candidate, "
+        "exit_ref must select a local role=exit_policy assumption. Keep the existing "
+        "assumption fields unchanged; its statement must be compact JSON with "
+        "lexicographically sorted keys at every object level, exactly "
+        "schema_version='perpetual-protection-declaration.v1', candidate_id, instrument_id, "
+        "instrument_ref, reference, stop_loss, take_profit, distances, narrative. reference "
+        "has exactly price_type, evidence_ref, value, provider_observed_at, received_at, "
+        "declared_max_age_seconds, age_rationale. distances has exactly stop_loss_fraction, "
+        "take_profit_fraction, rationale, basis_refs. Use the frozen candidate/instrument "
+        "identities, permitted price_type, exact admitted Evidence/catalog refs and their "
+        "hashes; all inner refs must also appear in this assumption.evidence_refs. "
+        "Price/value, SL/TP and distance fractions are positive decimal strings; original "
+        "times are UTC Z strings; declared_max_age_seconds is your explicit positive integer "
+        "research assumption with a reason, never a default 600 or a new source authority. "
+        "All fields must be supplied, not null. Preserve time-exit, invalidation and "
+        "applicability text in narrative. Do not invent missing prices, evidence, times or "
+        "distances; use permitted acquisition only while the original budgets/cutoff allow. "
+        "Missing inputs receive a readable prepare error before paid review. This checks "
+        "completeness, not price truth, freshness, mathematical correctness or economic "
+        "validity. Existing source/reviewer/approved-finalize gates remain required. "
+        "no_change/hold need not adopt this codec and must not be forced into open. Event "
+        "financial plans still belong exclusively to typed event_plan, not these assumptions. "
+        "The template below shows canonical key order only, not valid values. Replace EVERY "
+        "placeholder from actual originals or explicit author work; the age placeholder "
+        "becomes an integer without quotes. Never copy a placeholder as evidence or invent a "
+        "missing value.\nPROTECTION_DECLARATION_CANONICAL_TEMPLATE_JSON\n"
+    ) + json.dumps(
+        template, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ) + "\n"
+
+
 def build_perpetual_prompt(request, canonical_request, untrusted_data, materials):
     if not isinstance(materials, dict) or not materials:
         raise ValueError("perpetual_research_materials_unavailable")
@@ -520,7 +579,7 @@ def build_perpetual_prompt(request, canonical_request, untrusted_data, materials
         specialist_delegation_v3,
     )
 
-    prompt = specialist_delegation_v3(request, materials) + prompt
+    prompt = _protection_declaration_authoring(materials) + specialist_delegation_v3(request, materials) + prompt
     event_instructions = _event_scenario_authoring(request, materials)
     if event_instructions is None:
         return prompt

@@ -5,6 +5,7 @@ import { classifySavedReportReadError, perpetualReportPath, primarySavedPerpetua
 import { settingsApi } from '../api/decisionSettings'
 import { buildPerpetualReadingSnapshot, downloadPerpetualReading, renderPerpetualReadingHtml } from './perpetualReportExport'
 import { SavedPerpetualAction } from './PerpetualSavedAction'
+import { formatRecognizedProtectionStatement } from './protectionStatementText'
 
 const sideNames = { flat: '空仓', long: '多头', short: '空头' }
 const actionNames = { open: '开仓', add: '加仓', reduce: '减仓', close: '平仓', conditional: '条件动作', no_change: '维持' }
@@ -79,7 +80,7 @@ function CandidateDefinitionText({ report, role, references, title }: {
         const original: unknown = JSON.parse(row.body_json)
         const statement = original && typeof original === 'object' && 'statement' in original && typeof original.statement === 'string'
           ? original.statement : row.body_json
-        return <p key={reference.ref} style={{ whiteSpace: 'pre-wrap' }}>{statement}</p>
+        return <p key={reference.ref} style={{ whiteSpace: 'pre-wrap' }}>{role === 'exit_policy' ? formatRecognizedProtectionStatement(statement) : statement}</p>
       })}
   </section>
 }

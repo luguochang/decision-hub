@@ -84,6 +84,41 @@ def _ref(name, body):
     return {"ref": name, "hash": canonical_hash(body)}
 
 
+def _prepare_protection_policy(instrument_id, instrument_ref, target, target_ref):
+    if (
+        instrument_id not in {"okx:BTC-USDT-SWAP", "okx:ETH-USDT-SWAP"}
+        or target["price_basis"] != "trade_1m_close"
+    ):
+        return None
+    body = dict(
+        schema_version="perpetual-protection-prepare-policy.v1",
+        scope="ordinary_open",
+        declaration_codec="perpetual-protection-declaration.v1",
+        instrument_id=instrument_id,
+        instrument_ref=instrument_ref,
+        task_target_ref=target_ref,
+        permitted_reference_price_types=["trade"],
+    )
+    return {"body": body, "ref": _ref("decision-policy:prepare_protection_policy.v1", body)}
+
+
+def _authenticate_prepare_protection_policy(admission, instrument_id, instrument_ref):
+    if "prepare_protection_policy" not in admission["policies"]:
+        return
+    expected = _prepare_protection_policy(
+        instrument_id, instrument_ref, admission["candidate_target"],
+        admission["candidate_target_ref"],
+    )
+    if (
+        expected is None
+        or admission["policies"]["prepare_protection_policy"] != expected
+        or admission["context"]["instrument_id"] != instrument_id
+        or admission["context"]["instrument_ref"] != instrument_ref
+        or admission["candidate_target"]["instrument_ref"] != instrument_ref
+    ):
+        raise ValueError("perpetual_research_protection_policy_invalid")
+
+
 def _method_body(dependencies):
     return dict(
         schema_version="perpetual-comparison-method.v1",
@@ -351,6 +386,9 @@ def _authenticate_admission(session, admission, *, purpose="active_research"):
     from .perpetual_research_inputs import read_effective_inputs_in_session
 
     values = read_effective_inputs_in_session(session, admission, purpose=purpose).effective_values
+    _authenticate_prepare_protection_policy(
+        admission, partition.instrument_id, values.instrument.model_dump(mode="json")
+    )
     source = OKXPerpetualOriginalReader(RawBodyArchive(Path(admission["archive_root"])))
     if "event_agenda" in admission:
         from .perpetual_event_agenda import read_event_agenda_in_session
@@ -724,6 +762,12 @@ class PerpetualResearchBindingService:
         )
         target_body = target.model_dump(mode="json")
         target_ref = _ref("perp-pending-target:" + canonical_hash(run_id), target_body)
+        protection_policy = _prepare_protection_policy(
+            partition.instrument_id, values.instrument.model_dump(mode="json"),
+            target_body, target_ref,
+        )
+        if protection_policy is not None:
+            policies["prepare_protection_policy"] = protection_policy
         rule = PublicationAnchorRuleV1.model_validate(
             dict(
                 schema_version="publication-anchor-rule.v1",
