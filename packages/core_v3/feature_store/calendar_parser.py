@@ -5,6 +5,7 @@ import re
 from datetime import date, datetime, time
 from typing import Literal
 
+from packages.core_v3.feature_store.calendar_bls import yearly_rows
 from packages.core_v3.feature_store.calendar_html import Document, Node
 from packages.core_v3.feature_store.calendar_models import (
     CalendarSourceSpec,
@@ -119,6 +120,8 @@ def parse_calendar(
             rows = _fed_rows(document, checked)
         elif checked.kind == "bea_yearly":
             rows = _bea_rows(document, checked)
+        elif checked.kind == "bls_yearly":
+            rows = yearly_rows(document, checked)
         else:
             raise unavailable("source_schema_unverified")
         result: list[ParsedCalendarEvent] = []
