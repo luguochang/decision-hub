@@ -1,5 +1,9 @@
 # Decision Hub
 
+> **项目已于 2026-12-17 停止维护。** 请先阅读[归档说明与版本索引](ARCHIVE.md)。下文为历史记录，旧的开发计划和自动运行指令已失效。
+
+## 归档前的项目说明
+
 > 当前入口（2026-10-18）：[事前决策产品总控](docs/design/decision-product-control-2026-10-17/00_MASTER_CONTROL.md)与[实施记录](docs/design/decision-product-control-2026-10-17/EXECUTION_LOG.md)。用户已批准review-5及OKX永续建议/纸面验证并恢复实施，当前D1真实主链恢复中；产品尚未签收。下方旧阶段的“当前/完成/唯一下一步”只对其日期及范围成立，不覆盖本入口。
 
 > 10月10日历史：正式55曾在线，完整报告/复查未通过；记录见[两天多执行复盘](docs/design/market-risk-v1/PROGRESS_REVIEW_2026-10-10.md)。原需求沿[原33项清单](docs/design/market-risk-v1/IMPLEMENTATION_CHECKLIST.md)由新总控继承，不因换入口删除。
