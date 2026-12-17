@@ -7,6 +7,7 @@ export default defineConfig({
         index: 'src/index.ts',
         'research-tool': 'src/research-tool.ts',
         'synthesis-tool': 'src/synthesis-tool.ts',
+        'reviewer-tool': 'src/reviewer-tool.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,
