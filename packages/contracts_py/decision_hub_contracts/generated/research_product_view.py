@@ -47,8 +47,8 @@ class ResearchInboxItem(BaseModel):
     scheduled_at: AwareDatetime | None
     next_recheck_at: AwareDatetime | None
     notification_status: Literal["not_applicable", "pending", "retry_wait", "delivered", "failed"]
-    domain_pack_ref: Annotated[str, Field(min_length=1)]
-    role_profile_ref: Annotated[str, Field(min_length=1)]
+    domain_pack_ref: Annotated[str | None, Field(min_length=1)]
+    role_profile_ref: Annotated[str | None, Field(min_length=1)]
     created_at: AwareDatetime
     updated_at: AwareDatetime
 
@@ -69,14 +69,18 @@ class ResearchVersionLineage(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    domain_pack_ref: Annotated[str, Field(min_length=1)]
-    domain_pack_version: Annotated[str, Field(min_length=1)]
-    role_profile_ref: Annotated[str, Field(min_length=1)]
+    domain_pack_ref: Annotated[str | None, Field(min_length=1)]
+    domain_pack_version: Annotated[str | None, Field(min_length=1)]
+    role_profile_ref: Annotated[str | None, Field(min_length=1)]
     runtime_id: Annotated[str, Field(min_length=1)]
     runtime_version: Annotated[str, Field(min_length=1)]
     capability_versions: list[CapabilityVersion]
-    gate_policy_ref: Annotated[str, Field(min_length=1)]
-    source_registry_ref: Annotated[str, Field(min_length=1)]
+    gate_policy_ref: Annotated[str | None, Field(min_length=1)]
+    source_registry_ref: Annotated[str | None, Field(min_length=1)]
+    pack_basis: Literal["saved_pack", "unavailable", "invalid"] | None = "unavailable"
+    request_basis: Literal["saved_request", "unavailable", "invalid"] | None = "unavailable"
+    unverified_fields: list[str] | None = []
+    pack_receipt_ref: str | None = None
 
 
 class RequirementReadinessItem(BaseModel):
@@ -146,6 +150,19 @@ class ResearchObservabilityView(BaseModel):
         extra="forbid",
     )
     schema_version: Literal["research-observability-view.v1"]
+    coverage_basis: (
+        Literal[
+            "saved_result",
+            "saved_request",
+            "saved_task_request",
+            "saved_checkpoint",
+            "round_request_only",
+            "unavailable",
+            "invalid",
+        ]
+        | None
+    ) = None
+    coverage_cutoff_at: AwareDatetime | None = None
     run_id: Annotated[str, Field(min_length=1)]
     versions: ResearchVersionLineage
     readiness: list[RequirementReadinessItem]
@@ -185,8 +202,22 @@ class ResearchValueEvaluation(BaseModel):
     artifact_id: str | None
     evaluation_version: Annotated[str, Field(min_length=1)]
     mode: Literal["directional", "research_only", "failed"]
-    hard_coverage_ratio: Annotated[float, Field(ge=0.0, le=1.0)]
-    soft_coverage_ratio: Annotated[float, Field(ge=0.0, le=1.0)]
+    coverage_basis: (
+        Literal[
+            "saved_result",
+            "saved_request",
+            "saved_task_request",
+            "saved_checkpoint",
+            "round_request_only",
+            "unavailable",
+            "invalid",
+        ]
+        | None
+    ) = None
+    coverage_basis_ref: str | None = None
+    coverage_cutoff_at: AwareDatetime | None = None
+    hard_coverage_ratio: Annotated[float | None, Field(ge=0.0, le=1.0)]
+    soft_coverage_ratio: Annotated[float | None, Field(ge=0.0, le=1.0)]
     accepted_evidence_count: Annotated[int, Field(ge=0)]
     rejected_evidence_count: Annotated[int, Field(ge=0)]
     typed_fact_count: Annotated[int, Field(ge=0)]
@@ -213,3 +244,108 @@ class EvolutionCandidateSummary(BaseModel):
     input_refs: list[str]
     stages: list[Literal["replay", "holdout", "shadow"]]
     owner_status: Literal["not_ready", "pending_owner_review", "promoted", "retained", "rejected"]
+
+
+class ResearchUsageCall(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    ordinal: Annotated[int, Field(ge=1)]
+    kind: Literal["model", "compaction"]
+    turn: Annotated[int | None, Field(ge=0)]
+    step: Annotated[int | None, Field(ge=0)]
+    attempt: Annotated[int, Field(ge=1)]
+    provider: str | None
+    model: str | None
+    state: Literal["finalized", "failed", "incomplete"]
+    usage_source: Literal["final", "stream", "none"]
+    started_at: AwareDatetime | None
+    observed_at: AwareDatetime | None
+    input_tokens: Annotated[int | None, Field(ge=0)]
+    output_tokens: Annotated[int | None, Field(ge=0)]
+    cache_read_tokens: Annotated[int | None, Field(ge=0)]
+    cache_write_tokens: Annotated[int | None, Field(ge=0)]
+    reasoning_tokens: Annotated[int | None, Field(ge=0)]
+    total_tokens: Annotated[int | None, Field(ge=0)]
+    issues: list[str]
+
+
+class ResearchToolAttempt(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    ordinal: Annotated[int, Field(ge=1)]
+    call_id: str
+    kind: Literal["research", "other"]
+    state: Literal["succeeded", "failed", "incomplete"]
+    failure_kind: Literal["argument_validation", "tool_error"] | None
+
+
+class ResearchUsageSession(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    session_id: str
+    role: Literal["main", "delegated"]
+    model_steps: Annotated[int, Field(ge=0)]
+    usage_samples: Annotated[int, Field(ge=0)]
+    recorded_tokens: Annotated[int | None, Field(ge=0)]
+    status: Literal["accounted", "partial"]
+    issues: list[str]
+    archive_sha256: str
+    calls: list[ResearchUsageCall] | None = None
+    tool_attempts: list[ResearchToolAttempt] | None = None
+    tool_issues: list[str] | None = None
+
+
+class UsageCollectionView(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    run_id: str
+    session_id: str
+    generation: Annotated[int, Field(ge=0)]
+    status: Literal["pending", "waiting_archive", "partial", "captured", "retry_wait"]
+    checked_at: AwareDatetime | None
+    next_check_at: AwareDatetime
+    attempts: Annotated[int, Field(ge=0)]
+    last_snapshot_id: str | None
+    error_code: str | None
+
+
+class ResearchUsageView(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    schema_version: Literal["research-usage-view.v1"]
+    run_id: str
+    status: Literal["partial", "unavailable"]
+    sessions: list[ResearchUsageSession]
+    total_run_tokens: None
+    estimated_cost_usd: None
+    limitations: list[str]
+    observed_at: AwareDatetime
+
+
+class ResearchUsageSnapshot(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    schema_version: Literal["research-usage-snapshot.v1"]
+    snapshot_id: str
+    run_id: str
+    recorded_at: AwareDatetime
+    accounting_version: str
+    session_generation: Annotated[int | None, Field(ge=0)]
+    payload_sha256: str
+    view: ResearchUsageView
+
+
+class ResearchUsageSnapshotPage(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    items: list[ResearchUsageSnapshot]
+    total: Annotated[int, Field(ge=0)]
+    offset: Annotated[int, Field(ge=0)]
+    limit: Annotated[int, Field(ge=1)]

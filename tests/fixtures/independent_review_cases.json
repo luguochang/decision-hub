@@ -1,0 +1,410 @@
+[
+  {
+    "name": "structured-unknown-preserved",
+    "valid": true,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-receipt-evidence",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled",
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "untrusted-producer-field",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ],
+      "producer_authenticated": true
+    }
+  },
+  {
+    "name": "untrusted-source-result-hash",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ],
+      "source_result_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "name": "scalar-limitations",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": "保留",
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing-reviewer-version",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-scope",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "direction"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "bad-effect",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "effect_on_report": "low_risk",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "effect-coercion",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": 1,
+          "effect_on_report": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing-fourth-effect",
+    "valid": false,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "bounded",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": [
+        {
+          "issue_id": "issue-controlled",
+          "severity": "important",
+          "blocking_scope": [
+            "direction",
+            "report"
+          ],
+          "evidence_refs": [
+            "ev-controlled"
+          ],
+          "status": "deferred",
+          "disposition": "unresolved",
+          "resolution_evidence_refs": [],
+          "effect_on_direction": "unknown",
+          "effect_on_tail_risk": "unknown",
+          "effect_on_monitor": "unknown",
+          "reason": "保留方向和报告限制，等待真正补证。"
+        }
+      ]
+    }
+  },
+  {
+    "name": "empty-accepted-shape",
+    "valid": true,
+    "payload": {
+      "schema_version": "independent-review-receipt.v2",
+      "role": "independent_reviewer",
+      "target_claim": "受控冻结结论；仅用于工程控制。",
+      "evidence_refs": [
+        "ev-controlled"
+      ],
+      "challenge": "实际证据不足以证明量化方向资格。",
+      "resolution": "accepted",
+      "limitations": [
+        "没有金融校准原件。"
+      ],
+      "reviewer_version": "decision-hub-frozen-reviewer.v2",
+      "issues": []
+    }
+  }
+]

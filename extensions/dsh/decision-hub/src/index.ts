@@ -1,12 +1,13 @@
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { DecisionHubHostBridge, resolveHostConfig, type HostPluginConfig } from './host/bridge.js'
+import { registerSynthesisReviewContext } from './final-review-gate.js'
 
 export { DecisionHubHostBridge, resolveHostConfig }
 export type { HostPluginConfig }
 
 export const name = 'decision-hub'
-export const inject = ['webServer', 'sessionController', 'workspaceRegistry', 'connection']
+export const inject = ['webServer', 'sessionController', 'workspaceRegistry', 'connection', 'llm', 'agents']
 
 export const Config: z<HostPluginConfig> = z.object({
   hubBaseUrl: z.string().default('http://127.0.0.1:8000'),
@@ -20,6 +21,7 @@ export const Config: z<HostPluginConfig> = z.object({
   maxBodyBytes: z.natural().min(1).default(1_200_000),
   operationTimeoutMs: z.natural().min(1).default(30_000),
   callbackTimeoutMs: z.natural().min(1).default(5_000),
+  modelBindingTimeoutMs: z.natural().min(1_000).max(30_000).default(30_000),
   callbackAttempts: z.natural().min(1).max(5).default(3),
   ownerId: z.string().default('dsh-web-owner'),
   runtimeMode: z.union(['live', 'replay']).default('live'),
@@ -30,5 +32,14 @@ export const Config: z<HostPluginConfig> = z.object({
 
 export function apply(ctx: Context, config: HostPluginConfig): void {
   const bridge = new DecisionHubHostBridge(ctx as never, resolveHostConfig(config))
-  ctx.effect(() => bridge.start(), 'decision-hub.host-bridge')
+  ctx.effect(() => {
+    const unregister = registerSynthesisReviewContext(ctx.root, bridge.resolveSynthesisReviewContext.bind(bridge), bridge.resolveCurrentSynthesisReviewContext.bind(bridge))
+    try {
+      const stop = bridge.start()
+      return () => { unregister(); stop() }
+    } catch (error) {
+      unregister()
+      throw error
+    }
+  }, 'decision-hub.host-bridge')
 }

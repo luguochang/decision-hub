@@ -1,27 +1,36 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import cast
+from datetime import UTC, datetime
+from typing import Annotated, Literal, cast
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from packages.contracts_py.decision_hub_contracts import (
     EvidenceCandidate,
     FactEnvelope,
+    IndependentReviewReceiptV2,
     ResearchCapabilityResult,
     ResearchSessionRequest,
     ResearchSynthesisCandidate,
+)
+from packages.kernel.decision_hub_kernel.application.research_review import (
+    independent_review_receipt_hash,
 )
 from packages.kernel.decision_hub_kernel.ports.runtime import AgentExecutionError
 
 from .client import DshSdkNotification
 
-_RESEARCH_TOOL_NAMES = frozenset(
-    {"decision_hub_research", "research_capability_execute"}
-)
+_RESEARCH_TOOL_NAMES = frozenset({"decision_hub_research", "research_capability_execute"})
 _SYNTHESIS_TOOL_NAME = "decision_hub_synthesis_submit"
+# The Web preset exposes the product's isolated reviewer as a distinct tool;
+# its successful result is still a subagent-owned review receipt and must be
+# bound to the preceding call for attestation.
+_SUBAGENT_TOOL_NAMES = frozenset({"subagent", "dsh.internal.subagent", "subagent_reviewer"})
+_REVIEW_RECEIPT_SCHEMA = "independent-review-receipt.v1"
 _MAX_EMBEDDED_JSON_BYTES = 1_000_000
 
 
@@ -30,6 +39,58 @@ class AttestedCapabilityResult:
     tool_call_id: str
     result: ResearchCapabilityResult
     declared_request_id: str | None = None
+
+
+@dataclass(frozen=True)
+class AttestedReviewReceipt:
+    receipt_hash: str
+    role: Literal["independent_reviewer"]
+    target_claim: str
+    evidence_refs: list[str]
+    challenge: str
+    resolution: Literal["accepted", "bounded", "requires_new_evidence", "rejected"]
+    limitations: list[str]
+    created_at: datetime
+    # Public Review uses its historical six-field hash; V2 retains full effects.
+    summary_hash: str | None = None
+    structured_receipt: IndependentReviewReceiptV2 | None = None
+    tool_call_id: str | None = None
+    call_event_index: int | None = None
+    result_event_index: int | None = None
+    wrapper_json: str | None = None
+
+
+@dataclass(frozen=True)
+class AttestedSynthesisCapture:
+    candidate: ResearchSynthesisCandidate
+    call_id: str
+    call_event_index: int
+    result_event_index: int
+    payload_occurrence: int
+    payload_path: tuple[str | int | None, ...]
+    candidate_payload_hash: str
+    call_seq: int | None
+    result_seq: int | None
+
+
+class _IndependentReviewReceipt(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    schema_version: Literal["independent-review-receipt.v1"]
+    role: Literal["independent_reviewer"]
+    target_claim: Annotated[str, Field(min_length=1)]
+    evidence_refs: Annotated[list[str], Field(min_length=1)]
+    challenge: Annotated[str, Field(min_length=1)]
+    resolution: Literal["accepted", "bounded", "requires_new_evidence", "rejected"]
+    limitations: list[str] = Field(default_factory=list)
+
+    @field_validator("limitations", mode="before")
+    @classmethod
+    def _normalize_single_limitation(cls, value: object) -> object:
+        # The product contract remains an array. A reviewer may naturally emit
+        # one limitation as a JSON string; normalize that losslessly instead of
+        # discarding an otherwise valid, evidence-bound independent receipt.
+        return [value] if isinstance(value, str) else value
 
 
 def attest_evidence_candidates(
@@ -117,9 +178,7 @@ def extract_attested_capability_results(
         if event_type not in {"tool/result", "tool/call-result"} or call_id is None:
             continue
         tool_name = _tool_name(data) or tool_names.get((session_id, call_id))
-        if tool_name is None or not any(
-            tool_name.endswith(name) for name in _RESEARCH_TOOL_NAMES
-        ):
+        if tool_name is None or not any(tool_name.endswith(name) for name in _RESEARCH_TOOL_NAMES):
             continue
         if _tool_result_failed(data):
             continue
@@ -149,9 +208,25 @@ def extract_attested_synthesis_candidates(
 ) -> list[ResearchSynthesisCandidate]:
     """Return successful synthesis captures proven by an exact DSH Tool call/result pair."""
 
-    calls: dict[tuple[str, str], str] = {}
-    candidates: list[ResearchSynthesisCandidate] = []
-    for notification in notifications:
+    return [
+        capture.candidate
+        for capture in extract_attested_synthesis_captures(
+            notifications,
+            expected_session_id=expected_session_id,
+        )
+    ]
+
+
+def extract_attested_synthesis_captures(
+    notifications: Sequence[DshSdkNotification],
+    *,
+    expected_session_id: str,
+) -> list[AttestedSynthesisCapture]:
+    """The original matching traversal, with its exact indices; no generation inference."""
+
+    calls: dict[tuple[str, str], tuple[str, int, int | None]] = {}
+    captures: list[AttestedSynthesisCapture] = []
+    for index, notification in enumerate(notifications):
         event = _session_event(notification)
         if event is None:
             continue
@@ -162,7 +237,7 @@ def extract_attested_synthesis_candidates(
             identity = _typed_tool_identity(data, item_type="tool-call")
             if identity is not None:
                 call_id, tool_name = identity
-                calls[(session_id, call_id)] = tool_name
+                calls[(session_id, call_id)] = (tool_name, index, _event_seq(notification))
             continue
         if event_type not in {"tool/result", "tool/call-result"}:
             continue
@@ -171,17 +246,654 @@ def extract_attested_synthesis_candidates(
             continue
         # The result payload is untrusted. Resolve the tool name only from the
         # preceding typed call event with the same Session and call identity.
-        if calls.get((session_id, call_id)) != _SYNTHESIS_TOOL_NAME:
+        call = calls.get((session_id, call_id))
+        if call is None or call[0] != _SYNTHESIS_TOOL_NAME:
             continue
         if _tool_result_failed(data):
             continue
-        for payload in _schema_payloads(data, "research-synthesis-candidate.v1"):
+        # A malformed new product wrapper cannot fall back to final model prose
+        # as a legacy submission. Only this exact successful synthesis pair is
+        # inspected; quoted candidate fields and other tools confer no authority.
+        wrappers = [
+            payload
+            for payload, path in _schema_payloads_with_path(
+                data, "decision-hub-synthesis-tool-result.v1"
+            )
+            if not any(
+                part in {"candidate", "candidate_json", "review_gate"}
+                for part in path
+                if isinstance(part, str)
+            )
+        ]
+        for wrapper in wrappers:
+            try:
+                if set(wrapper) != {"schema_version", "candidate", "review_gate"}:
+                    raise ValueError("wrapper_fields")
+                ResearchSynthesisCandidate.model_validate(wrapper["candidate"])
+            except (ValueError, ValidationError) as exc:
+                raise AgentExecutionError(
+                    "dsh_protocol_invalid",
+                    "Final review Tool proof is invalid",
+                    cause_code="final_review_gate_invalid",
+                ) from exc
+        for occurrence, (payload, path) in enumerate(
+            _schema_payloads_with_path(data, "research-synthesis-candidate.v1")
+        ):
             try:
                 candidate = ResearchSynthesisCandidate.model_validate(payload)
             except ValidationError:
                 continue
-            candidates.append(candidate)
-    return candidates
+            encoded = json.dumps(
+                candidate.model_dump(mode="json"),
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+                allow_nan=False,
+            )
+            captures.append(
+                AttestedSynthesisCapture(
+                    candidate,
+                    call_id,
+                    call[1],
+                    index,
+                    occurrence,
+                    ("payload", "event", "data", *path),
+                    hashlib.sha256(encoded.encode()).hexdigest(),
+                    call[2],
+                    _event_seq(notification),
+                )
+            )
+    return captures
+
+
+def _event_seq(notification: DshSdkNotification) -> int | None:
+    event = notification.payload.get("event")
+    value = event.get("seq") if isinstance(event, Mapping) else None
+    return value if type(value) is int and value >= 0 else None
+
+
+def extract_attested_review_receipts(
+    notifications: Sequence[DshSdkNotification],
+    *,
+    expected_session_id: str,
+    allowed_evidence_ids: frozenset[str],
+    fallback_created_at: datetime,
+) -> list[AttestedReviewReceipt]:
+    """Project strict reviewer receipts from matched native subagent calls.
+
+    The subagent text remains an internal receipt until the result mapper binds
+    it to one immutable result hash. Only a successful result matched to a
+    preceding call in the same Session, with a closed shape and retained
+    Evidence IDs, can reach that binding step.
+    """
+
+    calls: set[tuple[str, str]] = set()
+    reviews: dict[str, AttestedReviewReceipt] = {}
+    for notification in notifications:
+        event = _session_event(notification)
+        if event is None:
+            continue
+        event_type, data, session_id = event
+        if session_id != expected_session_id:
+            continue
+        if event_type == "tool/call":
+            identity = _typed_tool_identity(data, item_type="tool-call")
+            if identity is not None and identity[1] in _SUBAGENT_TOOL_NAMES:
+                calls.add((expected_session_id, identity[0]))
+            continue
+        if event_type not in {"tool/result", "tool/call-result"}:
+            continue
+        call_id = _typed_tool_result_call_id(data)
+        if call_id is None or (session_id, call_id) not in calls or _tool_result_failed(data):
+            continue
+        # A V2 wrapper preserves the rejected first output as audit evidence.
+        # It must never also promote that output through the legacy V1 reader.
+        if any(
+            wrapper.get("schema_version") == "decision-hub-frozen-review-result.v2"
+            for wrapper in _returned_review_wrappers(data, call_id)
+        ):
+            continue
+        for payload in _schema_payloads(data, _REVIEW_RECEIPT_SCHEMA):
+            try:
+                receipt = _IndependentReviewReceipt.model_validate(payload)
+            except ValidationError:
+                continue
+            refs = receipt.evidence_refs
+            if len(refs) != len(set(refs)) or not set(refs) <= allowed_evidence_ids:
+                continue
+            if any(not item.strip() for item in receipt.limitations):
+                continue
+            digest = independent_review_receipt_hash(
+                role=receipt.role,
+                target_claim=receipt.target_claim,
+                evidence_refs=refs,
+                challenge=receipt.challenge,
+                resolution=receipt.resolution,
+                limitations=receipt.limitations,
+            )
+            reviews[digest] = AttestedReviewReceipt(
+                receipt_hash=digest,
+                role=receipt.role,
+                target_claim=receipt.target_claim,
+                evidence_refs=refs,
+                challenge=receipt.challenge,
+                resolution=receipt.resolution,
+                limitations=receipt.limitations,
+                created_at=_event_time(notification, fallback_created_at),
+            )
+    legacy = list(reviews.values())
+    return [
+        *legacy,
+        *extract_structured_review_receipts(
+            notifications,
+            expected_session_id=expected_session_id,
+            allowed_evidence_ids=allowed_evidence_ids,
+            fallback_created_at=fallback_created_at,
+        ),
+    ]
+
+
+def structured_review_references_valid(
+    receipt: IndependentReviewReceiptV2,
+    allowed: frozenset[str],
+) -> bool:
+    """Finding consistency only; accepted/PIT effects are checked by Kernel."""
+
+    def valid(refs: list[str]) -> bool:
+        return len(refs) == len(set(refs)) and set(refs) <= allowed
+
+    if (
+        not valid(receipt.evidence_refs)
+        or not receipt.challenge.strip()
+        or not receipt.reviewer_version.strip()
+        or any(not item.strip() for item in receipt.limitations)
+        or len(receipt.issues) != len({item.issue_id for item in receipt.issues})
+    ):
+        return False
+    if not receipt.issues and receipt.resolution != "accepted":
+        return False
+    return all(
+        issue.issue_id.strip()
+        and issue.reason.strip()
+        and valid(issue.evidence_refs)
+        and valid(issue.resolution_evidence_refs)
+        and len(issue.blocking_scope) == len(set(issue.blocking_scope))
+        and (issue.status != "answered" or issue.disposition == "accepted")
+        and (issue.status != "rejected" or issue.disposition == "rebutted")
+        and (issue.status not in {"open", "deferred"} or issue.disposition == "unresolved")
+        for issue in receipt.issues
+    )
+
+
+def _returned_review_wrappers(data: Mapping[str, object], call_id: str):
+    """Only the actual root Tool return, never prose quoting another wrapper."""
+    typed = list(_typed_content_items(data, "tool-result"))
+    rows = typed or [data]
+    rows = [row for row in rows if _string(row, "toolCallId", "callId", "id") == call_id]
+    if len(rows) != 1:
+        return
+    row = rows[0]
+    values: list[object] = []
+    content = row.get("content")
+    if isinstance(content, list):
+        for block in content:
+            if isinstance(block, Mapping) and block.get("type") == "text":
+                values.append(block.get("text"))
+    else:
+        values.extend(row[key] for key in ("value", "result", "output") if key in row)
+    for value in values:
+        if isinstance(value, str):
+            if len(value.encode("utf-8")) > _MAX_EMBEDDED_JSON_BYTES:
+                continue
+            try:
+                # Duplicated JSON keys cannot attest one exact product return.
+                value = json.loads(value, object_pairs_hook=_unique_pairs)
+            except (ValueError, TypeError):
+                continue
+        if isinstance(value, Mapping) and value.get("schema_version") in {
+            "decision-hub-frozen-review-result.v1",
+            "decision-hub-frozen-review-result.v2",
+        }:
+            yield value
+
+
+def _unique_pairs(items: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("review_duplicate_json_key")
+        result[key] = value
+    return result
+
+
+def _validated_review_repair(
+    value: Mapping[str, object],
+    allowed_evidence_ids: frozenset[str],
+) -> bool:
+    repair = value.get("schema_repair")
+    if repair is None:
+        return True
+    if not isinstance(repair, Mapping) or set(repair) != {
+        "schema_version",
+        "attempt",
+        "child_parent_session_id",
+        "invalid_output_json",
+        "invalid_output_sha256",
+        "validation_errors",
+        "repair_prompt",
+        "repair_prompt_sha256",
+        "event_start_seq",
+        "event_end_seq",
+        "events_json",
+        "events_sha256",
+    }:
+        return False
+    binding = value.get("binding")
+    if (
+        repair.get("schema_version") != "decision-hub-review-schema-repair.v1"
+        or type(repair.get("attempt")) is not int
+        or repair.get("attempt") != 1
+        or not isinstance(binding, Mapping)
+        or repair.get("child_parent_session_id") != binding.get("sessionId")
+        or not isinstance(repair.get("validation_errors"), list)
+        or not 1 <= len(cast(list[object], repair["validation_errors"])) <= 16
+        or any(
+            not isinstance(item, str) or not 1 <= len(item) <= 512
+            for item in cast(list[object], repair["validation_errors"])
+        )
+    ):
+        return False
+    for name in ("invalid_output", "repair_prompt", "events"):
+        field = name if name == "repair_prompt" else name + "_json"
+        text = repair.get(field)
+        if (
+            not isinstance(text, str)
+            or len(text.encode()) > (32_000 if name == "repair_prompt" else 1_000_000)
+            or hashlib.sha256(text.encode()).hexdigest() != repair.get(name + "_sha256")
+        ):
+            return False
+    try:
+        before = json.loads(
+            cast(str, repair["invalid_output_json"]),
+            object_pairs_hook=_unique_pairs,
+        )
+        events = json.loads(cast(str, repair["events_json"]), object_pairs_hook=_unique_pairs)
+        if (
+            not isinstance(before, dict)
+            or set(before) != {"kind", "runId", "output"}
+            or before["kind"] != "foreground"
+            or before["runId"] != value["child_session_id"]
+        ):
+            return False
+        invalid = list(_schema_payloads(before["output"], "independent-review-receipt.v2"))
+        if len(invalid) == 1:
+            try:
+                receipt = IndependentReviewReceiptV2.model_validate(invalid[0])
+                if receipt.target_claim == value[
+                    "expected_target_claim"
+                ] and structured_review_references_valid(receipt, allowed_evidence_ids):
+                    return False
+            except ValidationError:
+                pass
+        if (
+            not isinstance(events, list)
+            or not events
+            or any(
+                not isinstance(event, dict) or type(event.get("seq")) is not int for event in events
+            )
+            or any(events[i]["seq"] <= events[i - 1]["seq"] for i in range(1, len(events)))
+            or events[0]["seq"] != repair["event_start_seq"]
+            or events[-1]["seq"] != repair["event_end_seq"]
+        ):
+            return False
+        prompts = [event for event in events if event.get("type") == "user/message"]
+        ends = [event for event in events if event.get("type") == "turn/end"]
+        if len(prompts) != 1 or len(ends) != 1 or ends[0]["data"]["reason"]["kind"] != "completed":
+            return False
+        message = prompts[0]["data"].get("message", prompts[0]["data"])
+        if message.get("source", {}).get("kind") != "user" or message.get("content") != [
+            {"type": "text", "text": repair["repair_prompt"]}
+        ]:
+            return False
+        answers = [
+            event["data"]["message"]["content"]
+            for event in events
+            if event.get("type") == "assistant/message" and event["data"]["message"].get("content")
+        ]
+        return bool(
+            answers
+            and answers[-1] == cast(Mapping[str, object], value["original_output"])["output"]
+        )
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+        return False
+
+
+def _validated_review_wrapper(
+    value: Mapping[str, object],
+    session_id: str,
+    allowed_evidence_ids: frozenset[str] = frozenset(),
+) -> bool:
+    keys = {
+        "schema_version",
+        "binding",
+        "freeze_call_id",
+        "freeze_seq",
+        "candidate_json",
+        "candidate_sha256",
+        "expected_target_claim",
+        "actual_prompt",
+        "actual_prompt_sha256",
+        "child_session_id",
+        "original_output",
+    }
+    if value.get("schema_version") == "decision-hub-frozen-review-result.v2":
+        keys.add("schema_repair")
+    binding, output = value.get("binding"), value.get("original_output")
+    if (
+        set(value) != keys
+        or not isinstance(binding, Mapping)
+        or set(binding) != {"runId", "requestHash", "sessionId", "requestId", "generation"}
+        or binding.get("sessionId") != session_id
+        or type(binding.get("generation")) is not int
+        or cast(int, binding["generation"]) < 1
+        or not isinstance(output, Mapping)
+        or set(output) != {"kind", "runId", "output"}
+        or output.get("kind") != "foreground"
+        or output.get("runId") != value.get("child_session_id")
+        or not isinstance(value.get("child_session_id"), str)
+        or not value["child_session_id"]
+        or not isinstance(output.get("output"), list)
+        or type(value.get("freeze_seq")) is not int
+        or cast(int, value["freeze_seq"]) < 0
+    ):
+        return False
+    for key in ("runId", "requestHash", "sessionId", "requestId"):
+        if not isinstance(binding.get(key), str) or not binding[key]:
+            return False
+    candidate_json, prompt = value.get("candidate_json"), value.get("actual_prompt")
+    if not isinstance(candidate_json, str) or not isinstance(prompt, str):
+        return False
+    if hashlib.sha256(candidate_json.encode()).hexdigest() != value.get(
+        "candidate_sha256"
+    ) or hashlib.sha256(prompt.encode()).hexdigest() != value.get("actual_prompt_sha256"):
+        return False
+    try:
+        candidate = ResearchSynthesisCandidate.model_validate_json(candidate_json)
+        lines = prompt.split("\n")
+        starts = [i for i, line in enumerate(lines) if line == "BEGIN_FROZEN_REVIEW_CONTROL_JSON"]
+        ends = [i for i, line in enumerate(lines) if line == "END_FROZEN_REVIEW_CONTROL_JSON"]
+        if len(starts) != 1 or len(ends) != 1 or ends[0] != starts[0] + 2:
+            return False
+        control = json.loads(lines[starts[0] + 1], object_pairs_hook=_unique_pairs)
+        return (
+            (
+                value.get("schema_version") != "decision-hub-frozen-review-result.v2"
+                or _validated_review_repair(value, allowed_evidence_ids)
+            )
+            and candidate.causal_case is not None
+            and value["expected_target_claim"] == candidate.causal_case.thesis
+            and isinstance(control, dict)
+            and set(control)
+            == {"schema_version", "candidate_sha256", "expected_target_claim", "frozen_candidate"}
+            and control["schema_version"] == "decision-hub-frozen-review-input.v1"
+            and control["candidate_sha256"] == value["candidate_sha256"]
+            and control["expected_target_claim"] == value["expected_target_claim"]
+            and ResearchSynthesisCandidate.model_validate(control["frozen_candidate"]) == candidate
+        )
+    except (ValueError, TypeError, ValidationError):
+        return False
+
+
+def _pruned_review_result_projection(
+    notifications: Sequence[DshSdkNotification],
+    *,
+    call_index: int,
+    result_index: int,
+    expected_session_id: str,
+    events_by_seq: Mapping[int, list[int]],
+) -> bool:
+    """Authenticate an official display replacement; retain the full original."""
+    call = notifications[call_index].payload.get("event")
+    replacement = notifications[result_index].payload.get("event")
+    if not isinstance(call, Mapping) or not isinstance(replacement, Mapping):
+        return False
+    call_seq, seq, surface = call.get("seq"), replacement.get("seq"), replacement.get("surfaceOp")
+    if (
+        type(call_seq) is not int
+        or type(seq) is not int
+        or not isinstance(surface, Mapping)
+        or set(surface) != {"op", "start", "end"}
+        or surface.get("op") != "replace"
+        or type(surface.get("start")) is not int
+        or type(surface.get("end")) is not int
+        or surface["start"] != surface["end"]
+        or not 0 <= call_seq < surface["start"] < seq <= 2**53 - 1
+        or replacement.get("type") != "tool/result"
+        or replacement.get("sourceEventSeqs") != [surface["start"]]
+    ):
+        return False
+    originals, prunes = events_by_seq.get(surface["start"], []), events_by_seq.get(seq - 1, [])
+    if (
+        len(originals) != 1
+        or len(prunes) != 1
+        or events_by_seq.get(call_seq) != [call_index]
+        or events_by_seq.get(seq) != [result_index]
+        or not call_index < originals[0] < prunes[0] < result_index
+    ):
+        return False
+    original_notification, prune_notification = (
+        notifications[originals[0]],
+        notifications[prunes[0]],
+    )
+    original = cast(Mapping[str, object], original_notification.payload["event"])
+    prune = cast(Mapping[str, object], prune_notification.payload["event"])
+    original_data, replacement_data = original.get("data"), replacement.get("data")
+    prune_data = prune.get("data")
+    if (
+        original_notification.payload.get("sessionId") != expected_session_id
+        or prune_notification.payload.get("sessionId") != expected_session_id
+        or original.get("type") != "tool/result"
+        or original.get("surfaceOp") != "append"
+        or original.get("sourceEventSeqs") != [call_seq]
+        or prune.get("type") != "compaction/prune"
+        or not isinstance(prune_data, Mapping)
+        or prune_data.get("shadowedRange") != {"start": surface["start"], "end": surface["start"]}
+        or prune_data.get("shadowedSeqs") != [surface["start"]]
+        or not isinstance(original_data, Mapping)
+        or not isinstance(replacement_data, Mapping)
+        or type(original_data.get("turn")) is not int
+        or type(original_data.get("step")) is not int
+        or {key: value for key, value in original_data.items() if key != "message"}
+        != {key: value for key, value in replacement_data.items() if key != "message"}
+        or _tool_result_failed(original_data)
+        or _tool_result_failed(replacement_data)
+    ):
+        return False
+    before, after = original_data.get("message"), replacement_data.get("message")
+    identity = _typed_tool_identity(call.get("data", {}), item_type="tool-call")
+    if not isinstance(before, Mapping) or not isinstance(after, Mapping) or identity is None:
+        return False
+    source = before.get("source")
+    if (
+        not isinstance(before.get("id"), str)
+        or not before["id"]
+        or not isinstance(source, Mapping)
+        or source.get("kind") != "tool"
+        or source.get("callId") != identity[0]
+        or {key: value for key, value in before.items() if key != "content"}
+        != {key: value for key, value in after.items() if key != "content"}
+        or not isinstance(before.get("content"), list)
+        or len(before["content"]) != 1
+        or not isinstance(after.get("content"), list)
+        or len(after["content"]) != 1
+    ):
+        return False
+    full_rows, display_rows = (
+        list(_typed_content_items(original_data, "tool-result")),
+        list(_typed_content_items(replacement_data, "tool-result")),
+    )
+    if len(full_rows) != 1 or len(display_rows) != 1:
+        return False
+    full, display = full_rows[0], display_rows[0]
+    full_content, display_content = full.get("content"), display.get("content")
+    if (
+        _typed_tool_result_call_id(original_data) != identity[0]
+        or _typed_tool_result_call_id(replacement_data) != identity[0]
+        or {key: value for key, value in full.items() if key != "content"}
+        != {key: value for key, value in display.items() if key != "content"}
+        or not isinstance(full_content, list)
+        or not isinstance(display_content, list)
+        or not full_content
+        or len(full_content) != len(display_content)
+    ):
+        return False
+    shrunk = False
+    for source_block, display_block in zip(full_content, display_content, strict=True):
+        if not isinstance(source_block, Mapping) or not isinstance(display_block, Mapping):
+            return False
+        if source_block.get("type") != "text":
+            if source_block != display_block:
+                return False
+            continue
+        text, shortened = source_block.get("text"), display_block.get("text")
+        if (
+            not isinstance(text, str)
+            or not isinstance(shortened, str)
+            or len(shortened) > len(text)
+            or {key: value for key, value in source_block.items() if key != "text"}
+            != {key: value for key, value in display_block.items() if key != "text"}
+        ):
+            return False
+        shrunk |= len(shortened) < len(text)
+    return shrunk
+
+
+def extract_structured_review_receipts(
+    notifications: Sequence[DshSdkNotification],
+    *,
+    expected_session_id: str,
+    allowed_evidence_ids: frozenset[str],
+    fallback_created_at: datetime,
+) -> list[AttestedReviewReceipt]:
+    """Retain V2 only from the actual unique frozen-reviewer call/result pair.
+
+    Candidate/gate/admission binding is rechecked from originals by the Kernel
+    before any structured effect is projected. This transport parser grants none.
+    """
+    calls: dict[str, int] = {}
+    results: dict[str, list[int]] = {}
+    events_by_seq: dict[int, list[int]] = {}
+    for index, notification in enumerate(notifications):
+        event = _session_event(notification)
+        if event is None or event[2] != expected_session_id:
+            continue
+        kind, data, _ = event
+        raw_event = cast(Mapping[str, object], notification.payload["event"])
+        native_seq = raw_event.get("seq")
+        if type(native_seq) is int:
+            events_by_seq.setdefault(native_seq, []).append(index)
+        identity = _typed_tool_identity(data, item_type="tool-call")
+        if kind == "tool/call" and identity is not None and identity[1] == "subagent_reviewer":
+            if identity[0] in calls:
+                calls[identity[0]] = -1
+            else:
+                calls[identity[0]] = index
+        elif kind in {"tool/result", "tool/call-result"}:
+            call_id = _typed_tool_result_call_id(data)
+            if call_id in calls:
+                results.setdefault(call_id, []).append(index)
+    # A changed call ID must not hide a display replacement of this review.
+    for index, notification in enumerate(notifications):
+        event = _session_event(notification)
+        if event is None or event[2] != expected_session_id or event[0] != "tool/result":
+            continue
+        raw_event = cast(Mapping[str, object], notification.payload["event"])
+        surface = raw_event.get("surfaceOp")
+        if not isinstance(surface, Mapping) or type(surface.get("start")) is not int:
+            continue
+        for original_index in events_by_seq.get(surface["start"], []):
+            original = _session_event(notifications[original_index])
+            target = _typed_tool_result_call_id(original[1]) if original is not None else None
+            if target in calls and index not in results.setdefault(target, []):
+                results[target].append(index)
+    receipts: list[AttestedReviewReceipt] = []
+    for call_id, indexes in results.items():
+        call_index = calls[call_id]
+        if call_index < 0:
+            continue
+        originals = []
+        invalid_projection = False
+        for index in indexes:
+            raw_event = cast(Mapping[str, object], notifications[index].payload["event"])
+            if "surfaceOp" not in raw_event or raw_event["surfaceOp"] == "append":
+                originals.append(index)
+            elif not _pruned_review_result_projection(
+                notifications,
+                call_index=call_index,
+                result_index=index,
+                expected_session_id=expected_session_id,
+                events_by_seq=events_by_seq,
+            ):
+                invalid_projection = True
+        if invalid_projection or len(originals) != 1 or originals[0] <= call_index:
+            continue
+        index = originals[0]
+        notification = notifications[index]
+        event = _session_event(notification)
+        assert event is not None
+        if _tool_result_failed(event[1]):
+            continue
+        wrappers = list(_returned_review_wrappers(event[1], call_id))
+        if len(wrappers) != 1 or not _validated_review_wrapper(
+            wrappers[0],
+            expected_session_id,
+            allowed_evidence_ids,
+        ):
+            continue
+        wrapper = wrappers[0]
+        output = cast(Mapping[str, object], wrapper["original_output"])
+        payloads = list(_schema_payloads(output["output"], "independent-review-receipt.v2"))
+        if len(payloads) != 1:
+            continue
+        try:
+            receipt = IndependentReviewReceiptV2.model_validate(payloads[0])
+        except ValidationError:
+            continue
+        if receipt.target_claim != wrapper[
+            "expected_target_claim"
+        ] or not structured_review_references_valid(receipt, allowed_evidence_ids):
+            continue
+        body = receipt.model_dump(mode="json")
+        canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        summary_hash = independent_review_receipt_hash(
+            role=receipt.role,
+            target_claim=receipt.target_claim,
+            evidence_refs=receipt.evidence_refs,
+            challenge=receipt.challenge,
+            resolution=receipt.resolution,
+            limitations=receipt.limitations,
+        )
+        receipts.append(
+            AttestedReviewReceipt(
+                receipt_hash=hashlib.sha256(canonical.encode()).hexdigest(),
+                summary_hash=summary_hash,
+                role=receipt.role,
+                target_claim=receipt.target_claim,
+                evidence_refs=receipt.evidence_refs,
+                challenge=receipt.challenge,
+                resolution=receipt.resolution,
+                limitations=receipt.limitations,
+                created_at=_event_time(notification, fallback_created_at),
+                structured_receipt=receipt,
+                tool_call_id=call_id,
+                call_event_index=call_index,
+                result_event_index=index,
+                wrapper_json=json.dumps(
+                    dict(wrapper), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                ),
+            )
+        )
+    return receipts
 
 
 def _session_event(
@@ -199,6 +911,25 @@ def _session_event(
     event_data = cast(Mapping[str, object], data) if isinstance(data, Mapping) else {}
     session_id = notification.payload.get("sessionId")
     return event_type, event_data, session_id if isinstance(session_id, str) else None
+
+
+def _event_time(notification: DshSdkNotification, fallback: datetime) -> datetime:
+    event = notification.payload.get("event")
+    if not isinstance(event, Mapping):
+        return fallback
+    milliseconds = event.get("time")
+    if isinstance(milliseconds, (int, float)) and not isinstance(milliseconds, bool):
+        try:
+            return datetime.fromtimestamp(float(milliseconds) / 1000, tz=UTC)
+        except (OverflowError, OSError, ValueError):
+            return fallback
+    timestamp = event.get("timestamp")
+    if isinstance(timestamp, str):
+        try:
+            return datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        except ValueError:
+            return fallback
+    return fallback
 
 
 def _tool_name(data: Mapping[str, object]) -> str | None:
@@ -266,15 +997,44 @@ def _tool_call_id(data: Mapping[str, object]) -> str | None:
     return None
 
 
+def extract_capability_call_targets(
+    notifications: Sequence[DshSdkNotification],
+    *,
+    expected_session_id: str,
+) -> dict[str, tuple[str, str]]:
+    """Bind a requirement to an actual research tool call, never to a plan."""
+    targets: dict[str, tuple[str, str]] = {}
+    for notification in notifications:
+        event = _session_event(notification)
+        if event is None:
+            continue
+        event_type, data, session_id = event
+        if event_type != "tool/call" or session_id != expected_session_id:
+            continue
+        name = _tool_name(data)
+        call_id = _tool_call_id(data)
+        if not name or not any(name.endswith(item) for item in _RESEARCH_TOOL_NAMES):
+            continue
+        capability = _tool_argument_string(data, "capability_id")
+        requirement = _tool_argument_string(data, "requirement_id")
+        if call_id and capability and requirement:
+            targets[call_id] = (capability, requirement)
+    return targets
+
+
 def _tool_request_id(data: Mapping[str, object]) -> str | None:
-    """Read request_id only from the structured tool-call arguments."""
-    direct = _string(data, "request_id", "requestId")
+    return _tool_argument_string(data, "request_id", "requestId")
+
+
+def _tool_argument_string(data: Mapping[str, object], *keys: str) -> str | None:
+    """Read a bounded string only from structured tool-call arguments."""
+    direct = _string(data, *keys)
     if direct is not None:
         return direct
     for item in _walk_mappings(data):
         arguments = item.get("arguments")
         if isinstance(arguments, Mapping):
-            value = _string(arguments, "request_id", "requestId")
+            value = _string(arguments, *keys)
             if value is not None:
                 return value
         if (
@@ -287,7 +1047,7 @@ def _tool_request_id(data: Mapping[str, object]) -> str | None:
         except json.JSONDecodeError:
             continue
         if isinstance(decoded, Mapping):
-            value = _string(decoded, "request_id", "requestId")
+            value = _string(decoded, *keys)
             if value is not None:
                 return value
     return None
@@ -308,19 +1068,42 @@ def _canonical_payloads(value: object) -> Iterable[Mapping[str, object]]:
     yield from _schema_payloads(value, "research-capability-result.v1")
 
 
-def _schema_payloads(
-    value: object, expected_schema_version: str
-) -> Iterable[Mapping[str, object]]:
+def _schema_payloads(value: object, expected_schema_version: str) -> Iterable[Mapping[str, object]]:
+    for payload, _path in _schema_payloads_with_path(value, expected_schema_version):
+        yield payload
+
+
+def synthesis_tool_result_wrappers(
+    value: object,
+) -> list[tuple[Mapping[str, object], tuple[str | int | None, ...]]]:
+    """Locate product wrappers without granting authority to their contents."""
+    return list(_schema_payloads_with_path(value, "decision-hub-synthesis-tool-result.v1"))
+
+
+def _schema_payloads_with_path(
+    value: object,
+    expected_schema_version: str,
+    path: tuple[str | int | None, ...] = (),
+) -> Iterable[tuple[Mapping[str, object], tuple[str | int | None, ...]]]:
     if isinstance(value, Mapping):
         mapping = cast(Mapping[str, object], value)
         if mapping.get("schema_version") == expected_schema_version:
-            yield mapping
-        for nested in mapping.values():
-            yield from _schema_payloads(nested, expected_schema_version)
+            yield mapping, path
+        for key, nested in mapping.items():
+            # The closed product gate carries exact JSON bytes as a hash proof,
+            # not a second synthesis submission. Its candidate is captured only
+            # from the adjacent wrapper.candidate; legacy traversal is unchanged.
+            if (
+                expected_schema_version == "research-synthesis-candidate.v1"
+                and mapping.get("schema_version") == "decision-hub-final-review-gate.v1"
+                and key == "candidate_json"
+            ):
+                continue
+            yield from _schema_payloads_with_path(nested, expected_schema_version, (*path, key))
         return
     if isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
-        for nested in value:
-            yield from _schema_payloads(nested, expected_schema_version)
+        for index, nested in enumerate(value):
+            yield from _schema_payloads_with_path(nested, expected_schema_version, (*path, index))
         return
     if not isinstance(value, str) or len(value.encode("utf-8")) > _MAX_EMBEDDED_JSON_BYTES:
         return
@@ -328,10 +1111,14 @@ def _schema_payloads(
     if not stripped.startswith("{"):
         return
     try:
-        decoded = json.loads(stripped)
-    except json.JSONDecodeError:
+        decoded = (
+            json.loads(stripped, object_pairs_hook=_unique_pairs)
+            if expected_schema_version == "independent-review-receipt.v2"
+            else json.loads(stripped)
+        )
+    except (ValueError, TypeError):
         return
-    yield from _schema_payloads(decoded, expected_schema_version)
+    yield from _schema_payloads_with_path(decoded, expected_schema_version, (*path, None))
 
 
 def _walk_mappings(value: object) -> Iterable[Mapping[str, object]]:

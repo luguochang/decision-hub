@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import os
-from typing import Protocol, TypeVar
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import TYPE_CHECKING, Protocol, TypeVar, runtime_checkable
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
@@ -14,6 +16,9 @@ from packages.contracts_py.decision_hub_contracts import (
     DshSessionSubmit,
 )
 from packages.kernel.decision_hub_kernel.ports.runtime import AgentExecutionError
+
+if TYPE_CHECKING:
+    from .terminal_queue_recovery import TerminalQueueAuthority, TerminalQueueReceipt
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -52,6 +57,50 @@ class DshHostClient(Protocol):
     async def result(self, payload: DshSessionSubmit) -> DshSessionResult: ...
     async def cancel(self, payload: DshSessionSubmit, reason: str) -> DshSessionStatus: ...
     async def close(self) -> None: ...
+
+
+@dataclass(frozen=True)
+class DshRecoveryBinding:
+    """Verified frozen correlation proof, deliberately not a new submission."""
+    run_id: str
+    dsh_session_id: str
+    generation: int
+    request_hash: str
+    task_request_hash: str
+    method_hash: str
+    prompt_hash: str
+    first_prompt_hash: str
+    first_execution_request_hash: str
+    execution_request_hash: str
+    deadline_at: datetime
+    max_tool_calls: int
+    model_step_timeout_ms: int
+
+
+@runtime_checkable
+class DshRecoveryHostClient(Protocol):
+    """Optional recovery capability; existing SDK/Fake clients stay compatible."""
+    async def recovery_status(self, binding: DshRecoveryBinding) -> DshSessionStatus: ...
+    async def recovery_result(self, binding: DshRecoveryBinding) -> DshSessionResult: ...
+    async def recovery_cancel(
+        self, binding: DshRecoveryBinding, reason: str,
+    ) -> DshSessionStatus: ...
+
+
+@dataclass(frozen=True)
+class DshActivityHttpResponse:
+    """The original authenticated Host response, before any local projection."""
+
+    url: str
+    body: bytes
+    received_at: datetime
+
+
+class DshActivityHostClient(Protocol):
+    config: DshWebHostConfig
+
+    async def activity_scope(self) -> DshActivityHttpResponse: ...
+    async def activity_snapshot(self, payload: BaseModel) -> DshActivityHttpResponse: ...
 
 
 class DshWebHostClient:
@@ -111,6 +160,74 @@ class DshWebHostClient:
             DshSessionStatus,
             json={"reason": reason, "generation": payload.generation},
         )
+
+    async def recovery_status(self, binding: DshRecoveryBinding) -> DshSessionStatus:
+        return await self._request(
+            "GET", f"/decision-hub/v1/runs/{binding.run_id}", DshSessionStatus,
+        )
+
+    async def recovery_result(self, binding: DshRecoveryBinding) -> DshSessionResult:
+        return await self._request(
+            "GET", f"/decision-hub/v1/runs/{binding.run_id}/result", DshSessionResult,
+        )
+
+    async def recovery_cancel(
+        self, binding: DshRecoveryBinding, reason: str,
+    ) -> DshSessionStatus:
+        return await self._request(
+            "POST", f"/decision-hub/v1/runs/{binding.run_id}/cancel", DshSessionStatus,
+            json={"reason": reason, "generation": binding.generation},
+        )
+
+    async def terminal_quiesce(self, authority: TerminalQueueAuthority) -> TerminalQueueReceipt:
+        from .terminal_queue_recovery import TerminalQueueReceipt
+        return await self._request(
+            "POST", f"/decision-hub/v1/runs/{authority.run_id}/quiesce", TerminalQueueReceipt,
+            json={"generation": authority.generation},
+        )
+
+    async def activity_scope(self) -> DshActivityHttpResponse:
+        return await self._activity_request("GET")
+
+    async def activity_snapshot(self, payload: BaseModel) -> DshActivityHttpResponse:
+        return await self._activity_request("POST", json=payload.model_dump(mode="json"))
+
+    async def _activity_request(
+        self, method: str, *, json: dict[str, object] | None = None,
+    ) -> DshActivityHttpResponse:
+        # This capability only reads activity and installs the Host's explicit
+        # lineage fence. It never invokes submit/result/cancel or model research.
+        url = f"{self.config.base_url.rstrip('/')}/decision-hub/v1/current-activity"
+        try:
+            response = await self._client.request(
+                method, url, json=json,
+                headers={"X-Decision-Hub-Host-Key": self.config.bridge_key},
+            )
+        except httpx.TimeoutException as exc:
+            raise AgentExecutionError(
+                "provider_timeout", "DSH activity read exceeded its bounded timeout",
+                retryable=True, provider_id="dsh-web", origin="transport",
+                cause_code="dsh_activity_timeout",
+            ) from exc
+        except httpx.HTTPError as exc:
+            raise AgentExecutionError(
+                "dsh_host_unavailable", "DSH activity transport is unavailable",
+                retryable=True, provider_id="dsh-web", origin="transport",
+                cause_code="dsh_activity_transport_unavailable",
+            ) from exc
+        if response.status_code != 200:
+            raise _http_error(response.status_code)
+        if str(response.url) != url:
+            raise AgentExecutionError(
+                "dsh_protocol_invalid", "DSH activity response changed its configured channel",
+                provider_id="dsh-web", origin="dsh", cause_code="dsh_activity_channel_changed",
+            )
+        if len(response.content) > 2 * 1024 * 1024:
+            raise AgentExecutionError(
+                "dsh_protocol_invalid", "DSH activity response exceeded its capture bound",
+                provider_id="dsh-web", origin="dsh", cause_code="dsh_activity_response_too_large",
+            )
+        return DshActivityHttpResponse(url, response.content, datetime.now(UTC))
 
     async def close(self) -> None:
         if self._owns_client:

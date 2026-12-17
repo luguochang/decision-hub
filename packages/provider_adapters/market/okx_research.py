@@ -4,8 +4,9 @@ import asyncio
 import json
 from collections.abc import Awaitable, Callable, Mapping
 from datetime import UTC, datetime
+from decimal import Decimal, InvalidOperation
+from typing import cast
 
-import httpx
 from pydantic import AnyUrl
 
 from packages.contracts_py.decision_hub_contracts import (
@@ -23,12 +24,13 @@ from packages.kernel.decision_hub_kernel.application.research_evidence import (
     research_evidence_content_hash,
     research_evidence_instance_id,
 )
+from packages.provider_adapters.research.raw_capture import CapturingAsyncClient
 
 JsonFetcher = Callable[[str], Awaitable[Mapping[str, object]]]
 
 
 async def _fetch_json(url: str) -> Mapping[str, object]:
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with CapturingAsyncClient(timeout=20) as client:
         response = await client.get(url)
         response.raise_for_status()
         payload = response.json()
@@ -40,8 +42,25 @@ async def _fetch_json(url: str) -> Mapping[str, object]:
 class OKXDerivativesResearchAdapter:
     capability_id = "market.crypto_derivatives"
     supported_modes = frozenset({"live"})
-    supported_fields = frozenset({"ticker", "funding_rate", "open_interest", "mark_price"})
-    _supported_fields = frozenset({"ticker", "funding_rate", "open_interest", "mark_price"})
+    # Keep the primary public OKX route capable of satisfying the same spot and
+    # derivatives fields as the CoinEx fallback. Previously the narrower OKX
+    # declaration caused the router to skip the primary for the normal BTC
+    # request (spot_volume/index_price/basis), so every live run hit CoinEx.
+    supported_fields = frozenset(
+        {
+            "ticker",
+            "spot_price",
+            "spot_volume",
+            "funding_rate",
+            "open_interest",
+            "mark_price",
+            "index_price",
+            "basis",
+        }
+    )
+    _supported_fields = supported_fields
+
+    symbols_required = True
 
     def __init__(
         self,
@@ -67,13 +86,31 @@ class OKXDerivativesResearchAdapter:
             for symbol in query.symbols
             for field in sorted(fields)
         ]
-        payloads = await asyncio.gather(*(self.fetcher(url) for _, _, url in jobs))
+        payloads = await asyncio.gather(
+            *(self._fetch_job(symbol, field) for symbol, field, _ in jobs)
+        )
         received_at = datetime.now(UTC)
         candidates: list[EvidenceCandidate] = []
         facts: list[FactEnvelope] = []
         for (symbol, field, url), payload in zip(jobs, payloads, strict=True):
-            row = _first_okx_row(payload)
-            published_at = _okx_timestamp(row)
+            if field == "basis":
+                mark_row = _first_okx_row(cast(Mapping[str, object], payload["mark"]))
+                index_row = _first_okx_row(cast(Mapping[str, object], payload["index"]))
+                row = {
+                    "markPx": mark_row.get("markPx"),
+                    "idxPx": index_row.get("idxPx"),
+                    "ts": max(str(mark_row.get("ts", "")), str(index_row.get("ts", ""))),
+                }
+            else:
+                row = _first_okx_row(payload)
+            # Exchange clocks can lead the Gateway clock by a few seconds.
+            # Preserve the raw timestamp in the excerpt, but never emit a
+            # published_at later than our trusted receive instant; otherwise
+            # the live PIT validator rejects an otherwise usable snapshot.
+            source_published_at = _okx_timestamp(row)
+            published_at = (
+                min(source_published_at, received_at) if source_published_at is not None else None
+            )
             excerpt = json.dumps(
                 {"field": field, "instrument": symbol, "value": row},
                 ensure_ascii=False,
@@ -135,14 +172,40 @@ class OKXDerivativesResearchAdapter:
             completed_at=received_at,
         )
 
+    async def _fetch_job(self, symbol: str, field: str) -> Mapping[str, object]:
+        if field != "basis":
+            return await self.fetcher(self._url(symbol, field))
+        mark_url = self._url(symbol, "mark_price")
+        index_url = self._url(symbol, "index_price")
+        mark, index = await asyncio.gather(self.fetcher(mark_url), self.fetcher(index_url))
+        return {"mark": mark, "index": index}
+
     def _url(self, symbol: str, field: str) -> str:
-        if field == "ticker":
-            return f"{self.base_url}/api/v5/market/ticker?instId={symbol}"
+        if field in {"ticker", "spot_price", "spot_volume"}:
+            inst_id = _spot_instrument(symbol)
+            return f"{self.base_url}/api/v5/market/ticker?instId={inst_id}"
+        inst_id = _swap_instrument(symbol)
         if field == "funding_rate":
-            return f"{self.base_url}/api/v5/public/funding-rate?instId={symbol}"
+            return f"{self.base_url}/api/v5/public/funding-rate?instId={inst_id}"
         if field == "open_interest":
-            return f"{self.base_url}/api/v5/public/open-interest?instType=SWAP&instId={symbol}"
-        return f"{self.base_url}/api/v5/public/mark-price?instType=SWAP&instId={symbol}"
+            return f"{self.base_url}/api/v5/public/open-interest?instType=SWAP&instId={inst_id}"
+        if field == "index_price":
+            return f"{self.base_url}/api/v5/market/index-tickers?instId={_spot_instrument(symbol)}"
+        return f"{self.base_url}/api/v5/public/mark-price?instType=SWAP&instId={inst_id}"
+
+
+def _spot_instrument(symbol: str) -> str:
+    normalized = symbol.strip().upper().replace("/", "-")
+    if normalized.endswith("-SWAP"):
+        normalized = normalized[:-5]
+    if "-" not in normalized and normalized.endswith("USDT"):
+        normalized = f"{normalized[:-4]}-USDT"
+    return normalized
+
+
+def _swap_instrument(symbol: str) -> str:
+    spot = _spot_instrument(symbol)
+    return spot if spot.endswith("-SWAP") else f"{spot}-SWAP"
 
 
 def _first_okx_row(payload: Mapping[str, object]) -> Mapping[str, object]:
@@ -177,20 +240,44 @@ def _okx_fact(
 ) -> FactEnvelope | None:
     mappings = {
         "ticker": ("price", "last", "usdt"),
+        "spot_price": ("price", "last", "usdt"),
+        "spot_volume": ("volume", "vol24h", "btc"),
         "funding_rate": ("funding_rate", "fundingRate", "rate"),
         "open_interest": ("open_interest", "oiCcy", "btc"),
         "mark_price": ("mark_price", "markPx", "usdt"),
+        "index_price": ("index_price", "idxPx", "usdt"),
+        "basis": ("basis", None, "rate"),
     }
-    field, row_key, unit = mappings[provider_field]
-    value = row.get(row_key)
+    if provider_field == "basis":
+        field, unit = "basis", "rate"
+        try:
+            mark = Decimal(str(row.get("markPx")))
+            index = Decimal(str(row.get("idxPx")))
+            if index == 0:
+                return None
+            value = str((mark - index) / index)
+        except (InvalidOperation, TypeError, ValueError):
+            return None
+    else:
+        field, row_key, unit = mappings[provider_field]
+        assert row_key is not None
+        value = row.get(row_key)
     if value in {None, ""}:
         return None
-    published_at = _okx_timestamp(row)
+    source_published_at = _okx_timestamp(row)
+    published_at = (
+        min(source_published_at, received_at) if source_published_at is not None else None
+    )
     attributes: dict[str, float | str | bool | None] = {"provider_field": provider_field}
     payload_schema_ref = "okx.public-api.v5"
+    metric_family = (
+        "crypto.spot"
+        if provider_field in {"ticker", "spot_price", "spot_volume"}
+        else "crypto.derivatives"
+    )
     payload_hash = research_fact_payload_hash(
         requirement_id=query.requirement_id,
-        metric_family="crypto.derivatives",
+        metric_family=metric_family,
         field=field,
         instrument=symbol,
         venue="okx",
@@ -213,7 +300,7 @@ def _okx_fact(
         ),
         evidence_id=candidate.evidence_id,
         requirement_id=query.requirement_id,
-        metric_family="crypto.derivatives",
+        metric_family=metric_family,
         field=field,
         instrument=symbol,
         venue="okx",

@@ -1,0 +1,632 @@
+[
+  {
+    "name": "research_provider_input_submit:valid",
+    "definition": "research_provider_input_submit",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "b50db46edca57436b73f638e63a51e35866c602ccf2f6f792e8477408e23d64f",
+      "previous_input_ref": null,
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": 123,
+        "started_at": "2026-10-08T02:00:00.123456+00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "research_provider_input_recorded:valid",
+    "definition": "research_provider_input_recorded",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-input-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "dispatch_id": "dispatch:codec",
+      "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "known_at": "2026-10-08T02:00:00.123456+00:00",
+      "producer_authenticated": true,
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "research_provider_tool_emission_submit:valid",
+    "definition": "research_provider_tool_emission_submit",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-tool-emission-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "call_id": "actual-call:synthetic",
+      "tool_name": "decision_hub_synthesis_submit",
+      "raw_arguments_json": "{\"summary\": \"合成参数，仅验证编解码\"}",
+      "raw_arguments_hash": "2b9dbdac32480d6d3ba8cdb2ad9754abd27aae3860340f4cbd34f5056ee18e3a",
+      "arguments_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "block_index": 0
+    }
+  },
+  {
+    "name": "research_provider_tool_emission_recorded:valid",
+    "definition": "research_provider_tool_emission_recorded",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-tool-emission-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "call_id": "actual-call:synthetic",
+      "tool_name": "decision_hub_synthesis_submit",
+      "raw_arguments_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "arguments_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "candidate_hash": null,
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "research_provider_finish_submit:valid",
+    "definition": "research_provider_finish_submit",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-finish-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "completed",
+      "finish_json": "{\"actual_sdk_usage\":null,\"actual_usd\":null}",
+      "finish_hash": "cb4c412dd1e18cab68820cc4985cbba4102d8436ff8608d0a671062814222e69",
+      "error_code": null
+    }
+  },
+  {
+    "name": "research_provider_finish_recorded:valid",
+    "definition": "research_provider_finish_recorded",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-finish-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "dispatch_id": "dispatch:codec",
+      "finish_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "known_at": "2026-10-08T02:00:00.123456+00:00",
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "research_provider_callback_ack:valid",
+    "definition": "research_provider_callback_ack",
+    "expected": true,
+    "value": {
+      "schema_version": "research-provider-callback-ack.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      }
+    }
+  },
+  {
+    "name": "research_provider_input_submit:client_auth_flag",
+    "definition": "research_provider_input_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "b50db46edca57436b73f638e63a51e35866c602ccf2f6f792e8477408e23d64f",
+      "previous_input_ref": null,
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": 123,
+        "started_at": "2026-10-08T02:00:00.123456+00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "producer_authenticated": true
+    }
+  },
+  {
+    "name": "research_provider_tool_emission_submit:client_auth_flag",
+    "definition": "research_provider_tool_emission_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-tool-emission-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "call_id": "actual-call:synthetic",
+      "tool_name": "decision_hub_synthesis_submit",
+      "raw_arguments_json": "{\"summary\": \"合成参数，仅验证编解码\"}",
+      "raw_arguments_hash": "2b9dbdac32480d6d3ba8cdb2ad9754abd27aae3860340f4cbd34f5056ee18e3a",
+      "arguments_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "block_index": 0,
+      "producer_authenticated": true
+    }
+  },
+  {
+    "name": "research_provider_finish_submit:client_auth_flag",
+    "definition": "research_provider_finish_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-finish-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "completed",
+      "finish_json": "{\"actual_sdk_usage\":null,\"actual_usd\":null}",
+      "finish_hash": "cb4c412dd1e18cab68820cc4985cbba4102d8436ff8608d0a671062814222e69",
+      "error_code": null,
+      "producer_authenticated": true
+    }
+  },
+  {
+    "name": "host_bool_pid",
+    "definition": "research_provider_input_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "b50db46edca57436b73f638e63a51e35866c602ccf2f6f792e8477408e23d64f",
+      "previous_input_ref": null,
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": true,
+        "started_at": "2026-10-08T02:00:00.123456+00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "generation_not_number",
+    "definition": "research_provider_input_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": "1",
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "b50db46edca57436b73f638e63a51e35866c602ccf2f6f792e8477408e23d64f",
+      "previous_input_ref": null,
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": 123,
+        "started_at": "2026-10-08T02:00:00.123456+00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "generation_bool",
+    "definition": "research_provider_tool_emission_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-tool-emission-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": true,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "call_id": "actual-call:synthetic",
+      "tool_name": "decision_hub_synthesis_submit",
+      "raw_arguments_json": "{\"summary\": \"合成参数，仅验证编解码\"}",
+      "raw_arguments_hash": "2b9dbdac32480d6d3ba8cdb2ad9754abd27aae3860340f4cbd34f5056ee18e3a",
+      "arguments_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "block_index": 0
+    }
+  },
+  {
+    "name": "field_missing_nullable",
+    "definition": "research_provider_input_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "b50db46edca57436b73f638e63a51e35866c602ccf2f6f792e8477408e23d64f",
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": 123,
+        "started_at": "2026-10-08T02:00:00.123456+00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "input_hash_invalid",
+    "definition": "research_provider_input_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "not-a-hash",
+      "previous_input_ref": null,
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": 123,
+        "started_at": "2026-10-08T02:00:00.123456+00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "reference_role_too_long",
+    "definition": "research_provider_input_recorded",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "dispatch_id": "dispatch:codec",
+      "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "known_at": "2026-10-08T02:00:00.123456+00:00",
+      "producer_authenticated": true,
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "recorded_wrong_scope",
+    "definition": "research_provider_input_recorded",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "dispatch_id": "dispatch:codec",
+      "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "known_at": "2026-10-08T02:00:00.123456+00:00",
+      "producer_authenticated": true,
+      "proof_scope": "provider_wire"
+    }
+  },
+  {
+    "name": "recorded_auth_false",
+    "definition": "research_provider_input_recorded",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "dispatch_id": "dispatch:codec",
+      "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "known_at": "2026-10-08T02:00:00.123456+00:00",
+      "producer_authenticated": false,
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "recorded_auth_number",
+    "definition": "research_provider_input_recorded",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "dispatch_id": "dispatch:codec",
+      "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "known_at": "2026-10-08T02:00:00.123456+00:00",
+      "producer_authenticated": 1,
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "recorded_time_number",
+    "definition": "research_provider_input_recorded",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "dispatch_id": "dispatch:codec",
+      "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "known_at": 1780000000,
+      "producer_authenticated": true,
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "recorded_time_naive",
+    "definition": "research_provider_finish_recorded",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-finish-recorded.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-10-08T02:00:00.123456+00:00"
+      },
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "dispatch_id": "dispatch:codec",
+      "finish_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "known_at": "2026-10-08T02:00:00",
+      "proof_scope": "dsh_llm_generate_options"
+    }
+  },
+  {
+    "name": "host_time_naive",
+    "definition": "research_provider_input_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-input-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_session_id": null,
+      "provider": "synthetic-provider",
+      "model": "synthetic-model",
+      "reasoning_effort": null,
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences_hash": null,
+      "input_json": "{\"system\": \"合成合同测试\", \"messages\": [], \"tools\": []}",
+      "input_hash": "b50db46edca57436b73f638e63a51e35866c602ccf2f6f792e8477408e23d64f",
+      "previous_input_ref": null,
+      "host_scope": {
+        "host_instance_id": "11111111-2222-3333-4444-555555555555",
+        "process_id": 123,
+        "started_at": "2026-10-08T02:00:00",
+        "hub_base_url": "http://127.0.0.1:8047",
+        "workspace_id": "synthetic:workspace",
+        "workspace_cwd_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "reference_time_invalid",
+    "definition": "research_provider_callback_ack",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-callback-ack.v1",
+      "reference": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "model_input:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "research-provider-input-recorded.v1",
+        "recorded_at": "2026-02-30T02:00:00Z"
+      }
+    }
+  },
+  {
+    "name": "emission_block_negative",
+    "definition": "research_provider_tool_emission_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-tool-emission-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "call_id": "actual-call:synthetic",
+      "tool_name": "decision_hub_synthesis_submit",
+      "raw_arguments_json": "{\"summary\": \"合成参数，仅验证编解码\"}",
+      "raw_arguments_hash": "2b9dbdac32480d6d3ba8cdb2ad9754abd27aae3860340f4cbd34f5056ee18e3a",
+      "arguments_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "block_index": -1
+    }
+  },
+  {
+    "name": "finish_status_unknown",
+    "definition": "research_provider_finish_submit",
+    "expected": false,
+    "value": {
+      "schema_version": "research-provider-finish-submit.v1",
+      "run_id": "synthetic:codec",
+      "generation": 1,
+      "root_session_id": "root:codec",
+      "execution_session_id": "root:codec",
+      "dispatch_id": "dispatch:codec",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plugin_build_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_ref": {
+        "output_id": "model_input_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "success",
+      "finish_json": "{\"actual_sdk_usage\":null,\"actual_usd\":null}",
+      "finish_hash": "cb4c412dd1e18cab68820cc4985cbba4102d8436ff8608d0a671062814222e69",
+      "error_code": null
+    }
+  }
+]

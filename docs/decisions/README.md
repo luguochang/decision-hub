@@ -31,6 +31,7 @@
 - [ADR-0022 DSH 原生 Search 与 Hub Search Provider 的路由边界（accepted）](ADR-0022-search-provider-route-boundary.md)
 - [ADR-0023 同一 DSH_HOME 的单写者启动边界（accepted）](ADR-0023-single-writer-dsh-home.md)
 - [ADR-0024 语义事实与事件窗口边界（accepted）](ADR-0024-semantic-fact-and-event-window-boundary.md)
+- [ADR-0025 Decision Desk 日常入口与 DSH 技术审计边界](ADR-0025-decision-desk-daily-entry-and-dsh-audit.md)
 
 ## 模板
 
@@ -47,3 +48,7 @@
 受影响契约：
 受影响测试：
 ```
+
+- [正式研究方法身份与演进版本生效](ADR-20260930-research-method-activation.md)：明确当前演进指针未被正式DSH消费；执行前方法凭据已接入，完整部署仍待实现。
+
+- [完整研究任务与单轮执行请求分层](ADR-20261001-full-task-and-round-request.md)：完整请求先于执行落库，历史原始检查点核验恢复，单轮子集不代替全量覆盖。
