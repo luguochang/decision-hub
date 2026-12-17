@@ -1,0 +1,73 @@
+schema_version: opinion-capture-registry.v1
+permissions:
+- schema_version: opinion-capture-permission.v1
+  source_id: cepr-voxeu-excerpts
+  source_ref: cepr.voxeu.excerpts
+  exact_urls:
+  - https://cepr.org/voxeu/columns/new-coins-block-digital-currencies-and-financial-system
+  rights_url: https://cepr.org/voxeu/about-voxeu
+  rights_notice: VoxEU.org contributions may be partially quoted subject to inclusion
+    of the line Author © VoxEU/ CEPR
+  rights_notice_hash: 053d5ab90f45b554be5042a822e3f5b7c6f71ae368158c089879dbd1ae5d67bc
+  attribution_template: '{author} © VoxEU/CEPR. Original: {url}. Unaltered limited
+    quotation; other source context not retained.'
+  permitted_use: personal_noncommercial_research
+  remote_research_allowed: true
+  capture_modes:
+  - excerpt
+  - metadata_only
+  max_quote_words: 25
+  max_quote_chars: 1600
+  title_selector: h1
+  author_selector: .c-single-header__meta-author a
+  publication_selector: .c-single-header__meta-wrapper time
+  paragraph_selector: .c-text-block__inner p
+  reviewed_at: '2026-10-13T14:58:44.521567Z'
+
+- schema_version: opinion-capture-permission.v1
+  source_id: cepr-voxeu-current-excerpts
+  source_ref: cepr.voxeu.current_excerpts
+  exact_urls:
+  - https://cepr.org/voxeu/columns/not-all-geopolitical-shocks-are-inflationary
+  rights_url: https://cepr.org/voxeu/about-voxeu
+  rights_notice: VoxEU.org contributions may be partially quoted subject to inclusion
+    of the line Author © VoxEU/ CEPR
+  rights_notice_hash: 053d5ab90f45b554be5042a822e3f5b7c6f71ae368158c089879dbd1ae5d67bc
+  attribution_template: '{author} © VoxEU/CEPR. Original: {url}. Unaltered limited
+    quotation; other source context not retained.'
+  permitted_use: personal_noncommercial_research
+  remote_research_allowed: true
+  capture_modes:
+  - excerpt
+  - metadata_only
+  max_quote_words: 25
+  max_quote_chars: 1600
+  title_selector: h1
+  author_selector: .c-single-header__meta-author a
+  publication_selector: .c-single-header__meta-wrapper time
+  paragraph_selector: .c-text-block__inner p
+  reviewed_at: '2026-10-13T16:09:58.654992+00:00'
+- schema_version: opinion-capture-permission.v1
+  source_id: fed-waller-current-excerpt
+  source_ref: fed.monetary_policy
+  exact_urls:
+  - https://www.federalreserve.gov/newsevents/speech/waller20261008a.htm
+  rights_url: https://www.federalreserve.gov/disclaimer.htm
+  rights_notice: Unless otherwise indicated, information on Board's website is in
+    the public domain and may be copied and distributed without permission.
+  rights_notice_hash: b043bff72fe2a17a6502ced182b5c427c78e871f2fface5a7af0e037b95ecaa0
+  attribution_template: '{author}; Board of Governors of the Federal Reserve System.
+    Original: {url}. Public-domain Board text; limited unaltered quotation, not an
+    endorsement.'
+  permitted_use: personal_noncommercial_research
+  remote_research_allowed: true
+  capture_modes:
+  - excerpt
+  - metadata_only
+  max_quote_words: 190
+  max_quote_chars: 3200
+  title_selector: h3.title
+  author_selector: p.speaker
+  publication_selector: p.article__time
+  paragraph_selector: '#article p'
+  reviewed_at: '2026-10-13T23:49:13.714588+00:00'
